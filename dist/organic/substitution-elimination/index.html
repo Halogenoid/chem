@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- chem:app -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Chem">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico?v=147" type="image/x-icon" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=147">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png?v=147">
+<!-- /chem:app -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ハロゲン化アルキル | Chem</title>
+  <link rel="stylesheet" href="/organic/style.css?v=c747aaccfd39">
+  <link rel="stylesheet" href="/organic/reactions.css?v=a28b9f829c9c">
+  <link rel="stylesheet" href="../guide-search.css?v=e4bcfe3f3b52">
+  <link rel="stylesheet" href="../chapter.css?v=a011a8e7faaa">
+  <style>
+    .guide-drawing text.leaving { fill: #166c41; font-size: 13px; }
+    .chapter-title h1 {font-size:clamp(1.3rem,5vw,2rem)}
+    #organometallics {scroll-margin-top:1rem}
+    #organometallics h2 small {display:inline-block;font-size:.9rem;font-weight:450;color:#49695f}
+    #organometallics p {text-wrap:pretty}
+    @media(max-width:405px){.chapter-title svg{width:3.45rem}}
+  </style>
+<link rel="stylesheet" href="/organic/trail.css?v=1b70ec2cd2f9">
+<script defer src="/organic/trail.js?v=d63dd177c15a"></script>
+<!-- chem:language -->
+<link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
+<script defer src="/assets/language.js?v=11c9793e53b9"></script>
+<!-- /chem:language -->
+<script defer src="/assets/directory-return.js?v=428e5ed4fcbb"></script>
+</head>
+<body>
+<main class="chapter-view reaction-guide">
+  <nav aria-label="上位ページ"><a href="/">化学ツール一覧</a> <span aria-hidden="true">/</span> <a href="/organic/">有機化学</a></nav>
+  <header class="chapter-title">
+    <h1>ハロゲン化アルキル <small lang="en">Alkyl Halides</small></h1>
+    <svg class="group-sketch" viewBox="0 0 80 48" role="img" aria-label="R–X">
+      <path class="key-bond" d="M27 24H53"/>
+      <text class="substituent" x="18" y="29">R</text>
+      <text x="62" y="29">X</text>
+    </svg>
+  </header>
+  <section id="nucleophilic">
+    <h2>求核置換反応</h2>
+    <a class="guide-topic direct-card" href="sn2/">
+      <span class="guide-drawing"><svg viewBox="0 0 80 48" aria-hidden="true">
+        <path d="M4 4H26L38 24 26 44"/>
+        <path class="breaking-bond" style="stroke-dasharray:2.6 3.6" d="M40 24H55"/>
+        <text x="68" y="29">Br</text>
+        <path class="accent" d="M4 24H28 M21 17 28 24 21 31"/>
+      </svg></span>
+      <span class="guide-title"><strong>S<sub>N</sub>2</strong><small>背面攻撃と立体反転</small></span>
+    </a>
+    <a class="guide-topic direct-card" href="sn1-carbocation-rearrangement/">
+      <span class="guide-drawing"><svg viewBox="0 0 80 48" aria-hidden="true">
+        <path d="M8 39 29 27 50 39 71 27 M29 27V3"/>
+        <path class="accent" d="M46 28H54 M50 24V32"/>
+      </svg></span>
+      <span class="guide-title"><strong>S<sub>N</sub>1＋転位</strong><small>1,2-ヒドリド転位と求核置換</small></span>
+    </a>
+    <details class="guide-topic" id="substitution">
+      <summary><span class="guide-drawing"><svg viewBox="0 0 80 48" aria-hidden="true">
+        <path d="M40 3V45"/>
+        <path class="accent" d="M4 24H30 M23 17 30 24 23 31 M76 24H50 M57 17 50 24 57 31"/>
+        <circle cx="40" cy="24" r="3.5"/>
+      </svg></span><span class="guide-title"><strong>S<sub>N</sub>1 と S<sub>N</sub>2</strong><small>置換後の立体配置</small></span></summary>
+      <div class="lesson">
+      <div class="comparison-columns">
+        <section>
+          <h3>S<sub>N</sub>1　平面の両側から攻撃</h3>
+          <p>脱離基が先に離れ、平面状のカルボカチオンが生じる。元の立体中心で置換が起きると、保持と反転の両方が起こりうる。脱離基が片面を遮ると、生成比に偏りが出る。</p>
+          <p><a href="sn1-carbocation-rearrangement/">転位で攻撃位置が変わる例を見る</a></p>
+        </section>
+        <section>
+          <h3>S<sub>N</sub>2　背面攻撃で反転</h3>
+          <p>求核剤が脱離基の反対側から近づき、新しい結合の形成と脱離が同時に進む。反応する炭素が立体中心なら、その配置が反転する。</p>
+          <p><a href="sn2/">2-ブロモブタンの反転を見る</a></p>
+        </section>
+      </div>
+      </div>
+    </details>
+  </section>
+  <section id="eliminations">
+    <h2>脱離反応</h2>
+    <a class="guide-topic direct-card" href="e2/">
+      <span class="guide-drawing"><svg viewBox="0 0 80 48" aria-hidden="true">
+        <path d="M15 45 27 24H53L65 3"/>
+        <path class="new-bond" d="M30 19H50"/>
+        <path class="breaking-bond" style="stroke-dasharray:2 3" d="M25.5 21.4 19.5 11 M54.5 26.6 60.5 37"/>
+        <text class="leaving" x="16" y="9">H</text>
+        <text class="leaving" x="65" y="47">Br</text>
+      </svg></span>
+      <span class="guide-title"><strong>E2</strong><small>アンチペリプラナー配座と協奏的脱離</small></span>
+    </a>
+    <a class="guide-topic direct-card" href="e1/">
+      <span class="guide-drawing"><svg viewBox="0 0 80 48" aria-hidden="true">
+        <path d="M4 7 12 21 4 35 M12 21H27"/>
+        <path class="accent" style="stroke-width:1.6" d="M12 15H17 M14.5 12.5V17.5"/>
+        <path class="breaking-bond" style="stroke-dasharray:1.7 2.9" d="M28.5 23.6 34 33"/>
+        <text class="leaving" x="39" y="45">H</text>
+        <path d="M33 21H47 M42 16 47 21 42 26"/>
+        <path d="M52 7 60 21 52 35 M60 21H76"/>
+        <path class="new-bond" d="M62 16.5H76"/>
+      </svg></span>
+      <span class="guide-title"><strong>E1</strong><small>カルボカチオンを経る脱離</small></span>
+    </a>
+    <details class="guide-topic" id="elimination">
+      <summary><span class="guide-drawing"><svg viewBox="0 0 80 48" aria-hidden="true">
+        <path d="M8 16 29 4 50 16 71 4 M8 44 29 32 50 44 71 32"/>
+        <path class="new-bond" d="M29 9 47 19.3 M51 38.5 69 28.2"/>
+      </svg></span><span class="guide-title"><strong>E1 と E2</strong><small>塩基の強さと脱離の向き</small></span></summary>
+      <div class="lesson">
+      <div class="comparison-columns">
+        <section>
+          <h3>E1　脱離の後に β-H を取る</h3>
+          <p>安定なカルボカチオンができる基質では、水のような弱い塩基でも β-H を取れる。置換反応と競合し、加熱すると脱離が有利になりやすい。転位する場合もある。</p>
+          <p><a href="e1/">水中で加熱した例を見る</a></p>
+        </section>
+        <section>
+          <h3>E2　β-H の引き抜きと同時に脱離</h3>
+          <p>強塩基が β-H を取ると同時に、脱離基が離れて C=C ができる。通常は切れる C–H と C–X が同一平面で反対向きになる配座が有利。</p>
+          <p><a href="e2/">C–H と C–Br の向きを見る</a></p>
+        </section>
+      </div>
+      </div>
+    </details>
+  </section>
+  <section id="organometallics" aria-labelledby="metals-heading">
+    <h2 id="metals-heading">有機金属試薬 <small lang="en">Organometallic Reagents</small></h2>
+    <p>ハロゲン化アルキル R–X では、X に結合した炭素が δ⁺ を帯びる。Mg や Li と反応させると、この炭素が δ⁻ を帯び、求核剤として働くようになる。</p>
+    <a class="guide-topic direct-card" href="../grignard/">
+      <span class="guide-drawing"><svg aria-hidden="true" viewBox="0 0 80 48">
+        <path d="M4 32 24 20 35 27"/><text x="58" y="35">MgBr</text>
+      </svg></span>
+      <span class="guide-title"><strong>グリニャール試薬</strong><small>RMgX の調製からアルコールの生成まで</small></span>
+    </a>
+    <details class="guide-topic" id="organolithium">
+      <summary>
+        <span class="guide-drawing"><svg aria-hidden="true" viewBox="0 0 80 48">
+          <path d="M9 31 31 18 51 30"/><text x="62" y="36">Li</text>
+        </svg></span>
+        <span class="guide-title"><strong>有機リチウム試薬</strong><small>RLi の調製とカルボニル基への付加</small></span>
+      </summary>
+      <div class="lesson">
+        <p class="order">R–X ＋ 2 Li → R–Li ＋ LiX</p>
+        <p>例えばブロモエタンと金属リチウムからエチルリチウム（EtLi）が得られる。EtLi は強い塩基でもあり、水があると H⁺ を受け取ってエタンになる。</p>
+        <p>アセトンに EtLi が付加すると、カルボニル炭素とエチル基の間に C–C 結合ができる。反応後に酸性にすると第三級アルコールが得られる。</p>
+        <nav class="related-models" aria-label="有機リチウム試薬の反応">
+          <a href="../carbonyl/addition/?group=carbon&amp;reaction=lithium&amp;substrate=aldehyde">アセトアルデヒドへの付加</a>
+          <a href="../carbonyl/addition/?group=carbon&amp;reaction=lithium&amp;substrate=ketone">アセトンへの付加</a>
+          <a href="../carboxylic-acids/reactions/?reaction=li-acid">PhLi と CO₂</a>
+          <a href="../carboxylic-acids/reactions/?reaction=lithium">安息香酸と MeLi</a>
+        </nav>
+      </div>
+    </details>
+    <details class="guide-topic" id="organocopper">
+      <summary>
+        <span class="guide-drawing"><svg aria-hidden="true" viewBox="0 0 80 48">
+          <path d="M9 13 22 20 M9 35 22 28 M8 3H2V45H8 M46 3H52V45H46"/>
+          <text x="35" y="29">Cu</text><text x="59" y="13">⁻</text><text x="68" y="30">Li⁺</text>
+        </svg></span>
+        <span class="guide-title"><strong>有機銅試薬</strong><small>R₂CuLi の調製・カップリング・1,4-付加</small></span>
+      </summary>
+      <div class="lesson">
+        <p class="order">2 RLi ＋ CuI → R₂CuLi ＋ LiI</p>
+        <p>有機リチウム試薬とヨウ化銅(I) から、ギルマン試薬（R₂CuLi）を調製できる。第一級ハロゲン化アルキルなどと反応すると、二つの炭素鎖がつながる。</p>
+        <p class="order">(CH₃)₂CuLi ＋ CH₃CH₂CH₂Br → CH₃CH₂CH₂CH₃ ＋ CH₃Cu ＋ LiBr</p>
+        <p>α,β-不飽和ケトンでは、カルボニル炭素を攻撃する 1,2-付加と、β 炭素を攻撃する 1,4-付加が競合する。2-シクロヘキセノンでは、MeMgI は主に 1,2-付加し、Me₂CuLi は主に 1,4-付加する。</p>
+        <nav class="related-models" aria-label="同じ環状エノンへの付加">
+          <a href="../carbonyl/addition/?group=conjugate&amp;reaction=copper&amp;substrate=mg">MeMgI の 1,2-付加</a>
+          <a href="../carbonyl/addition/?group=conjugate&amp;reaction=copper&amp;substrate=cu">Me₂CuLi の 1,4-付加</a>
+          <a href="../carbonyl/addition/?group=conjugate&amp;reaction=copper&amp;substrate=cubr">CuBr を加えた場合</a>
+        </nav>
+      </div>
+    </details>
+  </section>
+  <p class="refs">参考　邢其毅ほか編著『<a href="https://aijiaocai.com/textbook/details?textbook_id=561547"><span lang="zh-Hans">基础有机化学</span>（第4版・上冊）</a>』北京大学出版社</p>
+  <p class="refs"><a href="https://openstax.org/books/organic-chemistry/pages/11-12-a-summary-of-reactivity-sn1-sn2-e1-e1cb-and-e2">参考：OpenStax Organic Chemistry 第11章</a></p>
+</main>
+<script>
+  function showTopic() {
+    // Preserve the former mixed list and the two family-specific bookmarks.
+    const previous = new Map([
+      ['#addition','../#hydrocarbons'],
+      ['#alkene-addition','../alkene/#addition'],
+      ['#alkyne-addition','../alkyne/#addition'],
+      ['#compare','#substitution']
+    ]);
+    const replacement = previous.get(location.hash);
+    if (replacement) { location.replace(replacement); return; }
+    const target = document.getElementById(location.hash.slice(1));
+    if (target instanceof HTMLDetailsElement) {
+      target.open = true;
+      target.scrollIntoView({block: 'start'});
+    }
+  }
+  window.addEventListener('hashchange', showTopic);
+  showTopic();
+</script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+/* Reserve the regular illustration space until the drawing is ready. */
+.chapter-illustration-placeholder { width:100%; aspect-ratio:410 / 279; }
+@media (max-width:760px) { .chapters .chapter-illustration-placeholder { grid-row:1/3; } }

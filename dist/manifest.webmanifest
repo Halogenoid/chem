@@ -1,0 +1,15 @@
+{
+  "id": "/",
+  "name": "Chem",
+  "short_name": "Chem",
+  "lang": "ja",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f3f7f4",
+  "theme_color": "#f3f7f4",
+  "icons": [
+    { "src": "/assets/chem-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/chem-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- chem:app -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Chem">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico?v=147" type="image/x-icon" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=147">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png?v=147">
+<!-- /chem:app -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f7f4">
+  <title>有機分子の構造と表記 | 有機化学 | Chem</title>
+  <link rel="stylesheet" href="../style.css?v=c747aaccfd39">
+  <link rel="stylesheet" href="notation.css?v=aa481fc82241">
+  <link rel="stylesheet" href="../chapter.css?v=a011a8e7faaa">
+<link rel="stylesheet" href="/organic/trail.css?v=1b70ec2cd2f9">
+<!-- chem:language -->
+<link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
+<script defer src="/assets/language.js?v=11c9793e53b9"></script>
+<!-- /chem:language -->
+<script defer src="/assets/directory-return.js?v=428e5ed4fcbb"></script>
+</head>
+<body>
+<main class="chapter-view reaction-guide">
+  <nav data-trail aria-label="上位ページ">
+    <a href="/">化学ツール一覧</a> / <a href="/organic/">有機化学</a>
+  </nav>
+  <h1>有機分子の構造と表記 <small lang="en">Structure and Notation of Organic Molecules</small></h1>
+  <nav class="contents" aria-label="このページの目次">
+    <a href="#formulas">構造式の読み方</a>
+    <a href="#positions">α・β 位</a>
+    <a href="#degree">炭素の分類</a>
+  </nav>
+  <section class="panel" id="formulas">
+    <h2>構造式の読み方</h2>
+    <p>骨格式では、元素記号のない線の端と折れ曲がりが炭素原子を表す。炭素に結合する H は省略し、O や N と、それらに結合する H は通常書き示す。</p>
+    <figure class="formula-example">
+      <svg viewBox="0 0 170 94" width="170" height="94" role="img" aria-label="2-ブタノールの骨格式。左から2番目の炭素に OH が結合する。">
+        <path d="M12 74 60 46 108 74 156 46 M60 46V25" stroke="#276c5d" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+        <text x="52" y="19" font-size="20" font-weight="600" fill="#9a471e">OH</text>
+      </svg>
+      <figcaption><b>2-ブタノール</b><br>CH₃–CH(OH)–CH₂–CH₃</figcaption>
+    </figure>
+    <p>左から 2 番目の炭素には、隣の炭素 2 個と OH の酸素が単結合でついている。残りの 1 本が C–H 結合なので、この部分は CH(OH) と読める。</p>
+    <p>二重結合は 2 本、三重結合は 3 本として数える。例えば CH₃–C(=O)–CH₃ の中央の炭素は、結合の合計が 4 本なので H を持たない。</p>
+    <nav class="contents">
+      <a href="naming/"><strong>有機化合物の命名法</strong>　→</a>
+    </nav>
+    <a href="../symbols/#groups">置換基・原子団の略号を見る</a>
+  </section>
+  <section id="positions" class="panel">
+    <h2>α 位・β 位と水素の呼び方</h2>
+    <p>カルボニル基を基準にすると、C=O の炭素の隣から順に <b>α 位、β 位、γ 位、δ 位</b> と呼ぶ。α 炭素に直接つく H が <b>α 水素（α-H）</b>、β 炭素につく H が <b>β 水素（β-H）</b> になる。</p>
+
+    <figure class="chain" aria-label="ペンタナールのカルボニル炭素からの位置">
+      <span>CH₃<small>δ</small></span>
+      <span>CH₂<small>γ</small></span>
+      <span class="beta">CH₂<small>β</small></span>
+      <span class="alpha">CH₂<small>α</small></span>
+      <span>CHO<small>基準</small></span>
+    </figure>
+
+    <p>プロパナール（CH₃–<b class="alpha">CH₂</b>–CHO）の α 水素は、中央の CH₂ にある 2 個。CHO の H はカルボニル炭素についている。</p>
+    <p>CH₃–CO–<b class="alpha">CH₂</b>–CO–CH₃ では、中央の CH₂ は左右どちらの C=O から見ても α 位になる。</p>
+
+    <fieldset class="compare">
+      <legend>同じ分子で基準を切り替える</legend>
+      <div class="switch">
+        <label><input type="radio" name="basis" value="carbonyl" checked>カルボニル基</label>
+        <label><input type="radio" name="basis" value="leaving">Br の脱離</label>
+      </div>
+      <div class="comparison" aria-live="polite" aria-atomic="true">
+        <div class="by-carbonyl">
+          <figure class="chain" aria-label="3-ブロモプロパナールをカルボニル基から見る">
+            <span>Br<small></small></span>
+            <span class="beta">CH₂<small>β</small></span>
+            <span class="alpha">CH₂<small>α</small></span>
+            <span>CHO<small>基準</small></span>
+          </figure>
+          <p>CHO の隣の CH₂ が α 位。その次の Br がついた CH₂ が β 位になる。</p>
+        </div>
+        <div class="by-leaving">
+          <figure class="chain" aria-label="3-ブロモプロパナールで Br が脱離する場合">
+            <span>Br<small>脱離基</small></span>
+            <span class="alpha">CH₂<small>α</small></span>
+            <span class="beta">CH₂<small>β</small></span>
+            <span>CHO<small></small></span>
+          </figure>
+          <p>脱離基の Br がついた炭素が α 位。CHO の隣の CH₂ が β 位になり、ここの H が β 水素になる。</p>
+        </div>
+      </div>
+    </fieldset>
+    <a href="../symbols/#greek">ギリシャ文字一覧を見る</a>
+  </section>
+  <section id="degree" class="panel">
+    <h2>炭素の分類</h2>
+    <p>アルカンでは、<b class="alpha">橙色の炭素</b>に直接結合している炭素の数で、その炭素の級数が決まる。</p>
+    <dl class="degrees">
+      <div><dt>第一級（1°）</dt><dd>CH₃–<b>CH₃</b></dd><dd>隣の C が 1 個</dd></div>
+      <div><dt>第二級（2°）</dt><dd>CH₃–<b>CH₂</b>–CH₃</dd><dd>隣の C が 2 個</dd></div>
+      <div><dt>第三級（3°）</dt><dd>(CH₃)₃<b>CH</b></dd><dd>隣の C が 3 個</dd></div>
+      <div><dt>第四級（4°）</dt><dd><b>C</b>(CH₃)₄</dd><dd>隣の C が 4 個</dd></div>
+    </dl>
+    <p>例えば CH₃–<b class="alpha">CH</b>(Br)–CH₃ の中央の炭素は、左右の炭素と結合しているので第二級。Br と H は数に含めない。</p>
+  </section>
+  <footer class="refs">
+    <h2>参考文献</h2>
+    <p>邢其毅ほか編著『基础有机化学（第4版・上冊）』</p>
+    <p><a href="https://rosenreview.cbe.princeton.edu/sites/g/files/toruqf6461/files/documents/orgo1.pdf#page=39" lang="en">Organic Chemistry I</a>（脱離反応の α 位と β 位）</p>
+    <p><a href="https://openstax.org/books/organic-chemistry/pages/3-3-alkyl-groups" lang="en">OpenStax Organic Chemistry §3.3</a>（アルキル基と炭素の分類）</p>
+  </footer>
+</main>
+<script src="/organic/trail-index.js?v=d16a5107c2a8"></script>
+<script src="/organic/trail.js?v=d63dd177c15a"></script>
+<script>
+  function followOldLink() {
+    if (['#groups','#greek'].includes(location.hash)) location.replace('../symbols/' + location.hash);
+  }
+  followOldLink();
+  addEventListener('hashchange',followOldLink);
+</script>
+</body>
+</html>

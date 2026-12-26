@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- chem:app --><!-- /chem:app -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f7f4">
+  <title>化学の略号・記号 | 有機化学 | Chem</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../notation/notation.css">
+  <link rel="stylesheet" href="../chapter.css">
+  <link rel="stylesheet" href="symbols.css">
+<link rel="stylesheet" href="/organic/trail.css">
+<!-- chem:language --><!-- /chem:language -->
+</head>
+<body>
+<main class="chapter-view reaction-guide">
+  <nav data-trail aria-label="上位ページ">
+    <a href="/">化学ツール一覧</a> / <a href="/organic/">有機化学</a>
+  </nav>
+  <h1>化学の略号・記号 <small lang="en">Chemical Abbreviations and Symbols</small></h1>
+  <nav class="symbol-tabs" aria-label="項目">
+    <a href="#groups">置換基・原子団の略号</a>
+    <a href="#reagents">試薬・溶媒の略号</a>
+    <a href="#greek">ギリシャ文字一覧</a>
+  </nav>
+  <section id="groups" class="panel">
+    <h2>置換基・原子団の略号</h2>
+    <p>構造式の左端の線は、分子の残りの部分との結合を表す。例えば Ph は芳香環の炭素で、Bn は CH₂ の炭素で結合する。</p>
+    <table>
+      <thead><tr><th scope="col">略号</th><th scope="col">構造式</th><th scope="col">名称 <small lang="en">English</small></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">R, R′</th><td>種類を指定しない有機基</td><td>有機基 <small lang="en">Organic group</small></td></tr>
+        <tr><th scope="row">Ar</th><td>芳香族炭化水素の環から H を 1 個除いた基</td><td>アリール基 <small lang="en">Aryl</small></td></tr>
+      </tbody>
+      <tbody>
+        <tr><th scope="row">Me</th><td>–CH₃</td><td>メチル基 <small lang="en">Methyl</small></td></tr>
+        <tr><th scope="row">Et</th><td>–CH₂CH₃</td><td>エチル基 <small lang="en">Ethyl</small></td></tr>
+        <tr><th scope="row">n-Pr</th><td>–CH₂CH₂CH₃</td><td>プロピル基 <small lang="en">n-Propyl</small></td></tr>
+        <tr><th scope="row">i-Pr</th><td>–CH(CH₃)₂</td><td>イソプロピル基 <small lang="en">Isopropyl</small></td></tr>
+        <tr><th scope="row">n-Bu</th><td>–CH₂CH₂CH₂CH₃</td><td>ブチル基 <small lang="en">n-Butyl</small></td></tr>
+        <tr><th scope="row">i-Bu</th><td>–CH₂CH(CH₃)₂</td><td>イソブチル基 <small lang="en">Isobutyl</small></td></tr>
+        <tr><th scope="row">s-Bu</th><td>–CH(CH₃)CH₂CH₃</td><td>sec-ブチル基 <small lang="en">sec-Butyl</small></td></tr>
+        <tr><th scope="row">t-Bu</th><td>–C(CH₃)₃</td><td>tert-ブチル基 <small lang="en">tert-Butyl</small></td></tr>
+      </tbody>
+      <tbody>
+        <tr><th scope="row">Ph</th><td>–C₆H₅</td><td>フェニル基 <small lang="en">Phenyl</small></td></tr>
+        <tr><th scope="row">Bn</th><td>–CH₂C₆H₅</td><td>ベンジル基 <small lang="en">Benzyl</small></td></tr>
+        <tr><th scope="row">Ac</th><td>–C(=O)CH₃</td><td>アセチル基 <small lang="en">Acetyl</small></td></tr>
+        <tr><th scope="row">Bz</th><td>–C(=O)C₆H₅</td><td>ベンゾイル基 <small lang="en">Benzoyl</small></td></tr>
+      </tbody>
+      <tbody>
+        <tr><th scope="row">OMe</th><td>–OCH₃</td><td>メトキシ基 <small lang="en">Methoxy</small></td></tr>
+        <tr><th scope="row">OEt</th><td>–OCH₂CH₃</td><td>エトキシ基 <small lang="en">Ethoxy</small></td></tr>
+        <tr><th scope="row">OAc</th><td>–OC(=O)CH₃</td><td>アセトキシ基 <small lang="en">Acetoxy</small></td></tr>
+        <tr><th scope="row">Ts</th><td>–S(=O)₂C₆H₄CH₃ <small>メチル基はパラ位</small></td><td>トシル基 <small lang="en">Tosyl</small></td></tr>
+        <tr><th scope="row">OTs</th><td>–OS(=O)₂C₆H₄CH₃ <small>メチル基はパラ位</small></td><td>トシルオキシ基 <small lang="en">Tosyloxy</small></td></tr>
+        <tr><th scope="row">TMS</th><td>–Si(CH₃)₃</td><td>トリメチルシリル基 <small lang="en">Trimethylsilyl</small></td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section id="reagents">
+    <h2>試薬・溶媒の略号 <small lang="en">Reagents and Solvents</small></h2>
+    <div class="filters" hidden>
+      <label for="lookup">略号・名称・用途で検索</label>
+      <input id="lookup" type="search" placeholder="例　THF、還元剤、エタノール" autocomplete="off">
+      <label for="kind">分類</label>
+      <select id="kind"><option value="">すべて</option></select>
+      <span role="status"></span>
+    </div>
+    <!-- compounds -->
+  </section>
+  <section id="greek" class="panel">
+    <h2>ギリシャ文字一覧</h2>
+    <div class="greek-tables">
+      <table aria-label="ギリシャ文字 α から μ">
+        <thead><tr><th scope="col">大文字</th><th scope="col">小文字</th><th scope="col">英語名</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Α</th><td>α</td><td lang="en">alpha</td></tr>
+          <tr><th scope="row">Β</th><td>β</td><td lang="en">beta</td></tr>
+          <tr><th scope="row">Γ</th><td>γ</td><td lang="en">gamma</td></tr>
+          <tr><th scope="row">Δ</th><td>δ</td><td lang="en">delta</td></tr>
+          <tr><th scope="row">Ε</th><td>ε</td><td lang="en">epsilon</td></tr>
+          <tr><th scope="row">Ζ</th><td>ζ</td><td lang="en">zeta</td></tr>
+          <tr><th scope="row">Η</th><td>η</td><td lang="en">eta</td></tr>
+          <tr><th scope="row">Θ</th><td>θ</td><td lang="en">theta</td></tr>
+          <tr><th scope="row">Ι</th><td>ι</td><td lang="en">iota</td></tr>
+          <tr><th scope="row">Κ</th><td>κ</td><td lang="en">kappa</td></tr>
+          <tr><th scope="row">Λ</th><td>λ</td><td lang="en">lambda</td></tr>
+          <tr><th scope="row">Μ</th><td>μ</td><td lang="en">mu</td></tr>
+        </tbody>
+      </table>
+      <table aria-label="ギリシャ文字 ν から ω">
+        <thead><tr><th scope="col">大文字</th><th scope="col">小文字</th><th scope="col">英語名</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Ν</th><td>ν</td><td lang="en">nu</td></tr>
+          <tr><th scope="row">Ξ</th><td>ξ</td><td lang="en">xi</td></tr>
+          <tr><th scope="row">Ο</th><td>ο</td><td lang="en">omicron</td></tr>
+          <tr><th scope="row">Π</th><td>π</td><td lang="en">pi</td></tr>
+          <tr><th scope="row">Ρ</th><td>ρ</td><td lang="en">rho</td></tr>
+          <tr><th scope="row">Σ</th><td>σ</td><td lang="en">sigma</td></tr>
+          <tr><th scope="row">Τ</th><td>τ</td><td lang="en">tau</td></tr>
+          <tr><th scope="row">Υ</th><td>υ</td><td lang="en">upsilon</td></tr>
+          <tr><th scope="row">Φ</th><td>φ</td><td lang="en">phi</td></tr>
+          <tr><th scope="row">Χ</th><td>χ</td><td lang="en">chi</td></tr>
+          <tr><th scope="row">Ψ</th><td>ψ</td><td lang="en">psi</td></tr>
+          <tr><th scope="row">Ω</th><td>ω</td><td lang="en">omega</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <footer class="refs">
+    <a href="../notation/">有機分子の構造と表記</a>
+    <h2>参考文献</h2>
+    <p><a href="https://www.chem.tamu.edu/rgroup/begley/Organic%20Chemistry%20Tools/Organic%20Chemistry%20acronyms.pdf" lang="en">H. J. Reich, Organic Chemistry Acronyms</a>（略号）</p>
+    <p><a href="https://pubchem.ncbi.nlm.nih.gov/" lang="en">PubChem</a>（化合物の名称・構造）</p>
+  </footer>
+</main>
+<script src="/organic/trail-index.js"></script>
+<script src="/organic/trail.js"></script>
+<script src="../guide-search.js"></script>
+<script src="catalog.js"></script>
+<script src="symbols.js"></script>
+</body>
+</html>

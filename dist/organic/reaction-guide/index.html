@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- chem:app -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Chem">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico?v=147" type="image/x-icon" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=147">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png?v=147">
+<!-- /chem:app -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>反応を予測するための早見表 | Chem</title>
+  <link rel="stylesheet" href="/organic/style.css?v=c747aaccfd39">
+  <link rel="stylesheet" href="../guide-search.css?v=e4bcfe3f3b52">
+  <link rel="stylesheet" href="../chapter.css?v=a011a8e7faaa">
+<link rel="stylesheet" href="/organic/trail.css?v=1b70ec2cd2f9">
+<!-- chem:language -->
+<link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
+<script defer src="/assets/language.js?v=11c9793e53b9"></script>
+<!-- /chem:language -->
+<script defer src="/assets/directory-return.js?v=428e5ed4fcbb"></script>
+</head><body><main class="chapter-view reaction-guide">
+<nav data-trail aria-label="上位ページ"><a href="/">化学ツール一覧</a> / <a href="/organic/">有機化学</a></nav>
+<h1>反応を予測するための早見表 <small lang="en">Reaction Prediction Guide</small></h1>
+<div class="reference">
+    <details class="guide-topic" id="leaving">
+      <summary><span class="guide-drawing"><svg viewBox="0 0 80 48" aria-hidden="true"><path d="M14 42 40 27 66 42"/><path class="breaking-bond" style="stroke-dasharray:2.4 3.4" d="M40 27V13"/><text x="40" y="10">X</text></svg></span><span class="guide-title"><strong>脱離基</strong><small>何が外れやすいか</small></span></summary>
+      <div class="lesson">
+      <p>同じアルキル基 R で R–X を比べると、ハロゲンの脱離しやすさは次の順になる。</p>
+      <p class="order">I &gt; Br &gt; Cl ≫ F</p>
+      <p>脱離基は結合電子対を持って離れる。I⁻ は弱い塩基で安定しやすく、C–I 結合も比較的弱い。F の場合は C–F 結合が強く、通常のアルキル置換では外れにくい。</p>
+      <p><b>アルコールの場合</b>　R–OH の OH⁻ は脱離しにくい。酸性条件で R–OH₂⁺ になると、中性の H₂O として脱離できる。トシラート（OTs）もよい脱離基である。</p>
+      </div>
+    </details>
+    <details class="guide-topic" id="nucleophile">
+      <summary><span class="guide-drawing"><svg viewBox="0 0 80 48" aria-hidden="true"><text x="21" y="29">Nu⁻</text><path d="M42 24H73L64 15 M73 24 64 33"/></svg></span><span class="guide-title"><strong>求核剤と塩基</strong><small>炭素を攻撃するか、H を取るか</small></span></summary>
+      <div class="lesson">
+      <p>求核性は炭素などを攻撃する<b>速さ</b>、塩基性は H⁺ を受け取る<b>平衡</b>に関係する。求核性を比べるときは基質と溶媒をそろえる。</p>
+      <dl>
+        <dt>I⁻、N₃⁻</dt><dd>求核剤として働きやすく、塩基性は弱い。背面から近づける炭素では S<sub>N</sub>2 を考える。</dd>
+        <dt>CH₃O⁻、EtO⁻</dt><dd>求核性と塩基性の両方を持つ。二級基質では置換と脱離が競争する。</dd>
+        <dt>tert-BuO⁻</dt><dd>強塩基でかさ高い。混み合った炭素への背面攻撃が難しく、β-H があると E2 が起こりやすい。</dd>
+        <dt>H₂O、ROH</dt><dd>中性の弱い求核剤。安定なカルボカチオンが生じる条件では、これらも置換生成物を与える。</dd>
+      </dl>
+      <a href="../acid-base/#bases">共役酸の pKₐ から塩基性を比較する</a>
+      </div>
+    </details>
+    <details class="guide-topic" id="solvent">
+      <summary><span class="guide-drawing"><svg viewBox="0 0 80 48" aria-hidden="true"><text x="40" y="14">O</text><path d="M33 16 19 28 M47 16 61 28"/><text x="12" y="40">H</text><text x="68" y="40">H</text></svg></span><span class="guide-title"><strong>溶媒</strong><small>ハロゲン化物イオンの求核性が変わる理由</small></span></summary>
+      <div class="lesson">
+      <p><b>極性プロトン性溶媒（水、メタノールなど）</b>　小さい F⁻ は水素結合で強く溶媒和され、炭素に近づきにくい。典型的な求核性の順は次のとおり。</p>
+      <p class="order">I⁻ &gt; Br⁻ &gt; Cl⁻ &gt; F⁻</p>
+      <p><b>極性非プロトン性溶媒（DMSO、DMF、アセトンなど）</b>　陰イオンを水素結合で取り囲む効果が弱まり、陰イオン性求核剤による S<sub>N</sub>2 が進みやすくなる。塩が十分に溶け、イオン対の影響が小さい場合の目安は次の順。</p>
+      <p class="order">F⁻ &gt; Cl⁻ &gt; Br⁻ &gt; I⁻</p>
+      <p>実際の順序には対イオンや塩の溶解度も影響する。上の二つの順序は、外から<b>攻撃する X⁻</b> の比較。脱離基の項では、基質に結合している X を比べている。</p>
+      </div>
+    </details>
+    <details class="guide-topic" id="stereochemistry">
+      <summary><span class="guide-drawing"><svg viewBox="0 0 80 48" aria-hidden="true"><path d="M11 41 36 26V2 M36 26 62 41 M36 26 60 12"/><circle cx="36" cy="26" r="4"/></svg></span><span class="guide-title"><strong>立体障害</strong><small>反応しやすい場所と向き</small></span></summary>
+      <div class="lesson">
+      <p>反応点の周りの置換基が試薬の通り道をふさぐことを<b>立体障害</b>という。反応点の電子的な反応性が同程度なら、<b>必要な向きから近づきやすい場所</b>で反応が進みやすい。</p>
+      <dl>
+        <dt>近づく向きと配座</dt>
+        <dd>結合を作れる向きから見て、手前に大きな置換基があるかを確かめる。片面が混み合っていれば、空いている面から結合できるかを考える。単結合が回転できる場合は、試薬が近づきやすい配座も探す。</dd>
+        <dt>試薬の大きさ</dt>
+        <dd>かさ高い試薬ほど狭い所に入りにくい。同じ基質でも、試薬の大きさによって反応しやすい場所や面が変わることがある。</dd>
+        <dt>反応点が混み合っているとき</dt>
+        <dd>近づきやすい別の反応点があれば、そちらで反応が進むことがある。試薬が塩基としても働くなら、近くの取りやすい H を取る経路が有利になる場合もある。どの向きからも近づきにくければ、その反応は遅くなりやすい。</dd>
+        <dt>電子的な反応性も比べる</dt>
+        <dd>例えば、部分正電荷が大きい炭素は求核剤から攻撃されやすい。立体障害があっても、その炭素の電子的な反応性が十分に高ければ優先することがある。</dd>
+      </dl>
+      </div>
+    </details>
+    <details class="guide-topic" id="secondary">
+      <summary><span class="guide-drawing"><svg viewBox="0 0 80 48" aria-hidden="true"><path d="M8 39 29 27 50 39 71 27 M29 27V13"/><text x="29" y="10">Br</text></svg></span><span class="guide-title"><strong>判断例</strong><small>二級炭素でも S<sub>N</sub>2 は起こる？</small></span></summary>
+      <div class="lesson">
+      <p><b>2-ブロモブタン ＋ NaI（アセトン）</b>　Br はよい脱離基。I⁻ は弱塩基で、二級炭素にも背面から近づけるため、立体反転を伴う S<sub>N</sub>2 が可能である。<a href="/organic/substitution-elimination/sn2/">立体反転を見る</a></p>
+      <p><b>同じ基質 ＋ tert-BuOK（tert-ブタノール、加熱）</b>　かさ高い強塩基が β-H を取りやすく、E2 が優先しやすい。切れる C–H と C–Br がアンチペリプラナーになる配座を探す。<a href="/organic/substitution-elimination/e2/">E2 の立体配置を見る（塩基は EtO⁻）</a></p>
+      </div>
+    </details>
+    <p class="refs"><a href="https://openstax.org/books/organic-chemistry/pages/11-3-characteristics-of-the-sn2-reaction">参考：OpenStax Organic Chemistry §11.3</a></p>
+</div>
+</main>
+<script src="/organic/trail-index.js?v=d16a5107c2a8"></script>
+<script src="/organic/trail.js?v=d63dd177c15a"></script>
+<script>
+  function showTopic() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target instanceof HTMLDetailsElement) {
+      target.open = true;
+      target.scrollIntoView({block: 'start'});
+    }
+  }
+  window.addEventListener('hashchange', showTopic);
+  showTopic();
+</script>
+</body></html>

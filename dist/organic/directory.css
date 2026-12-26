@@ -1,0 +1,137 @@
+/* Shared palette for inline directory illustrations */
+:root {
+  --directory-purple: #ad8bd5;
+  --directory-green: #286b5e;
+  --directory-red: #c33838;
+  --directory-bond: #c63536;
+  --directory-muted: #88b3a5;
+  --directory-paper: #edf5ee;
+  --directory-shade: #d0e6da;
+}
+
+h2 {
+  display: flex;
+  gap: .9rem;
+  align-items: center;
+  margin: 1.25rem 0 .65rem;
+  font-size: 1.125rem;
+}
+#chapters::after {
+  content: "";
+  height: 1px;
+  background: #c9dcd2;
+  flex: 1;
+}
+summary {
+  display: block;
+  list-style: none;
+  cursor: pointer;
+  border: 1px solid #adcdbf;
+  border-radius: 12px;
+  background: #e4f2ea;
+  padding: .6rem 1rem;
+  color: #18493e;
+}
+summary::-webkit-details-marker { display: none; }
+summary:focus-visible { outline: 3px solid #c98139; outline-offset: 2px; }
+#common { margin: 0; justify-content: space-between; }
+#common::after {
+  content: "";
+  width: .5rem;
+  height: .5rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-.12rem) rotate(45deg);
+}
+details[open] #common::after { transform: translateY(.12rem) rotate(225deg); }
+section a {
+  color: #18493e;
+  text-decoration: none;
+  display: grid;
+  align-items: center;
+  line-height: 1.5;
+  gap: .22rem 1rem;
+}
+section a:focus-visible { outline-offset: 2px; position: relative; }
+section strong { font-size: 1.075rem; text-wrap: pretty; }
+section span, section small {
+  font-size: .9rem;
+  color: #415f55;
+  font-weight: 400;
+}
+section small { display: inline-block; font-size: .875rem; }
+svg .marked { stroke: #aa521e; stroke-width: 2; }
+.guides {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .8rem;
+  margin-top: .6rem;
+}
+.guides > a:last-child:nth-child(odd) {grid-column:1/-1}
+.guides a {
+  background: #fff;
+  border: 1px solid #adcdbf;
+  border-radius: 14px;
+  grid-template-columns: var(--structure-size) 1fr;
+  padding: 1.25rem 1rem;
+}
+.guides span { display: block; margin-top: .25rem; }
+.chapters {
+  background: #fff;
+  border: 1px solid #bfd5c9;
+  border-radius: 14px;
+}
+.chapters a {
+  grid-template-columns: var(--structure-size) minmax(0, 1.05fr) minmax(0, 1fr);
+  padding: 1.15rem 1rem;
+}
+.chapters a + a { border-top: 1px solid #d7e5dd; }
+.chapters a:first-child { border-radius: 13px 13px 0 0; }
+.chapters a:last-child { border-radius: 0 0 13px 13px; }
+.organic-quote {
+  margin: 1.5rem 0 0;
+  padding: 1rem 1.2rem;
+  border-left: 3px solid #8ab6a0;
+  background: #eaf3ed;
+  border-radius: 0 12px 12px 0;
+}
+.organic-quote blockquote { margin: 0; font-size: 1rem; line-height: 1.7; }
+.organic-quote figcaption { margin-top: .6rem; color: #415f55; font-size: .875rem; text-align: right; }
+@media (hover:hover) {
+  summary:hover, .guides a:hover { border-color: #49846e; background: #dbede3; }
+  .chapters a:hover { background: #f5fbf7; }
+}
+@media (max-width: 760px) {
+  main { padding: .9rem; }
+  .organic-quote blockquote:lang(ja) { line-break: strict; }
+  h2 { margin: 1rem 0 .5rem; }
+  .guides { grid-template-columns: 1fr; gap: .5rem; }
+  .guides a, .chapters a {
+    grid-template-columns: var(--structure-size) minmax(0,1fr);
+    padding: .85rem .8rem;
+    column-gap: .8rem;
+  }
+  .chapters svg { grid-row: 1/3; }
+  .guides span { margin-top: .2rem; }
+  section strong { font-size: 1rem; }
+}
+@media (max-width: 380px) {
+  main { padding: .7rem; }
+  .guides a, .chapters a { grid-template-columns: var(--structure-size) 1fr; padding: .8rem .65rem; column-gap: .55rem; }
+  section span, section small { font-size: .875rem; }
+}
+#organicDirectory {margin-top:1rem}
+#organicDirectory .chapters strong small {display:block;line-height:1.4;margin-top:.12rem}
+#organicDirectory summary {background:#fff;border-color:#c0d6cb}
+#organicDirectory details[open]>summary {background:#e6f3ed;border-color:#659782}
+#organicDirectory .guides a {border-color:#c0d6cb}
+#organicDirectory summary:hover,#organicDirectory .guides a:hover {border-color:#659782}
+#organicDirectory summary:focus-visible {outline:2px solid #277361;outline-offset:2px}
+
+#organicDirectory :is(summary,.guides a,.chapters) {background-clip:padding-box}
+
+@media (min-width:761px) {
+  .guides { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .guides a { padding:1rem; gap:.85rem; }
+  .guides strong { font-size:1rem; }
+}

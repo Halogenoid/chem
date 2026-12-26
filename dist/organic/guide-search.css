@@ -1,0 +1,119 @@
+[hidden] {display:none!important}
+.reaction-guide {--line:#cfdfd5;--dark:#164d41;--accent:#ad501b}
+.directory-heading {display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap}
+.directory-heading .text-button {font-size:.9rem}
+.guide-topic,.directory,.finder {scroll-margin-top:1rem}
+.finder input {
+  display:block;width:100%;font:inherit;padding:.64rem .96rem .64rem 2.83rem;color:inherit;
+  border:1px solid #89af9e;border-radius:12px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23246457' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='m15 15 6 6'/%3E%3C/svg%3E") no-repeat .94rem center / 1.27rem
+}
+.finder input:focus,.guide-topic summary:focus-visible {outline:2px solid #277361;outline-offset:2px}
+.finder input::placeholder {color:#536f63}
+.directory {margin:1rem 0 .5rem}
+.directory-heading {margin-bottom:.4rem}
+.directory-heading h2 {margin:0;font-size:1.12rem}
+.directory-heading button {border:0;background:transparent;color:#236151;min-height:2.3rem;padding:.25rem .1rem .25rem .65rem}
+.directory-heading button:hover {text-decoration:underline}
+.guide-topic {background:white;background-clip:padding-box;border:1px solid #c0d6cb;border-radius:13px;margin:.42rem 0;color:var(--dark)}
+.guide-topic summary {
+  display:grid;grid-template-columns:4.35rem minmax(0,1fr) 1rem;gap:.12rem .8rem;align-items:center;
+  list-style:none;line-height:1.45;padding:.79rem 1.1rem .79rem .68rem;cursor:pointer;border-radius:12px;color:var(--dark)
+}
+.guide-topic summary::-webkit-details-marker{display:none}
+.guide-topic summary::after {
+  content:'';width:.49rem;height:.49rem;border-right:2px solid #4e806e;border-bottom:2px solid #4e806e;
+  transform:translateY(-.1rem) rotate(45deg);justify-self:center
+}
+.guide-topic[open] summary::after {transform:translateY(.14rem) rotate(225deg)}
+.guide-topic[open] {border-color:#659782}
+.guide-topic[open] summary {border-radius:12px 12px 0 0;background:#e6f3ed}
+@media (hover:hover) {
+  .guide-topic:hover{border-color:#659782}
+  .guide-topic:not([open]):hover,.families .card:hover {background-color:#fafffc}
+}
+/* The organic directory and lesson thumbnails use the same 80 × 48
+   coordinate space. Scale the lettering, dashes and bonds together. */
+:root {--structure-size:4.15rem}
+@media (max-width:760px) { :root {--structure-size:3.55rem} }
+@media (max-width:380px) { :root {--structure-size:2.85rem} }
+/* The reference skeleton uses a 24-unit C–C bond in an 80-unit viewBox.
+   Use thinner strokes for compact rings and crowded multi-group structures. */
+.guide-drawing {display:grid;place-items:center}
+:is(#organicDirectory,.guide-drawing,.chapter-title,.ether-heading) svg {--bond-width:2}
+:is(.guide-drawing,.chapter-title,.ether-heading) svg:has(text:nth-of-type(3)),
+:is(#chloride,#bromide,#basics,#alkylation,#polyester,#polyamide,#diacids,#lactide-ring) .guide-drawing svg {--bond-width:1.74}
+.guide-drawing svg {transform:scale(1.045);transform-origin:center}
+
+:where(#organicDirectory,.guide-drawing) svg {
+  display:block;width:var(--structure-size);height:auto;overflow:visible
+}
+:where(#organicDirectory,.guide-drawing,.chapter-title,.ether-heading,.carbonyl-heading,.families) svg :is(path,rect) {
+  stroke:#276c5d;stroke-width:var(--bond-width,2);stroke-linecap:round;stroke-linejoin:round;fill:none
+}
+:where(#organicDirectory,.guide-drawing,.chapter-title,.ether-heading,.carbonyl-heading,.families) svg text {
+  fill:#9a471e;text-anchor:middle;font:620 14.4px system-ui,sans-serif
+}
+:is(.chapter-title,.ether-heading) svg {height:auto;overflow:visible}
+:is(.chapter-title,.ether-heading) svg path {stroke:currentColor}
+:is(.chapter-title,.ether-heading) svg text {fill:#087970}
+.guide-drawing circle {fill:var(--accent)}
+.guide-drawing path.accent {stroke:var(--accent)}
+.group-sketch {color:#347266;display:block;height:auto;overflow:visible}
+.group-sketch path {stroke:currentColor}
+svg.group-sketch text {fill:#c63536}
+svg.group-sketch text.substituent {fill:currentColor}
+svg.group-sketch text.alternatives {font-size:11px}
+:is(#organicDirectory,.chapter-title,.ether-heading) svg.group-sketch {--bond-width:2}
+.group-sketch path.key-bond,.guide-drawing path.new-bond {stroke:#c63536}
+.guide-drawing path.breaking-bond {stroke:#18824c;stroke-dasharray:2.8 4}
+.guide-title {font-weight:400}
+.guide-title strong {display:block;font-size:1.06rem;letter-spacing:.01em}
+.guide-title small {display:block;color:#4b695f;font-size:.9rem;font-weight:400;margin-top:.15rem}
+@media(max-width:660px){
+  .guide-topic summary {position:relative;grid-template-columns:var(--structure-size) minmax(0,1fr) .82rem;gap:0 .72rem;grid-template-rows:auto auto;padding:.67rem .8rem .67rem .67rem}
+  .guide-title strong {font-size:1rem}
+  .guide-title small {font-size:.85rem;text-wrap:pretty}
+  .directory {margin-top:.6rem}
+  .guide-topic summary::after {grid-column:3;grid-row:1/3}
+  .guide-drawing {grid-column:1;grid-row:1/3}
+  .guide-title {grid-column:2;grid-row:1/3}
+}
+@media(max-width:350px){
+  .guide-topic summary {column-gap:.35rem;grid-template-columns:var(--structure-size) minmax(0,1fr) .7rem;padding-inline:.44rem .58rem}
+  .guide-title strong {font-size:.95rem}
+}
+.finder-heading {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.1rem .4rem;margin-bottom:.22rem}
+.finder-heading label {font-size:.925rem;color:var(--dark);font-weight:600}
+.finder-heading button {
+  background:transparent;border:0;padding:.25rem 0 .25rem .32rem;min-height:2.25rem;
+  font-size:.88rem;font-weight:500;color:#236151;font-variant-numeric:tabular-nums
+}
+.finder-heading button:hover {text-decoration:underline;text-underline-offset:.2em}
+.finder [role=status]:not(:empty) {display:block;margin:.6rem 0;color:#415f55;font-size:.9rem}
+.finder nav {display:block;background:white;border:1px solid var(--line);border-radius:12px}
+.result-row {display:flex;align-items:center;gap:.35rem;padding:0 .88rem;border-radius:inherit}
+.result-row+.result-row {border-radius:0;border-top:1px solid var(--line)}
+.result-row:last-child {border-bottom-left-radius:inherit;border-bottom-right-radius:inherit}
+.result-main {
+  display:flex;align-items:center;justify-content:space-between;gap:.55rem;
+  min-width:0;flex:1;padding:.6rem 0;color:var(--dark);text-decoration:none;line-height:1.45
+}
+.result-label {overflow-wrap:anywhere}
+.result-label strong {font-weight:600}
+.result-label small {display:block;color:#486857;margin-top:.15rem;font-size:.85rem}
+.result-type,.result-read {
+  display:inline-flex;align-items:center;justify-content:center;min-height:2.3rem;padding:.25rem .65rem;
+  white-space:nowrap;border-radius:8px;color:#195c4e;font-size:.9rem;font-weight:550;text-decoration:none;
+}
+.result-type {background:#e5f3ed}
+.result-read {border:1px solid #bed6cb}
+.result-main:hover strong,.result-main:focus-visible strong {text-decoration:underline;text-underline-offset:.18em}
+.result-read:hover,.result-main:hover .result-type {background:#d4ebdf}
+@media(max-width:480px){
+  .finder-heading label,.finder-heading button {font-size:.85rem}
+  .finder-heading button {min-height:2.5rem}
+  .result-row {padding:0 .65rem}
+  .result-type,.result-read {font-size:.85rem;min-height:2.6rem;padding-inline:.5rem}
+  .result-label strong {font-size:.95rem}
+  .result-label small {font-size:.8rem}
+}

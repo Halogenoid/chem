@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- chem:app -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Chem">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico?v=147" type="image/x-icon" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=147">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png?v=147">
+<!-- /chem:app -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>アルコールの脱水 | Chem</title>
+  <link rel="stylesheet" href="/organic/style.css?v=c747aaccfd39">
+  <link rel="stylesheet" href="/organic/reactions.css?v=a28b9f829c9c">
+  <link rel="stylesheet" href="/assets/model-rotation.css?v=c39dcbd3e758">
+  <link rel="stylesheet" href="/organic/ether/guide.css?v=380fdd1af154">
+<link rel="stylesheet" href="/organic/trail.css?v=1b70ec2cd2f9">
+<!-- chem:language -->
+<link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
+<script defer src="/assets/language.js?v=11c9793e53b9"></script>
+<!-- /chem:language -->
+</head>
+<body>
+<main>
+  <nav data-trail aria-label="上位ページ">
+    <a href="/">化学ツール一覧</a> <span aria-hidden="true">/</span>
+    <a href="/organic/">有機化学</a> <span aria-hidden="true">/</span>
+    <a href="../">アルコール</a>
+    <a id="etherReturn" class="ether-index-link" href="/organic/ether/#dehydration" hidden>エーテルの合成</a>
+  </nav>
+  <h1 id="dehydrationTitle">アルコールの脱水</h1>
+  <nav id="dehydrationNavigation" class="topic-navigation" aria-label="脱水反応の項目" hidden>
+    <a href="./">脱水一覧</a>
+    <a href="?reaction=alkene" data-dehydration-topic="alkene" data-heading="脱水でアルケンをつくる">アルケン</a>
+    <a href="?reaction=intermolecular" data-dehydration-topic="intermolecular" data-heading="分子間脱水でエーテルをつくる">分子間脱水</a>
+    <a href="?reaction=intramolecular" data-dehydration-topic="intramolecular" data-heading="ジオールの分子内脱水">環状エーテル</a>
+  </nav>
+  <div class="grid" id="dehydrationMenu">
+    <a class="card" href="?reaction=alkene"><strong>アルケンをつくる</strong><span>一分子のアルコールから水を除き、C=C を作る</span></a>
+    <a class="card" href="?reaction=intermolecular"><strong>分子間脱水でエーテルをつくる</strong><span>二分子のアルコールを C–O–C でつなぐ</span></a>
+    <a class="card" href="?reaction=intramolecular"><strong>ジオールの分子内脱水</strong><span>両端の OH が関わり、THF などの環状エーテルを作る</span></a>
+  </div>
+  <div id="dehydrationModel" hidden>
+    <div class="choices" id="dehydrationRoute"><label for="route">反応を選ぶ</label><select id="route"></select></div>
+    <div class="choices reaction-condition" id="conditionField" hidden><label id="conditionLabel" for="condition">条件</label><select id="condition"></select></div>
+    <nav class="ether-related" aria-label="関連反応"><strong>関連反応</strong><span id="relatedLinks"></span></nav>
+  <section class="stage">
+      <div class="model-heading"><strong id="sceneTitle"></strong><span class="rotation-hint"></span></div>
+      <canvas tabindex="0" id="scene" aria-label="反応の立体模型。マウス、2本指、矢印キーで回転できます。"></canvas>
+    </section>
+    <section class="panel timeline">
+      <label for="progress">反応全体の進行</label><input type="range" min="0" max="100" value="0" id="progress">
+      <div class="timeline-ends" aria-hidden="true"><span>反応物</span><span>生成物</span></div>
+      <div class="controls">
+        <button class="primary" id="play">再生</button>
+        <button id="prev">前の段階</button>
+        <button id="next">次の段階</button>
+        <button id="reset">最初に戻る</button>
+        <button id="camera">視点を戻す</button>
+      </div>
+      <div class="explanations" id="explanations"></div>
+    </section>
+    <section class="panel"><h2>反応の流れ</h2><div id="steps" class="steps"></div><p id="note"></p></section>
+    <section class="panel comparison" id="comparison" hidden></section>
+    <section class="panel" data-dehydration-note="intermolecular" hidden>
+      <h2>脱離との競争</h2>
+      <p>二級・三級アルコールでは、酸で水が離れたあと、別のアルコールが C⁺ を捕捉する経路と、β-H が取れてアルケンになる経路が競争する。tert-ブタノール同士の例は脱離が有利になる。 <a href="?reaction=alkene&amp;example=tert-butanol">tert-ブタノールの E1 を見る</a></p>
+      <p><a href="/organic/ether/#ether-synthesis">エーテルの合成法を比べる</a></p>
+    </section>
+    <section class="panel" data-dehydration-note="intramolecular" data-ether-show="dioxane" hidden>
+      <h2>1,4-ジオキサンの閉環</h2>
+      <p>参考書の総反応では、エチレングリコール二分子から 1,4-ジオキサンと水二分子ができる。模型では、鎖の中に O を一つ持つジエチレングリコールが分子内脱水で閉環する段階を示す。</p>
+      <p class="chem">HOCH₂CH₂–O–CH₂CH₂OH → 1,4-ジオキサン ＋ H₂O</p>
+
+    </section>
+    <footer class="refs" id="chapter7Reference" aria-label="参考文献" hidden>
+      <p>参考：邢其毅ほか編著『<a href="https://aijiaocai.com/textbook/details?textbook_id=561547"><span lang="zh-Hans">基础有机化学</span>（第4版・上冊）</a>』、北京大学</p>
+    </footer>
+  </div>
+</main>
+<script src="/organic/trail-index.js?v=d16a5107c2a8"></script>
+<script src="/organic/trail.js?v=d63dd177c15a"></script>
+<script src="/organic/reaction-data.js?v=6b59bb0e5fe9"></script>
+<script src="/organic/dehydration-data.js?v=7dad8c6b4eb2"></script>
+<script src="/organic/model-layout.js?v=8b4f5247aa66"></script>
+<script src="/assets/model-rotation.js?v=559579ced6a1"></script>
+<script src="/organic/ether/navigation.js?v=3fee2d0abb2b"></script>
+<script>
+  const requestedTopic = new URLSearchParams(window.location.search).get('reaction');
+  const dehydrationLinks = [...document.querySelectorAll('[data-dehydration-topic]')];
+  const selectedTopic = dehydrationLinks.find(link => link.dataset.dehydrationTopic === requestedTopic);
+  if (selectedTopic) {
+    chapters.dehydration = dehydrationTopics[requestedTopic];
+    document.getElementById('etherReturn').hidden = requestedTopic === 'alkene';
+    const heading = selectedTopic.dataset.heading;
+    document.getElementById('dehydrationTitle').textContent = heading;
+    document.title = heading + ' | Chem';
+    selectedTopic.setAttribute('aria-current', 'page');
+    document.getElementById('dehydrationMenu').hidden = true;
+    document.getElementById('dehydrationNavigation').hidden = false;
+    document.getElementById('dehydrationModel').hidden = false;
+    document.getElementById('dehydrationRoute').hidden = chapters.dehydration.length === 1;
+    document.querySelectorAll('[data-dehydration-note]').forEach(section => {
+      section.hidden = section.dataset.dehydrationNote !== requestedTopic;
+    });
+    EtherNav.mount(chapters.dehydration);
+    const viewer = document.createElement('script');
+    viewer.src = '/organic/reaction-view.js?v=138';
+    viewer.dataset.topic = 'dehydration';
+    viewer.dataset.selectionParam = 'example';
+    document.body.append(viewer);
+  }
+</script>
+</body>
+</html>

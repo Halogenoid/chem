@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 279" width="410" height="279" role="img" aria-labelledby="title">
+  <title id="title">物理化学 — 反応のポテンシャルエネルギー曲線と振動準位</title>
+  <rect width="410" height="279" fill="#edf5ee"/>
+  <path fill="none" stroke="#286b5e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" d="M36 31V242H380 M28 44L36 30L44 44 M367 234L381 242L367 250"/>
+  <g transform="translate(19 1) scale(.945)" fill="none" stroke-linecap="round">
+    <path stroke="#c33838" stroke-width="4.6" d="M77 112H139 M84 132H130 M94 153H118 M267 137H337 M272 157H332 M278 178H326 M288 200H316"/>
+    <path stroke="#286b5e" stroke-width="6" d="M47 66 C62 116 72 170 106 170 C154 170 150 53 201 53 C256 53 244 217 302 217 C342 217 348 122 363 76"/>
+  </g>
+</svg>

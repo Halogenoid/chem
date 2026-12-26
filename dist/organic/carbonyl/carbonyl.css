@@ -1,0 +1,67 @@
+/* The chapter contents are shared by the index and the in-model dialog. */
+[hidden] {display:none!important}
+.carbonyl-heading,.lesson-head,.lesson-heading,.guide-top {
+  display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap
+}
+.carbonyl-heading h1 small {display:inline-block;color:#456c5f;font-weight:500;font-size:1rem}
+.carbonyl-heading a,.lesson-heading a,.text-button,.guide-top button,#openGuide {font-size:.9rem}
+.families {grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:.22rem 0 .9rem}
+.families .card {display:flex;align-items:center;justify-content:space-between;gap:.4rem;padding:.67rem 1rem;line-height:1.45}
+.families .card strong {font-size:1.05rem}
+.families .card .family-en {display:block;margin:0}
+.carbonyl-heading {flex-wrap:nowrap;margin-bottom:.6rem}
+.carbonyl-heading a {display:grid;justify-items:center;line-height:1.35;text-align:center;flex:0 0 auto;max-width:36%;text-underline-offset:.16em}
+.carbonyl-heading .group-sketch,.families .group-sketch {width:clamp(74px,19vw,100px);max-width:100%;flex-shrink:0}
+@media(max-width:660px){.families .card .group-sketch {align-self:center}}
+#addition,#reactions {scroll-margin-top:1rem}
+#addition {padding:1.12rem;margin-top:1.25rem}
+#addition h2:not(:first-child) {margin-top:1.25rem}
+.refs {margin:1.15rem 0;color:#496557;overflow-wrap:anywhere}
+.guide-row {margin:0 1.1rem;display:grid;grid-template-columns:9.6rem minmax(0,1fr);gap:.13rem .77rem;padding:.65rem 0;align-items:baseline}
+.guide-row+.guide-row {border-top:1px solid var(--line)}
+.guide-row strong {font-size:.91rem;line-height:1.5}
+.guide-row nav {gap:.04rem 1.04rem;align-items:stretch}
+.guide-row a {display:inline-flex;align-items:center;min-height:2.3rem;font-size:1rem;text-decoration-color:#81ab9d;text-underline-offset:.19em;overflow-wrap:anywhere;color:#1d6354}
+.guide-row a:hover {text-decoration-color:currentColor}
+.guide-row a[aria-current] {color:#914118;font-weight:700;text-decoration-color:currentColor}
+#guideDialog {position:fixed;width:min(49rem,94%);max-width:none;max-height:88vh;max-height:88dvh;overscroll-behavior:contain;padding:0 1rem 1rem;border:1px solid #acc9bc;border-radius:16px;background:#f3f7f4;color:#193e37}
+#guideDialog::backdrop {background:rgb(13 47 38 / .42)}
+html:has(#guideDialog[open]) {overflow:hidden}
+.guide-top {position:sticky;top:0;z-index:1;background:#f3f7f4;padding:.72rem 0}
+.guide-top button,#openGuide {display:inline-flex;align-items:center;gap:.5rem;font-weight:600;color:#195c4e;min-height:2.45rem;padding:.28rem .72rem}
+#openGuide::before {content:'';width:.98rem;height:2px;background:currentColor;box-shadow:0 -5px currentColor,0 5px currentColor}
+#guideDialog .directory {margin-top:.54rem}
+.family-map a,.chapter-navigation a {text-underline-offset:.18em}
+.family-map h2 {margin:0 0 .58rem}
+.family-map h3 {margin:0;font-size:1rem}
+.family-map section {padding:.6rem 0}
+.family-map section+section {border-top:1px solid #d8e5dd}
+.family-map nav {gap:.1rem 1rem;margin-top:.2rem}
+.family-map nav a {font-size:1rem;line-height:1.5;display:inline-flex;align-items:center;min-height:2.4rem}
+@media (max-width:660px){
+  main {padding-inline:.78rem}
+  .families {gap:.52rem}
+  .families .card {flex-direction:column;align-items:flex-start;gap:.2rem;padding:.56rem .78rem}
+  .families .card strong {font-size:1rem}
+  .families .card span {font-size:1rem}
+  .guide-row {display:block;margin:0 .87rem}
+  .guide-row strong {display:block;margin:0 0 .12rem;color:#3a584d}
+  .guide-row nav {gap:.1rem .95rem}
+  .guide-row nav a {min-height:2.5rem}
+  .carbonyl-heading h1 small {display:none}
+  #guideDialog {padding-inline:.66rem}
+}
+@media (max-width:350px) {
+  .families .card {padding:.45rem}
+
+}
+
+.guide-topic summary[aria-current="location"] {background:#e4f2eb;box-shadow:inset 4px 0 #277361}
+.guide-topic summary[aria-current="location"] .guide-title strong::after {content:"表示中";display:inline-block;margin-left:.65rem;color:#215949;font-size:.8rem;font-weight:650}
+#guideDialog .guide-topic summary {padding-block:.56rem}
+#guideDialog .directory-heading h2 {font-size:1rem}
+#guideDialog summary,.finder nav a {scroll-margin-top:4.5rem}
+@media (max-width:660px) {
+  #guideDialog .guide-topic:not([open]) .guide-title small {display:none}
+  #guideDialog .guide-topic:not([open]) summary {min-height:3.85rem}
+}

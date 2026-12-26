@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- chem:app -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Chem">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico?v=147" type="image/x-icon" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=147">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png?v=147">
+<!-- /chem:app -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f7f4">
+  <title>Chem</title>
+  <link rel="stylesheet" href="/assets/card-english.css?v=0010c5ed9ad7">
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f3f7f4;
+      color: #193e37;
+      font: 1rem/1.5 system-ui, -apple-system, "Hiragino Sans", "Yu Gothic", sans-serif;
+    }
+    .tools {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+      width: min(820px, 100%);
+      margin-inline: auto;
+      padding: 18px;
+    }
+    .tool {
+      display: block;
+      overflow: hidden;
+      border: 1px solid #bfd5c9;
+      border-radius: .75rem;
+      background: #ffffff;
+      background-clip: padding-box;
+      color: inherit;
+      text-decoration: none;
+    }
+    .tool:hover, .tool:focus-visible { border-color: #19775f; }
+    .tool:focus-visible { outline: 2px solid #19775f; outline-offset: 3px; }
+    .preview { position: relative; border-bottom: 1px solid #bfd5c9; }
+    .preview img { display: block; width: 100%; height: auto; }
+    .element {
+      position: absolute;
+      top: .45rem;
+      right: .45rem;
+      display: flex;
+      flex-direction: column;
+      padding: .14rem .34rem;
+      border: 1px solid #89b1a5;
+      border-radius: .25rem;
+      background: #edf5ee;
+      color: #286b5e;
+      font: 600 1rem/1.2 ui-monospace, monospace;
+    }
+    .element small { font-size: .65em; }
+    .name { display: block; padding: .55rem .75rem .65rem; font-weight: 600; }
+    .credit { width: min(820px, 100%); margin: 0 auto; padding: 0 18px 18px; font-size: .78rem; }
+    @media (max-width: 45rem) {
+      .tools, .credit { max-width: 27rem; }
+      .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+    }
+    .feedback {
+      text-decoration: none;
+      display: flex;
+      align-items: baseline;
+      flex-direction: column;
+      gap: .2rem;
+      margin: .7rem 0 0;
+    }
+    .feedback:focus-visible { outline: 2px solid #19775f; outline-offset: 3px; }
+    .feedback-address { max-width: 100%; font-size: .8125rem; overflow-wrap: anywhere; }
+    .credit-box {
+      width: fit-content;
+      min-width: min(100%, 16rem);
+      max-width: 100%;
+      padding: .65rem .8rem;
+      border: 1px solid #d7e2d9;
+      border-radius: .5rem;
+      background: transparent;
+      color: #607369;
+      position: relative;
+    }
+    .credit-label {
+      display: grid;
+      grid-template-columns: auto max-content;
+      gap: .28rem clamp(.65rem, 4vw, 1.25rem);
+      margin: 0;
+    }
+    .credit-label dd { margin: 0; font-weight: 500; color: #496356; }
+    .credit-meta, .feedback-address { color: #417B71; }
+    .credit-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: .25rem .5rem;
+      margin-top: .55rem;
+      padding-top: .45rem;
+      border-top: 1px solid #d7e2d9;
+      font-size: inherit;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+    .credit-box:hover, .credit-box:focus-within { background: #fff; background-clip: padding-box; border-color: #7fa89a; }
+    .credit-history::after { content: ""; position: absolute; inset: 0; border-radius: .5rem; }
+    .credit-history:focus-visible::after { outline: 2px solid #19775f; outline-offset: 3px; }
+    .credit-version { font-weight: 600; }
+    .credit-history { color: inherit; text-decoration: none; white-space: nowrap; }
+    .credit-arrow {
+      display: inline-block;
+      position: relative;
+      width: .62em;
+      height: .62em;
+      vertical-align: .05em;
+      border-top: 1.4px solid;
+      border-right: 1.4px solid;
+    }
+    .credit-arrow::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      right: 0;
+      width: 150%;
+      border-top: 1.4px solid;
+      transform-origin: right center;
+      transform: rotate(-45deg);
+    }
+    .credit-history:hover .credit-version { text-decoration: underline; text-underline-offset: .2em; }
+    @media (max-width: 24rem) {
+      .credit-box { padding-inline: .6rem; }
+      .credit-label { column-gap: .65rem; }
+      .credit { font-size: .75rem; }
+    }
+    @media (max-width: 21.5rem) {
+      .credit-box { width: 100%; }
+      .credit-label { grid-template-columns: 1fr; row-gap: 0; }
+      .credit-label dt:not(:first-child) { margin-top: .45rem; }
+    }
+  </style>
+<!-- chem:language -->
+<link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
+<script defer src="/assets/language.js?v=11c9793e53b9"></script>
+<!-- /chem:language -->
+<script defer src="/assets/directory-return.js?v=428e5ed4fcbb"></script>
+</head>
+<body>
+  <main class="tools" aria-label="化学ツール">
+    <a class="tool" href="/electron-configuration/">
+      <div class="preview" aria-hidden="true">
+        <img src="/assets/fe-orbitals.svg?v=183" width="410" height="279" alt="">
+        <span class="element"><small>26</small>Fe</span>
+      </div>
+      <span class="name">電子配置 <small class="card-english" lang="en">Electron Configuration</small></span>
+    </a>
+    <a class="tool" href="/physical/">
+      <div class="preview"><img src="/assets/physical.svg?v=182" width="410" height="279" alt=""></div>
+      <span class="name">物理化学 <small class="card-english" lang="en">Physical Chemistry</small></span>
+    </a>
+    <a class="tool" href="/inorganic/">
+      <div class="preview"><img src="/assets/inorganic.svg?v=194" width="410" height="279" alt=""></div>
+      <span class="name">無機化学 <small class="card-english" lang="en">Inorganic Chemistry</small></span>
+    </a>
+    <a class="tool" href="/organic/"><div class="preview"><img src="/assets/organic.svg?v=182" width="410" height="279" alt=""></div><span class="name">有機化学 <small class="card-english" lang="en">Organic Chemistry</small></span></a>
+  </main>
+  <footer class="credit" aria-label="Credits">
+    <div class="credit-box" lang="en">
+      <dl class="credit-label">
+        <dt>Planning &amp; Supervision</dt><dd>Definitely Not Koka</dd>
+        <dt>Design &amp; Development</dt><dd>GPT-6.3 Astra</dd>
+        <dt>Operations &amp; Management</dt><dd>Definitely Not Koka</dd>
+        <dt>Hosting &amp; Infrastructure</dt><dd>OpenAI</dd>
+      </dl>
+      <small class="credit-meta">
+        <span>Launched <time datetime="2026-07-17">2026-07-17</time></span>
+        <a class="credit-history" href="/history/" title="Version History">
+          <span class="credit-version">Version 203</span>
+          <span class="credit-arrow" aria-hidden="true"></span>
+        </a>
+      </small>
+    </div>
+    <a class="credit-box feedback" href="mailto:chkk26061@g.nihon-u.ac.jp">
+      <span>ご意見・ご要望</span>
+      <span class="feedback-address">chkk26061@g.nihon-u.ac.jp</span>
+    </a>
+  </footer>
+</body>
+</html>

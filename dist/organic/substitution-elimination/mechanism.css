@@ -1,0 +1,17 @@
+.siblings { gap:.36rem 1rem; line-height:1.45; }
+.siblings a { padding:.18rem 0; }
+.siblings sub { line-height:0; }
+.stage .hint b { color:#744497; }
+.stage .hint { margin:.25rem 0 0; }
+@media(max-width:540px) {
+  main { padding:.65rem .75rem; }
+  h1 { font-size:1.3rem; line-height:1.35; }
+  .siblings { gap:.2rem .85rem; font-size:.87rem; }
+  .stage,.panel { padding:.62rem; margin-top:.43rem; }
+  .stage .bar { gap:.23rem; line-height:1.35; }
+  .stage .hint { font-size:.81rem; }
+  .chem { font-size:.9rem; margin:0 0 .1rem; }
+  input[type=range] { margin:.15rem 0 .35rem; min-height:1.4rem; }
+  .controls { gap:.35rem; }
+  .controls button { padding:.3rem .5rem; font-size:.89rem; }
+}

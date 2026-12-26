@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- chem:app -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Chem">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico?v=147" type="image/x-icon" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=147">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png?v=147">
+<!-- /chem:app -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>カルボン酸の反応 | Chem</title>
+  <link rel="stylesheet" href="/organic/style.css?v=c747aaccfd39">
+  <link rel="stylesheet" href="/organic/reactions.css?v=a28b9f829c9c">
+  <link rel="stylesheet" href="/assets/model-rotation.css?v=c39dcbd3e758">
+  <style>
+    .heading { display:flex; align-items:baseline; flex-wrap:wrap; gap:0 .8rem; margin:.5rem 0 .7rem; }
+    main:has(#scene) .heading h1 { font-size:clamp(1.27rem,4vw,1.68rem); margin:0; }
+    .heading #english:empty { display:none; }
+    #english { color:#4b695f; font-size:.9rem; line-height:1.35; }
+    #overall { color:#205c4c; overflow-wrap:anywhere; font-size:.97rem; line-height:1.55; margin:.6rem 0 .35rem; }
+    #overall { font-variant-numeric:tabular-nums; }
+    #stageCount { color:#49695f; font-weight:500; font-variant-numeric:tabular-nums; }
+    .timeline label { display:flex; justify-content:space-between; }
+    .related-top a { text-underline-offset:.18em; text-decoration-color:#7b9f91; }
+    .model-footer { display:flex; gap:.7rem; align-items:center; justify-content:space-between; }
+    #modelKey { margin:0; line-height:1.5; }
+    #camera { white-space:nowrap; font-size:.84rem; padding:.28rem .52rem; }
+    .timeline .controls button:first-child { min-width:6.8rem; }
+    #scene { height:clamp(267px,38vh,385px); }
+    .explanation p { line-height:1.6; }
+    @media(max-width:540px) {
+      .heading { display:block; margin:.5rem 0; }
+      .heading small { display:block; margin-top:.1rem; }
+      .choices .reaction-choice { flex-basis:11rem; }
+      #overall { font-size:.915rem; }
+      #modelKey { font-size:.81rem; }
+      main > nav { gap:.31em; font-size:.83rem; }
+      .timeline .controls { display:grid; grid-template-columns:1.3fr 1fr 1fr 1.15fr; gap:.25rem; }
+      .timeline .controls button, .timeline .controls button:first-child {
+        min-width:0;
+        min-height:2.3rem;
+        padding:.28rem .05rem;
+        font-size:clamp(.74rem,3.52vw,.9rem);
+      }
+      .explanations { margin-top:.3rem; }
+    }
+  </style>
+<link rel="stylesheet" href="/organic/trail.css?v=1b70ec2cd2f9">
+<!-- chem:language -->
+<link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
+<script defer src="/assets/language.js?v=11c9793e53b9"></script>
+<!-- /chem:language -->
+</head>
+<body>
+<main>
+  <nav data-trail aria-label="上位ページ">
+    <a href="/">化学ツール一覧</a> / <a href="/organic/">有機化学</a> /
+    <a href="../">カルボン酸</a>
+  </nav>
+  <div class="heading">
+    <h1 id="groupTitle">カルボン酸の反応</h1>
+    <small id="english" lang="en"></small>
+  </div>
+  <div class="choices">
+    <label for="route">反応</label>
+    <select id="route"></select>
+  </div>
+  <p class="chem" id="overall"></p>
+  <section class="stage">
+    <div class="model-heading">
+      <strong id="sceneTitle"></strong>
+      <span class="rotation-hint"></span>
+    </div>
+    <canvas tabindex="0" id="scene" aria-label="反応の立体模型。マウス、2本指、矢印キーで回転できます。"></canvas>
+    <div class="model-footer">
+      <p class="hint" id="modelKey" hidden></p>
+      <button id="camera">視点を戻す</button>
+    </div>
+  </section>
+  <section class="panel timeline">
+    <label for="progress">反応全体の進行 <span id="stageCount"></span></label>
+    <input type="range" min="0" max="100" value="0" id="progress">
+    <div class="timeline-ends" aria-hidden="true"><span>反応物</span><span>生成物</span></div>
+    <div class="controls">
+      <button class="primary" id="play">再生</button>
+      <button id="prev">前の段階</button>
+      <button id="next">次の段階</button>
+      <button id="reset">最初に戻る</button>
+    </div>
+    <div class="explanations" id="explanations"></div>
+  </section>
+  <section class="panel">
+    <h2>反応の流れ</h2>
+    <div id="steps" class="steps"></div>
+    <p id="note"></p>
+  </section>
+
+  <section class="panel">
+    <h2>関連反応</h2>
+    <nav id="related" class="related-top" aria-label="関連反応"></nav>
+  </section>
+  <footer class="refs">参考　邢其毅ほか編著『<span lang="zh-Hans">基础有机化学</span>（第4版・上冊）』北京大学出版社</footer>
+</main>
+<script src="/organic/trail-index.js?v=d16a5107c2a8"></script>
+<script src="/organic/trail.js?v=d63dd177c15a"></script>
+<script src="/organic/pathways/catalog.js?v=fd52ee0638b9"></script>
+<script src="/organic/reaction-data.js?v=6b59bb0e5fe9"></script>
+<script src="../catalog.js?v=af41cdfcc8c9"></script>
+<script src="models.js?v=c800fd5ef790"></script>
+<script src="navigation.js?v=a64ac49c73cd"></script>
+<script src="/organic/model-layout.js?v=8b4f5247aa66"></script>
+<script src="/assets/model-rotation.js?v=559579ced6a1"></script>
+<script src="/organic/reaction-view.js?v=86f5805c9fef" data-topic="carboxylicAcids"></script>
+</body>
+</html>

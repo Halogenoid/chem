@@ -1,0 +1,63 @@
+/* Shared chapter navigation, with direct links distinguished from disclosures. */
+.chapter-title {display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.chapter-title h1 small {display:inline-block;font-size:1rem;font-weight:500;color:#466a60}
+.chapter-title svg {width:clamp(74px,19vw,100px);color:#347266}
+.chapter-view h1 {font-size:clamp(1.28rem,4.75vw,2rem);line-height:1.42;margin:.55rem 0 .85rem;text-wrap:balance}
+.chapter-view h1 small {display:block;margin-top:.16rem;font-size:.9rem;color:#49695f;font-weight:450;letter-spacing:.01em}
+.chapter-view h2,.directory h2 {font-size:1.12rem;line-height:1.5}
+.chapter-view h2,.directory section+section>h2 {margin:1.25rem 0 .55rem}
+.lesson {margin:.8rem 1.1rem 0;padding-bottom:1rem;line-height:1.72;overflow-wrap:anywhere}
+.lesson p {text-wrap:pretty;margin:.6rem 0}
+.lesson p:first-child {margin-top:0}
+.lesson a,.chapter-view .refs a {text-decoration-color:#81ab9d;text-underline-offset:.2em}
+.lesson>a {display:inline-block;font-size:.9rem;margin-top:.65rem}
+.methods {margin-top:.6rem}
+.method {display:grid;grid-template-columns:minmax(7rem,25%) 1fr;align-items:baseline;gap:.25rem .8rem;padding:.62rem 0}
+.method+.method {border-top:1px solid var(--line)}
+.method strong {font-size:.94rem;color:#2a554b;line-height:1.5}
+.method nav,.related-models,.contents {gap:.42rem}
+.method a,.related-models a,.contents a {
+  display:inline-flex;align-items:center;min-height:2.35rem;padding:.31rem .62rem;border:1px solid #c7dfd3;border-radius:8px;
+  color:#145b4a;background:#eef7f2;text-decoration:none;font-size:.94rem;font-weight:550;line-height:1.5;overflow-wrap:anywhere
+}
+.method a:hover,.related-models a:hover,.contents a:hover {border-color:#69a38e;background:#daeee3}
+.reaction-guide .refs,.chapter-view .refs {color:#526c61;margin-top:1.25rem;line-height:1.65;overflow-wrap:anywhere}
+.direct-card {
+  display:grid;align-items:center;grid-template-columns:4.35rem minmax(0,1fr) 1rem;gap:.8rem;
+  padding:.79rem 1.1rem .79rem .68rem;text-decoration:none
+}
+.direct-card::after {content:'';width:.49rem;height:.49rem;border-right:2px solid #4e806e;border-top:2px solid #4e806e;transform:rotate(45deg);justify-self:center}
+.direct-card:hover {background-color:#fafffc;border-color:#659782}
+.guide-title sub,.chapter-view h3 sub {line-height:0}
+.chapter-view .comparison-columns {margin:.2rem 0 .4rem}
+.chapter-view .comparison-columns h3 {margin:0 0 .35rem;line-height:1.5}
+.chapter-view .comparison-columns p {margin-bottom:0}
+.chapter-view .guide-topic summary {grid-template-columns:4.35rem minmax(0,1fr) 1rem}
+.order {background:#edf5ee;padding:.45rem .68rem;border-radius:8px;font-weight:650;font-variant-numeric:tabular-nums}
+.reference dt {font-weight:650;margin-top:.6rem}
+.reference dd {margin:0}
+.reference dl {margin:.4rem 0}
+.related-models {margin:.35rem 0 .65rem}
+.grignard .reagent-intro {margin:.35rem 0 .65rem}
+.grignard .hint {margin:.4rem 0}
+.grignard button {border-color:#aacbbb;color:#195c4e;font-weight:550;border-radius:8px}
+.grignard button.primary,.grignard .steps button[aria-current=step] {color:white;background:#195c4e;border-color:#195c4e}
+.grignard button:enabled:not(.primary):not([aria-current]):hover {background:#e6f3ed}
+.grignard .controls {gap:.4rem}
+.grignard .controls button {min-height:2.45rem}
+@media(max-width:660px) {
+  .chapter-view,main.reaction-guide {padding:.78rem}
+  .lesson {margin:.75rem .88rem 0}
+  .method {display:block}
+  .method nav {margin-top:.34rem}
+  .method a,.related-models a,.contents a {min-height:2.5rem;font-size:.9rem}
+  .direct-card,.chapter-view .guide-topic summary {grid-template-columns:var(--structure-size) minmax(0,1fr) .82rem;gap:0 .72rem;padding:.67rem .8rem .67rem .67rem}
+  .direct-card::after,.chapter-view .guide-topic[open] .guide-title {grid-row:1/3}
+  .grignard .chapter-title h1 small {font-size:.85rem}
+  .grignard .controls button {font-size:.86rem}
+}
+@media(max-width:350px){
+  .direct-card,.chapter-view .guide-topic summary {grid-template-columns:var(--structure-size) minmax(0,1fr) .7rem;column-gap:.35rem;padding-inline:.44rem .58rem}
+  .chapter-title svg {width:3.8rem}
+  .chapter-title h1 small {font-size:.875rem}
+}

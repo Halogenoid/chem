@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- chem:app -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Chem">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico?v=147" type="image/x-icon" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=147">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png?v=147">
+<!-- /chem:app -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>エポキシドの生成と開環 | Chem</title>
+  <link rel="stylesheet" href="/organic/style.css?v=c747aaccfd39">
+  <link rel="stylesheet" href="/organic/reactions.css?v=a28b9f829c9c">
+  <link rel="stylesheet" href="/assets/model-rotation.css?v=c39dcbd3e758">
+  <link rel="stylesheet" href="/organic/ether/guide.css?v=380fdd1af154">
+<link rel="stylesheet" href="/organic/trail.css?v=1b70ec2cd2f9">
+<!-- chem:language -->
+<link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
+<script defer src="/assets/language.js?v=11c9793e53b9"></script>
+<!-- /chem:language -->
+</head>
+<body>
+<main>
+  <nav data-trail aria-label="上位ページ"><a href="/">化学ツール一覧</a> <span aria-hidden="true">/</span> <a href="/organic/">有機化学</a> <span aria-hidden="true">/</span> <a href="../#epoxide-opening">エーテル</a> <a class="ether-index-link" href="/organic/ether/#reaction-index">反応名から探す</a></nav>
+  <h1 id="epoxideTitle">エポキシドの開環の比較</h1>
+  <nav class="topic-navigation" aria-label="エポキシドの項目">
+    <a href="?mode=formation" data-epoxide-mode="formation">合成</a>
+    <a href="?mode=acid" data-epoxide-mode="acid">酸性開環</a>
+    <a href="?mode=base" data-epoxide-mode="base">塩基性開環</a>
+    <a href="?mode=reduction" data-epoxide-mode="reduction">還元開環</a>
+    <a href="?mode=compare" class="comparison-link" data-epoxide-mode="compare">比較・まとめ</a>
+  </nav>
+  <div class="epoxide-pickers">
+    <div class="choices" id="reagentField" hidden><label for="epoxideReagent">試薬</label><select id="epoxideReagent"></select></div>
+    <div class="choices" id="reactionField"><label id="routeLabel" for="route">反応を選ぶ</label><select id="route"></select></div>
+  </div>
+  <div class="choices reaction-condition" id="conditionField" hidden><label id="conditionLabel" for="condition">条件</label><select id="condition"></select></div>
+  <nav class="ether-related" aria-label="関連反応"><strong>関連反応</strong><span id="relatedLinks"></span></nav>
+  <section class="stage">
+    <div class="model-rotation-header"><strong id="sceneTitle"></strong><span class="rotation-hint"></span></div>
+    <canvas tabindex="0" id="scene" aria-label="反応の立体模型。マウス、2本指、矢印キーで回転できます。"></canvas>
+    <p class="hint" id="modelKey" hidden></p>
+  </section>
+  <section class="panel timeline">
+    <label for="progress">反応全体の進行</label><input type="range" min="0" max="100" value="0" id="progress">
+    <div class="timeline-ends" aria-hidden="true"><span>反応物</span><span>生成物</span></div>
+    <div class="controls">
+      <button class="primary" id="play">再生</button>
+      <button id="prev">前の段階</button>
+      <button id="next">次の段階</button>
+      <button id="reset">最初に戻る</button>
+      <button id="camera">視点を戻す</button>
+    </div>
+    <div class="explanations" id="explanations"></div>
+  </section>
+  <section class="panel"><h2>反応の流れ</h2><div id="steps" class="steps"></div><p id="note"></p></section>
+  <section class="panel comparison" id="comparison" hidden></section>
+  <div id="examples">
+    <section class="panel" data-epoxide-panel="acid" hidden>
+      <h2>酸性開環の試薬と生成物</h2>
+      <p>環の O のプロトン化で C–O が切れやすくなる。電子効果が強い場合は置換の多い炭素に部分正電荷が発達し、そこへ求核剤が背面から近づく。開環位置は基質・求核剤・条件によって変わる。下表は、参考書に示されたプロピレンオキシドの生成物例である。</p>
+      <table class="reaction-examples">
+        <thead><tr><th scope="col">試薬</th><th scope="col">生成物の例</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="?mode=acid&amp;reaction=propylene-water">H₂O（酸触媒）</a></th><td>CH₃CH(OH)CH₂OH（1,2-ジオール）</td></tr>
+          <tr><th scope="row"><a href="?mode=acid&amp;reaction=propylene-methanol">MeOH（酸触媒）</a></th><td>CH₃CH(OCH₃)CH₂OH</td></tr>
+          <tr><th scope="row"><a href="?mode=acid&amp;reaction=phenol">PhOH（酸触媒）</a></th><td>CH₃CH(OPh)CH₂OH</td></tr>
+          <tr><th scope="row"><a href="?mode=acid&amp;reaction=propylene-hbr">HX（HBr）</a></th><td>CH₃CH(X)CH₂OH（ハロヒドリン）</td></tr>
+        </tbody>
+      </table>
+      <h3 data-ether-show="water waterProp acid inversion meProp">酸素の由来と立体反転</h3>
+      <p data-ether-show="water waterProp"><b>H₂¹⁸O の例</b>　水から来た ¹⁸O は攻撃された炭素の OH に入り、環にあった O は隣の炭素の OH に残る。参考書では 2,2-ジメチル置換体を用いている。</p>
+      <p data-ether-show="acid inversion meProp"><b>キラルな炭素の反転</b>　(S)-1,2-エポキシブタンの第二級炭素が MeOH の背面攻撃を受ける経路では、(R)-2-メトキシブタン-1-オールになる。 <a href="?mode=acid&amp;reaction=methanol-inversion">S から R への反転を見る</a></p>
+    </section>
+    <section class="panel" data-epoxide-panel="base" hidden>
+      <h2>塩基性開環の試薬と生成物</h2>
+      <p>求核剤は環の O のプロトン化を経ずに、立体障害の小さい炭素へ背面から近づく。C–Nu の形成と C–O の切断が同時に進み、アルコキシドになる。下表は参考書のプロピレンオキシドの例で、後処理後の生成物を示す。</p>
+      <table class="reaction-examples">
+        <thead><tr><th scope="col">試薬</th><th scope="col">生成物の例</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="?mode=base&amp;reaction=hydroxide">OH⁻</a></th><td>CH₃CH(OH)CH₂OH</td></tr>
+          <tr><th scope="row"><a href="?mode=base&amp;reaction=propylene-methoxide">RO⁻</a></th><td>CH₃CH(OH)CH₂OR</td></tr>
+          <tr><th scope="row"><a href="?mode=base&amp;reaction=phenoxide">ArO⁻</a></th><td>CH₃CH(OH)CH₂OAr</td></tr>
+          <tr><th scope="row"><a href="?mode=base&amp;reaction=propylene-grignard">RMgX</a></th><td>CH₃CH(OH)CH₂R</td></tr>
+          <tr><th scope="row"><a href="?mode=base&amp;reaction=ammonia">NH₃</a>・<a href="?mode=base&amp;reaction=amine">RNH₂</a></th><td>CH₃CH(OH)CH₂NH₂ または CH₃CH(OH)CH₂NHR</td></tr>
+        </tbody>
+      </table>
+      <p data-ether-show="base"><b>立体配置の見方</b>　模型の MeO⁻ は CH₂ に結合する。Me と Et が付いた隣の立体中心では、元の C–O が残り、立体配置も保たれる。</p>
+      <p><a href="?mode=reduction">LiAlH₄ と B₂H₆ による還元例を比べる</a></p>
+    </section>
+    <section class="panel" data-epoxide-panel="reduction" hidden>
+      <h2>H が入る炭素と OH が残る炭素</h2>
+      <p>同じプロピレンオキシドを用いた教科書の例。反応した側の C–O が切れ、もう一方の炭素に O が残る。</p>
+      <table class="reaction-examples">
+        <thead><tr><th scope="col">試薬</th><th scope="col">H の移動先</th><th scope="col">加水分解後</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="?mode=reduction&amp;reaction=lialh4">LiAlH₄</a></th><td>末端 CH₂</td><td>2-プロパノール</td></tr>
+          <tr><th scope="row"><a href="?mode=reduction&amp;reaction=borane">B₂H₆</a></th><td>置換側の CH</td><td>1-プロパノール</td></tr>
+        </tbody>
+      </table>
+      <p>LiAlH₄ では Al–H から立体障害の小さい炭素へ H が移る。ボランでは酸素に B が配位し、B–H から H が移る経路を示した。置換基や試薬によって位置選択性は変わる。</p>
+    </section>
+    <section class="panel" data-epoxide-panel="compare" hidden>
+      <h2>生成物の違い</h2>
+      <p>同じ基質から始めて、紫の炭素に求核剤の O が結合する位置を比べる。元の環の O は隣に残り、開環後の OH になる。</p>
+      <p><a href="?mode=acid#examples">酸性開環の試薬と生成物</a>・<a href="?mode=base#examples">塩基性開環の試薬と生成物</a></p>
+    </section>
+    <section class="panel" data-epoxide-panel="formation" hidden>
+      <h2>ハロヒドリンの分子内 Williamson 合成</h2>
+      <p>OH からできた O⁻ が、同じ分子の隣の C–X を背面攻撃する。C–O の形成と X⁻ の脱離が同時に進み、C–C–O の三員環が閉じる。攻撃された炭素が立体中心なら、その配置が反転する。</p>
+      <p><b>鎖状の例</b>　(2R,3S)-3-ブロモペンタン-2-オールから (2R,3R)-2,3-エポキシペンタンへ。両方の環炭素に置換基がある場合、出発物質の配置により生成する三員環はシスにもトランスにもなる。</p>
+      <p><b>シクロヘキサンの例</b>　trans-2-クロロシクロヘキサン-1-オールでは O⁻ が C–Cl の背面へ届く配座から環化する。cis 体の参考例では E2 でエノールができ、互変異性化でシクロヘキサノンになる。</p>
+      <h3>過酸でアルケンから三員環を作る</h3>
+      <p>アルケンの片面から O が移り、二本の C–O が同時にできる。(Z)-2-ブテンはシス、(E)-2-ブテンはトランスのエポキシドになる。</p>
+    </section>
+  </div>
+  <nav class="chapter-navigation" aria-label="エポキシドの関連項目">
+    <a href="../#epoxide-reactions">エポキシドの反応一覧</a>
+    <a href="../#epoxide-index">試薬別に探す</a>
+  </nav>
+  <nav class="chapter-navigation"><a href="/organic/selectivity/#region">位置選択性</a><a href="/organic/selectivity/#bridge">架橋中間体と背面攻撃</a></nav>
+  <footer class="refs">
+    <p data-ether-show="acid water hbr hbrProp inversion phenol waterProp meProp lah borane"><a href="other/#nitrile">その他の開環例</a></p>
+    <p>参考：邢其毅ほか編著『基础有机化学（第4版・上冊）』、北京大学</p>
+    <p data-ether-show="close stereo peracid peracidE">参考：<a href="https://openstax.org/books/organic-chemistry/pages/8-7-oxidation-of-alkenes-epoxidation-and-hydroxylation">OpenStax Organic Chemistry §8.7</a>・<a href="https://openstax.org/books/organic-chemistry/pages/18-4-cyclic-ethers-epoxides">§18.4</a></p>
+    <p data-ether-show="acid water hbr hbrProp inversion phenol waterProp meProp base etmg hydroxide meoProp phenoxide etmgProp ammonia amine compare compareBase lah">参考：<a href="https://openstax.org/books/organic-chemistry/pages/18-5-reactions-of-epoxides-ring-opening">OpenStax Organic Chemistry §18.5</a></p>
+  </footer>
+</main>
+<script src="/organic/trail-index.js?v=d16a5107c2a8"></script>
+<script src="/organic/trail.js?v=d63dd177c15a"></script>
+<script src="/organic/reaction-data.js?v=6b59bb0e5fe9"></script>
+<script src="/organic/epoxide-data.js?v=70a0cc938c68"></script>
+<script>
+  const requestedMode = new URLSearchParams(window.location.search).get('mode');
+  const modeLinks = [...document.querySelectorAll('[data-epoxide-mode]')];
+  const modeLink = modeLinks.find(link => link.dataset.epoxideMode === requestedMode)
+    ?? modeLinks.find(link => link.dataset.epoxideMode === 'compare');
+  const mode = modeLink.dataset.epoxideMode;
+  chapters.epoxide = epoxideLessons[mode];
+  modeLink.setAttribute('aria-current', 'page');
+  const pageTitle = mode === 'compare'
+    ? 'エポキシドの開環｜酸性と塩基性の比較'
+    : 'エポキシドの' + modeLink.textContent;
+  document.getElementById('epoxideTitle').textContent = pageTitle;
+  document.title = pageTitle + ' | Chem';
+  document.getElementById('reactionField').hidden = chapters.epoxide.length === 1;
+  document.querySelectorAll('[data-epoxide-panel]').forEach(panel => {
+    panel.hidden = panel.dataset.epoxidePanel !== mode;
+  });
+</script>
+<script src="/organic/ether/navigation.js?v=3fee2d0abb2b"></script>
+<script>EtherNav.mount(chapters.epoxide);</script>
+<script src="/organic/model-layout.js?v=8b4f5247aa66"></script>
+<script src="/assets/model-rotation.js?v=559579ced6a1"></script><script src="/organic/reaction-view.js?v=86f5805c9fef" data-topic="epoxide"></script>
+<script>
+  // Keep the viewer's original option values so bookmarked examples still load.
+  // Under either condition, only show substrates available for this reagent.
+  if ((mode === 'acid' || mode === 'base') &&
+      chapters.epoxide.every(route => route.name.includes('｜'))) {
+    const picker = document.getElementById('route');
+    const reagent = document.getElementById('epoxideReagent');
+    const options = Array.from(picker.options);
+    const reagents = new Map();
+    const initialReagent = picker.selectedOptions[0].textContent.split('｜')[0];
+    for (const option of options) {
+      const [name, substrate] = option.textContent.split('｜');
+      if (!reagents.has(name)) reagents.set(name, []);
+      reagents.get(name).push(option);
+      option.textContent = substrate.replace(/の反転$/, '');
+    }
+    for (const name of reagents.keys()) reagent.add(new Option(name,name));
+    reagent.value = initialReagent;
+    function selectSubstrates(initial) {
+      const choices = reagents.get(reagent.value);
+      const last = picker.selectedOptions[0];
+      const source = o => window.ChemLanguage?.original(o) ?? o.textContent;
+      const next = initial ? last : choices.find(o=>source(o)===source(last)) || choices[0];
+      picker.replaceChildren(...choices);
+      picker.disabled = choices.length === 1;
+      picker.value = next.value;
+      if (!initial) picker.dispatchEvent(new Event('change'));
+    }
+    selectSubstrates(true);
+    reagent.onchange = () => selectSubstrates(false);
+    document.getElementById('reagentField').hidden = false;
+    document.getElementById('routeLabel').textContent = '基質';
+  }
+</script>
+</body>
+</html>

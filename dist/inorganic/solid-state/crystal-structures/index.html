@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- chem:app -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Chem">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico?v=147" type="image/x-icon" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=147">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png?v=147">
+<!-- /chem:app -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f7f4">
+  <meta name="description" content="SC、BCC、FCC、CCP、HCP、ダイヤモンド構造の立体模型で配位数を数える。原子数、充填率、各構造の積層順と方向を比較。">
+  <title>結晶の立体構造 | 固体化学</title>
+  <link rel="stylesheet" href="crystals.css?v=af6f8fc34328">
+  <link rel="stylesheet" href="/assets/model-rotation.css?v=c39dcbd3e758">
+  <script src="/assets/model-rotation.js?v=559579ced6a1" defer></script>
+  <script type="module" src="crystals.mjs?v=132"></script>
+<!-- chem:language -->
+<link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
+<script defer src="/assets/language.js?v=11c9793e53b9"></script>
+<!-- /chem:language -->
+</head>
+<body>
+  <main class="page">
+    <nav class="breadcrumb" aria-label="上位ページ">
+      <a href="/">化学ツール一覧</a><span aria-hidden="true">/</span>
+      <a href="/inorganic/">無機化学</a><span aria-hidden="true">/</span>
+      <a href="/inorganic/solid-state/">固体化学</a>
+    </nav>
+
+    <header class="hero">
+      <h1>結晶の立体構造</h1>
+    </header>
+
+    <section id="explorer" class="explorer" aria-label="結晶の立体模型">
+      <div id="structure-options" class="structure-options" aria-label="結晶構造" role="group">
+        <button type="button" data-structure="diamond" aria-pressed="true"><strong>Diamond</strong><span>ダイヤモンド</span></button>
+        <button type="button" data-structure="sc" aria-pressed="false"><strong>SC</strong><span>単純立方</span></button>
+        <button type="button" data-structure="bcc" aria-pressed="false"><strong>BCC</strong><span>体心立方</span></button>
+        <button type="button" data-structure="fcc" aria-pressed="false"><strong>FCC</strong><span>面心立方</span></button>
+        <button type="button" data-structure="ccp" aria-pressed="false"><strong>CCP</strong><span>立方最密</span></button>
+        <button type="button" data-structure="hcp" aria-pressed="false"><strong>HCP</strong><span>六方最密</span></button>
+      </div>
+
+      <div class="structure-stack" aria-live="polite" aria-atomic="true">
+        <div class="stack-key">
+          <strong>積層順</strong>
+          <span id="stack-pattern">ABCABC…</span>
+          <span id="stack-direction">[111] 方向</span>
+        </div>
+        <p><strong id="stack-unit">二重層</strong><span id="stack-note">近接する2枚の原子層を1組として、A・B・C と重ねる。最密充填ではない。</span> <a id="stack-link" href="#stacking" hidden>積層模型を見る</a></p>
+      </div>
+      <div class="explorer-body">
+        <div class="viewer">
+          <div class="viewer-toolbar">
+            <div id="mode-options" class="controls modes" role="group" aria-label="模型の表示範囲">
+              <button type="button" data-mode="coordination" aria-pressed="false">配位数</button>
+              <button type="button" data-mode="cell" aria-pressed="true">構造</button>
+              <button type="button" data-mode="repeat" aria-pressed="false">繰り返し</button>
+            </div>
+          </div>
+          <div class="canvas-stage">
+            <div class="model-rotation-header">
+              <p id="coordination-badge" class="coordination-badge" hidden>配位数 <strong id="model-count">4</strong></p>
+              <span class="rotation-hint" id="cell-rotation-hint"></span>
+            </div>
+            <canvas id="cell-canvas" tabindex="0" aria-label="ダイヤモンド構造の単位格子" aria-describedby="cell-rotation-hint canvas-help model-caption">
+              ダイヤモンド構造では、各炭素原子が正四面体の頂点にある4個の炭素原子と結合する。
+            </canvas>
+            <div class="canvas-actions">
+              <span id="canvas-help">矢印キーでも回転</span>
+              <button type="button" id="reset-cell" class="quiet-button">視点を戻す</button>
+            </div>
+          </div>
+          <div id="cell-controls" class="model-controls">
+            <label><input id="touching" type="checkbox" autocomplete="off"> 接球表示</label>
+            <label id="guide-control"><input id="contact-guide" type="checkbox" autocomplete="off"> 接触方向</label>
+          </div>
+          <div id="hcp-options" class="controls cell-size" role="group" aria-label="六方最密構造の区画" hidden>
+            <button type="button" data-primitive="false" aria-pressed="true">六角柱（6個）</button>
+            <button type="button" data-primitive="true" aria-pressed="false">ひし形柱（2個）</button>
+          </div>
+          <div id="coordination-groups" class="controls coordination-groups" role="group" aria-label="配位数の内訳" hidden></div>
+          <div class="model-notes" aria-live="polite">
+            <p id="model-caption">濃い実線が C–C 結合。球の色は立方体内の位置を示す。</p>
+            <ul class="legend" id="cell-legend" aria-label="模型の色分け"></ul>
+          </div>
+        </div>
+
+        <div class="reading">
+          <div aria-live="polite">
+            <h2 id="structure-name">ダイヤモンド構造</h2>
+            <p id="structure-summary" class="muted">FCC の原子位置に加え、8つの四面体位置のうち4つを占める。ダイヤモンドではすべて炭素原子。</p>
+            <dl class="metrics">
+              <div><dt id="cell-label">単位格子の原子数</dt><dd id="atom-count">8</dd></div>
+              <div><dt>配位数</dt><dd id="coordination">4</dd></div>
+              <div><dt>充填率</dt><dd id="packing">34.0%</dd></div>
+            </dl>
+          </div>
+
+          <h3>原子の数え方</h3>
+          <div id="weight-list" class="weight-list" aria-label="選んだ位置の原子を模型で強調">
+            <div class="weight-row"><span>頂点</span><b>8 × 1/8 = 1</b></div>
+            <div class="weight-row"><span>面心</span><b>6 × 1/2 = 3</b></div>
+            <div class="weight-row"><span>内部の四面体位置</span><b>4 × 1 = 4</b></div>
+          </div>
+          <p id="weight-note" class="weight-note" hidden></p>
+
+          <div class="contact">
+            <h3 id="contact-heading">結合の向きと長さ</h3>
+            <p id="contact-text">立方体の体対角線の 1/4 が結合の長さ。等大球モデルでは、この長さを 2r とする。</p>
+            <p id="contact-equation" class="equation">√3 <var>a</var> / 4 = 2<var>r</var></p>
+          </div>
+          <p class="example"><strong>例</strong> <span id="example">C（ダイヤモンド）、Si（ケイ素）、Ge（ゲルマニウム）</span></p>
+        </div>
+      </div>
+      <noscript><p class="no-script">立体模型の操作には JavaScript が必要です。各構造の数値は下の比較表で確認できます。</p></noscript>
+    </section>
+
+    <section id="comparison" class="lesson">
+      <header class="section-heading">
+        <h2>原子数・配位数・充填率と積層順</h2>
+        <p>充填率が低い順に示す。A・B・C は層の横方向の位置を表し、同じ文字の層は真上から見ると重なる。</p>
+      </header>
+      <div class="table-scroll" role="region" aria-label="結晶構造の比較表" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">構造</th><th scope="col">積層順・方向</th><th scope="col">原子数</th><th scope="col">配位数</th><th scope="col">充填率</th><th scope="col">接する方向・格子定数</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="#explorer" data-select-structure="diamond">ダイヤモンド</a></th><td class="order"><b>ABCABC…</b> <span>[111] 二重層</span></td><td>8</td><td>4</td><td>34.0%</td><td>体対角線の 1/4　√3<var>a</var>/4 = 2<var>r</var></td></tr>
+            <tr><th scope="row"><a href="#explorer" data-select-structure="sc">SC</a></th><td class="order"><b>AAAAAA…</b> <span>[001] 正方格子層</span></td><td>1</td><td>6</td><td>52.4%</td><td>稜　<var>a</var> = 2<var>r</var></td></tr>
+            <tr><th scope="row"><a href="#explorer" data-select-structure="bcc">BCC</a></th><td class="order"><b>ABABAB…</b> <span>[001] 正方格子層</span></td><td>2</td><td>8</td><td>68.0%</td><td>体対角線　√3<var>a</var> = 4<var>r</var></td></tr>
+            <tr><th scope="row"><a href="#explorer" data-select-structure="fcc">FCC</a></th><td class="order"><b>ABCABC…</b> <span>[111] 最密層</span></td><td>4</td><td>12</td><td>74.0%</td><td>面対角線　√2<var>a</var> = 4<var>r</var></td></tr>
+            <tr><th scope="row"><a href="#explorer" data-select-structure="ccp">CCP</a></th><td class="order"><b>ABCABC…</b> <span>[111] 最密層</span></td><td>4（FCC の立方体）</td><td>12</td><td>74.0%</td><td>最密層内　<var>a</var>/√2 = 2<var>r</var></td></tr>
+            <tr><th scope="row"><a href="#explorer" data-select-structure="hcp">HCP</a></th><td class="order"><b>ABABAB…</b> <span>[0001] 最密層</span></td><td>6（六角柱）<br>2（ひし形柱）</td><td>12</td><td>74.0%</td><td>基底面　<var>a</var> = 2<var>r</var><br>理想値　<var>c</var>/<var>a</var> = √(8/3)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <details class="derivation">
+        <summary>充填率の計算</summary>
+        <div>
+          <p>充填率 = 原子数 <var>Z</var> × 球1個の体積 (4π<var>r</var><sup>3</sup>/3) ÷ 区画の体積</p>
+          <p>SC・BCC・FCC では区画の体積は <var>a</var><sup>3</sup>。表の <var>a</var> と <var>r</var> の関係を代入すると、SC は π/6、BCC は √3π/8、FCC は π/(3√2) になる。</p>
+          <p>HCP のひし形柱は体積が (√3/2)<var>a</var><sup>2</sup><var>c</var>、<var>Z</var> = 2。<var>a</var> = 2<var>r</var> と理想比 <var>c</var>/<var>a</var> = √(8/3) を代入すると、FCC と同じ π/(3√2) になる。六角柱では原子数も体積も3倍なので、充填率は同じ。</p>
+          <p>ダイヤモンドでは、立方体の体積は <var>a</var><sup>3</sup>、<var>Z</var> = 8。<var>r</var> = √3<var>a</var>/8 を代入すると、充填率は √3π/16 ≈ 34.0087% になる。</p>
+        </div>
+      </details>
+    </section>
+
+    <section id="stacking" class="lesson">
+      <header class="section-heading">
+        <h2>最密充填の積層</h2>
+        <p>第3層が第1層の真上に戻れば HCP（ABAB…）、別のくぼみに入れば CCP（ABCABC…）になる。</p>
+      </header>
+      <div class="activity">
+        <div class="activity-model">
+          <div class="canvas-stage">
+            <div class="model-rotation-header"><span class="rotation-hint" id="stack-rotation-hint"></span></div>
+            <canvas id="stack-canvas" tabindex="0" aria-label="立方最密充填の積層模型" aria-describedby="stack-rotation-hint stack-caption">
+              立方最密充填では、A・B・Cの順に層を重ねる。
+            </canvas>
+            <div class="canvas-actions">
+              <button type="button" id="stack-top" class="quiet-button">真上から見る</button>
+              <button type="button" id="stack-reset" class="quiet-button">視点を戻す</button>
+            </div>
+          </div>
+        </div>
+        <div class="activity-reading">
+          <div id="stack-options" class="controls" role="group" aria-label="最密充填の方式">
+            <button type="button" data-stack="ccp" aria-pressed="true">CCP（FCC）</button>
+            <button type="button" data-stack="hcp" aria-pressed="false">HCP</button>
+          </div>
+          <div id="layer-options" class="controls layer-options" role="group" aria-label="表示する層の数">
+            <button type="button" data-layers="1" aria-pressed="false">1層</button>
+            <button type="button" data-layers="2" aria-pressed="false">2層</button>
+            <button type="button" data-layers="3" aria-pressed="true">3層</button>
+            <button type="button" data-layers="4" aria-pressed="false">4層</button>
+          </div>
+          <ol id="layer-sequence" class="sequence" aria-label="下から上への積層順"></ol>
+          <p id="stack-caption" aria-live="polite">第3層は第1層と異なる位置 C に乗る。</p>
+          <p class="muted">CCP では FCC の {111} 面が層になる。CCP と HCP はどちらも、同じ層の6個と上下の3個ずつで12配位。</p>
+        </div>
+      </div>
+      <details class="derivation">
+        <summary>理想的な HCP で <var>c</var>/<var>a</var> = √(8/3) になる理由</summary>
+        <div>
+          <p>下の層の球3個の中心は、一辺 <var>a</var> の正三角形を作る。その重心から頂点までの水平距離は <var>a</var>/√3。上の層の球の中心から下の球の中心までは <var>a</var> なので、層間距離は <var>h</var> = √(<var>a</var><sup>2</sup> − <var>a</var><sup>2</sup>/3) = <var>a</var>√(2/3)。</p>
+          <p>HCP は A・B・A と積むので、<var>c</var> = 2<var>h</var>。したがって <var>c</var>/<var>a</var> = √(8/3) ≈ 1.633。実在の結晶ではこの理想比からずれることがある。</p>
+        </div>
+      </details>
+    </section>
+
+    <section id="voids" class="lesson">
+      <header class="section-heading">
+        <h2>最密充填のすき間</h2>
+        <p>四面体空隙と八面体空隙は、すき間を囲む原子の中心を結んだ形で区別できる。</p>
+      </header>
+      <div class="activity">
+        <div class="activity-model">
+          <div class="canvas-stage">
+            <div class="model-rotation-header"><span class="rotation-hint" id="void-rotation-hint"></span></div>
+            <canvas id="void-canvas" tabindex="0" aria-label="四面体空隙の立体模型" aria-describedby="void-rotation-hint void-caption">
+              四面体空隙は4個の原子に囲まれる。
+            </canvas>
+            <div class="canvas-actions">
+              <span>黄色の球が空隙の中心</span>
+              <button type="button" id="void-reset" class="quiet-button">視点を戻す</button>
+            </div>
+          </div>
+          <label class="void-touch"><input id="void-touching" type="checkbox"> 接球表示</label>
+        </div>
+        <div class="activity-reading">
+          <div id="void-options" class="controls" role="group" aria-label="空隙の種類">
+            <button type="button" data-void="tetrahedral" aria-pressed="true">四面体空隙</button>
+            <button type="button" data-void="octahedral" aria-pressed="false">八面体空隙</button>
+          </div>
+          <div aria-live="polite">
+            <p id="void-caption">3個の上に1個が乗り、4個で囲む。母体原子1個あたり2か所。</p>
+            <p id="void-position" class="muted">FCC の立方体では (1/4, 1/4, 1/4) などにあり、1格子あたり8か所。</p>
+            <p id="void-radius" class="equation">空隙に入る最大半径 / 母体球の半径 = √(3/2) − 1 ≈ 0.225</p>
+          </div>
+          <p class="related"><a href="/ionic-radius/">イオン半径比と配位数の導出</a></p>
+        </div>
+      </div>
+      <div class="comparison-notes void-examples">
+        <article><h3>閃亜鉛鉱型 ZnS</h3><p>S<sup>2−</sup> が面心立方に並び（[111] 方向に ABCABC…）、Zn<sup>2+</sup> が四面体空隙の半分を占める。配位数は両方とも4。</p></article>
+        <article><h3>岩塩型 NaCl</h3><p>Cl<sup>−</sup> が面心立方に並び（[111] 方向に ABCABC…）、Na<sup>+</sup> が八面体空隙をすべて占める。配位数は両方とも6。</p></article>
+      </div>
+    </section>
+
+    <footer class="sources">
+      <h2>参考資料</h2>
+      <ul>
+        <li><a href="https://openstax.org/books/chemistry-2e/pages/10-6-lattice-structures-in-crystalline-solids">OpenStax, Chemistry 2e §10.6</a></li>
+        <li><a href="https://chemed.chem.purdue.edu/genchem/topicreview/bp/materials/unitcell2.html">Purdue University, The Structure of Metals</a></li>
+        <li><a href="https://ntrs.nasa.gov/citations/19980210770">NASA, Structures and Mechanical Properties of Natural and Synthetic Diamonds</a></li>
+        <li><a href="https://dictionary.iucr.org/Unit_cell">IUCr, Online Dictionary of Crystallography — Unit cell</a></li>
+        <li><a href="https://homepages.iitb.ac.in/~alsangle/MM219_Lectures_23-25.html">IIT Bombay, Crystal Structures, Voids and Pauling’s Rules</a></li>
+        <li><a href="https://cmp.df.unipi.it/roddaro/SSPnotes/ch01-bravais.html">University of Pisa, Solid State Physics — Crystals and periodicity</a></li>
+      </ul>
+    </footer>
+  </main>
+</body>
+</html>

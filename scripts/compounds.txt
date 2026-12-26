@@ -1,0 +1,42 @@
+# 溶媒・一般化合物
+## アルコール
+MeOH|メタノール|Methanol|CO|CH₃OH|極性プロトン性溶媒。アルケンに付加するとメチルエーテルを与える。|mtbe|甲醇
+EtOH|エタノール|Ethanol|CCO|CH₃CH₂OH|溶媒にも基質にもなる第一級アルコール。HBr との反応でブロモエタンを与える。|ethanol|乙醇
+i-PrOH|2-プロパノール|Isopropyl alcohol|CC(O)C|(CH₃)₂CHOH|第二級アルコール。MPV 還元では水素の供与体となり、自身はアセトンになる。|mpv|異丙醇 异丙醇 イソプロパノール 2-propanol
+## エーテル
+Et₂O|ジエチルエーテル|Diethyl ether|CCOCC|CH₃CH₂OCH₂CH₃|酸素が Mg に配位する。グリニャール反応では乾燥したものを溶媒に用いる。|grignard|乙醚
+THF|テトラヒドロフラン|Tetrahydrofuran|C1CCOC1|C₄H₈O|五員環のエーテル。グリニャール反応に使う溶媒で、1,4-ブタンジオールの脱水でも生じる。|thf grignard|四氢呋喃
+THP|テトラヒドロピラン|Tetrahydropyran|C1CCOCC1|C₅H₁₀O|六員環のエーテル。保護基の文脈で「THP 基」と書く場合はテトラヒドロピラニル基を指す。|thp|四氢吡喃
+MTBE|メチル tert-ブチルエーテル|Methyl tert-butyl ether|COC(C)(C)C|CH₃OC(CH₃)₃|非対称エーテル。抽出溶媒として使われ、2-メチルプロペンとメタノールの付加反応でも得られる。|mtbe|甲基叔丁基醚
+## その他の極性非プロトン性溶媒
+DMF|N,N-ジメチルホルムアミド|N,N-Dimethylformamide|CN(C)C=O|HC(=O)N(CH₃)₂|アミド系の溶媒。陰イオンの求核性を保ちやすく、SN2 反応によく使う。|solvent silyl|二甲基甲酰胺
+DMSO|ジメチルスルホキシド|Dimethyl sulfoxide|CS(C)=O|(CH₃)₂S=O|溶媒のほか、活性化するとアルコールの酸化に使える。モファット酸化では DCC と組み合わせる。|moffatt solvent|二甲基亚砜
+# 反応試薬
+## 酸化剤・酸化触媒
+PCC|クロロクロム酸ピリジニウム|Pyridinium chlorochromate|[nH+]1ccccc1.[O-][Cr](=O)(=O)Cl|[C₅H₅NH]⁺[CrO₃Cl]⁻|クロム(VI) 酸化剤。無水条件で第一級アルコールをアルデヒドまで酸化する。|oxidation|氯铬酸吡啶鎓
+PDC|二クロム酸ピリジニウム|Pyridinium dichromate|[nH+]1ccccc1.[O-][Cr](=O)(=O)O[Cr](=O)(=O)[O-].[nH+]1ccccc1|(C₅H₅NH)₂Cr₂O₇|クロム(VI) 酸化剤。第一級アルコールは溶媒などの条件によりアルデヒドまたはカルボン酸まで酸化される。|oxidation|重铬酸吡啶鎓
+DMP|デス・マーチンペルヨージナン|Dess–Martin periodinane|CC(=O)OI1(OC(C)=O)(OC(C)=O)OC(=O)c2ccccc12|C₁₃H₁₃IO₈|超原子価ヨウ素を含む酸化剤。第一級アルコールをアルデヒドに、第二級アルコールをケトンに変える。|oxidation|戴斯马丁氧化剂 Dess-Martin デスマーチン
+TEMPO|2,2,6,6-テトラメチルピペリジン-1-オキシル|2,2,6,6-Tetramethylpiperidin-1-oxyl|[O]N1C(C)(C)CCCC1(C)C|C₉H₁₈NO•|安定なニトロキシドラジカル。共酸化剤と組み合わせ、アルコールの酸化を触媒する。|oxidation|四甲基哌啶氧自由基
+mCPBA|m-クロロ過安息香酸|meta-Chloroperoxybenzoic acid|OOC(=O)c1cccc(Cl)c1|m-ClC₆H₄C(=O)OOH|アルケンをエポキシドに変える過酸。ケトンのバイヤー・ビリガー酸化にも使う。|epoxy baeyer|间氯过氧苯甲酸 m-CPBA 3-chloroperbenzoic acid
+## 還元剤
+LAH|水素化アルミニウムリチウム|Lithium aluminium hydride|[Li+].[AlH4-]|LiAlH₄|ヒドリドを供与する強い還元剤。エステルも還元でき、酸由来の部分は第一級アルコールになる。|lah|氢化铝锂 lithium aluminum hydride
+DIBAL-H|水素化ジイソブチルアルミニウム|Diisobutylaluminium hydride|CC(C)C[AlH]CC(C)C|(i-Bu)₂AlH|低温で当量を制御すると、エステルを加水分解後にアルデヒドとして取り出せる。図は単量体表記。|compareLAH|二异丁基氢化铝 DIBAL diisobutylaluminum hydride
+## 塩基
+LDA|リチウムジイソプロピルアミド|Lithium diisopropylamide|[Li+].CC(C)[N-]C(C)C|(i-Pr)₂NLi|かさ高く求核性の低い強塩基。低温での脱プロトン化で速度論的エノラートを得るのに使う。|lda|二异丙基氨基锂
+Et₃N|トリエチルアミン|Triethylamine|CCN(CC)CC|(CH₃CH₂)₃N|第三級アミン。シリル化などで生じる酸を受け取る塩基として使う。|silyl|三乙胺 TEA
+t-BuOK|カリウム tert-ブトキシド|Potassium tert-butoxide|[K+].CC(C)(C)[O-]|(CH₃)₃COK|かさ高い強塩基。立体障害で置換が起こりにくいとき、β 水素を引き抜く E2 反応を促す。|e2|叔丁醇钾 tert-BuOK KOtBu
+DBU|1,8-ジアザビシクロ[5.4.0]ウンデカ-7-エン|1,8-Diazabicyclo[5.4.0]undec-7-ene|C1CCN2CCCN=C2CC1|C₉H₁₆N₂|二環式のアミジン塩基。脱プロトン化や脱ハロゲン化水素に使う。|base|二氮杂双环
+## ヒドロホウ素化
+9-BBN|9-ボラビシクロ[3.3.1]ノナン|9-Borabicyclo[3.3.1]nonane|B1C2CCCC1CCC2|C₈H₁₅B|かさ高いボラン。末端アルケンでは B が末端側につきやすく、酸化後に第一級アルコールを与える。図は単量体表記。|boron|硼杂双环壬烷
+## ハロゲン化
+NBS|N-ブロモスクシンイミド|N-Bromosuccinimide|BrN1C(=O)CCC1=O|C₄H₄BrNO₂|臭素化剤。ラジカル条件ではアリル位やベンジル位の水素を臭素に置き換える。|allylic benzyl|溴代丁二酰亚胺
+## 縮合剤・アシル化触媒
+DCC|N,N′-ジシクロヘキシルカルボジイミド|N,N′-Dicyclohexylcarbodiimide|C1CCCCC1N=C=NC2CCCCC2|C₆H₁₁N=C=NC₆H₁₁|カルボン酸を活性化する縮合剤。モファット酸化では DMSO の活性化に使う。|moffatt|二环己基碳二亚胺
+DMAP|4-ジメチルアミノピリジン|4-Dimethylaminopyridine|CN(C)c1ccncc1|(CH₃)₂NC₅H₄N|求核性の高いアシル化触媒。DCC と併用してカルボン酸とアルコールのエステル化を促進する。|dcc|二甲氨基吡啶
+## 保護・脱保護
+TMSCl|クロロトリメチルシラン|Chlorotrimethylsilane|C[Si](C)(C)Cl|(CH₃)₃SiCl|ヒドロキシ基の保護やエノールの捕捉に使う。Me₃SiCl とも書く。|silyl|三甲基氯硅烷 Me3SiCl trimethylsilyl chloride
+TBAF|フッ化テトラブチルアンモニウム|Tetrabutylammonium fluoride|[F-].CCCC[N+](CCCC)(CCCC)CCCC|[N(n-Bu)₄]⁺F⁻|フッ化物イオンが Si を攻撃する。シリルエーテルから元の OH を再生する脱保護に使う。|tmscl|四丁基氟化铵
+TFA|トリフルオロ酢酸|Trifluoroacetic acid|OC(=O)C(F)(F)F|CF₃COOH|強い有機酸。アミノ基の Boc 保護など、酸で外れる保護基の除去に使う。||三氟乙酸
+# 関連する副生成物
+## DCC 由来の副生成物
+DCU|N,N′-ジシクロヘキシル尿素|N,N′-Dicyclohexylurea|O=C(NC1CCCCC1)NC2CCCCC2|C₆H₁₁NHCONHC₆H₁₁|DCC が水の成分を取り込んだ尿素誘導体。縮合やモファット酸化の副生成物で、縮合剤は DCC の方。|dcc moffatt|二环己基脲

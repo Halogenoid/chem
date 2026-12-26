@@ -1,0 +1,42 @@
+.rules {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem}
+.rules>div+div {border-left:1px solid var(--line);padding-left:1rem}
+.rules h2 {margin:0 0 .2rem}
+.rules p {text-wrap:pretty}
+@media(min-width:621px){
+  .rules {grid-template-rows:auto auto auto auto;row-gap:0}
+  .rules>div {display:grid;grid-template-rows:subgrid;grid-row:span 4;justify-items:start;align-items:start}
+}
+.rules b {color:#924617}
+.rules .pair {display:inline-block;background:#edf5ee;border-radius:8px;font-weight:650;padding:.25rem .78rem;margin:.15rem 0}
+.panel>.hint {margin:.45rem 0 0;padding-top:.65rem;border-top:1px solid var(--line)}
+.lesson h3 {margin:1.1rem 0 .2rem;font-size:1rem}
+.lesson table {width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.95rem;margin:.8rem 0 1rem}
+.lesson th,.lesson td {border-bottom:1px solid var(--line);text-align:center;padding:.48rem .32rem;line-height:1.45}
+.lesson th {font-weight:600}
+.lesson thead {background:#eaf4ee}
+.lesson .baseline {background:#f4f9f6}
+.lesson table:not(.series) th:first-child {text-align:left;padding-left:.57rem}
+.lesson caption {font-size:.91rem;text-align:left;padding:.25rem 0;color:#415f55}
+.lesson .series {font-size:clamp(.875rem,2.75vw,.95rem)}
+.lesson table td {white-space:nowrap}
+.lesson .isomers {margin:.9rem auto 0;width:min(100%,28rem)}
+.isomers svg {display:block;width:100%;overflow:visible}
+.isomers path {fill:none;stroke:#276c5d;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round}
+.isomers text {font:650 15px system-ui;text-anchor:middle;fill:#9a471e}
+.isomers text:first-of-type {fill:#22564a}
+.isomers figcaption {display:grid;grid-template-columns:repeat(3,1fr);margin:.2rem 0 1rem;text-align:center;font-size:.9rem;color:#415f55}
+.refs a {text-underline-offset:.2em}
+@media(max-width:620px) {
+  .rules {grid-template-columns:1fr;gap:.5rem}
+  .rules>div+div {border-left:none;padding: .65rem 0 0;border-top:1px solid var(--line)}
+  .rules .pair {font-size:.925rem}
+  .lesson table {font-size:.89rem}
+  .lesson .series {display:flex}
+  .series thead,.series tbody {flex:1;display:block}
+  .series tr {display:flex;flex-direction:column}
+  .lesson table.series th,.lesson table.series td {display:block}
+}
+@media(max-width:370px) {
+  .lesson table:not(.series) th:first-child {padding-left:.2rem}
+  .lesson th,.lesson td {padding:.44rem .18rem}
+}

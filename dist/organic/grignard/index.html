@@ -1,0 +1,73 @@
+<!doctype html><html lang="ja"><head>
+<!-- chem:app -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Chem">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico?v=147" type="image/x-icon" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=147">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png?v=147">
+<!-- /chem:app --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>グリニャール試薬 | Chem</title><link rel="stylesheet" href="/organic/style.css?v=c747aaccfd39"><link rel="stylesheet" href="/organic/reactions.css?v=a28b9f829c9c"><link rel="stylesheet" href="/assets/model-rotation.css?v=c39dcbd3e758">
+<link rel="stylesheet" href="../chapter.css?v=a011a8e7faaa">
+<link rel="stylesheet" href="/organic/trail.css?v=1b70ec2cd2f9">
+<!-- chem:language -->
+<link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
+<script defer src="/assets/language.js?v=11c9793e53b9"></script>
+<!-- /chem:language -->
+</head><body><main class="grignard"><nav data-trail aria-label="上位ページ"><a href="/">化学ツール一覧</a> / <a href="/organic/">有機化学</a> / <a href="../substitution-elimination/#organometallics">ハロゲン化アルキル</a></nav>
+ <header class="chapter-title"><h1>グリニャール試薬 <small lang="en">Grignard Reagents</small></h1></header>
+ <p class="reagent-intro">乾燥したエーテル中で R–X と Mg から R–MgX を作る。C–Mg 結合の炭素は δ⁻ を帯び、カルボニル炭素を攻撃する。</p>
+ <nav class="chapter-navigation related-models" aria-label="関連反応">
+   <a href="../carbonyl/addition/?group=carbon&amp;reaction=grignard&amp;substrate=aldehyde">アルデヒドに付加</a>
+   <a href="../carbonyl/addition/?group=carbon&amp;reaction=grignard&amp;substrate=ketone">ケトンに付加</a>
+   <a href="../carbonyl/addition/?group=oxygen&amp;reaction=protection&amp;substrate=ester&amp;phase=addition">エステルに二回付加</a>
+   <a href="../substitution-elimination/#organolithium">有機リチウム試薬</a>
+   <a href="../substitution-elimination/#organocopper">有機銅試薬</a>
+   <a href="../carbonyl/addition/?group=conjugate&amp;reaction=selectivity">共役系の位置選択性</a>
+   <a href="../carbonyl/addition/?group=synthesis&amp;reaction=cyano&amp;substrate=grignard">ニトリルからケトンへ</a>
+ </nav>
+ <p class="hint">例　EtMgBr ＋ アセトアルデヒド → 酸性処理 → 2-ブタノール</p>
+
+ <section class="stage"><div class="model-heading"><strong id="sceneTitle"></strong><span class="rotation-hint"></span></div>
+ <canvas tabindex="0" id="scene" aria-label="反応の立体模型。マウス、2本指、矢印キーで回転できます。"></canvas>
+ </section>
+ <section class="panel timeline">
+ <label for="progress">反応全体の進行</label><input type="range" min="0" max="100" value="0" id="progress">
+ <div class="timeline-ends" aria-hidden="true"><span>反応物</span><span>生成物</span></div>
+ <div class="controls"><button class="primary" id="play">再生</button><button id="prev">前の段階</button><button id="next">次の段階</button><button id="reset">最初に戻る</button><button id="camera">視点を戻す</button></div>
+ <div class="explanations" id="explanations"></div></section>
+ <section class="panel"><h2>なぜ水を最後に加えるのか</h2>
+   <p>付加の前に水やアルコールがあると、R–MgX がプロトンを受け取って R–H になり、炭素鎖をつなぐことができない。付加が終わった後に H₃O⁺ で処理すると、アルコキシドからアルコールが生成する。</p>
+ </section>
+ <section class="panel"><h2>反応の流れ</h2><div id="steps" class="steps"></div><p id="note"></p></section>
+
+ <section class="panel">
+   <h2>エポキシドの開環</h2>
+   <p>EtMgBr で環を開いた後、酸性処理によって生じるアルコールの構造を比べよう。</p>
+   <nav class="related-models" aria-label="エポキシドの開環">
+     <a href="../ether/epoxide/?mode=base&amp;reaction=grignard">エチレンオキシド（1-ブタノール）</a>
+     <a href="../ether/epoxide/?mode=base&amp;reaction=propylene-grignard">プロピレンオキシド（2-ペンタノール）</a>
+   </nav>
+ </section>
+ <section class="panel">
+   <h2>カルボン酸の合成と酸塩基反応</h2>
+   <p>EtMgBr に CO₂ を反応させてから酸性にすると、炭素が一つ増える。酢酸を先に加えると、エチル基は H を受け取ってエタンになる。</p>
+   <nav class="related-models" aria-label="カルボン酸とグリニャール試薬">
+     <a href="../carboxylic-acids/reactions/?reaction=carbonation">CO₂ からプロピオン酸へ</a>
+     <a href="../carboxylic-acids/reactions/?reaction=protonation">酢酸との酸塩基反応</a>
+   </nav>
+ </section>
+ <section class="panel">
+   <h2>立体障害と競争反応</h2>
+   <p>同じケトンに対して試薬を変え、付加・脱プロトン化・還元の三つの経路を比べよう。</p>
+   <nav class="related-models" aria-label="競争反応">
+     <a href="../carbonyl/addition/?group=carbon&amp;reaction=crowding&amp;substrate=add">EtMgBr の付加</a>
+     <a href="../carbonyl/addition/?group=carbon&amp;reaction=crowding&amp;substrate=base">i-PrMgBr でエノラートを生成</a>
+     <a href="../carbonyl/addition/?group=carbon&amp;reaction=crowding&amp;substrate=reduce">t-BuMgBr で還元</a>
+   </nav>
+ </section>
+ <script src="/organic/trail-index.js?v=d16a5107c2a8"></script>
+<script src="/organic/trail.js?v=d63dd177c15a"></script>
+ <script src="/organic/reaction-data.js?v=6b59bb0e5fe9"></script><script src="/organic/model-layout.js?v=8b4f5247aa66"></script>
+ <script src="/assets/model-rotation.js?v=559579ced6a1"></script><script src="/organic/reaction-view.js?v=86f5805c9fef" data-topic="grignard"></script></main></body></html>

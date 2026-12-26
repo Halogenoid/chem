@@ -1,0 +1,101 @@
+.choices select { max-width: 100%; min-width: 0; }
+.choices[hidden], .grid[hidden], .topic-navigation[hidden] { display: none; }
+.steps { display: flex; gap: 6px; flex-wrap: wrap; }
+.steps button[aria-current="step"] { background: #195c4e; color: white; }
+.model-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 3.3rem;
+}
+.model-heading strong { line-height: 1.35; }
+.legend { color: #486458; font-size: .875rem; }
+.legend:empty { display: none; }
+.stage canvas { height: clamp(275px, 43vh, 400px); }
+.explanations { display: grid; margin-top: 1rem; }
+.explanation { grid-area: 1 / 1; overflow-wrap: anywhere; }
+.explanation[aria-hidden="true"] { visibility: hidden; }
+button:disabled { opacity: .45; cursor: default; }
+.timeline label { font-weight: 650; font-size: .9rem; }
+.timeline input[type="range"] { display: block; margin: 10px 0 2px; }
+.timeline-ends {
+  display: flex;
+  justify-content: space-between;
+  color: #4a6659;
+  font-size: .875rem;
+  margin-bottom: .75rem;
+}
+@media (max-width: 420px) {
+  .model-heading { grid-template-columns: 1fr; gap: 2px; min-height: 4.55rem; align-content: center; }
+}
+
+.reaction-condition { margin-top: 8px; }
+.reaction-condition[hidden], .comparison[hidden] { display: none; }
+.comparison-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 275px), 1fr));
+  gap: 10px;
+  margin: .8rem 0;
+}
+.comparison-columns section {
+  padding: 10px 12px;
+  border: 1px solid #c5d8cc;
+  border-radius: 10px;
+  background: #f4f9f5;
+}
+.comparison-columns h3 { font-size: 1rem; margin: 0 0 .35rem; }
+
+.chapter-block { margin: 1rem 0; }
+.chapter-block .grid { margin: .45rem 0; }
+.topic-navigation { margin: .6rem 0 .85rem; gap: .4rem; }
+.topic-navigation a {
+  padding: .35rem .6rem;
+  border: 1px solid #bfd5c9;
+  border-radius: 7px;
+  background: white;
+  text-decoration: none;
+}
+.topic-navigation a[aria-current="page"] { background: #195c4e; border-color: #195c4e; color: white; }
+.reaction-examples { width: 100%; border-collapse: collapse; margin: .65rem 0; }
+.reaction-examples th, .reaction-examples td {
+  padding: .45rem .55rem;
+  border-block-end: 1px solid #d9e7dd;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.reaction-examples thead { background: #edf5ee; }
+.reaction-examples th:first-child { width: 36%; }
+
+.related-top { gap:.2rem .95rem; margin:.2rem 0 .65rem; line-height:1.5; }
+.related-top a { padding:.12rem 0; }
+.related-top a sub { line-height:0; }
+.reagent-intro { max-width:44em; }
+.reaction-choice { display:grid; grid-template-columns:minmax(0,1fr); position:relative; min-width:0; max-width:100%; flex:1 1 13rem; }
+.reaction-choice > span { grid-area:1/1; padding:.46rem 2rem .46rem .67rem; font-size:1rem; line-height:1.4; overflow-wrap:anywhere; align-self:center; pointer-events:none; position:relative; }
+.choices .reaction-choice select { grid-area:1/1; width:100%; height:100%; min-height:2.5rem; font-size:1rem; color:transparent; appearance:none; }
+.reaction-choice select option,.reaction-choice select optgroup { color:#193e37; background:white; }
+.choices .reaction-choice select:disabled { color:transparent; opacity:1; background:#edf4f0; }
+.reaction-choice:has(select:enabled)::after { content:""; width:.43rem; height:.43rem; position:absolute; top:calc(50% - .35rem); right:.83rem; transform:rotate(45deg); border:solid #306556; border-width:0 2px 2px 0; pointer-events:none; }
+.choices .reaction-choice select:enabled { background-image:none; }
+@media (forced-colors:active),print {
+  .reaction-choice > span,.choices .reaction-choice::after { display:none; }
+  .choices .reaction-choice select:is(:enabled,:disabled) { color:inherit; appearance:auto; }
+}
+@media(max-width:540px){
+  main:has(#scene) { padding:.65rem .75rem; }
+  main:has(#scene) h1 { font-size:1.31rem; line-height:1.36; margin:.38rem 0; }
+  .related-top { column-gap:.78rem; margin:.23rem 0 .44rem; font-size:.855rem; }
+  .choices:has(.reaction-choice) { gap:.15rem .5rem; }
+  .choices:has(.reaction-choice) label { font-size:.875rem; line-height:1.3; }
+  .reaction-condition { margin-top:.35rem; }
+  .model-heading { min-height:0; line-height:1.35; gap:.19rem .42rem; }
+  main:has(#scene) .stage,main:has(#scene) .timeline { margin-top:.4rem; padding:.55rem .65rem; }
+  .timeline input[type="range"] { margin:.24rem 0 0; min-height:1.35rem; }
+  .timeline-ends { margin-bottom:.3rem; }
+  .timeline { display:flex; flex-direction:column; min-width:0; }
+  .timeline .controls { gap:.35rem; order:-1; margin:0 0 .35rem; }
+  .reagent-intro { font-size:.94rem; line-height:1.5; }
+  .timeline .controls button { padding:.3rem .5rem; font-size:.89rem; }
+}

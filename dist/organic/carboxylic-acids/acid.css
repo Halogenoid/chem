@@ -1,0 +1,68 @@
+.lesson table {width:100%; border-collapse:collapse; font-size:.94rem; margin:.85rem 0}
+.lesson th,.lesson td {padding:.42rem .62rem; text-align:left; border-bottom:1px solid var(--line)}
+.lesson th {background:#eef6f0; font-weight:600}
+.lesson td:first-child {min-width:6em}
+.lesson dt {font-weight:650; margin-top:.58rem}
+.lesson dd {margin:0}
+.lesson .related-models {margin:.95rem 0 .2rem}
+.lesson .structure {max-width:26rem; margin:1.25rem auto}
+.structure svg {display:block; width:100%; overflow:visible}
+.structure .bonds {fill:none; stroke:#2c6256; stroke-width:2; stroke-linecap:round}
+.structure .partial {stroke-dasharray:3 4}
+.structure text {text-anchor:middle;fill:#22564a;font:600 17px system-ui}
+.structure .lengths text {fill:#9b461c;font:550 13px system-ui}
+.structure figcaption {display:grid; grid-template-columns:1fr 1fr; text-align:center; font-size:.88rem}
+.experiment {background:#f5f9f6; border:1px solid #d4e5dc; border-radius:12px; margin:1rem 0; padding:.9rem 1rem; font-variant-numeric:tabular-nums}
+.experiment label {font-weight:600}
+.experiment select {display:block; max-width:100%; margin:.35rem 0; font-size:.95rem}
+.reading {display:flex;align-items:baseline;justify-content:space-between; flex-wrap:wrap; gap:0 .6rem}
+.reading output {font-size:1.1rem; color:#175847; font-weight:650}
+.experiment input {display:block; margin:.3rem 0 .7rem; min-height:1.55rem}
+.fractions {display:flex; height:.92rem; border-radius:6px; overflow:hidden; background:#d6e6dc; margin:.5rem 0}
+.fractions span {background:#387c69}
+.experiment p:last-child {margin-bottom:0}
+@media(max-width:540px){
+  .experiment {padding:.75rem}
+  .experiment select {width:100%;font-size:1rem}
+  .lesson th,.lesson td {font-size:.86rem;padding:.4rem .25rem}
+  .lesson td:first-child {min-width:4.8em}
+  .lesson th:last-child {min-width:3.7em}
+}
+.acid-names td:first-child, .acid-names td:last-child {white-space:nowrap}
+.acid-names td:nth-child(2) {overflow-wrap:normal}
+@media(max-width:350px) {
+  .acid-names td {font-size:.81rem}
+  .experiment {padding:.65rem}
+}
+.lesson h3 {scroll-margin-top:1rem;font-size:1rem;line-height:1.55;margin:1.2rem 0 .3rem}
+.lesson h3:first-child {margin-top:0}
+#basics .lesson h3:not(:first-child) {border-top:1px solid var(--line);padding-top:1rem}
+.acid-names {overflow-x:auto}
+#basics .acid-names table {margin:.3rem 0}
+#basics .acid-data {margin:.65rem 0;font-variant-numeric:tabular-nums}
+#basics .acid-data summary {display:flex;justify-content:space-between;gap:.4rem;min-height:2.7rem;align-items:center;color:#1b604c;border-radius:8px;background:#f1f7f4;padding:.5rem .9rem;font-size:.94rem;font-weight:600}
+#basics .acid-data:not([open]) summary::after {transform:translateY(-.1rem) rotate(45deg)}
+#basics .acid-data :is(td,th):nth-child(n+2){text-align:right;white-space:nowrap}
+#processSteps ol {margin:.85rem 0;padding-left:1.7rem;color:#1a5f4d}
+#processSteps li {padding:.25rem;overflow-wrap:anywhere}
+#factory select {width:100%}
+#diacids .method nav {display:flex;flex-wrap:wrap}
+@media(max-width:540px){
+  .lesson table {overflow-wrap:anywhere}
+  #ester td:first-child {min-width:4em}
+  #ester th:last-child {min-width:3em}
+}
+
+.acid-jump {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem;margin:.6rem 0 1.15rem}
+.acid-jump a {display:grid;place-items:center;text-decoration:none;text-align:center;color:#195a49;background:#e8f3ed;border:1px solid #c4dcd0;border-radius:9px;font-size:.92rem;font-weight:600;line-height:1.4;min-height:2.65rem;padding:.45rem .15rem}
+.acid-jump a:hover,.acid-jump a:focus-visible {background:#d7ebe1;border-color:#78a593}
+#acidDirectory h2 {scroll-margin-top:1rem}
+#acidDirectory .lesson>.related-models:first-child {margin:0 0 .85rem}
+#acidResults {overflow:hidden}
+#acidResults .result-row {flex-wrap:wrap;column-gap:.35rem;row-gap:0;padding:0 .75rem}
+#acidResults .result-heading {flex:0 0 calc(100% + 1.5rem);margin:0 -.75rem;padding:.42rem .8rem;color:#235c4d;background:#e8f3ed;font-size:.9rem}
+#acidResults .result-main {flex:1 1 0}
+@media(max-width:660px){
+ .acid-jump {grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem}
+ .acid-jump a {font-size:clamp(.77rem,3.55vw,.91rem)}
+}

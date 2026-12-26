@@ -1,0 +1,165 @@
+<!doctype html><html lang="ja"><head>
+<!-- chem:app -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Chem">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico?v=147" type="image/x-icon" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=147">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png?v=147">
+<!-- /chem:app --><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>イオン半径比と配位数 | Chem</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f7f4;color:#193e37;font:1rem/1.65 system-ui,sans-serif}main{max-width:820px;margin:auto;padding:18px}a{color:#246457}h1{font-size:clamp(23px,5vw,34px);margin:6px 0 14px}h2{font-size:20px;margin:0}.panel,.stage{border:1px solid #bfd5c9;border-radius:14px;background:white;padding:14px;margin-bottom:10px}.stage{background:radial-gradient(ellipse,#fff,#e2f0e8)}.bar,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.bar{justify-content:space-between}canvas{display:block;width:100%;height:clamp(240px,40vh,380px);cursor:grab}.hint,.legend{font-size:14px;color:#496759}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:4px}button{font:inherit;color:inherit;background:white;border:1px solid #a5c2b6;border-radius:8px;padding:5px 10px;cursor:pointer}button.primary,button[aria-pressed=true]{background:#195c4e;color:white}input[type=range]{width:100%;accent-color:#19775f;margin:13px 0}output{font:600 22px ui-monospace,monospace;color:#a95921}p{margin:8px 0}details{border-top:1px solid #d8e5dc;padding:9px 0}summary{cursor:pointer;font-weight:650}.eq{background:#edf5ee;padding:8px 12px;border-radius:8px}ol{padding-left:1.55em}li{margin:4px 0}#choices{margin-top:10px}table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:5px;border-bottom:1px solid #e1ebe5}
+
+#choices { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+#choices button { padding-inline: .15rem; }
+#choices + .row { margin-top: .6rem; }
+#caption { margin-bottom: 0; }
+.stage .model-rotation-header { min-height: 3rem; }
+.stage .model-rotation-header > div { line-height: 1.4; }
+#approaching[hidden] { display: inline; visibility: hidden; }
+#cut { color: #195c4e; background: #edf6f0; border-color: #8db3a3; font-weight: 600; }
+#view { display: block; }
+#view[hidden] { display: none; }
+#derivations details.active summary { color: #146658; }
+#derivations details.active { border-left: 3px solid #418875; padding-inline: .75rem; background: #f6faf7; }
+#derivations .row { margin-block-start: .7rem; }
+@media (max-width: 31rem) {
+  main { padding: .8rem; }
+  .stage .model-rotation-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .25rem; min-height: 2.85rem; }
+  .stage .rotation-hint { font-size: .78rem; line-height: 1.5; }
+  #view { font-size: .8rem; }
+  .stage .legend { font-size: .8rem; }
+  #choices { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; }
+  canvas { height: min(74vw, 21rem); }
+  .row, .bar { gap: .4rem; }
+  .row label { font-size: .9rem; }
+  #cut, #reset-camera { font-size: .91rem; padding-inline: .48rem; }
+  nav { font-size: .875rem; }
+}
+@media (max-width: 23rem) {
+  .stage, section.panel { padding: .65rem; }
+  .stage .model-rotation-header { font-size: .9rem; }
+  .stage .rotation-hint { font-size: .75rem; max-width: 9rem; }
+  .stage .model-rotation-header { min-height: 3.4rem; }
+  .stage .legend { gap: .25rem; font-size: .76rem; }
+  #view { font-size: .75rem; }
+  #cut, #reset-camera { padding-inline: .32rem; }
+}
+</style><link rel="stylesheet" href="/assets/model-rotation.css?v=c39dcbd3e758"><!-- chem:language -->
+<link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
+<script defer src="/assets/language.js?v=11c9793e53b9"></script>
+<!-- /chem:language -->
+</head><body><main><nav aria-label="上位ページ"><a href="/">化学ツール一覧</a> / <a href="/inorganic/">無機化学</a> / <a href="/inorganic/solid-state/">固体化学</a></nav><h1>イオン半径比と配位数</h1>
+
+  <div class="stage">
+    <div class="model-rotation-header">
+      <div><strong id="name"></strong> <span class="hint" id="view" hidden></span></div>
+      <span class="rotation-hint" id="ion-rotation-hint"></span>
+    </div>
+    <canvas id="model" tabindex="0" aria-label="イオンの立体模型" aria-describedby="ion-rotation-hint caption"></canvas>
+    <div class="row legend">
+      <span><i class="dot" style="background:#ed963d"></i>陽イオン</span>
+      <span><i class="dot" style="background:#449889"></i>陰イオン</span>
+      <span id="approaching" hidden><i class="dot" style="background:#926cba"></i>近づく陰イオン</span>
+    </div>
+  </div>
+  <section class="panel" aria-label="配位の選択と表示">
+    <div class="bar">
+      <label for="ratio">半径比 <b>r₊ / r₋</b></label>
+      <output id="value" for="ratio"></output>
+    </div>
+    <input type="range" id="ratio" min="1" max="10000" step="1">
+    <div class="row">
+      <button id="play" class="primary">再生</button>
+      <button id="reset">最初に戻る</button>
+      <label><input type="checkbox" id="ghost" checked> 陰イオンを半透明にする</label>
+    </div>
+    <div class="row" id="choices" role="group" aria-label="配位数"></div>
+    <div class="row">
+      <button id="cut" aria-controls="model"></button>
+      <button id="reset-camera">視点を戻す</button>
+    </div>
+    <p id="caption"></p>
+  </section>
+  <section class="panel" id="derivations">
+    <h2>臨界半径比の導出</h2>
+    <p>陰イオンの半径を <b>R</b>、陽イオンの半径を <b>r</b> とする。両者が接するとき、球の中心間距離は <b>R + r</b> である。</p>
+    <details data-coordination="2" open>
+      <summary>2配位｜下限が 0 に近づく理由</summary>
+      <p>直線上に陰イオン、陽イオン、陰イオンの順に並べる。陽イオンが左右の陰イオンに接すると、両端の陰イオンの中心間距離は 2(R + r) になる。</p>
+      <p>どんなに小さい r &gt; 0 に対しても 2(R + r) &gt; 2R なので、左右の陰イオンは重ならない。この配置では r/R をいくらでも 0 に近づけられる。</p>
+      <div class="row">
+        <button data-section="2">2配位の断面を見る</button>
+      </div>
+    </details>
+    <details data-coordination="3">
+      <summary>3配位｜正三角形から 0.155 を求める</summary>
+      <ol>
+        <li>互いに接する3個の陰イオンの中心を A、B、C とする。正三角形 ABC の一辺は 2R である。</li>
+        <li>辺 BC の中点 M まで高さ AM を引く。BM = R なので、三平方の定理から AM = √[(2R)² − R²] = √3 R。</li>
+        <li>中心 O は中線 AM を 2：1 に分ける。したがって AO = (2/3) AM = 2R/√3。</li>
+        <li>陽イオンが3個の陰イオンすべてに接するとき、AO = R + r。両辺を R で割ると 1 + r/R = 2/√3。</li>
+      </ol>
+      <p class="eq">r/R = 2/√3 − 1 ≈ <b>0.155</b></p>
+      <div class="row">
+        <button data-section="3">3配位の断面を見る</button>
+      </div>
+    </details>
+    <details data-coordination="4">
+      <summary>4配位｜正四面体から 0.225 を求める</summary>
+      <ol>
+        <li>立方体の頂点を一つおきに4個選ぶと、正四面体になる。その辺は立方体の面対角線に一致する。</li>
+        <li>立方体の一辺を a とする。隣の陰イオンが接すると正四面体の一辺は 2R なので、√2 a = 2R。よって a = √2 R。</li>
+        <li>正四面体の中心と立方体の中心は一致する。中心から頂点までの距離は体対角線の半分なので、√3 a/2 = √6 R/2。</li>
+        <li>中心の陽イオンが4個の陰イオンに接する条件は R + r = √6 R/2。</li>
+      </ol>
+      <p class="eq">r/R = √6/2 − 1 ≈ <b>0.225</b></p>
+      <div class="row">
+        <button data-section="4">4配位の断面を見る</button>
+        <button data-guide="2">補助立方体を見る</button>
+      </div>
+    </details>
+    <details data-coordination="6">
+      <summary>6配位｜正方形の対角線から 0.414 を求める</summary>
+      <ol>
+        <li>正八面体の中央にある4個の陰イオンの中心を結ぶと正方形になる。残りの2個は面の上下にある。</li>
+        <li>隣の陰イオンが接するとき、正方形の一辺は 2R。対角線は √[(2R)² + (2R)²] = 2√2 R。</li>
+        <li>中心から頂点までの距離はその半分の √2 R。接触条件から R + r = √2 R。</li>
+      </ol>
+      <p class="eq">r/R = √2 − 1 ≈ <b>0.414</b></p>
+      <div class="row">
+        <button data-section="6">6配位の断面を見る</button>
+      </div>
+    </details>
+    <details data-coordination="8">
+      <summary>8配位｜立方体の体対角線から 0.732 を求める</summary>
+      <ol>
+        <li>立方体の8頂点に陰イオンを置く。辺に沿って隣り合う陰イオンが接すると、一辺は 2R。</li>
+        <li>一つの頂点から中心を通って反対側の頂点に至る体対角線の長さは、√[(2R)² + (2R)² + (2R)²] = 2√3 R。</li>
+        <li>その半分が中心から頂点までの距離なので、R + r = √3 R。</li>
+      </ol>
+      <p class="eq">r/R = √3 − 1 ≈ <b>0.732</b></p>
+      <p>NaCl型の範囲を考えるとき、0.414 は6配位が可能になる値、0.732 は次の8配位が可能になる値である。</p>
+      <div class="row">
+        <button data-section="8">8配位の断面を見る</button>
+        <button data-guide="4">体対角線を見る</button>
+      </div>
+    </details>
+    <details data-coordination="12">
+      <summary>12配位の例｜等大球の最密充填で 1 になる理由</summary>
+      <ol>
+        <li>最密充填した等大球では、中心の球に同じ層の6個、上の層の3個、下の層の3個が接する。合計は12個である。</li>
+        <li>接する等大球の中心間距離は 2R。この位置に半径 r の陽イオンを置いて周囲に接する条件は R + r = 2R。</li>
+      </ol>
+      <p class="eq">r = R　したがって <b>r/R = 1</b></p>
+      <p>1 は等大球の最密充填に対応する値である。他の12配位構造では幾何学的条件が異なる。</p>
+      <div class="row">
+        <button data-section="12">12配位の断面を見る</button>
+        <button data-guide="5">12個の隣接球を見る</button>
+      </div>
+    </details>
+  </section>
+  <details class="panel"><summary>半径比と配位数の対応表</summary><table><thead><tr><th>半径比の目安</th><th>配位数</th><th>配置</th></tr></thead><tbody id="ranges"></tbody></table><p class="hint">境界の表示は近似値。0.850 は8配位の範囲に含まれる。この表は r/R ≤ 1 の代表的な硬球配置を比較したものである。実際の配位数は物質により異なる。</p></details><p class="hint">アニメーションは各配置の違いを示す模式図です。</p>
+</main><script src="/assets/model-rotation.js?v=559579ced6a1"></script><script src="model.js?v=ceee851e4909"></script></body></html>

@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- chem:app -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Chem">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico?v=147" type="image/x-icon" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=147">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png?v=147">
+<!-- /chem:app -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f7f4">
+  <title>カルボン酸 | Chem</title>
+  <script>
+    function moveAcidComparison() {
+      if (['#effects','#isomers','#positions'].includes(location.hash)) {
+        location.replace('../acid-base/' + (location.hash === '#effects' ? '#effects' : '#positions'));
+      }
+    }
+    moveAcidComparison();
+    window.addEventListener('hashchange', moveAcidComparison);
+  </script>
+  <link rel="stylesheet" href="../style.css?v=c747aaccfd39">
+  <link rel="stylesheet" href="../guide-search.css?v=e4bcfe3f3b52">
+  <link rel="stylesheet" href="../chapter.css?v=a011a8e7faaa">
+  <link rel="stylesheet" href="acid.css?v=d0c95344a71e">
+<link rel="stylesheet" href="/organic/trail.css?v=1b70ec2cd2f9">
+<script defer src="/organic/trail.js?v=d63dd177c15a"></script>
+<!-- chem:language -->
+<link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
+<script defer src="/assets/language.js?v=11c9793e53b9"></script>
+<!-- /chem:language -->
+<script defer src="/assets/directory-return.js?v=428e5ed4fcbb"></script>
+</head>
+<body>
+<main class="reaction-guide">
+  <nav aria-label="上位ページ"><a href="/">化学ツール一覧</a> / <a href="/organic/">有機化学</a></nav>
+  <header class="chapter-title">
+    <h1>カルボン酸 <small lang="en">Carboxylic Acids</small></h1>
+    <svg class="group-sketch" viewBox="0 0 80 48" role="img" aria-label="R–C(=O)–OH">
+      <path d="M17 38 36 27"/>
+      <path class="key-bond" d="M33.6 25V16 M38.4 25V16 M36 27 52 36"/>
+      <text x="36" y="13">O</text>
+      <text class="substituent" x="9" y="46">R</text>
+      <text x="66" y="46">OH</text>
+    </svg>
+  </header>
+  <div class="finder" role="search">
+    <div class="finder-heading">
+      <label for="acidFilter">反応名・試薬・基質で検索</label>
+      <button type="button" aria-controls="acidResults">一覧を見る</button>
+    </div>
+    <input type="search" id="acidFilter" placeholder="例　エステル化、HVZ、酢酸" aria-controls="acidResults" autocomplete="off" spellcheck="false" enterkeyhint="search">
+    <span role="status"></span>
+    <nav aria-label="検索結果" id="acidResults" hidden></nav>
+  </div>
+  <div class="directory" id="acidDirectory">
+<nav class="acid-jump" aria-label="項目へ移動"><a href="#basics">構造と性質</a><a href="#reactions">カルボキシ基の反応</a><a href="#alpha-group">α 位の反応</a><a href="#decarb-group">脱炭酸反応</a><a href="#multi-group">多官能性カルボン酸</a><a href="#preparation">カルボン酸の合成</a></nav>
+  <section aria-labelledby="intro">
+    <header class="directory-heading">
+      <h2 id="intro">基礎</h2>
+      <button type="button" class="text-button" id="expandAcids">すべて開く</button>
+    </header>
+    <details class="guide-topic" id="basics">
+      <summary>
+        <span class="guide-drawing"><svg viewBox="0 0 80 48" aria-hidden="true"><path d="M0 24H10 M9 21 13 13 M13 23 17 15 M10 24 15 33 M27 41H32 M80 24H70 M71 27 67 35 M67 25 63 33 M70 24 65 15 M53 7H48"/><path stroke-dasharray="1 4" d="M26 7H32 M54 41H48"/><text x="18.5" y="12">O</text><text x="40" y="12">H</text><text x="61.5" y="12">O</text><text x="18.5" y="46">O</text><text x="40" y="46">H</text><text x="61.5" y="46">O</text></svg></span>
+        <span class="guide-title"><strong>カルボン酸の構造と性質</strong><small>命名・共鳴・水素結合・酸性</small></span>
+      </summary>
+      <div class="lesson">
+        <h3 id="names">分類と命名</h3>
+        <p>カルボキシ基（–COOH）が一つならモノカルボン酸、二つならジカルボン酸という。–COOH から –OH を除いた R–C(=O)– がアシル基である。</p>
+        <p>鎖状の酸では <b>–COOH の炭素が 1 位</b>。乳酸 CH₃CH(OH)COOH は 2-ヒドロキシプロパン酸で、OH のついた 2 位が <a href="../notation/#positions">α 位</a>になる。</p>
+        <div class="acid-names">
+        <table>
+          <thead><tr><th>構造式</th><th>名称</th><th>分類</th></tr></thead>
+          <tbody>
+            <tr><td>HCOOH</td><td>ギ酸（メタン酸）</td><td>飽和</td></tr>
+            <tr><td>CH₃COOH</td><td>酢酸（エタン酸）</td><td>飽和</td></tr>
+            <tr><td>CH₃CH₂COOH</td><td>プロピオン酸（プロパン酸）</td><td>飽和</td></tr>
+            <tr><td>CH₂=CHCOOH</td><td>アクリル酸（プロペン酸）</td><td>不飽和</td></tr>
+            <tr><td>C₆H₅COOH</td><td>安息香酸</td><td>芳香族</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>両端が –COOH なら、両方の炭素を主鎖に含める。コハク酸 HOOC–CH₂–CH₂–COOH はブタン二酸。リンゴ酸は OH に近い端から数え、2-ヒドロキシブタン二酸とする。環に直接 –COOH がつく場合は、シクロヘキサンカルボン酸のように命名する。</p>
+        <h3 id="structure">カルボキシ基の構造と共鳴</h3>
+        <p>カルボキシ基の炭素は sp² 混成で、結合する三つの原子とほぼ同一平面上にある。ギ酸の C=O と C–OH では結合長が異なる。</p>
+        <figure class="structure">
+          <svg viewBox="0 0 334 130" role="img" aria-label="ギ酸の結合長は 123 pm と 136 pm。ギ酸ナトリウムのギ酸イオンでは両方とも 127 pm">
+            <g class="bonds"><path d="M34 59H63 M78 50 97 18 M83 53 102 21 M81 66 103 103 M121 111H139"/>
+              <path d="M200 59H229 M244 50 264 17 M244 68 264 101"/>
+              <path class="partial" d="M249 53 269 20 M249 65 269 98"/>
+              <path d="M194 3H182V119H194 M285 3H297V119H285" stroke-width="1.4"/>
+            </g>
+            <g class="elements"><text x="24" y="65">H</text><text x="73" y="65">C</text><text x="107" y="17">O</text><text x="111" y="117">O</text><text x="149" y="117">H</text>
+              <text x="190" y="65">H</text><text x="239" y="65">C</text><text x="272" y="17">O</text><text x="272" y="117">O</text><text x="309" y="16">−</text></g>
+            <g class="lengths"><text x="52" y="29">123 pm</text><text x="52" y="99">136 pm</text>
+              <text x="220" y="29">127 pm</text><text x="220" y="99">127 pm</text></g>
+          </svg>
+          <figcaption><span>ギ酸</span><span>ギ酸イオン</span></figcaption>
+        </figure>
+        <p>H⁺ が外れると、負電荷が二つの O に分散する。ギ酸イオンの二つの C–O 結合は等価で、長さは単結合と二重結合の中間になる。</p>
+        <h3 id="properties">水素結合と物性</h3>
+        <p>気相や無極性溶媒中では、二分子の O–H と C=O が二本の水素結合で結ばれ、環状二量体ができやすい。分子間の引力が強く、酢酸の沸点は 1 気圧で約 118 °C になる。</p>
+        <p>ギ酸や酢酸は水とも水素結合を作り、水と任意の割合で混ざる。炭化水素鎖が長いほど水に溶けにくい。直鎖の飽和カルボン酸では炭素数が偶数のものは結晶中で鎖が密に並びやすく、融点に偶奇性が現れる。</p>
+        <h3 id="acidity">酸性と電離</h3>
+        <p class="order">RCOOH ＋ H₂O ⇌ RCOO⁻ ＋ H₃O⁺</p>
+        <p>共役塩基 RCOO⁻ が共鳴で安定化されるため、一般にアルコールより酸性が強い。酢酸の pKₐ は約 4.76。希薄な水溶液では pH がこの値に等しいとき、酢酸と酢酸イオンの濃度がほぼ等しくなる。pH が高いほど酢酸イオンの割合が増える。</p>
+        <nav class="related-models" aria-label="カルボン酸の酸性">
+          <a href="reactions/?reaction=ionization">酢酸の電離を見る</a>
+          <a href="../acid-base/">酸性・塩基性の比較</a>
+          <a href="../acid-base/#effects">置換基の効果</a>
+        </nav>
+        <p><b>二段階の電離</b>　ジカルボン酸では、初めの H⁺ が外れると陰イオンになる。次の H⁺ は外れにくく、ふつう pKₐ₁ ＜ pKₐ₂ となる。</p>
+        <details class="acid-data">
+          <summary>ジカルボン酸の pKₐ を比べる</summary>
+          <table>
+            <thead><tr><th scope="col">ジカルボン酸</th><th scope="col">pKₐ₁</th><th scope="col">pKₐ₂</th></tr></thead>
+            <tbody>
+              <tr><td>シュウ酸</td><td>1.27</td><td>4.27</td></tr>
+              <tr><td>マロン酸</td><td>2.85</td><td>5.70</td></tr>
+              <tr><td>コハク酸</td><td>4.21</td><td>5.64</td></tr>
+              <tr><td>グルタル酸</td><td>4.34</td><td>5.41</td></tr>
+              <tr><td>マレイン酸（シス形）</td><td>1.92</td><td>6.23</td></tr>
+              <tr><td>フマル酸（トランス形）</td><td>3.02</td><td>4.38</td></tr>
+            </tbody>
+          </table>
+          <p>シュウ酸からグルタル酸へと二つの –COOH が離れるほど、互いの影響が弱まり、二つの pKₐ の差が小さくなる。</p>
+          <p>マレイン酸の一価陰イオンは分子内水素結合で安定化される。フマル酸に比べて一つ目の H⁺ は外れやすい。二つ目を外すと水素結合が失われ、近い位置に二つの負電荷が並ぶため、二つ目は外れにくい。</p>
+        </details>
+        <p><b>塩を利用した分離</b>　安息香酸を含む有機層を炭酸水素ナトリウム水溶液と振り混ぜると、CO₂ が発生し、安息香酸ナトリウムが水層へ移る。水層を酸性に戻すと安息香酸が析出する。</p>
+      </div>
+    </details>
+  </section>
+  <section aria-labelledby="reactions">
+    <h2 id="reactions">カルボキシ基の反応</h2>
+    <details class="guide-topic" id="ester">
+      <summary>
+        <span class="guide-drawing"><svg viewBox="0 0 80 48" aria-hidden="true"><path d="M2 39 21 28 M18.6 26V14 M23.4 26V14 M47 35 59 28 78 39"/><path class="new-bond" d="M21 28 33 35"/><text x="21" y="11">O</text><text x="40" y="44">O</text></svg></span>
+        <span class="guide-title"><strong>エステル化の三つの経路</strong><small>エステルに残る酸素はどちらの分子に由来する？</small></span>
+      </summary>
+      <div class="lesson">
+        <nav class="related-models"><a href="reactions/?reaction=fischer">フィッシャー</a><a href="reactions/?reaction=tertiary">第三級アルコール</a><a href="reactions/?reaction=acylium">アシリウムイオン</a></nav>
+        <h3>フィッシャーエステル化</h3>
+        <p class="order">CH₃COOH ＋ EtOH ⇌ CH₃COOEt ＋ H₂O</p>
+        <p>Et はエチル基（CH₂CH₃）。酸触媒のもとでエタノールがカルボニル炭素に付加する。四面体中間体から水が脱離し、酢酸エチルができる。エタノールの O を ¹⁸O で標識すると、エステルの –OEt に残る。</p>
+        <div class="experiment">
+          <div class="reading"><label for="ethanol">エタノールの初期量</label><output for="ethanol" id="ethanolValue"></output></div>
+          <input id="ethanol" type="range" min="0.1" max="8" step="0.1" value="1">
+          <div class="reading"><span>平衡時の酢酸エチル</span><output for="ethanol" id="esterValue"></output></div>
+          <div class="fractions" aria-hidden="true"><span id="esterPart"></span></div>
+          <p id="equilibrium"></p>
+          <p class="hint">酢酸 1.00 mol から出発し、水とエステルの初期量は 0、平衡定数は約 4 とする。帯は酢酸のうちエステルに変わった割合を示す。</p>
+        </div>
+        <p>エタノールを過剰に使うか、水を除くと平衡が生成物側に移る。触媒は正逆両反応を速めるが、平衡定数は変えない。</p>
+        <h3>第三級アルコールのエステル化</h3>
+        <p>tert-ブタノールでは、プロトン化に続いて水が離れ、第三級カルボカチオンが生じうる。酢酸がこれを捕捉すると、エステルの二つの O はともに酢酸に由来する。水の再付加やアルケンへの脱離も競合する。</p>
+        <h3>アシリウムイオンを経るエステル化</h3>
+        <p>2,4,6-トリメチル安息香酸は COOH の両隣にメチル基があるため、通常の付加が起こりにくい。強酸中で先に脱水すると、直線状のアシリウムイオンが生じ、メタノールがアシル炭素に結合できる。</p>
+        <table><thead><tr><th>経路</th><th>結合が変わる順序</th><th>アルコールの O</th></tr></thead>
+        <tbody><tr><td>フィッシャー</td><td>付加 → 脱水</td><td>エステル</td></tr>
+        <tr><td>第三級陽イオン</td><td>アルコールが脱水 → 酸が捕捉</td><td>水</td></tr>
+        <tr><td>アシリウム</td><td>酸が脱水 → アルコールが付加</td><td>エステル</td></tr></tbody></table>
+        <p class="hint">模型は酸素交換を考えずに各経路を一度たどったときの原子の行き先を示す。基質と条件によって経路は変わる。</p>
+        <nav class="related-models"><a href="#hydroxy">分子内エステル化</a><a href="#derivatives">逆反応と加水分解</a></nav>
+      </div>
+    </details>
+    <details class="guide-topic" id="amide">
+      <summary>
+        <span class="guide-drawing"><svg viewBox="0 0 80 48" aria-hidden="true"><path d="M4 41 30 26 M27.6 24V16 M32.4 24V16"/><path class="new-bond" d="M30 26 47 36"/><text x="30" y="13">O</text><text x="63" y="45">NH₂</text></svg></span>
+        <span class="guide-title"><strong>アミドの生成と脱水</strong><small>アンモニア・アミンとの反応</small></span>
+      </summary>
+      <div class="lesson">
+        <nav class="related-models"><a href="reactions/?reaction=amide">酢酸とアンモニア</a><a href="reactions/?reaction=anilide">安息香酸とアニリン</a><a href="reactions/?reaction=dehydration">アミドからニトリルへ</a></nav>
+        <p>酢酸とアンモニアを混ぜると、まずプロトンが移り酢酸アンモニウムができる。加熱して水を除くと、脱水縮合が進みアセトアミドになる。第一級アミドをさらに脱水するとニトリルになる。</p>
+        <p>安息香酸とアニリンを加熱して水を除くと、N にフェニル基をもつベンズアニリドが得られる。第一級アミドとは異なり、N に置換基があるため、単純な脱水で同じ骨格のニトリルにはならない。</p>
+        <nav class="related-models"><a href="#polyamide">ナイロン 66</a><a href="#hydrolysis">ニトリルの加水分解</a></nav>
+      </div>
+    </details>
+    <details class="guide-topic" id="chloride">
+      <summary>
+        <span class="guide-drawing"><svg viewBox="-3 -10 86 60" aria-hidden="true"><path d="M4 24 17 16.5 30 24V39L17 46.5 4 39Z M8 26 17 21 M26 26V37 M9 37 17 42 M30 24 46 15 M43.6 13V5 M48.4 13V5"/><path class="new-bond" d="M46 15 61 24"/><text x="46" y="2">O</text><text x="71" y="33">Cl</text></svg></span>
+        <span class="guide-title"><strong>酸塩化物の生成</strong><small>塩化チオニルでどの結合が変わる？</small></span>
+      </summary>
+      <div class="lesson">
+        <nav class="related-models" aria-label="酸塩化物"><a href="reactions/?reaction=chloride">安息香酸から塩化ベンゾイルへ</a><a href="../carbonyl/addition/?group=synthesis&amp;reaction=acyl&amp;substrate=rosenmund">酸塩化物からアルデヒドへ</a></nav>
+        <p class="order">RCOOH ＋ SOCl₂ → RCOCl ＋ SO₂ ＋ HCl</p>
+        <p>–COOH の OH が Cl に置き換わる。PCl₃ や PCl₅ でも酸塩化物を作れる。SOCl₂ を使うと副生成物の SO₂ と HCl は気体となり、生成物と分離しやすい。</p>
+        <nav class="related-models"><a href="#bromide">酸臭化物との比較</a></nav>
+        <nav class="related-models"><a href="/organic/pathways/?reaction=pcl">塩化リンによる酸塩化物の生成</a></nav>
+        </div>
+    </details>
+    <details class="guide-topic" id="bromide">
+      <summary>
+        <span class="guide-drawing"><svg viewBox="-3 -10 86 60" aria-hidden="true"><path d="M4 24 17 16.5 30 24V39L17 46.5 4 39Z M8 26 17 21 M26 26V37 M9 37 17 42 M30 24 46 15 M43.6 13V5 M48.4 13V5"/><path class="new-bond" d="M46 15 61 24"/><text x="46" y="2">O</text><text x="71" y="33">Br</text></svg></span>
+        <span class="guide-title"><strong>酸臭化物の生成</strong><small>PBr₃ で OH を Br に置き換える</small></span>
+      </summary>
+      <div class="lesson">
+        <nav class="related-models"><a href="reactions/?reaction=hvz">酸臭化物を経る HVZ 反応</a><a href="#chloride">酸塩化物</a></nav>
+        <p class="order">3 RCOOH ＋ PBr₃ → 3 RCOBr ＋ H₃PO₃</p>
+        <p>Br が結合するのはカルボニル炭素。HVZ 反応では、この後にエノールを経て隣の α 炭素にも Br が入る。加水分解するとアシル基の Br は OH に戻り、α 位の Br が残る。</p>
+      </div>
+    </details>
+    <details class="guide-topic" id="metals">
+      <summary>
+        <span class="guide-drawing"><svg viewBox="0 0 80 48" aria-hidden="true"><path d="M4 32 24 20 35 27"/><text x="58" y="35">MgBr</text></svg></span>
+        <span class="guide-title"><strong>有機金属化合物との反応</strong><small>EtMgBr と MeLi では何が違う？</small></span>
+      </summary>
+      <div class="lesson">
+        <nav class="related-models" aria-label="有機金属化合物"><a href="reactions/?reaction=protonation">EtMgBr と酢酸</a><a href="reactions/?reaction=lithium">MeLi と安息香酸</a><a href="reactions/?reaction=carbonation">EtMgBr と CO₂</a></nav>
+        <p>どちらも最初の 1 当量はカルボキシ基の H を引き抜く。グリニャール試薬では通常、マグネシウム塩とアルカンができたところで止まる。</p>
+        <p>有機リチウム試薬では、基質や条件によって 2 当量目がカルボン酸リチウムに付加できる。生じた二価の陰イオンを加水分解するとケトンが得られる。</p>
+        <nav class="related-models"><a href="#lithiation">有機リチウム試薬と CO₂</a></nav>
+      </div>
+    </details>
+    <details class="guide-topic" id="reduction">
+      <summary>
+        <span class="guide-drawing"><svg viewBox="0 0 80 48" aria-hidden="true"><path d="M8 39 33 25 50 35"/><path class="new-bond" d="M33 25 24 11 M33 25 42 11"/><text x="20" y="8">H</text><text x="46" y="8">H</text><text x="65" y="44">OH</text></svg></span>
+        <span class="guide-title"><strong>第一級アルコールへの還元</strong><small>アルデヒドの段階で止まりにくいのはなぜ？</small></span>
+      </summary>
+      <div class="lesson">
+        <nav class="related-models" aria-label="カルボン酸の還元"><a href="reactions/?reaction=lah">LiAlH₄ と酢酸</a><a href="reactions/?reaction=borane">BH₃ とニトロ安息香酸</a><a href="../alcohol/reduction/?reaction=lialh4&amp;substrate=ester">エステルの還元と比較</a></nav>
+        <p>LiAlH₄ でカルボン酸を還元すると、途中で生じるアルデヒドはさらに速く還元される。最後に水で処理すると第一級アルコールができる。</p>
+        <p>BH₃ はカルボキシ基と速やかに反応する。例えば p-ニトロ安息香酸では、ニトロ基を残して –COOH を –CH₂OH に変えられる。通常の NaBH₄ 単独ではカルボン酸の還元は難しい。</p>
+<h3>還元剤の選び方</h3>
+        <p>BH₃ はカルボン酸と酸塩基反応を起こし、H₂ を放出してアシロキシボランを作る。この反応の速さを利用すると、他の官能基が還元される前に COOH を還元できる。選択性は試薬の量や反応条件によって変わる。</p>
+<table><thead><tr><th>還元剤</th><th>同じ分子に別の官能基があるとき</th></tr></thead><tbody>
+<tr><td>BH₃</td><td>エステルやニトロ基を残して COOH を優先的に還元できる場合がある。C=C にはヒドロホウ素化が起こりうる。</td></tr>
+<tr><td>LiAlH₄</td><td>エステルやニトリルも還元する。通常、孤立した C=C は残る。</td></tr>
+<tr><td>NaBH₄</td><td>通常はアルデヒドやケトンを還元する。遊離の酸とは水素を発生して反応し、試薬が消費される。</td></tr>
+</tbody></table>
+      </div>
+    </details>
+  </section>
+  <section aria-labelledby="alpha-group">
+    <h2 id="alpha-group">α 位の反応</h2>
+    <details class="guide-topic" id="alpha">
+      <summary>
+        <span class="guide-drawing"><svg viewBox="-3 -7 86 58" aria-hidden="true"><path d="M0 28 16.5 18.5 33 28 49.5 18.5 M47.1 16.5V9 M51.9 16.5V9 M49.5 18.5 58 23.5"/><path class="new-bond" d="M33 28V36"/><text x="33" y="49">Br</text><text x="49.5" y="6">O</text><text x="72" y="33">OH</text></svg></span>
+        <span class="guide-title"><strong>α 位の臭素化（HVZ 反応）</strong><small>Hell–Volhard–Zelinsky reaction</small></span>
+      </summary>
+      <div class="lesson">
+        <nav class="related-models" aria-label="α 位の反応"><a href="reactions/?reaction=hvz">酪酸の HVZ 反応</a><a href="../notation/#positions">α 水素の位置</a><a href="../carbonyl/addition/?group=alpha&amp;reaction=enol&amp;substrate=acid">ケトンのエノール化</a></nav>
+        <p>α 水素をもつカルボン酸を PBr₃ で酸臭化物に変えると、エノール化しやすくなる。エノールが Br₂ と反応し、加水分解すると α-ブロモカルボン酸ができる。α-ブロモ酸臭化物が未反応のカルボン酸とアシル基の交換を行うと、次の反応に使える酸臭化物が再生する。</p>
+        <nav class="related-models"><a href="#bromide">酸臭化物の生成</a><a href="#alkylation">α 位に炭素を導入</a></nav>
+      </div>
+    </details>
+    <details class="guide-topic" id="alkylation">
+      <summary>
+        <span class="guide-drawing"><svg viewBox="0 0 80 48" aria-hidden="true"><path d="M4 41 24 29 44 29 M42.8 26 47.6 15 M47.2 28 52 17 M44 29 56 37"/><path class="new-bond" d="M24 29V7"/><text x="52" y="12">O</text><text x="70" y="46">OH</text></svg></span>
+        <span class="guide-title"><strong>リチウム塩の α-アルキル化</strong><small>強塩基が 2 当量必要な理由は？</small></span>
+      </summary>
+      <div class="lesson">
+        <nav class="related-models" aria-label="アルキル化"><a href="reactions/?reaction=alkylation">プロピオン酸のメチル化</a><a href="../substitution-elimination/sn2/">SN2 の背面攻撃</a></nav>
+        <p>強塩基の 1 当量目が COOH の H を、2 当量目が α 水素を引き抜く。生じたジアニオンの α 炭素がハロゲン化アルキルを攻撃し、炭素鎖に枝を作る。</p>
+        <p>COOH の炭素は元の酸に由来する。CO₂ を取り込んでカルボキシ基を新しく作る方法とは、増える炭素の位置が異なる。</p>
+        <nav class="related-models"><a href="#carbonation">CO₂ を取り込む反応</a></nav>
+        <nav class="related-models"><a href="/organic/pathways/?reaction=diacid-carbon">ジカルボン酸の炭素鎖を伸ばす</a></nav>
+        </div>
+    </details>
+  </section>
+  <section aria-labelledby="decarb-group">
+    <h2 id="decarb-group">脱炭酸反応</h2>
+    <details class="guide-topic" id="decarboxylation">
+      <summary>
+        <span class="guide-drawing"><svg viewBox="0 0 80 48" aria-hidden="true"><path d="M0 39 16.5 29.5 33 39 M14.1 27.5V15 M18.9 27.5V15 M47.1 27.5V15 M51.9 27.5V15 M49.5 29.5 58 34.5"/><path class="breaking-bond" d="M33 39 49.5 29.5"/><text x="16.5" y="12">O</text><text x="49.5" y="12">O</text><text x="72" y="44">OH</text></svg></span>
+        <span class="guide-title"><strong>β-ケト酸の脱炭酸</strong><small>六員環状の遷移状態とエノール</small></span>
+      </summary>
+      <div class="lesson">
+        <nav class="related-models"><a href="reactions/?reaction=beta-keto">アセト酢酸</a><a href="reactions/?reaction=malonic">マロン酸</a></nav>
+        <p>カルボキシ基の炭素が CO₂ として外れる反応を脱炭酸という。隣の結合が切れたときにどんな中間体ができるかで、反応の進みやすさが変わる。</p>
+        <p>β-ケト酸では、β 位のカルボニル酸素が COOH の H を受け取る。C–C 結合が切れ、エノールを経てケトンになる。</p>
+        <p>アセト酢酸ではエノールがアセトンに変わる。マロン酸ではもう一方のカルボキシ基が残り、酢酸になる。</p>
+        <nav class="related-models"><a href="#carbanion">カルバニオン経路</a><a href="#electrolysis">ラジカル経路</a><a href="#diacids">ジカルボン酸の加熱</a></nav>
+      </div>
+    </details>
+    <details class="guide-topic" id="other-decarb">
+      <summary>
+        <span class="guide-drawing"><svg viewBox="0 0 80 48" aria-hidden="true"><path d="M4 40 24 28H48L61 35 M21.6 25V17 M26.4 25V17 M45.6 25V17 M50.4 25V17"/><text x="24" y="13">O</text><text x="48" y="13">O</text><text x="71" y="42">OH</text></svg></span>
+        <span class="guide-title"><strong>構造による脱炭酸の違い</strong><small>α-ケト酸・不飽和酸・芳香族カルボン酸</small></span>
+      </summary>
+      <div class="lesson"><p>COOH のすぐ隣に C=O があるときと、二重結合や芳香環が関与するときの生成物を比べる。</p>
+        <nav class="related-models"><a href="/organic/pathways/?reaction=ketoacid">α-ケト酸の脱炭酸</a><a href="/organic/pathways/?reaction=unsaturated">不飽和カルボン酸の脱炭酸</a><a href="/organic/pathways/?reaction=aromatic">芳香族カルボン酸の脱炭酸</a></nav>
+      </div>
+    </details>
+    <details class="guide-topic" id="carbanion">
+      <summary>
+        <span class="guide-drawing"><svg viewBox="0 0 80 48" aria-hidden="true"><path d="M32 23 43 29 M40.6 25V15 M45.4 25V15 M43 29 57 37"/><text x="15" y="25">Cl₃C</text><text x="43" y="11">O</text><text x="68" y="45">O⁻</text></svg></span>
+        <span class="guide-title"><strong>カルバニオンを経る脱炭酸</strong><small>C–C 結合の電子対はどこに残る？</small></span>
+      </summary>
+      <div class="lesson">
+        <nav class="related-models"><a href="reactions/?reaction=anion">トリクロロ酢酸の脱炭酸</a></nav>
+        <p>トリクロロ酢酸イオンでは、三つの Cl が負電荷を安定化する。脱炭酸で生じる CCl₃⁻ がプロトンを受け取ると CHCl₃ になる。</p>
+        <p>C–C 結合の電子対は二つとも炭素に残る。ラジカル経路では一つずつ分かれる。</p>
+        <nav class="related-models"><a href="#silver">ラジカル経路と比較</a></nav>
+        <nav class="related-models"><a href="/organic/pathways/?reaction=trichloro">トリクロロ酢酸とジクロロカルベン</a></nav>
+        </div>
+    </details>
+    <details class="guide-topic" id="electrolysis">
+      <summary>
+        <span class="guide-drawing"><svg viewBox="0 0 80 48" aria-hidden="true"><path d="M4 29 28 15 M52 29 76 15"/><path class="new-bond" d="M28 15 52 29"/></svg></span>
+        <span class="guide-title"><strong>コルベ電解</strong><small>Kolbe electrolysis</small></span>
+      </summary>
+      <div class="lesson">
+        <nav class="related-models"><a href="reactions/?reaction=kolbe">酢酸塩の電解</a></nav>
+        <p class="order">2 RCOO⁻ → R–R ＋ 2 CO₂ ＋ 2 e⁻</p>
+        <p>陽極で一電子酸化が起こり、脱炭酸で生じた二つのラジカルが結合する。酢酸イオンならエタン、プロピオン酸イオンならブタンができる。</p>
+        <nav class="related-models"><a href="#silver">臭素化との比較</a></nav>
+        <nav class="related-models"><a href="/organic/pathways/?reaction=mixed-kolbe">交差コルベ電解と副反応</a></nav>
+        </div>
+    </details>
+    <details class="guide-topic" id="silver">
+      <summary>
+        <span class="guide-drawing"><svg viewBox="0 0 80 48" aria-hidden="true"><path d="M8 32 29 20"/><path class="new-bond" d="M29 20 49 32"/><text x="61" y="41">Br</text></svg></span>
+        <span class="guide-title"><strong>ハンスディーカー反応</strong><small>Hunsdiecker reaction</small></span>
+      </summary>
+      <div class="lesson">
+        <nav class="related-models"><a href="reactions/?reaction=hunsdiecker">プロピオン酸銀と Br₂</a></nav>
+        <p class="order">RCOOAg ＋ Br₂ → RBr ＋ CO₂ ＋ AgBr</p>
+        <p>カルボン酸銀と Br₂ からまず RCOOBr が生じ、O–Br の均等開裂に続いて CO₂ が外れる。炭素数が一つ少ない R• が臭素と結合すると RBr になる。</p>
+        <p>例としてプロピオン酸銀（炭素 3 個）からはブロモエタン（炭素 2 個）ができる。同じ出発炭素数でも、プロピオン酸イオンのコルベ電解でエチルラジカル同士が結合するとブタン（炭素 4 個）になる。</p>
+        <p class="hint">関連する Kochi 反応では、カルボン酸を酸化して脱炭酸させ、ハロゲン化アルキルへ変える。古典的な例では四酢酸鉛と塩化物を用いる。</p>
+        <nav class="related-models"><a href="#electrolysis">コルベ電解</a></nav>
+        <nav class="related-models"><a href="/organic/pathways/?reaction=decarb-halogen">Cristol 法と Kochi 反応</a></nav>
+        </div>
+    </details>
+  </section>
+  <section aria-labelledby="multi-group">
+    <h2 id="multi-group">多官能性カルボン酸の反応</h2>
+    <details class="guide-topic" id="hydroxy">
+      <summary>
+        <span class="guide-drawing"><svg viewBox="0 -9 80 57" aria-hidden="true"><path d="M30 16 13 27 20 46H41L45 34 M28.9 12.8 33.8 3.7 M33.1 15 38 5.9"/><path class="new-bond" d="M30 16 41 22.5"/><text x="42" y="4">O</text><text x="48" y="32">O</text></svg></span>
+        <span class="guide-title"><strong>ラクトンの生成</strong><small>γ 位・δ 位の OH と環の大きさ</small></span>
+      </summary>
+      <div class="lesson">
+        <nav class="related-models" aria-label="ヒドロキシ酸"><a href="reactions/?reaction=lactone">γ-ラクトン（五員環）</a><a href="reactions/?reaction=delta">δ-ラクトン（六員環）</a><a href="reactions/?reaction=fischer">分子間でのエステル化</a></nav>
+        <p>同じ分子の OH と COOH が反応すると、環状エステル（ラクトン）になる。カルボニル炭素と、アルコールに由来する O も環の一員として数える。</p>
+        <table><thead><tr><th>OH の位置</th><th>代表的な生成物</th></tr></thead><tbody>
+          <tr><td>α 位</td><td>乳酸 2 分子の縮合で六員環のラクチド</td></tr>
+          <tr><td>γ 位</td><td>分子内で五員環の γ-ラクトン</td></tr>
+          <tr><td>δ 位</td><td>分子内で六員環の δ-ラクトン</td></tr>
+        </tbody></table>
+        <p>α-ヒドロキシ酸が 1 分子で環化すると、ひずみの大きい三員環になる。分子間でエステル結合を繰り返し作ると、鎖状のポリエステルも得られる。</p>
+        <p>γ 体と δ 体は中性・酸性で環化しやすく、塩基性では加水分解で鎖状のカルボン酸塩になる。環化のしやすさは環のひずみだけでなく、鎖の両端が出会いやすい配座をとる確率にも左右される。</p>
+        <h3>大環状ラクトンと高希釈法</h3>
+        <p>長い鎖では両端が出会いにくい。溶液を薄くすると、別の分子と出会って鎖を伸ばす反応が抑えられ、分子内で環を閉じる反応が相対的に有利になる。</p>
+        <nav class="related-models"><a href="#lactide-ring">乳酸の環状二量体</a><a href="#polyester">鎖状ポリエステル</a></nav>
+      </div>
+    </details>
+    <details class="guide-topic" id="lactide-ring">
+      <summary>
+        <span class="guide-drawing"><svg viewBox="-8 -15 96 82" aria-hidden="true"><path d="M38 10H50L60 26 53 36 M42 42H30L20 26 27 15 M20 26H3 M60 26H77 M47.6 7V0 M52.4 7V0 M27.6 45V52 M32.4 45V52"/><text x="30" y="15">O</text><text x="50" y="47">O</text><text x="50" y="-3">O</text><text x="30" y="64">O</text></svg></span>
+        <span class="guide-title"><strong>ラクチドの生成</strong><small>乳酸 2 分子から六員環を作る</small></span>
+      </summary>
+      <div class="lesson">
+        <nav class="related-models"><a href="reactions/?reaction=lactide">乳酸 2 分子の環化</a><a href="reactions/?reaction=pla">ラクチドの開環重合</a></nav>
+        <p>乳酸二分子の間で一つ目のエステル結合ができると、残った OH と COOH で環を閉じるか、別の分子と反応して鎖を伸ばすかの二通りがある。前者では二つのエステル結合を含むラクチドができる。</p>
+        <p>ラクチドは二つのエステル結合を含む。乳酸 2 分子からの総反応では水が 2 分子生じる。</p>
+        <nav class="related-models"><a href="#polyester">鎖を伸ばす場合</a></nav>
+      </div>
+    </details>
+    <details class="guide-topic" id="polyester">
+      <summary>
+        <span class="guide-drawing"><svg viewBox="0 0 80 48" aria-hidden="true"><path d="M2 39 21 28 M18.6 26V14 M23.4 26V14 M47 35 59 28 78 39"/><path class="new-bond" d="M21 28 33 35"/><text x="21" y="11">O</text><text x="40" y="44">O</text></svg></span>
+        <span class="guide-title"><strong>ポリエステルの生成</strong><small>縮合重合と開環重合の違い</small></span>
+      </summary>
+      <div class="lesson">
+        <nav class="related-models"><a href="reactions/?reaction=condensation">縮合重合</a><a href="reactions/?reaction=pla">ポリ乳酸（PLA）</a><a href="reactions/?reaction=pcl">ポリカプロラクトン（PCL）</a></nav>
+        <p>縮合で n 分子から一本の鎖を作ると水が n−1 分子出る。環状エステルの開環重合では、水を出さずに鎖が伸びる。ラクチド一分子からは乳酸単位が二つ、ε-カプロラクトン一分子からは繰り返し単位が一つ加わる。</p>
+        <nav class="related-models"><a href="#lactide-ring">ラクチドの生成</a><a href="#polyamide">ポリアミドとの比較</a></nav>
+      </div>
+    </details>
+    <details class="guide-topic" id="polyamide">
+      <summary>
+        <span class="guide-drawing"><svg viewBox="0 0 80 48" aria-hidden="true"><path d="M4 36 22 25 M19.6 23V12 M24.4 23V12 M22 25 31 30 M55 30 65 25 79 33"/><text x="22" y="10">O</text><text x="43" y="39">NH</text></svg></span>
+        <span class="guide-title"><strong>ポリアミドの生成</strong><small>ナイロン 66 の二つの 6 は何を表す？</small></span>
+      </summary>
+      <div class="lesson">
+        <nav class="related-models"><a href="reactions/?reaction=nylon">アミド結合を作る</a><a href="reactions/?reaction=anilide">アニリンの例</a></nav>
+        <p>カルボキシ基を二つもつアジピン酸と、アミノ基を二つもつヘキサメチレンジアミンでは、この反応を両端で繰り返すことでナイロン 66 ができる。</p>
+        <p class="order">[–NH–(CH₂)₆–NH–CO–(CH₂)₄–CO–]ₙ</p>
+        <p>二つの 6 はジアミンとジカルボン酸の炭素数。酸側は CH₂ が 4 個、カルボニル炭素が 2 個ある。まずアンモニウム塩ができ、加熱して水を除くとアミド結合が繰り返しできる。</p>
+        <nav class="related-models"><a href="#amide">アミドの生成</a><a href="#industry">アジピン酸の製法</a></nav>
+      </div>
+    </details>
+    <details class="guide-topic" id="diacids">
+      <summary>
+        <span class="guide-drawing"><svg viewBox="0 0 80 48" aria-hidden="true"><path d="M33 12 22 21 29 43H51L58 21 47 12 M18.7 22 10.7 17.4 M21.1 17.9 13.1 13.3 M58.9 17.9 66.9 13.3 M61.3 22 69.3 17.4"/><text x="40" y="12">O</text><text x="5" y="12">O</text><text x="75" y="12">O</text></svg></span>
+        <span class="guide-title"><strong>ジカルボン酸の加熱</strong><small>炭素鎖の長さで脱炭酸と脱水を見分ける</small></span>
+      </summary>
+      <div class="lesson">
+        <div class="methods">
+          <div class="method"><strong>脱炭酸</strong><nav><a href="reactions/?reaction=oxalic">シュウ酸</a><a href="reactions/?reaction=malonic">マロン酸</a></nav></div>
+          <div class="method"><strong>環状酸無水物</strong><nav><a href="reactions/?reaction=succinic">コハク酸</a><a href="reactions/?reaction=glutaric">グルタル酸</a></nav></div>
+          <div class="method"><strong>環状ケトン</strong><nav><a href="reactions/?reaction=adipic">アジピン酸</a><a href="reactions/?reaction=pimelic">ピメリン酸</a></nav></div>
+        </div>
+        <p>両端のカルボキシ基がどれだけ離れているかに注目する。五員環や六員環を作れる場合、分子内の環化が起こりやすい。</p>
+        <table><thead><tr><th>酸</th><th>加熱による代表的な変化</th></tr></thead><tbody>
+          <tr><td>シュウ酸</td><td>ギ酸 ＋ CO₂。ギ酸はさらに CO と水に分解しうる。</td></tr>
+          <tr><td>マロン酸</td><td>脱炭酸で酢酸 ＋ CO₂</td></tr>
+          <tr><td>コハク酸・グルタル酸</td><td>脱水でそれぞれ五員環・六員環の酸無水物</td></tr>
+          <tr><td>アジピン酸・ピメリン酸</td><td>高温で脱水・脱炭酸すると、それぞれシクロペンタノン・シクロヘキサノン</td></tr>
+        </tbody></table>
+        <p class="hint">温度や触媒で生成物は変わる。例えばコハク酸の環には、二つのカルボニル炭素、二つの CH₂、両端をつなぐ O が含まれる。</p>
+        <h3>両端の炭素を追う</h3>
+        <p>HOOC–(CH₂)ₙ–COOH から酸無水物になると、環の原子数は n＋3。ケトンになると CO₂ が一つ外れ、環の原子数は n＋1 となる。五・六員環を作りやすい傾向を利用するのがブラン則（Blanc 則）である。</p>
+        <p>芳香族の例では、フタル酸の二つの COOH はオルト位で隣り合うため、脱水すると五員環をもつ無水フタル酸になる。テレフタル酸はパラ位にあるため同じ環を作れない。</p>
+        <nav class="related-models"><a href="/organic/pathways/?reaction=anhydride">芳香族ジカルボン酸の環化</a></nav>
+        </div>
+    </details>
+  </section>
+  <section aria-labelledby="preparation">
+    <h2 id="preparation">カルボン酸の合成</h2>
+    <details class="guide-topic" id="oxidation">
+      <summary>
+        <span class="guide-drawing"><svg viewBox="0 0 80 48" aria-hidden="true"><path d="M7 41 33 26 50 36 M30.6 24V16"/><path class="new-bond" d="M35.4 24V16"/><text x="33" y="13">O</text><text x="65" y="45">OH</text></svg></span>
+        <span class="guide-title"><strong>酸化による合成</strong><small>第一級アルコールからアルデヒドを経て酸へ</small></span>
+      </summary>
+      <div class="lesson">
+        <nav class="related-models" aria-label="酸化による合成"><a href="../alcohol/oxidation/?reaction=ethanol&amp;substrate=water">エタノール（Jones 酸化）</a><a href="../alcohol/oxidation/?reaction=kmno4&amp;substrate=ethanol">エタノール（KMnO₄）</a><a href="../carbonyl/addition/?group=oxidation&amp;reaction=oxidize&amp;substrate=acid">プロパナールの酸化</a></nav>
+        <p>水を含む条件ではアルデヒドが水和して、同じ炭素に OH が二つついた形になる。これがさらに酸化されてカルボン酸になる。塩基性の条件ではカルボン酸塩を酸性に戻して取り出す。</p>
+        <p>ほかに、RCH=CHR′ のように二重結合の両炭素に H があるアルケンを酸化開裂させ、RCOOH と R′COOH を得る方法もある。</p>
+        <nav class="related-models"><a href="/organic/pathways/?reaction=ozone">オゾン分解</a><a href="/organic/pathways/?reaction=yne-ox">アルキンの酸化と開裂</a></nav>
+        </div>
+    </details>
+    <details class="guide-topic" id="hydrolysis">
+      <summary>
+        <span class="guide-drawing"><svg viewBox="0 0 80 48" aria-hidden="true"><path d="M6 24H28 M44 24H63 M44 19.5H63 M44 28.5H63"/><text x="36" y="29">C</text><text x="71" y="29">N</text></svg></span>
+        <span class="guide-title"><strong>ニトリルの加水分解</strong><small>酸性・塩基性の条件とジニトリル</small></span>
+      </summary>
+      <div class="lesson">
+        <nav class="related-models" aria-label="加水分解"><a href="reactions/?reaction=nitrile">アセトニトリル（塩基性）</a><a href="../carbonyl/addition/?group=carbon&amp;reaction=nitrile&amp;substrate=acid">シアノヒドリン（酸性）</a></nav>
+        <p>ニトリルの –C≡N は加水分解で –CONH₂ を経て –COOH になる。酸性では窒素は主に NH₄⁺ として残る。塩基性では NH₃ とカルボン酸イオンが生じるので、最後に酸性にする。</p>
+        <p>ハロゲン化アルキルをシアン化ナトリウム（NaCN）などでニトリルに変え、加水分解すると、シアノ基の炭素がカルボキシ基になり、炭素数が一つ増える。</p>
+        <h3>ジニトリルからジカルボン酸へ</h3><p class="order">N≡C–CH₂–CH₂–C≡N → HOOC–CH₂–CH₂–COOH</p>
+        <p>スクシノニトリルの両端を加水分解するとコハク酸になる。二つのニトリル炭素がそれぞれ COOH の炭素になる。</p>
+        <nav class="related-models"><a href="#diacids">コハク酸を加熱すると？</a><a href="#derivatives">酸誘導体の加水分解</a></nav>
+        <nav class="related-models"><a href="/organic/pathways/?reaction=diacid-carbon">ジカルボン酸の炭素鎖を伸ばす</a></nav>
+        </div>
+    </details>
+    <details class="guide-topic" id="derivatives">
+      <summary>
+        <span class="guide-drawing"><svg viewBox="0 0 80 51" aria-hidden="true"><path d="M8 15 29 27 48 16 M26.6 29V36 M31.4 29V36 M65 16 78 23"/><text x="29" y="49">O</text><text x="57" y="19">O</text></svg></span>
+        <span class="guide-title"><strong>カルボン酸誘導体の加水分解</strong><small>エステル・アミド・酸塩化物</small></span>
+      </summary>
+      <div class="lesson">
+        <nav class="related-models"><a href="reactions/?reaction=fischer">エステル化の逆反応を考える</a><a href="reactions/?reaction=nitrile">アミドの加水分解を含む経路</a></nav>
+        <p>エステルやアミドの加水分解でもカルボン酸が得られる。酸触媒によるエステルの加水分解は、フィッシャーエステル化の逆反応に当たる。</p>
+        <p>塩基性でエステルを加水分解する反応をけん化という。生じたカルボン酸イオンを酸性に戻すと遊離の酸が得られる。アミドも酸または塩基の存在下で加熱すると加水分解される。</p>
+        <p>酸塩化物は水と反応してカルボン酸と HCl を生じる。酸無水物の加水分解では二つのアシル基がそれぞれカルボキシ基になる。</p>
+        <nav class="related-models"><a href="#chloride">酸塩化物の生成</a></nav>
+      </div>
+    </details>
+    <details class="guide-topic" id="carbonation">
+      <summary>
+        <span class="guide-drawing"><svg viewBox="0 0 80 48" aria-hidden="true"><path d="M16 22H32 M16 26H32 M48 22H64 M48 26H64"/><text x="8" y="29">O</text><text x="40" y="29">C</text><text x="72" y="29">O</text></svg></span>
+        <span class="guide-title"><strong>グリニャール試薬と CO₂</strong><small>炭素数を一つ増やしてカルボン酸を作る</small></span>
+      </summary>
+      <div class="lesson">
+        <nav class="related-models" aria-label="カルボキシル化"><a href="reactions/?reaction=carbonation">EtMgBr からプロピオン酸へ</a><a href="reactions/?reaction=protonation">先に酢酸を加えた場合</a><a href="../grignard/">グリニャール試薬の調製</a></nav>
+        <p>乾燥した条件で R–MgX を CO₂ と反応させ、続いて酸性にする。CO₂ の炭素が新しいカルボキシ基の炭素になる。先に酸や水を加えると R–H ができてしまう。</p>
+        <nav class="related-models"><a href="#lithiation">有機リチウム試薬との比較</a></nav>
+      </div>
+    </details>
+    <details class="guide-topic" id="lithiation">
+      <summary>
+        <span class="guide-drawing"><svg viewBox="0 0 80 48" aria-hidden="true"><path d="M22 25H53"/><text x="12" y="30">Ph</text><text x="63" y="30">Li</text></svg></span>
+        <span class="guide-title"><strong>有機リチウム試薬と CO₂</strong><small>安息香酸とベンゾフェノンの分かれ道</small></span>
+      </summary>
+      <div class="lesson">
+        <nav class="related-models"><a href="reactions/?reaction=li-acid">安息香酸へ</a><a href="reactions/?reaction=li-ketone">ベンゾフェノンへ</a></nav>
+        <p>フェニルリチウム（PhLi）が CO₂ に付加すると安息香酸リチウムになる。CO₂ を過剰にしてから酸性に戻すと、安息香酸が得られる。</p>
+        <p>PhLi が残っているとカルボキシラートへの付加も起こりうる。二つ目のフェニル基が結合した後に水で処理すると、ケトンが生じる。</p>
+        <nav class="related-models"><a href="#metals">カルボン酸に直接加える場合</a><a href="#carbonation">グリニャール試薬との比較</a></nav>
+      </div>
+    </details>
+    <details class="guide-topic" id="industry">
+      <summary>
+        <span class="guide-drawing"><svg viewBox="0 0 80 48" aria-hidden="true"><path d="M23 14 40 4 57 14V34L40 44 23 34Z M27 16 40 8.5 M53 16V32 M27 32 40 39.5 M23 34 6 44 M57 14 74 4"/></svg></span>
+        <span class="guide-title"><strong>工業的な製法</strong><small>原料の炭素骨格から生成物を考える</small></span>
+      </summary>
+      <div class="lesson">
+        <p>原料にない炭素をどこから取り込むか、あるいは原料のどの炭素を酸化するかに注目する。矢印は原料から製品までの主な変化を表す。</p>
+        <div class="experiment" id="factory">
+          <label for="process">製品と原料</label>
+          <select id="process"></select>
+          <div id="processSteps" aria-live="polite"></div>
+        </div>
+        <h3>製法の違いと用途</h3>
+        <dl>
+          <dt>ギ酸</dt><dd>CO と NaOH からギ酸ナトリウムを作る方法のほかに、メタノールと CO からギ酸メチルを作って加水分解する方法がある。後者ではメタノールを回収できる。</dd>
+          <dt>酢酸</dt><dd>メタノールのカルボニル化では炭素数が一つ増える。アセトアルデヒドの酸化では二つの炭素をそのまま使う。酢酸は酢酸ビニルや無水酢酸などの原料になる。</dd>
+          <dt>安息香酸</dt><dd>トルエンの空気酸化のほか、側鎖を –CCl₃ に変えた後の加水分解や、無水フタル酸から CO₂ を除く経路もある。安息香酸ナトリウムは保存料に使われる。</dd>
+          <dt>アジピン酸</dt><dd>環の酸化開裂では 6 個の炭素を保存する。別法では炭素数 4 の骨格にシアノ基の炭素を二つ加え、加水分解と水素化を経て同じ炭素数にする。ナイロン 66 の酸成分となる。</dd>
+          <dt>テレフタル酸</dt><dd>p-キシレンの一方のメチル基が酸化されると、電子を引く COOH の影響でもう一方は酸化されにくくなる。エチレングリコールとの縮合でポリエステルの PET ができる。</dd>
+        </dl>
+        <nav class="related-models" aria-label="工業的な製法"><a href="../alcohol/oxidation/?reaction=hno3&amp;substrate=cyclohexanol">シクロヘキサノールからアジピン酸へ</a><a href="#diacids">ジカルボン酸の加熱</a><a href="#polyester">ポリエステルの生成</a></nav>
+        <nav class="related-models"><a href="/organic/pathways/?reaction=acid-process">工業合成の別経路</a></nav>
+        </div>
+    </details>
+  </section>
+  </div>
+  <footer class="refs">参考　邢其毅ほか編著『<span lang="zh-Hans">基础有机化学</span>（第4版・上冊）』北京大学出版社</footer>
+</main>
+<script src="/organic/pathways/catalog.js?v=fd52ee0638b9"></script>
+<script src="../guide-search.js?v=c8f6323573ec"></script>
+<script src="catalog.js?v=af41cdfcc8c9"></script>
+<script src="directory.js?v=f3d2e87c44ed"></script>
+</body>
+</html>

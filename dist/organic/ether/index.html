@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- chem:app -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Chem">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico?v=147" type="image/x-icon" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=147">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png?v=147">
+<!-- /chem:app -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>エーテル | Chem</title>
+  <link rel="stylesheet" href="/organic/style.css?v=c747aaccfd39">
+  <link rel="stylesheet" href="/organic/reactions.css?v=a28b9f829c9c">
+  <link rel="stylesheet" href="/organic/guide-search.css?v=e4bcfe3f3b52">
+  <link rel="stylesheet" href="/organic/ether/guide.css?v=380fdd1af154">
+<link rel="stylesheet" href="/organic/trail.css?v=1b70ec2cd2f9">
+<script defer src="/organic/trail.js?v=d63dd177c15a"></script>
+<!-- chem:language -->
+<link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
+<script defer src="/assets/language.js?v=11c9793e53b9"></script>
+<!-- /chem:language -->
+<script defer src="/assets/directory-return.js?v=428e5ed4fcbb"></script>
+</head>
+<body>
+<main>
+  <nav aria-label="上位ページ"><a href="/">化学ツール一覧</a> <span aria-hidden="true">/</span> <a href="/organic/">有機化学</a></nav>
+  <header class="ether-heading">
+    <h1>エーテル <small lang="en">Ethers</small></h1>
+    <svg class="group-sketch" viewBox="0 0 80 48" role="img" aria-label="R–O–R′">
+      <path class="key-bond" d="M17 30 32 21 M48 21 63 30"/>
+      <text class="substituent" x="9" y="40">R</text>
+      <text x="40" y="22">O</text>
+      <text class="substituent" x="72" y="40">R′</text>
+    </svg>
+  </header>
+  <div class="reaction-guide">
+  <div id="reaction-index">
+    <div class="finder" role="search" id="epoxide-index">
+      <div class="finder-heading">
+        <label for="etherFilter">反応名・試薬・基質で検索</label>
+        <button type="button" aria-controls="directoryRows">一覧を見る</button>
+      </div>
+      <input type="search" id="etherFilter" placeholder="例　Williamson、HBr、アニソール" aria-controls="directoryRows" autocomplete="off" spellcheck="false" enterkeyhint="search">
+      <span role="status" id="etherCount"></span>
+      <nav aria-label="検索結果" id="directoryRows" hidden></nav>
+    </div>
+  </div>
+  <div id="etherDirectory" class="directory">
+  <section class="ether-unit" id="ether-reactions" aria-labelledby="reaction-heading">
+    <header class="directory-heading">
+      <h2 id="reaction-heading">エーテルの反応</h2>
+      <button type="button" class="text-button" id="expandEther">すべて開く</button>
+    </header>
+    <div class="ether-lessons">
+      <details id="autoxidation" class="guide-topic">
+        <summary>
+          <span class="guide-drawing"><svg viewBox="0 0 80 48" aria-hidden="true"><path d="M3 39 21 28 32 34 M48 34 59 28 77 39 M21 28V14"/><text x="40" y="44">O</text><text x="33" y="11">OOH</text></svg></span>
+          <span class="guide-title"><strong>自動酸化</strong><small>空気中で何ができる？</small></span>
+        </summary>
+        <div class="lesson-body">
+          <p>一部のエーテルは空気中の酸素とゆっくり反応し、過酸化物を生じる。下のジエチルエーテルの例では、O に隣接する炭素に –OOH がつく。</p>
+          <p class="chem">CH₃CH₂–O–CH₂CH₃ ＋ O₂ → CH₃CH₂–O–CH(OOH)CH₃</p>
+          <nav><a href="/organic/pathways/?reaction=peroxide">ラジカル連鎖の模型</a></nav>
+        </div>
+      </details>
+      <details id="oxonium" class="guide-topic">
+        <summary>
+          <span class="guide-drawing"><svg viewBox="0 0 80 48" aria-hidden="true"><path d="M12 43 33 31 M47 31 68 43 M40 19V11"/><text x="40" y="32">O</text><text x="40" y="8">H</text><text x="49" y="25">⁺</text></svg></span>
+          <span class="guide-title"><strong>オキソニウム塩の形成</strong><small>酸素の孤立電子対の働き</small></span>
+        </summary>
+        <div class="lesson-body">
+          <p>エーテルの O が H⁺ を受け取ると、オキソニウムイオンになる。ルイス酸 BF₃ への配位と比べてみよう。</p>
+          <nav aria-label="オキソニウム塩と配位">
+            <a href="oxonium/#protonation">プロトン化</a>
+            <a href="oxonium/#lewis">BF₃ への配位</a>
+            <a href="oxonium/#transfer">アルキル基の移動</a>
+          </nav>
+          <nav><a href="/organic/pathways/?reaction=meerwein">トリアルキルオキソニウム塩の合成</a></nav>
+        </div>
+      </details>
+      <details id="ether-cleavage" class="guide-topic">
+        <summary>
+          <span class="guide-drawing"><svg viewBox="0 0 80 48" aria-hidden="true"><path d="M3 20 21 31 M48 25 59 31 77 20"/><path class="breaking-bond" style="stroke-dasharray:2.15 3" d="M21 31 32 25"/><text x="40" y="25">O</text></svg></span>
+          <span class="guide-title"><strong>C–O 結合の開裂</strong><small>どちらの C–O が切れる？</small></span>
+        </summary>
+        <div class="lesson-body">
+          <p>まず O の両側の炭素を比べる。背面攻撃のしやすさと、切れたときに生じるカルボカチオンの安定性が手がかりになる。</p>
+          <h3>鎖状エーテル</h3>
+          <nav aria-label="鎖状エーテルの開裂">
+            <a href="cleavage/?reaction=chain&amp;substrate=methyl">メチル側で SN2</a>
+            <a href="cleavage/?reaction=tertiary&amp;substrate=sn1">第三級側で SN1</a>
+            <a href="cleavage/?reaction=tertiary&amp;substrate=e1">E1 との競争</a>
+            <a href="cleavage/?reaction=excess-hi">過剰の HI</a>
+          </nav>
+          <h3>芳香環を含むエーテルと環状エーテル</h3>
+          <nav aria-label="芳香環を含むエーテルと環状エーテルの開裂">
+            <a href="cleavage/?reaction=chain&amp;substrate=anisole">アリール側とメチル側</a>
+            <a href="cleavage/?reaction=chain&amp;substrate=benzyl">ベンジル側の開裂</a>
+            <a href="cleavage/?reaction=thf-opening">THF の開環</a>
+          </nav>
+        </div>
+      </details>
+    <details class="guide-topic" id="epoxide-uses">
+      <summary>
+        <span class="guide-drawing"><svg viewBox="0 0 80 48" aria-hidden="true"><path d="M34 14 23 34H57L46 14 M57 34 76 22"/><text x="40" y="12">O</text></svg></span>
+        <span class="guide-title"><strong>エポキシドの合成と用途</strong><small>開環重合と硬化</small></span>
+      </summary>
+      <div class="lesson-body"><p>三員環を開く反応を繰り返すと、長い鎖や網目構造をつくることができる。</p>
+        <nav class="related-models"><a href="/organic/pathways/?reaction=eo">エチレンオキシドの合成と開環重合</a><a href="/organic/pathways/?reaction=po">プロピレンオキシドの合成と用途</a><a href="/organic/pathways/?reaction=resin">エポキシ樹脂の合成と硬化</a></nav>
+      </div>
+    </details>
+      <details id="epoxide-opening" class="guide-topic">
+        <summary>
+          <span class="guide-drawing"><svg viewBox="0 0 80 48" aria-hidden="true"><path d="M40 13 27 36H61 M27 36 7 24"/><path class="breaking-bond" d="M61 36 48 13"/><text x="44" y="11">O</text></svg></span>
+          <span class="guide-title"><strong>エポキシドの開環</strong><small>どちらの環炭素が攻撃される？</small></span>
+        </summary>
+        <div class="lesson-body">
+          <p>同じ三員環でも、酸性と塩基性で攻撃されやすい位置が変わることがある。攻撃された炭素が立体中心なら、背面攻撃によって立体配置が反転する。</p>
+          <nav aria-label="開環の条件">
+            <a href="epoxide/?mode=acid">酸性開環</a>
+            <a href="epoxide/?mode=base">塩基性開環</a>
+            <a href="epoxide/?mode=reduction">還元開環</a>
+          </nav>
+          <div class="lesson-comparison">
+            <strong>比較・まとめ</strong>
+            <a href="epoxide/?mode=compare">酸性と塩基性での攻撃位置と立体反転</a>
+          </div>
+          <a class="lesson-ref" href="#epoxide-reactions">合成も含めてエポキシドの反応を見る</a>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="ether-unit" id="ether-synthesis" aria-labelledby="synthesis-heading">
+    <h2 id="synthesis-heading">エーテルの合成</h2>
+    <div class="ether-lessons">
+      <details id="williamson" class="guide-topic">
+        <summary>
+          <span class="guide-drawing"><svg viewBox="0 0 80 48" aria-hidden="true"><path d="M16 4 28 24 16 44 M28 24H5 M28 24H43 M59 20 74 11"/><text x="51" y="29">O</text></svg></span>
+          <span class="guide-title"><strong>Williamson 合成</strong><small>分子間の SN2 と分子内の環化</small></span>
+        </summary>
+        <div class="lesson-body">
+          <p>アルコキシドの O⁻ が、脱離基のついた炭素を背面攻撃する。同じ分子の中でこの反応が起こると環ができる。</p>
+          <h3>分子間反応</h3>
+          <nav aria-label="分子間 Williamson 合成">
+            <a href="synthesis/?reaction=williamson&amp;substrate=good">基本反応（SN2）</a>
+            <a href="synthesis/#williamson-examples">対称・非対称エーテル</a>
+            <a href="synthesis/?reaction=williamson&amp;substrate=e2">E2 との競争</a>
+          </nav>
+          <h3 id="cyclic-ether-synthesis">分子内反応と環化</h3>
+          <nav aria-label="分子内 Williamson 合成">
+            <a href="synthesis/?reaction=intramolecular">分子内 SN2（THF）</a>
+            <a href="epoxide/?mode=formation&amp;reaction=halohydrin">ハロヒドリンからエポキシド</a>
+            <a href="epoxide/?mode=formation&amp;reaction=halohydrin-stereo">環化と立体反転</a>
+            <a href="synthesis/?reaction=intramolecular#crown">クラウンエーテル</a>
+          </nav>
+        </div>
+      </details>
+      <details id="dehydration" class="guide-topic">
+        <summary>
+          <span class="guide-drawing"><svg viewBox="0 0 80 48" aria-hidden="true"><path d="M9 39 34 25 51 35 M34 25V2"/><text x="66" y="44">OH</text></svg></span>
+          <span class="guide-title"><strong>アルコールの脱水</strong><small>分子間脱水とジオールの環化</small></span>
+        </summary>
+        <div class="lesson-body">
+          <h3>分子間脱水</h3>
+          <nav aria-label="分子間脱水">
+            <a href="/organic/alcohol/dehydration/?reaction=intermolecular&amp;substrate=etoh">第一級（エタノール）</a>
+            <a href="/organic/alcohol/dehydration/?reaction=intermolecular&amp;substrate=iproh">第二級（2-プロパノール）</a>
+            <a href="/organic/alcohol/dehydration/?reaction=intermolecular&amp;substrate=mixed">第三級＋第一級（混合エーテル）</a>
+          </nav>
+          <p>第三級アルコールだけを酸で脱水すると、アルケンができやすい。<a href="/organic/alcohol/dehydration/?reaction=alkene&amp;example=tert-butanol">tert-ブタノールの E1 と比較</a></p>
+          <h3>ジオールの分子内脱水</h3>
+          <nav aria-label="ジオールの分子内脱水">
+            <a href="/organic/alcohol/dehydration/?reaction=intramolecular&amp;substrate=thf">五員環（THF）</a>
+            <a href="/organic/alcohol/dehydration/?reaction=intramolecular&amp;substrate=thp">六員環（THP）</a>
+            <a href="/organic/alcohol/dehydration/?reaction=intramolecular&amp;substrate=dioxane">1,4-ジオキサン</a>
+          </nav>
+        </div>
+      </details>
+    <details class="guide-topic" id="phase-transfer">
+      <summary>
+        <span class="guide-drawing"><svg viewBox="0 0 80 48" aria-hidden="true"><path d="M21 12 40 2 59 12V35L40 46 21 35Z"/><text x="40" y="29">K⁺</text></svg></span>
+        <span class="guide-title"><strong>相間移動触媒</strong><small>水相と有機相の間でイオンを運ぶ</small></span>
+      </summary>
+      <div class="lesson-body"><p>第四級アンモニウム塩とクラウンエーテルで、イオンを有機相に移す仕組みを比べる。</p>
+        <nav class="related-models"><a href="/organic/pathways/?reaction=ptc">相間移動触媒の働き</a></nav>
+      </div>
+    </details>
+      <details id="other-synthesis" class="guide-topic">
+        <summary>
+          <span class="guide-drawing"><svg viewBox="0 0 80 48" aria-hidden="true"><path d="M6 15 27 27H53L74 15"/><path class="accent" d="M27 31.5H53"/></svg></span>
+          <span class="guide-title"><strong>その他の合成法</strong><small>アルケンへの付加と酸化</small></span>
+        </summary>
+        <div class="lesson-body">
+          <p>アルケンにアルコールを付加して鎖状エーテルをつくる方法と、過酸で酸化して三員環をつくる方法を比べる。</p>
+          <nav aria-label="アルケンからの合成">
+            <a href="synthesis/?reaction=alkene-addition">アルコールの付加（MTBE）</a>
+            <a href="epoxide/?mode=formation&amp;reaction=peracid&amp;substrate=z">過酸によるエポキシ化</a>
+          </nav>
+          <nav><a href="/organic/pathways/?reaction=mercury">アルコキシ水銀化・脱水銀化</a></nav>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="ether-unit" aria-labelledby="epoxide-heading">
+    <h2 id="epoxide-heading">関連項目</h2>
+    <details class="ether-directory" id="epoxide-reactions">
+      <summary>エポキシドの反応一覧 <small lang="en">Epoxides</small></summary>
+      <div class="lesson-body">
+        <h3>三員環をつくる</h3>
+        <nav aria-label="エポキシドの合成">
+          <a href="epoxide/?mode=formation&amp;reaction=halohydrin">ハロヒドリンの環化</a>
+          <a href="epoxide/?mode=formation&amp;reaction=halohydrin-stereo">環化と立体反転</a>
+          <a href="epoxide/?mode=formation&amp;reaction=peracid&amp;substrate=z">過酸・Z 体</a>
+          <a href="epoxide/?mode=formation&amp;reaction=peracid&amp;substrate=e">過酸・E 体</a>
+        </nav>
+        <h3>三員環を開く</h3>
+        <nav aria-label="エポキシドの開環">
+          <a href="epoxide/?mode=acid">酸性開環</a>
+          <a href="epoxide/?mode=base">塩基性開環</a>
+          <a href="epoxide/?mode=reduction&amp;reaction=lialh4">LiAlH₄</a>
+          <a href="epoxide/?mode=reduction&amp;reaction=borane">B₂H₆</a>
+          <a href="epoxide/other/#nitrile">HCN の例</a>
+        </nav>
+        <div class="lesson-comparison">
+          <strong>比較・まとめ</strong>
+          <a href="epoxide/?mode=compare">酸性と塩基性での攻撃位置と立体反転</a>
+        </div>
+        <a class="lesson-ref" href="#epoxide-index">試薬別にすべての例を見る</a>
+      </div>
+    </details>
+  </section>
+
+  </div>
+  </div>
+
+  <section class="panel">
+    <h2>構造と性質</h2>
+    <p><strong>R–O–R′</strong> の O には二つの炭素基が結合している。二つの基が同じなら対称、異なれば非対称。THF や 1,4-ジオキサンのように、環の中に O があるものもエーテルに含まれる。</p>
+    <p>エタノールとジメチルエーテルはどちらも C₂H₆O で、結合のつながりが異なる。エーテルの O は水素結合を受け取る。エーテル同士には O–H がないため、同程度の分子量のアルコールより沸点が低いことが多い。</p>
+    <p>ジエチルエーテルと THF の O の孤立電子対は Mg に配位できる。これらはグリニャール試薬に使われる溶媒の例である。<a href="/organic/grignard/">グリニャール試薬の反応を見る</a></p>
+  </section>
+  <details class="panel">
+    <summary>配位・保護基・スペクトル</summary>
+    <dl>
+      <dt><strong>クラウンエーテル</strong></dt>
+      <dd>環の内側に並ぶ複数の O がカチオンに配位する。18-クラウン-6 と K⁺ の組み合わせが代表例である。<a href="synthesis/?reaction=intramolecular#crown">K⁺ と閉環の関係</a></dd>
+      <dt><strong>OH の保護</strong></dt>
+      <dd>アルコールをベンジルエーテルや THP エーテルに変えて一時的に保護する。別の部位で反応を行ったあと、保護基を外すと OH が戻る。</dd>
+      <dt><strong>スペクトル</strong></dt>
+      <dd>IR では C–O の伸縮振動を確認する。アルコールと比較すると、O–H の幅広い吸収の有無も手がかりになる。¹H NMR では O に隣接した炭素上の H が脂肪族の H より低磁場側に出やすい。</dd>
+    </dl>
+  </details>
+  <footer class="refs">
+    <h2>参考文献</h2>
+    <p>参考：邢其毅ほか編著『基础有机化学（第4版・上冊）』、北京大学</p>
+    <p>補足：<a href="https://openstax.org/books/organic-chemistry/pages/18-1-names-and-properties-of-ethers">OpenStax Organic Chemistry §18.1</a>・<a href="https://openstax.org/books/organic-chemistry/pages/18-6-crown-ethers">§18.6</a>・<a href="https://openstax.org/books/organic-chemistry/pages/18-8-spectroscopy-of-ethers">§18.8</a>、<a href="https://organicchemistrydata.org/reusch/virtualtext/ether-protective-groups/">Virtual Textbook of Organic Chemistry（OH の保護）</a>、<a href="https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Map%3A_Organic_Chemistry_%28Wade%29_Complete_and_Semesters_I_and_II/Map%3A_Organic_Chemistry_%28Wade%29/15%3A_Ethers_Epoxides_and_Thioethers/15.06%3A_Autoxidation_of_Ethers">Chemistry LibreTexts（自動酸化）</a></p>
+  </footer>
+</main>
+<script src="/organic/pathways/catalog.js?v=fd52ee0638b9"></script>
+<script src="/organic/guide-search.js?v=c8f6323573ec"></script>
+<script src="navigation.js?v=3fee2d0abb2b"></script>
+<script>EtherNav.index();</script>
+</body>
+</html>

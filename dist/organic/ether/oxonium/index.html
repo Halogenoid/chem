@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- chem:app -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Chem">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico?v=147" type="image/x-icon" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=147">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png?v=147">
+<!-- /chem:app -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>オキソニウム塩の形成 | Chem</title>
+  <link rel="stylesheet" href="/organic/style.css?v=c747aaccfd39">
+  <link rel="stylesheet" href="/organic/ether/guide.css?v=380fdd1af154">
+<link rel="stylesheet" href="/organic/trail.css?v=1b70ec2cd2f9">
+<!-- chem:language -->
+<link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
+<script defer src="/assets/language.js?v=11c9793e53b9"></script>
+<!-- /chem:language -->
+</head>
+<body>
+<main>
+  <nav data-trail aria-label="上位ページ">
+    <a href="/">化学ツール一覧</a> <span aria-hidden="true">/</span>
+    <a href="/organic/">有機化学</a> <span aria-hidden="true">/</span>
+    <a href="../#oxonium">エーテル</a> <a class="ether-index-link" href="/organic/ether/#reaction-index">反応名から探す</a>
+  </nav>
+  <h1>オキソニウム塩の形成</h1>
+  <nav class="ether-related" aria-label="関連反応"><strong>関連反応</strong><span id="relatedLinks"></span></nav>
+  <section class="panel" id="protonation">
+    <h2>プロトンを受け取る</h2>
+    <p>エーテルの O が孤立電子対で H⁺ を受け取ると、O に正電荷を持つオキソニウムイオンになる。対イオンは酸に応じて変わる。</p>
+    <p class="chem">Et₂O ＋ H₂SO₄ ⇌ [Et₂OH]⁺ ＋ HSO₄⁻</p>
+    <p class="chem">Et₂O ＋ HCl ⇌ [Et₂OH]⁺ ＋ Cl⁻</p>
+    <p>ジエチルエーテルのプロトン化体は、アミンに H⁺ を渡すとジエチルエーテルに戻る。この例ではアミンの塩酸塩が生じる。</p>
+    <p class="chem">[Et₂OH]⁺Cl⁻ ＋ RNH₂ → Et₂O ＋ [RNH₃]⁺Cl⁻</p>
+    <p>HI や HBr を使う開裂では、プロトン化のあと、ヨウ化物イオンや臭化物イオンが反応に関わる。 <a href="../cleavage/#oxonium">プロトン化から開裂まで見る</a></p>
+  </section>
+  <section class="panel" id="lewis">
+    <h2>ルイス酸 BF₃ に配位する</h2>
+    <p>エーテルの O の孤立電子対が、BF₃ の B に供与されて O–B の配位結合ができる。ジエチルエーテルとの付加体は Et₂O·BF₃ と表せる。</p>
+  </section>
+  <section class="panel" id="transfer">
+    <h2>トリアルキルオキソニウム塩からのアルキル移動</h2>
+    <p>[Et₃O]⁺BF₄⁻ では、O に三つのエチル基がついている。アルコールの O がエチル炭素を攻撃する例では、ジエチルエーテルが離れ、脱プロトン化を経て新しいエーテル R–O–Et ができる。</p>
+    <p class="chem">ROH ＋ [Et₃O]⁺ → [RO(H)Et]⁺ ＋ Et₂O</p>
+  </section>
+  <footer class="refs"><p>参考：邢其毅ほか編著『基础有机化学（第4版・上冊）』、北京大学</p></footer>
+</main>
+<script src="/organic/trail-index.js?v=d16a5107c2a8"></script>
+<script src="/organic/trail.js?v=d63dd177c15a"></script>
+<script src="/organic/ether/navigation.js?v=3fee2d0abb2b"></script>
+<script>EtherNav.related(['methyl', 'tertiary', 'thfOpen']);</script>
+</body>
+</html>

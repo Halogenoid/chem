@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- chem:app -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Chem">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico?v=147" type="image/x-icon" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=147">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png?v=147">
+<!-- /chem:app -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f3f7f4">
+  <title>カルボニル基の求核付加 | Chem</title>
+  <link rel="stylesheet" href="/organic/style.css?v=c747aaccfd39">
+  <link rel="stylesheet" href="/organic/reactions.css?v=a28b9f829c9c">
+  <link rel="stylesheet" href="/organic/guide-search.css?v=e4bcfe3f3b52">
+  <link rel="stylesheet" href="/assets/model-rotation.css?v=c39dcbd3e758">
+  <link rel="stylesheet" href="../carbonyl.css?v=3428fc054bb3">
+  <link rel="stylesheet" href="addition.css?v=25e9e8c29acf">
+<link rel="stylesheet" href="/organic/trail.css?v=1b70ec2cd2f9">
+<!-- chem:language -->
+<link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
+<script defer src="/assets/language.js?v=11c9793e53b9"></script>
+<!-- /chem:language -->
+<script defer src="/assets/directory-return.js?v=428e5ed4fcbb"></script>
+</head>
+<body>
+<main>
+  <header class="lesson-head">
+    <nav data-trail aria-label="上位ページ">
+    <ol>
+      <li><a href="/" aria-label="化学ツール一覧" title="化学ツール一覧"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9 10 2l8 7M4 8v9h4v-5h4v5h4V8"/></svg></a></li>
+      <li><a href="/organic/">有機化学</a></li>
+      <li><a href="../">カルボニル基</a></li>
+    </ol>
+  </nav>
+    <button type="button" id="openGuide" aria-haspopup="dialog" aria-controls="guideDialog">目次・検索</button>
+  </header>
+  <dialog id="guideDialog" aria-labelledby="guideTitle">
+    <div class="guide-top"><strong id="guideTitle">カルボニル基</strong><button type="button" data-close autofocus>閉じる</button></div>
+    <div id="carbonylGuide" class="reaction-guide">
+    <div class="finder" role="search" id="finder">
+      <div class="finder-heading">
+        <label for="findReaction">反応名・試薬・基質で検索</label>
+        <button type="button" aria-controls="foundReactions">一覧を見る</button>
+      </div>
+      <input type="search" id="findReaction" placeholder="例　アルドール、NaBH₄、アセトン" aria-controls="foundReactions" autocomplete="off" spellcheck="false" enterkeyhint="search">
+      <span role="status" id="searchStatus"></span>
+      <nav aria-label="検索結果" id="foundReactions" hidden></nav>
+    </div>
+  </div>
+  </dialog>
+  <div class="lesson-heading"><h1 id="heading">カルボニル基の反応</h1></div>
+  <nav class="topic-navigation" aria-label="同じ分野の項目"></nav>
+  <div class="example-grid">
+  <div class="choices" id="reactionField"><label for="route">反応</label><select id="route"></select></div>
+  <div class="choices reaction-condition" id="conditionField" hidden>
+    <label id="conditionLabel" for="condition">条件</label><select id="condition"></select>
+  </div>
+  </div>
+  <nav class="related" aria-label="関連反応">
+    <strong>関連反応</strong><span id="relatedLinks"></span><a href="/organic/selectivity/#stereo">立体選択性</a>
+  </nav>
+  <section class="stage">
+    <div class="model-rotation-header">
+      <strong id="sceneTitle" aria-live="polite"></strong>
+      <span class="rotation-hint" id="rotationHelp"></span>
+    </div>
+    <canvas tabindex="0" id="scene" aria-label="反応機構の立体模型。矢印キーでも回転できます。" aria-describedby="rotationHelp modelKey"></canvas>
+    <div class="bar"><span id="modelKey" class="hint"></span><button id="camera">視点を戻す</button></div>
+  </section>
+  <section class="panel timeline">
+    <div class="bar"><label for="progress">反応全体の進行</label><span id="stageCount" aria-hidden="true"></span></div>
+    <nav id="phaseLinks" aria-label="反応の区間に移動" hidden></nav>
+    <input type="range" min="0" max="100" value="0" id="progress">
+    <div class="timeline-ends" aria-hidden="true"><span>反応物</span><span>生成物</span></div>
+    <div class="controls">
+      <button class="primary" id="play">再生</button>
+      <button id="prev">前の段階</button>
+      <button id="next">次の段階</button>
+      <button id="reset">最初に戻る</button>
+    </div>
+    <div class="explanations" id="explanations"></div>
+  </section>
+  <section class="panel">
+    <h2>反応の流れ<span id="phaseName"></span></h2>
+    <div id="steps" class="steps"></div>
+    <p id="note"></p>
+  </section>
+  <section class="panel" data-for="grignard lithium" hidden>
+    <h2>どの炭素が増えたか</h2>
+    <p>EtMgBr と EtLi では、どちらも Et の炭素が C=O の炭素と結合する。カルボニル炭素に最初から結合している炭素の数を数えると、付加後のアルコールの級数が分かる。</p>
+    <div class="comparison-columns">
+      <section><h3>アセトアルデヒド</h3><p>CH₃CHO → CH₃CH(OH)CH₂CH₃</p><p>第二級アルコール。元の H は残る。</p></section>
+      <section><h3>アセトン</h3><p>(CH₃)₂CO → (CH₃)₂C(OH)CH₂CH₃</p><p>第三級アルコール。OH のついた炭素に H はない。</p></section>
+    </div>
+    <p><a href="?group=stereo">隣に不斉中心がある場合の攻撃面を見る</a></p>
+    <details data-for="grignard" hidden>
+      <summary>立体障害が大きいときの競争反応</summary>
+      <p>ジイソプロピルケトンと RMgX の例では、付加生成物の収率は R が Et で 80%、n-Pr で 30%、i-Pr で 0% と報告されている。これはこの基質での値である。</p>
+      <p><strong>エノラート形成</strong>　カルボニル炭素に近づきにくいと、試薬が塩基として α-H を引き抜き、エノラートと RH を与えることがある。</p>
+      <p><strong>還元</strong>　試薬に β-H があれば、それが環状遷移状態を経てカルボニル炭素へ移る経路もある。例えば t-BuMgBr ではアルコールと 2-メチルプロペンを与えうる。</p>
+      <nav aria-label="競争反応の模型">
+        <a href="?group=carbon&amp;reaction=crowding&amp;substrate=add">付加</a>
+        <a href="?group=carbon&amp;reaction=crowding&amp;substrate=base">エノラート形成</a>
+        <a href="?group=carbon&amp;reaction=crowding&amp;substrate=reduce">還元</a>
+      </nav>
+    </details>
+  </section>
+  <section class="panel" data-for="cyanohydrin" hidden>
+    <h2>CN⁻ とプロトンの両方が必要な理由</h2>
+    <p class="chem">HCN ＋ OH⁻ ⇄ CN⁻ ＋ H₂O</p>
+    <p><strong>酸性側</strong>　C=O のプロトン化で炭素は攻撃を受けやすくなる。一方で CN⁻ も H を受け取って HCN になり、攻撃に使える CN⁻ が減る。</p>
+    <p><strong>弱塩基性側</strong>　CN⁻ の炭素が C=O に付加し、できた O⁻ が HCN から H を受け取ると CN⁻ が再生する。</p>
+    <p><strong>塩基性が強い場合</strong>　生成物の OH が脱プロトン化されると、O⁻ から C=O が戻って CN⁻ が離れる逆反応も起こる。</p>
+    <h3>Strecker 反応との違い</h3>
+    <p>攻撃される結合が C=O なら、同じ炭素上に OH と CN が残る。C=N⁺ なら、アミノ基と CN が残る。</p>
+    <p>シアノヒドリンのニトリル基を加水分解すると α-ヒドロキシ酸が得られる。OH と隣の H が脱離できれば α,β-不飽和酸へ導ける。</p>
+    <a href="?group=nitrogen&amp;reaction=strecker">Strecker 反応で C=N⁺ に付加する過程を見る</a>
+  </section>
+  <section class="panel" data-for="acetylide alkynol" hidden>
+    <h2>三重結合が残る理由</h2>
+    <p>アセチリドでは、末端の炭素が sp 軌道に孤立電子対をもつ。この電子対が新しい σ 結合に使われ、C≡C の二つの π 結合は残る。</p>
+    <p>工業的には、この炭素鎖を伸ばす反応が 1,3-ブタジエンやイソプレンの合成に利用される。</p>
+  </section>
+  <section class="panel" data-for="cram" hidden>
+    <h2>隣の不斉中心から攻撃面を予測する</h2>
+    <p>カルボニル炭素を手前、隣の不斉炭素 C* を奥にして、C–C* 軸に沿って見る。古典的な Cram 則では、奥の大きい基 L を手前の O と反対側に置く。</p>
+    <p>点線はカルボニル酸素と Mg の配位を表す。古典的なモデルでは、配位で酸素側が混み合うため、最も大きな Ph がその反対側に来る配座を考える。そこから小さい H の側と Et の側を比べる。</p>
+    <p class="hint">配位と配座の変化は、モデルの見方を順に示したもの。実際の反応でこの配座だけを経るとは限らず、キレート形成などによっても攻撃面は変わる。</p>
+    <figure class="newman">
+      <svg role="img" aria-label="ニューマン投影。手前は酸素が上、水素が下。奥の置換基は左上が水素、右上がエチル、下がフェニル。水素側からの攻撃が主経路。" viewBox="0 0 355 175">
+        <defs><marker id="head" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L5 2.5 0 5Z" fill="#99541b"/></marker></defs>
+        <g fill="none" stroke="#42675d" stroke-width="2">
+          <circle cx="177" cy="82" r="30"/>
+          <path d="M151 67L120 49 M203 67L234 49 M184 111L184 144"/>
+          <path d="M174 82V30M180 82V30M177 82L169 137" stroke-width="2.5"/>
+          <path d="M70 82H159" stroke="#99541b" stroke-width="2.6" marker-end="url(#head)"/>
+          <path d="M285 82H195" stroke="#99541b" stroke-dasharray="5 4" marker-end="url(#head)"/>
+        </g>
+        <circle cx="177" cy="82" r="4" fill="#193e37"/>
+        <g text-anchor="middle" fill="#193e37" font-size="14" font-weight="600">
+          <text x="177" y="24" fill="#a03e43">O</text><text x="163" y="151">H</text>
+          <text x="106" y="44">H (S)</text><text x="251" y="44">Et (M)</text><text x="204" y="160">Ph (L)</text>
+          <text x="49" y="87" fill="#99541b">Me</text><text x="307" y="87" fill="#99541b">Me</text>
+          <text x="89" y="109">主経路</text><text x="266" y="109">副経路</text>
+        </g>
+      </svg>
+      <figcaption class="hint">S・M・L は基の大きさを示す。ここでの S は立体配置を表す (S) とは別の記号である。</figcaption>
+    </figure>
+    <p><strong>主生成物と副生成物の比は 2.5 対 1。</strong> 教科書の (S)-2-フェニルブタナールと MeMgI の例では、Et 側よりも小さい H 側からの攻撃が多い。</p>
+    <p>この予測には配座の仮定がある。隣に OH などがあり、水素結合や金属への配位で配座が固定されると、優先する面が変わることがある。</p>
+  </section>
+  <section class="panel" data-for="imine enamine oxime hydrazone strecker" hidden>
+    <h2 data-for="imine enamine" hidden>水が離れた後、どの H が取れるか</h2>
+    <h2 data-for="oxime hydrazone" hidden>窒素に残る基を見分ける</h2>
+    <h2 data-for="strecker" hidden>イミニウムイオンからアミノ酸へ</h2>
+    <div class="comparison-columns" data-for="imine enamine" hidden>
+      <section><h3><a href="?group=nitrogen&amp;reaction=imine">第一級アミン</a></h3><p>イミニウムの N に H が残る。その H を失うと C=N をもつイミンになる。</p></section>
+      <section><h3><a href="?group=nitrogen&amp;reaction=enamine">第二級アミン</a></h3><p>N に H が残らない。隣の α-H を失うと C=C–N をもつエナミンになる。</p></section>
+    </div>
+    <p>酸はカルボニル基を活性化し、脱水も助ける。酸性が強すぎるとアミンの多くがプロトン化され、求核攻撃に使える孤立電子対が減る。イミンやエナミンは酸性の水中で加水分解される。</p>
+    <p data-for="enamine" hidden>教科書のシクロヘキサノンとピロリジンの例では、六員環の α-H が取れ、環内に C=C ができる。「反応物」を切り替えると、鎖状の例と比較できる。</p>
+    <p data-for="oxime hydrazone" hidden><strong>H₂N–X の比較</strong>　X = OH ならオキシム、X = NH₂ ならヒドラゾン。ベンズアルデヒドオキシムでは、C=N を挟んで Ph と OH が同じ側なら Z、反対側なら E になる。</p>
+    <p data-for="strecker" hidden><strong>Strecker 反応の分岐</strong>　イミニウムに CN⁻ が付加すると α-アミノニトリルになる。この例で加水分解して得られるアミノ酸はアラニンである。<a href="?group=carbon&amp;reaction=cyanohydrin">C=O に直接付加した場合と比べる</a></p>
+  </section>
+  <section class="panel" data-for="hydrate hydrates" hidden>
+    <h2>どのくらい水和するか</h2>
+    <p>水中で gem-ジオールとして存在する割合の目安。教科書の近似値であり、温度などで変わる。</p>
+    <div class="ratios">
+      <span>HCHO</span><meter min="0" max="100" value="100">ほぼ100%</meter><span>ほぼ 100%</span>
+      <span>CH₃CHO</span><meter min="0" max="100" value="58">約58%</meter><span>約 58%</span>
+      <span>(CH₃)₂CO</span><meter min="0" max="100" value="0.1">ほぼ0%</meter><span>ほぼ 0%</span>
+    </div>
+    <p>H が CH₃ に置き換わるほど、立体障害と電子供与効果で水和しにくくなる。逆に CCl₃ のような電子を強く引く基をもつクロラールは水和しやすい。</p>
+    <a href="?group=oxygen&amp;reaction=acetal">水の代わりにアルコールが付加すると？</a>
+  </section>
+  <section class="panel" data-for="acetal cyclic" hidden>
+    <h2>OH が残る段階と、保護が完了した段階</h2>
+    <p>同じ炭素に OH と OR が一つずつあればヘミアセタール、OR が二つならアセタール。ケトン由来の場合はヘミケタール、ケタールとも呼ぶ。</p>
+    <p><strong>カルボニル基の保護</strong>　ケトンとエステルが同じ分子にあるとき、ケトンを環状ケタールにしておくと、グリニャール試薬をエステルに作用させられる。最後に酸性で加水分解し、ケトンを戻す。</p>
+    <details><summary>ジオールの二つの OH をまとめて保護する場合</summary>
+      <p>グリセリンの隣り合う二つの OH をアセトンで環状ケタールにする。残る一つの OH をエステル化し、保護を外すとモノエステルが得られる。</p>
+    </details>
+    <p><a href="?group=sulfur&amp;reaction=thioacetal">ジチオールを使う場合と比べる</a></p>
+  </section>
+  <section class="panel" data-for="bisulfite" hidden>
+    <h2>付加物を分離しやすいのはどれか</h2>
+    <p>多くのアルデヒドや一部のメチルケトンは付加物を作りやすい。かさ高い置換基が両側にあると S が近づきにくくなる。環状ケトンでは置換基の向きが制限され、付加しやすくなる場合もある。</p>
+    <table class="yields"><caption>亜硫酸水素ナトリウム付加物の収率（教科書の例）</caption>
+      <thead><tr><th>ケトン</th><th>C=O の両側</th><th>収率</th></tr></thead><tbody><tr><td><a href="?group=sulfur&amp;reaction=bisulfite&amp;substrate=acetone">アセトン</a></td><td>Me・Me</td><td>56.2%</td></tr><tr><td><a href="?group=sulfur&amp;reaction=bisulfite&amp;substrate=butanone">2-ブタノン</a></td><td>Me・Et</td><td>36.4%</td></tr><tr><td><a href="?group=sulfur&amp;reaction=bisulfite&amp;substrate=pentanone">3-ペンタノン</a></td><td>Et・Et</td><td>2%</td></tr><tr><td><a href="?group=sulfur&amp;reaction=bisulfite&amp;substrate=cyclic">シクロヘキサノン</a></td><td>六員環</td><td>35%</td></tr><tr><td><a href="?group=sulfur&amp;reaction=bisulfite&amp;substrate=aryl">アセトフェノン</a></td><td>Me・Ph</td><td>1%</td></tr></tbody></table>
+    <p class="hint">基質名を選ぶとその反応に移る。上の数値は教科書で示された条件での収率で、平衡時の存在割合ではない。アセトフェノンでは隣のフェニル基の影響も大きい。</p>
+  </section>
+  <section class="panel" data-for="thioacetal" hidden>
+    <h2>酸素と硫黄で変わる、保護した後の反応</h2>
+    <p>通常の環状ケタールは酸性で加水分解すると C=O に戻る。ジチオケタールは加水分解されにくく、ラネーニッケルで脱硫すると二つの C–S 結合が C–H 結合に変わる。</p>
+    <p class="chem" data-for="thioacetal@ring" hidden>R–C(=O)–R′ → 環状ジチオケタール → R–CH₂–R′</p>
+    <p data-for="thioacetal@chain" hidden>鎖状の例では、メタンチオールが二分子反応して同じ炭素に二つの SMe が結合する。</p>
+  </section>
+  <section class="panel" data-for="position selectivity copper" hidden>
+    <h2>比較・まとめ｜1,2-付加と 1,4-付加</h2>
+    <p class="chem">O(1) = C(2) – Cα(3) = Cβ(4)</p>
+    <div data-for="position" hidden>
+      <p><strong>酸性での活性化</strong>　O がプロトン化されると、β 炭素にも正電荷を置ける。</p>
+      <div class="resonance"><span>H–O⁺=C–Cα=Cβ</span> ↔ <span>H–O–C⁺–Cα=Cβ</span> ↔ <span>H–O–C=Cα–<b>Cβ⁺</b></span></div>
+      <p><strong>塩基性での付加後</strong>　エノラートの負電荷は O と α 炭素に分散する。</p>
+      <div class="resonance"><span>⁻O–C=Cα–Cβ(Nu)</span> ↔ <span>O=C–<b>Cα⁻</b>–Cβ(Nu)</span></div>
+      <p class="hint">↔ は一つの化学種の共鳴式。エノールとケト形は H の位置も異なる別の化学種で、平衡を ⇄ で表す。</p>
+    </div>
+    <p>共役によって β 炭素にも求電子性が現れる。2-シクロヘキセノンに MeMgI を作用させる例では、CuBr の有無でメチル基の結合位置が変わる。</p>
+    <div class="comparison-columns">
+      <section>
+        <h3>1,2-付加｜カルボニル炭素（2）</h3>
+        <p>C=O の炭素に Me が結合する。後処理で OH ができ、元の C=C は残る。有機リチウム試薬でもこの直接付加が起こりやすい。</p>
+        <a href="?group=conjugate&amp;reaction=copper&amp;substrate=mg">MeMgI の模型を見る</a>
+      </section>
+      <section>
+        <h3>1,4-付加｜β 炭素（4）</h3>
+        <p>β 炭素に Me が結合する。後処理で C=O が戻り、3-メチルシクロヘキサノンができる。Me₂CuLi もこの共役付加を起こしやすい。</p>
+        <a href="?group=conjugate&amp;reaction=copper&amp;substrate=cubr">MeMgI ＋ CuBr の模型を見る</a>
+      </section>
+    </div>
+    <p class="hint">Br₂ などが C=C に求電子付加する反応とは区別する。</p>
+    <details data-for="position selectivity" hidden><summary>グリニャール試薬ではどちらが多いか</summary>
+      <p>PhCH=CHCOCH₃ への付加の例。試薬と基質の両方の立体障害や金属の種類が選択性に影響する。</p>
+      <table class="reaction-examples">
+        <thead><tr><th>試薬</th><th>1,2-付加</th><th>1,4-付加</th></tr></thead>
+        <tbody><tr><th>PhMgBr</th><td>88%</td><td>12%</td></tr><tr><th>EtMgBr</th><td>40%</td><td>60%</td></tr></tbody>
+      </table>
+      <p>教科書の例でカルボニル側の Me を t-Bu に置き換えると、両試薬とも 1,4 体が 100%。シンナムアルデヒドでは両試薬とも 1,2 体が 100% となる。いずれもこの基質と条件での選択性を示す。</p><p>カルコンに PhLi を付加した例の 75% は 1,2 体の収率で、1,2 体と 1,4 体の比率とは区別する。</p>
+    </details>
+    <details data-for="position copper" hidden><summary>環状基質の立体選択性</summary>
+      <p>1-ベンゾイルシクロヘキセンに PhMgBr が共役付加する教科書の例では、β 位に入った Ph と互変異性化で α 位に入った H が trans になる。両面からの経路で一対の鏡像異性体が等量生じる。この関係は環の配座とプロトン化の向きに依存する。</p>
+    </details>
+  </section>
+  <section class="panel" data-for="crowding" hidden>
+    <h2>炭素数と H の出所で見分ける</h2>
+    <p>通常の付加では試薬の炭素が取り込まれる。副反応では、基質の α-H が試薬に渡るとエノラートができ、逆に試薬の β-H が基質に渡ると還元が起こる。</p>
+    <p>ジイソプロピルケトンへの付加生成物の収率は、教科書の例で Et が 80%、n-Pr が 30%、i-Pr が 0%。試薬の大きさで反応の競争が変わる。</p>
+  </section>
+  <section class="panel" data-for="nitrile" hidden>
+    <h2>ニトリルの炭素を追う</h2>
+    <p data-for="nitrile@acid nitrile@alanine" hidden>–C≡N の炭素はアミドを経て –COOH の炭素になる。最初に CN が付加した位置の隣に、カルボキシ基が一つ増える。</p>
+    <p data-for="nitrile@ester" hidden>メタノールの O がニトリル炭素と結合する。イミデートの加水分解後も OMe が残るため、生成物はメチルエステルになる。</p>
+    <p data-for="nitrile@alanine" hidden>アラニンに残るアミノ基は、Strecker 反応でできたイミニウムイオンに由来する。ニトリルの N は加水分解で離れる。</p>
+  </section>
+  <section class="panel" data-for="methacrylate" hidden>
+    <h2>二重結合はどこにできるか</h2>
+    <p>OH が結合していた炭素と隣のメチル基の間に C=C ができる。カルボニル基と共役した生成物になり、エステルの例ではメタクリル酸メチルが得られる。</p>
+  </section>
+  <section class="panel" data-for="hbond" hidden>
+    <h2>水素結合で変わる配座</h2>
+    <p>α 位に OH があると、カルボニル酸素と水素結合を作る配座が有利になることがある。図ではこの配座を固定し、求核剤が近づきやすい面と、置換基とぶつかりやすい面を比較する。</p>
+  </section>
+  <section class="panel" data-for="ammonia" hidden>
+    <h2>アンモニアと第一級アミンを比べる</h2>
+    <p>アンモニアでは、最後に N から H が一つ外れても N–H が一つ残る。第一級アミン RNH₂ では、同じ位置に R が残って C=NR ができる。</p>
+  </section>
+  <section class="panel" data-for="reverse" hidden>
+    <h2>水の酸素はどこに入るか</h2>
+    <p>イミンは N、エナミンは隣の炭素でプロトンを受け取る。いずれもイミニウムイオンに水が付加し、アミンが離れると水由来の O が C=O になる。</p>
+  </section>
+  <section class="panel" data-for="oxime-ez" hidden>
+    <h2>Ph と OH の位置を比べる</h2>
+    <p>C=N を挟んで Ph と OH が同じ側なら Z、反対側なら E。二重結合のまま自由に回転することはできない。</p><p>教科書の Z → E は酸による異性化。ここでは N のプロトン化で C=N の二重結合性が弱まる経路を示す。求核付加と脱離を経る経路もあり、基質や溶媒によって異なる。</p><p>光を吸収した E 体から Z 体が生じる場合もある。薄くなる線は π 結合の変化を表す模式図で、励起状態の電子を通常の曲矢印で表すことはしていない。</p>
+  </section>
+  <section class="panel" data-for="acidity" hidden>
+    <h2>酸が作用する場所は二つある</h2>
+    <p>カルボニル酸素への作用は付加を助ける。一方、アミンの窒素がプロトン化されると、求核攻撃に必要な孤立電子対が使えなくなる。この二つの効果が競争する。</p>
+  </section>
+  <section class="panel" data-for="deprotect protection" hidden>
+    <h2>どの C=O を残したいか</h2>
+    <p data-for="protection deprotect@cyclic" hidden>ケトンを環状ケタールに変えると、塩基性の条件で別の部分を反応させられる。最後に酸性の水中で加水分解し、もとの C=O を再生する。</p>
+    <p data-for="protection@ester" hidden>保護したケトンは残り、エステルに有機基が二つ入る。付加と脱離の後に現れるケトンに、二度目の付加が起こる。</p>
+    <p data-for="protection@elimination" hidden>α-ブロモケトンを直接塩基で処理すると、Favorskii 転位が競争しうる。保護してから脱離を行い、最後に共役エノンを得る。</p>
+    <p data-for="deprotect@acetal" hidden>ブタナールの例では、二つのメトキシ基が一つずつメタノールとして離れる。</p>
+  </section>
+  <section class="panel" data-for="diol" hidden>
+    <h2>グリセリンの三つの OH を区別する</h2>
+    <p>隣り合う二つの OH から五員環を作ると、残りの一つだけがアシル化できる。環を開くと OH が二つ戻り、グリセリンのモノエステルになる。</p>
+    <p>アセタール化の工業的な応用に、ポリビニルアルコールとホルムアルデヒドから作るビニロンがある。</p>
+  </section>
+  <section class="panel" data-for="thiol" hidden>
+    <h2>硫黄の孤立電子対を使う二つの反応</h2>
+    <p>ここでは HS⁻ がハロゲン化アルキルの炭素を攻撃してチオールを作る。次のチオアセタール化では、生成したチオールの S がカルボニル炭素を攻撃する。</p>
+  </section>
+  <section class="panel" data-for="release" hidden>
+    <h2>可逆反応を利用した分離</h2>
+    <p>付加物から放出される HSO₃⁻ を酸性では SO₂、塩基性では SO₃²⁻ に変えると、平衡がアルデヒドを再生する方向に移る。</p>
+  </section>
+  <section class="panel" data-for="desulfurize" hidden>
+    <h2>C–S 結合が切れた後を比べる</h2>
+    <p>ラネーニッケルによる脱硫では C–H 結合が二つできる。硫黄を金属イオンで捕捉しながら加水分解する経路では、C=O が再生する。ニッケル表面の図では原子の行方を、加水分解では水由来の酸素と二つの C–S 結合の変化を追う。</p>
+  </section>
+  <section class="panel" data-for="halogen" hidden>
+    <h2>C=C に付加したことを確かめる</h2>
+    <p>ブロモニウムイオンの橋を反対側から開く。Br⁻ が攻撃すれば Br と Br、水が攻撃すれば Br と OH が入る。どちらも C=O はそのまま残る。</p>
+  </section>
+  <section class="panel" data-for="aza" hidden>
+    <h2>イミンとの違いは結合の位置</h2>
+    <p>イミンではもとのカルボニル炭素に C=N ができる。共役付加では β 炭素に C–N ができ、互変異性化の後に C=O が残る。</p>
+  </section>
+  <section class="panel" data-for="trans" hidden>
+    <h2>二つの経路は鏡像の関係</h2>
+    <p>出発物質は二つの等価な半いす形の配座をとれる。環の反転と攻撃面を切り替え、エノールからケト形に戻るときに H が入る向きまで追う。</p>
+    <p>この例では β 位の Ph と α 位の H が環の反対側に入る。二つの経路を同じ向きで見比べると、どちらも trans でありながら、二つの不斉中心がともに逆の配置になる。</p>
+  </section>
+  <section class="panel" id="insight" hidden></section>
+  <nav class="chapter-navigation" aria-label="関連項目">
+    <a href="../#reactions">反応の目次へ</a>
+    <a href="/">化学ツール一覧</a>
+    <a href="../#addition">アルデヒドとケトンを比較</a>
+    <a href="../#references">参考文献</a>
+  </nav>
+  <footer class="refs">
+    <p data-for="nitrile@acid nitrile@alanine" hidden>補足　OpenStax <cite lang="en">Organic Chemistry</cite>　<a href="https://openstax.org/books/organic-chemistry/pages/20-7-chemistry-of-nitriles">ニトリル</a>・<a href="https://openstax.org/books/organic-chemistry/pages/21-7-chemistry-of-amides">アミド</a></p>
+    <p data-for="nitrile@ester" hidden>補足　<a href="https://www.beilstein-journals.org/bjoc/content/pdf/1860-5397-9-179.pdf#page=2">Pinner 反応とイミデートの加水分解</a>（Beilstein J. Org. Chem.）</p>
+    <p data-for="halogen" hidden>補足　OpenStax <cite lang="en">Organic Chemistry</cite>　<a href="https://openstax.org/books/organic-chemistry/pages/8-3-halohydrins-from-alkenes-addition-of-ho-x">ハロヒドリンの生成</a></p>
+    <p data-for="deprotect protection diol" hidden>補足　OpenStax <cite lang="en">Organic Chemistry</cite>　<a href="https://openstax.org/books/organic-chemistry/pages/19-10-nucleophilic-addition-of-alcohols-acetal-formation">アセタールの生成と加水分解</a></p>
+    <p data-for="grignard lithium acetylide imine enamine oxime hydrazone hydrate acetal cyclic" hidden>補足　OpenStax <cite lang="en">Organic Chemistry</cite>　<a href="https://openstax.org/books/organic-chemistry/pages/19-summary">アルデヒドとケトンの反応</a></p>
+    <p data-for="oxime-ez@z" hidden>補足　<a href="https://discovery.ucl.ac.uk/id/eprint/10200110/9/Melechov_10200110_thesis.pdf#page=137">オキシムの異性化経路</a>・<a href="https://doi.org/10.1002/poc.780">酸触媒と基質の影響</a></p>
+    <p data-for="oxime-ez@e" hidden>補足　<a href="https://pubmed.ncbi.nlm.nih.gov/34905347/">オキシムの光異性化に関する研究例</a></p>
+    <p data-for="desulfurize@water" hidden>補足　<a href="https://doi.org/10.1039/CS9901900055">チオアセタールの加水分解</a></p>
+    <p data-for="desulfurize@nickel" hidden>補足　<a href="https://www.sciencedirect.com/science/article/pii/B9780080110622500061">ラネーニッケルによる脱硫</a></p>
+    <p data-for="position" hidden>補足　OpenStax <cite lang="en">Organic Chemistry</cite>　<a href="https://openstax.org/books/organic-chemistry/pages/19-13-conjugate-nucleophilic-addition-to-a-b-unsaturated-aldehydes-and-ketones">共役付加</a></p>
+    <p data-for="cyanohydrin" hidden>補足　OpenStax <a href="https://openstax.org/books/organic-chemistry/pages/19-6-nucleophilic-addition-of-hcn-cyanohydrin-formation">シアノヒドリンの生成</a></p>
+    <p data-for="cram" hidden>補足　Vanderbilt University　<a href="https://www.vanderbilt.edu/AnS/Chemistry/Rizzo/chem223/C-C.pdf#page=21">Cram 則と立体選択性</a>・<a href="https://doi.org/10.1039/D4SC07461K">立体選択性のモデルと限界</a></p>
+  </footer>
+</main>
+<script src="/organic/trail-index.js?v=d16a5107c2a8"></script>
+<script src="/organic/trail.js?v=d63dd177c15a"></script>
+<script src="/organic/pathways/catalog.js?v=fd52ee0638b9"></script>
+<script src="/organic/reaction-data.js?v=6b59bb0e5fe9"></script>
+<script src="models.js?v=2791b3b996be"></script>
+<script src="extensions.js?v=a46e05a05775"></script>
+<script src="conjugated.js?v=897595dc58d8"></script>
+<script src="../catalog.js?v=0be140410367"></script>
+<script src="/organic/reduction-data.js?v=04874b2a2eae"></script>
+<script src="chapter.js?v=193ac149f02e"></script>
+<script src="examples.js?v=345b8bdc4d1c"></script>
+<script src="alpha.js?v=ca75f7030579"></script>
+<script src="aldol.js?v=3b398b185ddf"></script>
+<script src="shift.js?v=0fafa8e07c3d"></script>
+<script src="oxidize.js?v=25a561fbd893"></script>
+<script src="reduce.js?v=d21c692284dd"></script>
+<script src="prepare.js?v=daf66fdfb22c"></script>
+<script src="/organic/guide-search.js?v=c8f6323573ec"></script>
+<script src="../finder.js?v=6ef78bbe7fc9"></script>
+<script src="topics.js?v=07e62ec11481"></script>
+<script src="/organic/model-layout.js?v=8b4f5247aa66"></script>
+<script src="/assets/model-rotation.js?v=559579ced6a1"></script>
+<script src="/organic/reaction-view.js?v=86f5805c9fef" data-topic="carbonylChapter"></script>
+</body>
+</html>

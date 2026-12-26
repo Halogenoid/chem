@@ -1,0 +1,11 @@
+@import url("/organic/guide-search.css?v=e4bcfe3f3b52");
+.chapters{margin-top:1rem;background-clip:padding-box}
+.chapters svg{display:block;width:100%;height:auto;max-height:calc(var(--structure-size)*.6805)}
+.chapters strong small{display:block;line-height:1.4;margin-top:.12rem}
+.chapters a[aria-disabled]{background:white;cursor:default}
+/* Compact directory rows, aligned with the organic branch directory. */
+.chapters{--structure-size:4.75rem}
+.chapters a{padding:.75rem .9rem;column-gap:.85rem}
+@media(max-width:760px){.chapters{--structure-size:4rem}.chapters a{padding:.65rem .8rem;column-gap:.7rem}}
+@media(max-width:380px){.chapters{--structure-size:3.4rem}.chapters a{padding:.6rem .65rem;column-gap:.55rem}}
+@media(max-width:380px){section .chapters a{grid-template-columns:var(--structure-size) minmax(0,1fr)}}

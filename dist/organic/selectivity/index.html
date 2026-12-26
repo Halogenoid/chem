@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- chem:app -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Chem">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico?v=147" type="image/x-icon" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=147">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png?v=147">
+<!-- /chem:app -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f7f4">
+  <title>有機反応の選択性 | 有機化学 | Chem</title>
+  <link rel="stylesheet" href="../style.css?v=c747aaccfd39">
+<link rel="stylesheet" href="/organic/trail.css?v=1b70ec2cd2f9">
+<!-- chem:language -->
+<link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
+<script defer src="/assets/language.js?v=11c9793e53b9"></script>
+<!-- /chem:language -->
+<link rel="stylesheet" href="/assets/model-rotation.css?v=c39dcbd3e758">
+<link rel="stylesheet" href="guide.css?v=fd4074c7135f">
+</head>
+<body>
+<main class="selectivity">
+  <nav data-trail aria-label="上位ページ"><a href="/">化学ツール一覧</a> / <a href="../">有機化学</a> / <a href="../#common">共通内容</a></nav>
+  <h1>有機反応の選択性 <small lang="en">Selectivity in Organic Reactions</small></h1>
+<nav class="topics"><a href="#chemical"><b>01</b><span><strong>化学選択性</strong><small>どの官能基が反応する？</small></span></a><a href="#region"><b>02</b><span><strong>位置選択性</strong><small>どの原子で反応する？</small></span></a><a href="#stereo"><b>03</b><span><strong>立体選択性</strong><small>どの面から近づく？</small></span></a><a href="#specific"><b>04</b><span><strong>立体特異性</strong><small>原料の配置を変えると？</small></span></a><a href="#competition"><b>05</b><span><strong>反応経路の競合</strong><small>置換か、脱離か？</small></span></a><a href="#control"><b>06</b><span><strong>速度論支配と熱力学支配</strong><small>速さと安定性のどちらが効く？</small></span></a></nav>
+<section class="panel" id="chemical"><h2><span>01</span>化学選択性</h2><h3>どの官能基が反応する？</h3>
+<p>同じ分子に反応できる官能基が複数あるとき、試薬がその一つと優先的に反応する性質。</p>
+<div class="eq"><div>CH₃–<em>CO</em>–CH₂–COOEt</div><small>↓ NaBH₄ / EtOH</small><div>CH₃–<em>CH(OH)</em>–CH₂–COOEt</div></div>
+<p>通常の温和な条件では、NaBH₄ はケトンを還元し、エステルは残る。エステルでは −OR の電子供与によってカルボニル炭素の求電子性が低下する。過剰の LiAlH₄ なら両方を還元できる。</p>
+<nav class="jump"><a href="../alcohol/reduction/">還元剤を比較する</a></nav>
+</section><section class="panel" id="region"><h2><span>02</span>位置選択性</h2><h3>どの原子で反応する？</h3>
+<p>非対称な二重結合では、同じ試薬でも条件が変わると結合する位置が変わることがある。プロペンに HBr を加え、Br の位置を比べる。</p>
+<div class="pair">
+<article><h4><a href="../addition/?reaction=ene-hbr">イオン機構</a></h4><div class="formula">CH₃–CH<em>Br</em>–CH₃</div>
+<p>H⁺ が末端に付くと、より安定な第二級カルボカチオンができる。Br⁻ は中央の炭素へ。</p>
+</article>
+<article><h4><a href="../addition/?reaction=ene-radical">過酸化物存在下</a></h4><div class="formula"><em>Br</em>CH₂–CH₂–CH₃</div>
+<p>Br• が先に末端に付くと、より安定な第二級ラジカルができる。次に HBr から H を引き抜く。</p>
+</article>
+</div>
+<p>エポキシドの開環でも位置を比べられる。塩基性では混み合いの少ない炭素、酸性では正電荷を安定化できる炭素が攻撃されやすい。どちらも切れる C–O 結合の背面から攻撃する。</p>
+<nav class="jump"><a href="../ether/epoxide/?mode=acid">酸性開環</a><a href="../ether/epoxide/?mode=base">塩基性開環</a></nav>
+</section><section class="panel" id="stereo"><h2><span>03</span>立体選択性</h2><h3>どの面から近づく？</h3>
+<p>同じ結合のつながりでも、できる立体異性体の割合が異なることがある。鏡像体の一方を優先すればエナンチオ選択的、ジアステレオマーの一方を優先すればジアステレオ選択的という。</p>
+<p>最初にどちらの面から近づくかと、二つの基が同じ面（syn）か反対の面（anti）から入るかは、別々に考える。</p>
+<div class="pair rings"><article><svg aria-hidden="true" viewBox="0 0 180 104"><path class="" d="M64 39H116L142 69 116 98H64L38 69Z"/><path class="wedge" d="M64 39L49 19 59 15Z"/><path class="wedge" d="M116 39L121 15 131 19Z"/><text x="48" y="14" class="red">OH</text><text x="132" y="14" class="red">OH</text></svg><b>syn · ↑↑ / ↓↓</b><div>OsO₄ → cis-1,2-diol</div></article><article><svg aria-hidden="true" viewBox="0 0 180 104"><path class="" d="M64 39H116L142 69 116 98H64L38 69Z"/><path class="wedge" d="M64 39L49 19 59 15Z"/><path class="red" d="M117 34l1.4 0.6"/><path class="red" d="M118 31l2.8 1.2"/><path class="red" d="M119 28l4.199999999999999 1.7999999999999998"/><path class="red" d="M120 25l5.6 2.4"/><path class="red" d="M121 22l7.0 3.0"/><path class="red" d="M122 19l8.399999999999999 3.5999999999999996"/><text x="48" y="14" class="red">OH</text><text x="132" y="14" class="red">OH</text></svg><b>anti · ↑↓ / ↓↑</b><div>1. RCO₃H　2. H₃O⁺<br>→ trans-1,2-diol</div></article></div>
+<p>シクロヘキセンから得たジオール。太いくさびは手前、破線のくさびは奥。環の反転でアキシアルとエクアトリアルは入れ替わるが、上下の関係は変わらない。</p>
+<h4 id="faces">環状アルケンの面選択性</h4>
+<p>置換基のないシクロヘキセンでは、アキラルな条件で上下どちらの面にも優先性はない。隣の炭素に立体配置の決まった大きな置換基があれば、空いた面からの接近が有利になりうる。配座や試薬の配位によって逆転することもある。</p>
+<p>三つの置換基を区別できる平面三角形の中心では、CIP 順位 1 → 2 → 3 が時計回りに見える面が Re、反時計回りが Si。面の名前だけでは優先順位も生成物の R/S も決まらない。</p>
+<nav class="jump"><a href="../pathways/?reaction=ring-hx">環状アルケンの例</a><a href="../reaction-guide/#stereochemistry">立体障害</a></nav>
+<h3>付加の向きを決める四つの機構</h3><div class="pair mechanisms">
+<article id="surface"><small>syn</small><h4>触媒表面での付加</h4><svg aria-hidden="true" viewBox="0 0 180 104"><path class="" d="M54 23H126 M54 29H126 M12 86H168"/><circle cx="18" cy="91" r="11"/><circle cx="42" cy="91" r="11"/><circle cx="66" cy="91" r="11"/><circle cx="90" cy="91" r="11"/><circle cx="114" cy="91" r="11"/><circle cx="138" cy="91" r="11"/><circle cx="162" cy="91" r="11"/><text x="54" y="73" class="red">H</text><path class="red" d="M54 56V36l-4 6m4 -6 4 6"/><text x="126" y="73" class="red">H</text><path class="red" d="M126 56V36l-4 6m4 -6 4 6"/></svg>
+<p>H₂ は金属表面で解離し、吸着したアルケンに同じ側から H が順に移る。二つの H が同時に移る必要はない。</p>
+<nav class="jump"><a href="../addition/?reaction=ene-h2">H₂ / Pd, Pt, Ni</a></nav>
+</article>
+<article id="concert"><small>syn</small><h4>協奏的な付加</h4><svg aria-hidden="true" viewBox="0 0 180 104"><text x="55" y="21" class="red">H</text><text x="125" y="21" class="red">BH₂</text><path class="old" d="M67 16H104 M68 80H112"/><path class="forming" d="M55 28V71 M125 28V71"/><path class="" d="M68 87H112"/><text x="55" y="91" class="">C</text><text x="125" y="91" class="">C</text></svg>
+<p>ヒドロホウ素化では π 電子が B へ、B–H 結合の電子がもう一方の C へ移る。四中心遷移状態を通り、H と B が同じ面に付く。酸化で B を OH に置き換えても配置は保たれる。</p>
+<p>OsO₄ や冷希薄な KMnO₄ では、同じ面に二つの C–O 結合をもつ環状エステルができる。加水分解後も二つの OH は同じ側に残る。</p>
+<nav class="jump"><a href="../addition/?reaction=ene-boron">BH₃ → H₂O₂ / OH⁻</a><a href="../pathways/?reaction=dihydroxylation">OsO₄ · KMnO₄</a></nav>
+</article>
+<article id="bridge"><small>anti</small><h4>架橋中間体と背面攻撃</h4><svg aria-hidden="true" viewBox="0 0 180 104"><path class="" d="M42 56H118"/><path class="red" d="M42 56 78 24 M97 24 118 56"/><text x="87" y="18" class="red">Br⁺</text><path class="" d="M137 86L122 63l1 8m-1 -8 8 4"/><text x="152" y="98" class="">Br⁻</text></svg>
+<p>Br₂ はまずブロモニウムイオンをつくる。Br⁻ または水が切れる C–Br 結合の背面から攻撃し、開環する。エポキシドの加水分解でも背面攻撃が起こる。</p>
+<nav class="jump"><a href="../addition/?reaction=ene-br2">Br₂</a><a href="../addition/?reaction=ene-ohbr">Br₂ / H₂O</a><a href="../ether/epoxide/?mode=acid">エポキシド開環</a></nav>
+</article>
+<article id="planar"><small>両面から攻撃可能</small><h4>平面状のカルボカチオン</h4><svg aria-hidden="true" viewBox="0 0 180 104"><path class="" d="M32 51H76 M104 48 140 35 M104 56 140 69"/><text x="90" y="57" class="red">C⁺</text><path class="red" d="M90 6V36l-5 -6m5 6 5 -6 M90 98V68l-5 6m5 -6 5 6"/></svg>
+<p>通常の HBr 付加や酸触媒による水和では、ほぼ平面のカルボカチオンができる。両面から攻撃でき、syn と anti のどちらかに限定されない。両面の反応速度が等しいとは限らない。</p>
+<nav class="jump"><a href="../addition/?reaction=ene-hbr">HBr</a><a href="../addition/?reaction=ene-water">H₃O⁺</a></nav>
+</article>
+</div>
+</section><section class="panel" id="specific"><h2><span>04</span>立体特異性</h2><h3>原料の配置を変えると？</h3>
+<p>立体選択性は一つの原料からできる立体異性体の比、立体特異性は原料の立体配置と生成物の配置の対応に注目する。両方の性質を示す反応もある。</p>
+<div class="lab"><div class="switches">
+<fieldset><legend>出発物質</legend><label><input type="radio" name="start" value="0" checked><span>cis-2-ブテン</span></label><label><input type="radio" name="start" value="1" ><span>trans-2-ブテン</span></label></fieldset>
+<fieldset><legend>付加様式</legend><label><input type="radio" name="mode" value="0" checked><span>anti · Br₂</span></label><label><input type="radio" name="mode" value="1" ><span>syn · OsO₄</span></label></fieldset>
+</div><div class="scheme"><svg aria-hidden="true" viewBox="0 0 180 51"><path class="" d="M61 23H119 M61 28H119 M36 12 59 25.5 36 39 M144 12 121 25.5 144 39"/><text x="18" y="14" class="">CH₃</text><text x="18" y="46" class="">H</text><text id="up" x="162" y="14">CH₃</text><text id="down" x="162" y="46">H</text></svg></div>
+<div class="model-rotation-header"><strong id="product"></strong><span class="rotation-hint"></span></div><canvas id="structure" tabindex="0" aria-label="生成物の立体模型。矢印キーで回転。"></canvas>
+<div class="actions"><button id="flip">反対の面から付加</button><button id="reset">視点を戻す</button></div><div aria-live="polite" class="result"><b id="config"></b>
+<span id="result0" hidden>ラセミ体：鏡像体が等量ずつ生じる。</span>
+<span id="result1" hidden>メソ体：反対の面から付加しても同じ分子になる。</span>
+</div></div>
+<p>アキラルな条件での 2-ブテンの例。左を C2、右を C3 として番号を固定した。赤は新たに入った基。メソ体は (2R,3S) と (2S,3R) を重ね合わせられる。この対応は非対称なアルケンにはそのまま使えない。</p>
+<p>SN2 では背面攻撃により配置が反転する。E2 では通常、β-H と脱離基がアンチペリプラナーに並ぶ必要があり、いす形シクロヘキサンでは両方がアキシアルで上下が逆になる。</p>
+<nav class="jump"><a href="../substitution-elimination/sn2/">SN2</a><a href="../substitution-elimination/e2/">E2</a><a href="../pathways/?reaction=dihydroxylation">OsO₄</a><a href="../addition/?reaction=ene-br2">Br₂</a></nav>
+</section><section class="panel" id="competition"><h2><span>05</span>反応経路の競合</h2><h3>置換か、脱離か？</h3>
+<p>まず脱離基の付いた炭素の置換度と β-H の有無を確認し、次に求核性、塩基性、溶媒と温度を比べる。</p>
+<div class="pair">
+<article><h4><a href="../substitution-elimination/sn2/">置換が有利</a></h4><div class="formula">CH₃CHBrCH₂CH₃ → CH₃CHICH₂CH₃</div>
+<p>2-ブロモブタンにアセトン中で NaI を作用させる。I⁻ は求核性が高く塩基性が弱いため、SN2 が有利。</p>
+</article>
+<article><h4><a href="../substitution-elimination/e2/">脱離が有利</a></h4><div class="formula">CH₃CHBrCH₂CH₃ → C₄H₈</div>
+<p>同じ基質にかさ高い強塩基 t-BuOK を使うと E2 が有利。小さな塩基に比べ、末端の β-H を引き抜きやすく、1-ブテンの割合が増える。</p>
+</article>
+</div>
+<p>小さな塩基では多置換アルケン（ザイツェフ生成物）が優先しやすい。かさ高い塩基では低置換体（ホフマン生成物）が増えうる。どちらも E2 ではまず脱離できる配座を探す。</p>
+<p>SN1 と E1 はカルボカチオンを共有する。求核剤が結合すれば置換、塩基が β-H を取れば脱離となる。加熱すると脱離の割合が増えることが多い。</p>
+<nav class="jump"><a href="../substitution-elimination/sn1-carbocation-rearrangement/">SN1</a><a href="../substitution-elimination/e1/">E1</a><a href="../reaction-guide/#secondary">二級炭素の例</a></nav>
+</section><section class="panel" id="control"><h2><span>06</span>速度論支配と熱力学支配</h2><h3>速さと安定性のどちらが効く？</h3>
+<p>生成物が互いに変換しにくいときは、活性化自由エネルギーの低い経路が速い。可逆反応で平衡に達すると、生成物の自由エネルギー差が組成を決める。</p>
+<div class="energy"><svg aria-hidden="true" viewBox="0 0 320 145"><path class="axis" d="M22 10V137H310"/><path class="red" d="M30 87H60C96 87 93 49 126 49S169 97 213 97H278"/><path class="" d="M30 87H60C101 87 112 17 153 17S200 122 235 122H278"/><text x="10" y="18" class="">G</text><text x="292" y="101" class="red">A</text><text x="292" y="126" class="">B</text><text x="126" y="38" class="red">ΔG‡A</text><text x="196" y="21" class="">ΔG‡B</text></svg><small>縦軸は自由エネルギー、横軸は反応座標。模式図。</small></div>
+<p>1,3-ブタジエンへの HBr 付加では、低温で速くできる A（1,2-付加体）が多い。付加が可逆になり平衡に近づくと、より安定な内部二重結合をもつ B（1,4-付加体）が増える。加熱だけで平衡が保証されるわけではない。</p>
+<div class="eq"><em>A　CH₃–CHBr–CH=CH₂</em><div>B　CH₃–CH=CH–CH₂Br</div></div></section>
+<footer class="refs">IUPAC Gold Book
+<nav class="jump"><a href="https://goldbook.iupac.org/terms/view/C01051">化学選択性</a><a href="https://goldbook.iupac.org/terms/view/R05243">位置選択性</a><a href="https://goldbook.iupac.org/terms/view/S05991">立体選択性</a><a href="https://goldbook.iupac.org/terms/view/S05994">立体特異性</a></nav>
+OpenStax · Organic Chemistry
+<nav class="jump"><a href="https://openstax.org/books/organic-chemistry/pages/8-summary-of-reactions">Alkene reactions</a><a href="https://openstax.org/books/organic-chemistry/pages/14-3-kinetic-versus-thermodynamic-control-of-reactions">Kinetic and thermodynamic control</a></nav>
+</footer></main><script src="/assets/model-rotation.js?v=559579ced6a1"></script><script src="model.js?v=0c11263f82da"></script></body></html>

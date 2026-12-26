@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- chem:app -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Chem">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico?v=147" type="image/x-icon" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=147">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png?v=147">
+<!-- /chem:app -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>有機化学 | Chem</title>
+  <link rel="stylesheet" href="/organic/style.css?v=c747aaccfd39">
+  <link rel="stylesheet" href="directory.css?v=4209314df4c5">
+  <link rel="stylesheet" href="guide-search.css?v=e4bcfe3f3b52">
+<link rel="stylesheet" href="/organic/trail.css?v=1b70ec2cd2f9">
+<script defer src="/organic/trail.js?v=d63dd177c15a"></script>
+<!-- chem:language -->
+<link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
+<script defer src="/assets/language.js?v=11c9793e53b9"></script>
+<!-- /chem:language -->
+<script defer src="/assets/directory-return.js?v=428e5ed4fcbb"></script>
+</head>
+<body>
+<main>
+  <nav aria-label="上位ページ"><a href="/">化学ツール一覧</a></nav>
+  <h1>有機化学</h1>
+  <div class="reaction-guide">
+    <div class="finder" role="search" aria-label="有機化学の全項目">
+      <div class="finder-heading">
+        <label for="organicFilter">反応名・試薬・基質で検索</label>
+        <button type="button" aria-controls="organicResults">一覧を見る</button>
+      </div>
+      <input type="search" id="organicFilter" placeholder="例　SN2、LiAlH₄、アセトン" aria-controls="organicResults" autocomplete="off" spellcheck="false" enterkeyhint="search">
+      <span role="status"></span>
+      <nav aria-label="検索結果" id="organicResults" hidden></nav>
+    </div>
+  </div>
+
+  <div id="organicDirectory">
+
+  <section aria-labelledby="common">
+    <details>
+      <summary><h2 id="common">共通内容</h2></summary>
+      <div class="guides">
+        <a href="symbols/">
+          <svg aria-hidden="true" viewBox="0 0 80 52">
+            <path d="M23 25 34 32 M50 32 60 26"/>
+            <text x="42" y="40">O</text><text x="16" y="23">Me</text><text x="67" y="23">Et</text>
+          </svg>
+          <div><strong>化学の略号・記号</strong>
+            <span>置換基、試薬・溶媒、<wbr>ギリシャ文字</span></div>
+        </a>
+        <a href="notation/">
+          <svg aria-hidden="true" viewBox="0 0 80 52">
+            <path d="M8 21 30 34 52 21 72 33 M49.6 19V12 M54.4 19V12"/>
+            <text x="52" y="10">O</text>
+            <text x="30" y="46">α</text>
+            <text x="8" y="16">β</text>
+          </svg>
+          <div><strong>有機分子の構造と表記</strong>
+            <span>構造式の読み方、α・β 位、炭素の分類</span></div>
+        </a>
+        <a href="acid-base/">
+          <svg aria-hidden="true" viewBox="0 0 80 52">
+            <path d="M4 26 15 7H37L48 26 37 45H15Z M11 26 19 12 M34 12 42 26 M18 40H34 M48 26H56"/>
+            <text x="69" y="31">OH</text>
+          </svg>
+          <div><strong>酸性・塩基性の比較</strong>
+            <span>共役酸・共役塩基、pKₐ、置換基の効果</span></div>
+        </a>
+        <a href="reaction-guide/">
+          <svg aria-hidden="true" viewBox="0 0 80 52">
+            <rect x="13" y="7" width="54" height="38" rx="4"/>
+            <path d="M13 18H67 M31 18V45"/>
+            <path class="marked" d="M20 26H24 M20 36H24"/>
+            <path d="M38 26H59 M38 36H53"/>
+          </svg>
+          <div><strong>反応を予測するための早見表</strong>
+            <span>求核性、塩基性、脱離基、溶媒</span></div>
+        </a>
+        <a href="selectivity/">
+          <svg aria-hidden="true" viewBox="0 0 80 52">
+            <path d="M5 26H28L46 8H74M66 2L74 8 66 14"/>
+            <path style="stroke:var(--directory-purple);stroke-linecap:round;stroke-linejoin:round" d="M28 26H45M57 26H74M66 20L74 26 66 32M47 22L55 30M55 22L47 30"/>
+            <path class="key-bond" style="stroke:var(--directory-bond)" d="M28 26L46 44H74M66 38L74 44 66 50"/>
+          </svg>
+          <div><strong>有機反応の選択性</strong><span>官能基・反応位置・立体配置と反応経路</span></div>
+        </a>
+      </div>
+    </details>
+  </section>
+
+  <section aria-labelledby="chapters">
+    <h2 id="chapters">反応・化合物</h2>
+    <div class="chapters">
+      <a href="substitution-elimination/">
+        <svg class="group-sketch" viewBox="0 0 80 48" aria-hidden="true">
+          <path class="key-bond" d="M27 24H53"/>
+          <text class="substituent" x="18" y="29">R</text>
+          <text x="62" y="29">X</text>
+        </svg>
+        <strong>ハロゲン化アルキル <small lang="en">Alkyl Halides</small></strong>
+        <span>求核置換・脱離・有機金属試薬の調製</span>
+      </a>
+      <a href="alcohol/">
+        <svg class="group-sketch" viewBox="0 0 80 48" aria-hidden="true">
+          <path class="key-bond" d="M22 24H48"/>
+          <text class="substituent" x="13" y="29">R</text>
+          <text x="62" y="29">OH</text>
+        </svg>
+        <strong>アルコール <small lang="en">Alcohols</small></strong>
+        <span>ハロゲン化・脱水・酸化とアルコールの合成</span>
+      </a>
+      <a href="ether/">
+        <svg class="group-sketch" viewBox="0 0 80 48" aria-hidden="true">
+          <path class="key-bond" d="M17 30 32 21 M48 21 63 30"/>
+          <text class="substituent" x="9" y="40">R</text>
+          <text x="40" y="22">O</text>
+          <text class="substituent" x="72" y="40">R′</text>
+        </svg>
+        <strong>エーテル <small lang="en">Ethers</small></strong>
+        <span>合成・酸による開裂・エポキシド</span>
+      </a>
+      <a id="hydrocarbons" href="alkene/">
+        <svg class="group-sketch" viewBox="0 0 80 48" aria-hidden="true">
+          <path d="M17 16 27 24 17 32 M29 21.5H51 M63 16 53 24 63 32"/>
+          <path class="key-bond" d="M29 26.5H51"/>
+          <text class="substituent" x="9" y="15">R¹</text>
+          <text class="substituent" x="9" y="44">R²</text>
+          <text class="substituent" x="71" y="15">R³</text>
+          <text class="substituent" x="71" y="44">R⁴</text>
+        </svg>
+        <strong>アルケン <small lang="en">Alkenes</small></strong>
+        <span>付加・酸化開裂・還元・アリル位の反応</span>
+      </a>
+      <a href="alkyne/">
+        <svg class="group-sketch" viewBox="0 0 80 48" aria-hidden="true">
+          <path d="M16 24H63 M29 29H51"/>
+          <path class="key-bond" d="M29 19H51"/>
+          <text class="substituent" x="8" y="29">R</text>
+          <text class="substituent" x="72" y="29">R′</text>
+        </svg>
+        <strong>アルキン <small lang="en">Alkynes</small></strong>
+        <span>末端アルキンの反応・付加・還元と合成</span>
+      </a>
+      <a href="carbonyl/">
+        <svg class="group-sketch" viewBox="0 0 80 48" aria-hidden="true">
+          <path d="M21 38 40 27 53 35"/>
+          <path class="key-bond" d="M37.6 25V16 M42.4 25V16"/>
+          <text x="40" y="13">O</text>
+          <text class="substituent" x="13" y="46">R</text>
+          <text class="substituent alternatives" x="66" y="44">H/R′</text>
+        </svg>
+        <strong>カルボニル基 <small lang="en">Carbonyl Group</small></strong>
+        <span>アルデヒド・ケトンの反応と合成</span>
+      </a>
+      <a href="carboxylic-acids/">
+        <svg class="group-sketch" viewBox="0 0 80 48" aria-hidden="true">
+          <path d="M17 38 36 27"/>
+          <path class="key-bond" d="M33.6 25V16 M38.4 25V16 M36 27 52 36"/>
+          <text x="36" y="13">O</text>
+          <text class="substituent" x="9" y="46">R</text>
+          <text x="66" y="46">OH</text>
+        </svg>
+        <strong>カルボン酸 <small lang="en">Carboxylic Acids</small></strong>
+        <span>酸性・エステル化・脱炭酸と合成</span>
+      </a>
+    </div>
+  </section>
+  <figure class="organic-quote">
+    <blockquote>一つひとつの<span>反応中間体</span>は、人生のある一段階を表し、次の新たな<span>反応を</span>待っている。結局のところ、謙虚であり続けてこそ（低い<span>エネルギー</span>状態を保ってこそ）、私たちは自らを磨き上げることができる（新たな生成物が<span>生まれる）。</span></blockquote>
+    <figcaption>— 北京大学化学・分子工学学院　<span lang="en" data-no-i18n style="display:inline-block;max-width:100%">Professor Jian Pei</span></figcaption>
+  </figure>
+  </div>
+</main>
+<script src="/organic/pathways/catalog.js?v=fd52ee0638b9"></script>
+<script src="guide-search.js?v=c8f6323573ec"></script>
+<script src="carbonyl/catalog.js?v=0be140410367"></script>
+<script src="carbonyl/reaction-names.js?v=dba06693cf82"></script>
+<script src="carbonyl/finder.js?v=6ef78bbe7fc9"></script>
+<script src="ether/navigation.js?v=3fee2d0abb2b"></script>
+<script src="alcohol/catalog.js?v=8299027105b6"></script>
+<script src="addition/catalog.js?v=56b2e7988531"></script>
+<script src="symbols/catalog.js?v=be54b63a170e"></script>
+<script src="carboxylic-acids/catalog.js?v=af41cdfcc8c9"></script>
+<script src="organic-search.js?v=f3153493ae4f"></script>
+</body>
+</html>

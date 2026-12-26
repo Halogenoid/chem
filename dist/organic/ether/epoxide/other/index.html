@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- chem:app -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Chem">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico?v=147" type="image/x-icon" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=147">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png?v=147">
+<!-- /chem:app -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>エポキシドの還元と関連する開環 | Chem</title>
+  <link rel="stylesheet" href="/organic/style.css?v=c747aaccfd39">
+  <link rel="stylesheet" href="/organic/reactions.css?v=a28b9f829c9c">
+  <link rel="stylesheet" href="/organic/ether/guide.css?v=380fdd1af154">
+<link rel="stylesheet" href="/organic/trail.css?v=1b70ec2cd2f9">
+<!-- chem:language -->
+<link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
+<script defer src="/assets/language.js?v=11c9793e53b9"></script>
+<!-- /chem:language -->
+</head>
+<body>
+<main>
+  <nav data-trail aria-label="上位ページ">
+    <a href="/">化学ツール一覧</a> <span aria-hidden="true">/</span>
+    <a href="/organic/">有機化学</a> <span aria-hidden="true">/</span>
+    <a href="../../#epoxide-reactions">エーテル</a> <a class="ether-index-link" href="/organic/ether/#reaction-index">反応名から探す</a>
+  </nav>
+  <h1>エポキシドの還元と関連する開環</h1>
+  <nav class="topic-navigation" aria-label="エポキシドの項目">
+    <a href="../?mode=formation">合成</a>
+    <a href="../?mode=acid">酸性開環</a>
+    <a href="../?mode=base">塩基性開環</a>
+    <a href="../?mode=reduction">還元開環</a>
+    <a href="../?mode=compare" class="comparison-link">比較・まとめ</a>
+    <a href="./" aria-current="page">関連例</a>
+  </nav>
+  <nav class="ether-related" aria-label="関連反応"><strong>関連反応</strong><span id="relatedLinks"></span></nav>
+  <section class="panel" id="reductions">
+    <h2>還元による開環</h2>
+    <p>参考書のプロピレンオキシドの例では、試薬により H が結合する炭素が異なる。環の O が結合したまま残る炭素に、後処理後の OH が現れる。</p>
+    <table class="reaction-examples">
+      <thead><tr><th scope="col">試薬</th><th scope="col">後処理後の生成物</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="../?mode=reduction&amp;reaction=lialh4">LiAlH₄</a></th><td>CH₃CH(OH)CH₃（2-プロパノール）。H が末端の炭素に入る。</td></tr>
+        <tr><th scope="row"><a href="../?mode=reduction&amp;reaction=borane">B₂H₆</a></th><td>CH₃CH₂CH₂OH（1-プロパノール）。ボランが環の O に配位し、B–H から H が移る例。</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section class="panel" id="nitrile">
+    <h2>シアノ基が入る例</h2>
+    <p>参考書に挙げられている HCN の例では、プロピレンオキシドから CH₃CH(CN)CH₂OH が得られる。</p>
+  </section>
+  <footer class="refs"><p>参考：邢其毅ほか編著『基础有机化学（第4版・上冊）』、北京大学</p></footer>
+</main>
+<script src="/organic/trail-index.js?v=d16a5107c2a8"></script>
+<script src="/organic/trail.js?v=d63dd177c15a"></script>
+<script src="/organic/ether/navigation.js?v=3fee2d0abb2b"></script>
+<script>EtherNav.related(['lah', 'borane', 'compare']);</script>
+</body>
+</html>

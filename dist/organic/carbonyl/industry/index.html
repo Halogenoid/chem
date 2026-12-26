@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- chem:app -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Chem">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico?v=147" type="image/x-icon" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=147">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png?v=147">
+<!-- /chem:app -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f7f4">
+  <title>アルデヒド・ケトンの工業的製法 | Chem</title>
+  <link rel="stylesheet" href="/organic/style.css?v=c747aaccfd39">
+  <link rel="stylesheet" href="/organic/reactions.css?v=a28b9f829c9c">
+  <style>
+    .panel{scroll-margin:1rem}.panel:target{border-color:#49836d}
+    .formula{background:#f0f7f3;border-left:3px solid #4d8a77;margin:.55rem 0;padding:.55rem .8rem;overflow-wrap:anywhere;font-weight:600}
+    h2 small{font-weight:500;color:#476b60;font-size:.9rem;display:inline-block}
+    .panel a{display:inline-block;margin-top:.35rem;text-underline-offset:.2rem}
+    @media(max-width:520px){main{padding-inline:.75rem}.panel{padding:.8rem}}
+  </style>
+<link rel="stylesheet" href="/organic/trail.css?v=1b70ec2cd2f9">
+<!-- chem:language -->
+<link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
+<script defer src="/assets/language.js?v=11c9793e53b9"></script>
+<!-- /chem:language -->
+</head>
+<body>
+<main>
+  <nav data-trail aria-label="上位ページ"><a href="/">化学ツール一覧</a> / <a href="/organic/">有機化学</a> / <a href="../">カルボニル基</a></nav>
+  <h1>アルデヒド・ケトンの工業的製法</h1>
+  <nav class="chapter-navigation" aria-label="製品別の製法"><a href="#formaldehyde">ホルムアルデヒド</a><a href="#acetaldehyde">アセトアルデヒド</a><a href="#acetone">アセトン</a><a href="#cyclohexanone">シクロヘキサノン</a></nav>
+  <section class="panel" id="formaldehyde">
+    <h2>ホルムアルデヒド <small lang="en">Formaldehyde</small></h2>
+    <p>メタノールの脱水素は吸熱反応、酸化は発熱反応。銀触媒を用いる製法では両者を組み合わせる。</p>
+    <div class="formula">CH₃OH → HCHO ＋ H₂<br>2 CH₃OH ＋ O₂ → 2 HCHO ＋ 2 H₂O</div>
+    <a href="../addition/?group=oxygen&amp;reaction=hydrates&amp;substrate=formal">水溶液での水和平衡</a>
+  </section>
+  <section class="panel" id="acetaldehyde">
+    <h2>アセトアルデヒド <small lang="en">Acetaldehyde</small></h2>
+    <p>Wacker 酸化ではパラジウムと銅の塩を使い、エチレンをアセトアルデヒドに変える。酸素は触媒の再生に使われる。</p>
+    <div class="formula">2 CH₂=CH₂ ＋ O₂ → 2 CH₃CHO</div>
+    <a href="../addition/?group=aldol&amp;reaction=aldol&amp;substrate=base">アセトアルデヒドの自己付加</a>
+  </section>
+  <section class="panel" id="acetone">
+    <h2>アセトン <small lang="en">Acetone</small></h2>
+    <p>2-プロパノールを脱水素する経路と、クメンを酸化してフェノールと一緒に得る経路がある。</p>
+    <div class="formula">(CH₃)₂CHOH → (CH₃)₂CO ＋ H₂<br>C₆H₅CH(CH₃)₂ ＋ O₂ → C₆H₅OH ＋ (CH₃)₂CO</div>
+    <a href="../addition/?group=alpha&amp;reaction=enol">アセトンのエノール化</a>
+  </section>
+  <section class="panel" id="cyclohexanone">
+    <h2>シクロヘキサノン <small lang="en">Cyclohexanone</small></h2>
+    <p>シクロヘキサンの空気酸化でシクロヘキサノールとシクロヘキサノンの混合物ができる。アルコールの脱水素でもケトンが得られる。</p>
+    <div class="formula">C₆H₁₁OH → C₆H₁₀O ＋ H₂</div>
+    <p>オキシムから環拡大するとナイロン 6 の原料に、酸化開裂させるとナイロン 66 の原料になる。</p>
+    <nav><a href="../addition/?group=shift&amp;reaction=beckmann&amp;substrate=ring">環拡大</a><a href="../addition/?group=oxidation&amp;reaction=cleavage&amp;substrate=ring">酸化開裂</a></nav>
+  </section>
+  <nav class="chapter-navigation"><a href="../addition/?group=synthesis">一般的な合成法</a><a href="../#topic-synthesis">合成の目次</a><a href="../#finder">目次・検索</a><a href="../#references">参考文献</a></nav>
+  <nav class="chapter-navigation"><a href="/organic/pathways/?reaction=industry-co">Wacker 酸化と環状ケトンの工業合成</a></nav>
+</main>
+<script src="/organic/trail-index.js?v=d16a5107c2a8"></script>
+<script src="/organic/trail.js?v=d63dd177c15a"></script>
+</body>
+</html>

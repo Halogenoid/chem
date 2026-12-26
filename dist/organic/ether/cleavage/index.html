@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- chem:app -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Chem">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico?v=147" type="image/x-icon" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=147">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png?v=147">
+<!-- /chem:app -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>エーテルの酸による開裂 | Chem</title>
+  <link rel="stylesheet" href="/organic/style.css?v=c747aaccfd39">
+  <link rel="stylesheet" href="/organic/reactions.css?v=a28b9f829c9c">
+  <link rel="stylesheet" href="/assets/model-rotation.css?v=c39dcbd3e758">
+  <link rel="stylesheet" href="/organic/ether/guide.css?v=380fdd1af154">
+<link rel="stylesheet" href="/organic/trail.css?v=1b70ec2cd2f9">
+<!-- chem:language -->
+<link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
+<script defer src="/assets/language.js?v=11c9793e53b9"></script>
+<!-- /chem:language -->
+</head>
+<body>
+<main>
+  <nav data-trail aria-label="上位ページ"><a href="/">化学ツール一覧</a> <span aria-hidden="true">/</span> <a href="/organic/">有機化学</a> <span aria-hidden="true">/</span> <a href="../#ether-cleavage">エーテル</a> <a class="ether-index-link" href="/organic/ether/#reaction-index">反応名から探す</a></nav>
+  <h1 id="cleavageTitle">エーテルの酸による開裂</h1>
+  <nav class="topic-navigation" aria-label="エーテルの開裂">
+    <a href="./" id="chain-cleavage-link" aria-current="page">鎖状エーテル</a>
+    <a href="?reaction=thf-opening" id="cyclic-cleavage-link">環状エーテル｜THF</a>
+  </nav>
+  <div class="choices" id="cleavageRoute"><label for="route">反応を選ぶ</label><select id="route"></select></div>
+  <div class="choices reaction-condition" id="conditionField" hidden><label id="conditionLabel" for="condition">条件</label><select id="condition"></select></div>
+  <nav class="ether-related" aria-label="関連反応"><strong>関連反応</strong><span id="relatedLinks"></span></nav>
+  <section class="stage">
+    <div class="model-rotation-header"><strong id="sceneTitle"></strong><span class="rotation-hint"></span></div>
+    <canvas tabindex="0" id="scene" aria-label="反応の立体模型。マウス、2本指、矢印キーで回転できます。"></canvas>
+    <p class="hint" id="modelKey" hidden></p>
+  </section>
+  <section class="panel timeline">
+    <label for="progress">反応全体の進行</label><input type="range" min="0" max="100" value="0" id="progress">
+    <div class="timeline-ends" aria-hidden="true"><span>反応物</span><span>生成物</span></div>
+    <div class="controls">
+      <button class="primary" id="play">再生</button>
+      <button id="prev">前の段階</button>
+      <button id="next">次の段階</button>
+      <button id="reset">最初に戻る</button>
+      <button id="camera">視点を戻す</button>
+    </div>
+    <div class="explanations" id="explanations"></div>
+  </section>
+  <section class="panel"><h2>反応の流れ</h2><div id="steps" class="steps"></div><p id="note"></p></section>
+  <section class="panel comparison" id="comparison" hidden></section>
+  <section class="panel" id="oxonium">
+    <h2>オキソニウム塩の形成</h2>
+    <p>エーテルの O が孤立電子対で H⁺ を受け取り、O に正電荷を持つオキソニウムイオンになる。ハロゲン化水素 HX を使う場合、対イオンは X⁻ である。</p>
+    <p class="chem">R–O–R′ ＋ HX ⇌ [R–O(H)–R′]⁺ ＋ X⁻</p>
+    <p>模型の最初の段階で O–H 結合の形成を確認できる。 <a href="../oxonium/">O のプロトン化と配位を比べる</a></p>
+  </section>
+  <section class="panel" id="chain-cleavage">
+    <h2>C–O 結合のどちら側が切れるか</h2>
+    <p>まず O がプロトン化される。メチル基や第一級炭素で背面攻撃ができるときは SN2 を考える。第三級炭素ではカルボカチオンを経る経路があり、I⁻ や Br⁻ の捕捉と β 脱離が競争する。</p>
+    <p data-ether-show="methyl benzyl anisole">Ar–O では O が芳香環の sp² 炭素に直結する。Ar–CH₂–O では O が結合しているのは芳香環の隣の sp³ 炭素である。二つの例で、どちらの結合が切れるかを見比べる。</p>
+    <div data-ether-show="excess methyl">
+    <h3>過剰の HI でアルコールも反応する</h3>
+    <p>参考書のジメチルエーテルの例では、まずヨードメタンとメタノールができる。HI が過剰ならメタノールの OH も置換される。</p>
+    <p class="chem">CH₃OCH₃ ＋ HI → CH₃I ＋ CH₃OH</p>
+    <p class="chem">CH₃OH ＋ HI → CH₃I ＋ H₂O</p>
+    <p data-ether-show="methyl">連続する二つの段階は、メチルエチルエーテルの模型でも確認できる。 <a href="?reaction=excess-hi">過剰の HI による開裂を見る</a></p>
+    </div>
+    <p class="refs">参考：邢其毅ほか編著『基础有机化学（第4版・上冊）』、北京大学</p>
+  </section>
+  <section class="panel" id="cyclic-cleavage" hidden>
+    <h2>THF の開環と、過剰の HBr で起こる置換</h2>
+    <p>環の O がプロトン化され、Br⁻ が隣の炭素に背面から入る。THF では O の両隣が等価で、開環で 4-ブロモブタン-1-オールが生じる。</p>
+    <p class="chem">THF ＋ HBr → Br(CH₂)₄OH</p>
+    <p class="chem">Br(CH₂)₄OH ＋ HBr → Br(CH₂)₄Br ＋ H₂O</p>
+    <p>非対称の環状エーテルでは、どちらの C–O が切れたかにより Br と OH の位置が変わり、二種類の生成物が生じる例がある。 <a href="/organic/alcohol/dehydration/?reaction=intramolecular">ジオールから THF を作る反応へ</a></p>
+  </section>
+  <footer class="refs">
+    <p id="chapter7Reference" hidden>参考：邢其毅ほか編著『基础有机化学（第4版・上冊）』、北京大学</p>
+    <p>参考：<a href="https://openstax.org/books/organic-chemistry/pages/18-3-reactions-of-ethers-acidic-cleavage">OpenStax Organic Chemistry §18.3</a></p>
+  </footer>
+</main>
+<script src="/organic/trail-index.js?v=d16a5107c2a8"></script>
+<script src="/organic/trail.js?v=d63dd177c15a"></script>
+<script src="/organic/reaction-data.js?v=6b59bb0e5fe9"></script>
+<script src="/organic/ether-data.js?v=157642651df0"></script>
+<script>
+  if (new URLSearchParams(window.location.search).get('reaction') === 'thf-opening') {
+    chapters.etherCleavage = [thfCleavage];
+    const heading = '環状エーテルの酸による開裂';
+    document.getElementById('cleavageTitle').textContent = heading;
+    document.title = heading + ' | Chem';
+    document.getElementById('chain-cleavage-link').removeAttribute('aria-current');
+    document.getElementById('cyclic-cleavage-link').setAttribute('aria-current', 'page');
+    document.getElementById('cleavageRoute').hidden = true;
+    document.getElementById('chain-cleavage').hidden = true;
+    document.getElementById('cyclic-cleavage').hidden = false;
+  }
+</script>
+<script src="/organic/ether/navigation.js?v=3fee2d0abb2b"></script>
+<script>EtherNav.mount(chapters.etherCleavage);</script>
+<script src="/organic/model-layout.js?v=8b4f5247aa66"></script>
+<script src="/assets/model-rotation.js?v=559579ced6a1"></script><script src="/organic/reaction-view.js?v=86f5805c9fef" data-topic="etherCleavage"></script>
+</body>
+</html>

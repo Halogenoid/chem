@@ -1,0 +1,37 @@
+name: Publish latest source snapshot
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/snapshot.yml']
+  workflow_dispatch:
+    inputs:
+      backed_up_sha:
+        description: 'Full main SHA verified in the private backup'
+        required: true
+permissions:
+  contents: write
+concurrency: chem-snapshot
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Replace only the verified main revision
+        env:
+          VERIFIED: ${{ inputs.backed_up_sha }}
+        run: |
+          set -eu
+          test "$GITHUB_REF" = refs/heads/main
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            test "$(git rev-parse HEAD^)" = 4a56573f20d5b45c35064c15651f1912c611be4b
+            test "$(git diff --name-only HEAD^ HEAD)" = .github/workflows/snapshot.yml
+          else
+            test "$VERIFIED" = "$GITHUB_SHA"
+          fi
+          git config user.name "Chem release"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          root=$(git commit-tree HEAD^{tree} -m 'Chem latest source')
+          test "$(git rev-parse "$root^{tree}")" = "$(git rev-parse HEAD^{tree})"
+          git push --force-with-lease=refs/heads/main:"$GITHUB_SHA" origin "$root:refs/heads/main"

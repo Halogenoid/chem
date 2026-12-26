@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- chem:app -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Chem">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico?v=147" type="image/x-icon" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=147">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png?v=147">
+<!-- /chem:app -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f7f4">
+  <title>カルボニル基 | Chem</title>
+  <link rel="stylesheet" href="/organic/style.css?v=c747aaccfd39">
+  <link rel="stylesheet" href="/organic/reactions.css?v=a28b9f829c9c">
+  <link rel="stylesheet" href="/organic/guide-search.css?v=e4bcfe3f3b52">
+  <link rel="stylesheet" href="carbonyl.css?v=3428fc054bb3">
+<link rel="stylesheet" href="/organic/trail.css?v=1b70ec2cd2f9">
+<script defer src="/organic/trail.js?v=d63dd177c15a"></script>
+<!-- chem:language -->
+<link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
+<script defer src="/assets/language.js?v=11c9793e53b9"></script>
+<!-- /chem:language -->
+<script defer src="/assets/directory-return.js?v=428e5ed4fcbb"></script>
+</head>
+<body>
+<main>
+  <nav aria-label="上位ページ"><a href="/">化学ツール一覧</a> / <a href="/organic/">有機化学</a></nav>
+  <header class="carbonyl-heading">
+    <h1>カルボニル基 <small lang="en">Carbonyl group</small></h1>
+    <a href="#addition">
+      <svg class="group-sketch" viewBox="0 0 80 48" role="img" aria-label="R–C(=O)–H / R–C(=O)–R′">
+        <path d="M21 38 40 27 53 35"/>
+        <path class="key-bond" d="M37.6 25V16 M42.4 25V16"/>
+        <text x="40" y="13">O</text>
+        <text class="substituent" x="13" y="46">R</text>
+        <text class="substituent alternatives" x="66" y="44">H/R′</text>
+      </svg>
+      構造と反応性
+    </a>
+  </header>
+
+  <div class="grid families">
+    <a class="card" href="../aldehyde/">
+      <strong>アルデヒド <small class="family-en" lang="en">Aldehydes</small></strong>
+      <svg class="group-sketch" viewBox="0 0 80 48" role="img" aria-label="R–C(=O)–H">
+        <path d="M21 38 40 27"/>
+        <path class="key-bond" d="M37.6 25V16 M42.4 25V16 M40 27 59 38"/>
+        <text x="40" y="13">O</text>
+        <text class="substituent" x="13" y="46">R</text>
+        <text x="67" y="46">H</text>
+      </svg>
+    </a>
+    <a class="card" href="../ketone/">
+      <strong>ケトン <small class="family-en" lang="en">Ketones</small></strong>
+      <svg class="group-sketch" viewBox="0 0 80 48" role="img" aria-label="R–C(=O)–R′">
+        <path d="M21 38 40 27 M40 27 59 38"/>
+        <path class="key-bond" d="M37.6 25V16 M42.4 25V16"/>
+        <text x="40" y="13">O</text>
+        <text class="substituent" x="13" y="46">R</text>
+        <text class="substituent" x="67" y="46">R′</text>
+      </svg>
+    </a>
+  </div>
+
+  <div id="reactions">
+    <span id="otherReactions"></span>
+    <div id="carbonylGuide" class="reaction-guide">
+    <div class="finder" role="search" id="finder">
+      <div class="finder-heading">
+        <label for="findReaction">反応名・試薬・基質で検索</label>
+        <button type="button" aria-controls="foundReactions">一覧を見る</button>
+      </div>
+      <input type="search" id="findReaction" placeholder="例　アルドール、NaBH₄、アセトン" aria-controls="foundReactions" autocomplete="off" spellcheck="false" enterkeyhint="search">
+      <span role="status" id="searchStatus"></span>
+      <nav aria-label="検索結果" id="foundReactions" hidden></nav>
+    </div>
+  </div>
+    <noscript>反応の検索と立体模型には JavaScript が必要です。<a href="industry/">工業的製法</a></noscript>
+  </div>
+  <section class="panel" id="addition">
+    <h2>カルボニル基の構造と反応性</h2>
+    <p>アルデヒドとケトンに共通する <strong>C=O</strong> がカルボニル基である。C=O の電子は O 側に偏り、C は δ⁺、O は δ⁻ を帯びる。求核剤が平面の C に結合すると、π 電子対が O に移り、C のまわりが平面三角形から四面体形に変わる。</p>
+    <h2>どちらに求核剤が近づきやすいか</h2>
+    <p>同じ求核剤と反応条件で比べると、一般に<strong>アセトアルデヒドの方がアセトンよりも速く反応する</strong>。</p>
+    <div class="comparison-columns">
+      <section>
+        <h3>立体効果</h3>
+        <p>アセトアルデヒドでは片側が小さな H なので、求核剤が C に近づきやすい。アセトンでは二つの CH₃ が進路を狭める。</p>
+      </section>
+      <section>
+        <h3>電子効果</h3>
+        <p>CH₃ は電子を押し出す。CH₃ が二つあるアセトンでは、カルボニル炭素の部分正電荷が緩和され、求電子性が低くなる。</p>
+      </section>
+    </div>
+    <h2>反対の面から攻撃するとどうなるか</h2>
+    <p>平面の両側から攻撃できる。例えばアセトアルデヒドにエチル基が付加すると、H、CH₃、CH₂CH₃、OH がついた不斉炭素ができる。どちらの面から入るかで立体配置が逆になる。アセトンでは CH₃ が二つ同じなので、この炭素は不斉炭素にならない。</p>
+    <p><a href="addition/?group=carbon&amp;reaction=grignard">グリニャール試薬でエチル基が付加する過程を見る</a></p>
+    <h2>酸と塩基で何が変わるか</h2>
+    <p>水和では、塩基性なら OH⁻ が先に C を攻撃する。酸性なら O が先にプロトンを受け取り、求電子性が高まった C に水が付加する。</p>
+    <p><a href="addition/?group=oxygen&amp;reaction=hydrate&amp;substrate=acid">酸触媒の水和</a>　<a href="addition/?group=oxygen&amp;reaction=hydrate&amp;substrate=base">塩基触媒の水和</a></p>
+  </section>
+  <footer class="refs" id="references">
+    <p>参考：邢其毅ほか編著『基础有机化学（第4版・上冊）』、北京大学出版社</p>
+    <p>参考　OpenStax <cite lang="en">Organic Chemistry</cite>　<a href="https://openstax.org/books/organic-chemistry/pages/18-preview-of-carbonyl-chemistry">カルボニル基の構造</a>・<a href="https://openstax.org/books/organic-chemistry/pages/19-4-nucleophilic-addition-reactions-of-aldehydes-and-ketones">アルデヒドとケトンの求核付加</a></p>
+    <p>補足　OpenStax <cite lang="en">Organic Chemistry</cite>　<a href="https://openstax.org/books/organic-chemistry/pages/23-10-conjugate-carbonyl-additions-the-michael-reaction">Michael 付加</a>・<a href="https://openstax.org/books/organic-chemistry/pages/23-3-dehydration-of-aldol-products-synthesis-of-enones">アルドール付加体の脱水</a>・<a href="https://openstax.org/books/organic-chemistry/pages/23-7-the-claisen-condensation-reaction">エステル縮合との比較</a>・<a href="https://openstax.org/books/organic-chemistry/pages/19-3-oxidation-of-aldehydes-and-ketones">酸化</a>・<a href="https://openstax.org/books/organic-chemistry/pages/19-9-nucleophilic-addition-of-hydrazine-the-wolff-kishner-reaction">Wolff–Kishner 還元</a></p>
+    <p>機構の補足　<a href="https://openstax.org/books/organic-chemistry/pages/19-8-nucleophilic-addition-of-amines-imine-and-enamine-formation">OpenStax §19.8　イミンの生成と加水分解</a>・<a href="https://pure.bangor.ac.uk/ws/portalfiles/portal/69038915/CC_BLAND_Ph.D_2007_-_OCR.pdf#page=83">Bangor University §3.1　ホウ酸エステルの加水分解（PDF）</a></p>
+    <p>向山アルドール反応の補足　<a href="https://doi.org/10.1002/adsc.201300798">Kitanosono・Kobayashi の総説</a>・<a href="https://doi.org/10.1021/jo062218v">金属塩化物を用いる反応経路の比較</a></p>
+  </footer>
+  <script src="/organic/pathways/catalog.js?v=fd52ee0638b9"></script>
+<script src="catalog.js?v=0be140410367"></script>
+  <script src="reaction-names.js?v=dba06693cf82"></script>
+  <script src="/organic/guide-search.js?v=c8f6323573ec"></script>
+  <script src="finder.js?v=6ef78bbe7fc9"></script>
+</main>
+</body>
+</html>
