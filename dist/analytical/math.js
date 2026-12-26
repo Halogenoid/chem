@@ -1,7 +1,7 @@
 'use strict';
 // All concentrations in mol/L unless a widget explicitly converts its units.
 const AnalysisMath = (() => {
-  const kw=1e-14, acetic=1.75e-5, ammonia=1.8e-5;
+  const kw=1e-14, acetic=1.75e-5, ammonia=1.75e-5;
   function solvePH(charge) {
     // Positive net charge at low pH, negative at high pH.
     let lo=-2, hi=16;

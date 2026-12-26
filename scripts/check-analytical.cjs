@@ -26,6 +26,10 @@ for(const c of [.001,.01,.1]){
     assert.ok(list.every((p,i)=>!i||p>list[i-1]));
   }
 }
+// The paired weak-acid and weak-base examples use Ka = Kb = 1.75e-5.
+near(math.solute(2,1e-3),3.9072,0.00005);
+near(math.solute(3,1e-3),10.0928,0.00005);
+near(math.solute(0,1e-7),6.7910,0.00005);
 near(math.buffer(3),3.946957405);
 near(math.solute(0,1e-10),6.999782853);
 for(let i=0;i<=140;i++)near(math.phosphate(i/10).reduce((a,b)=>a+b),1);

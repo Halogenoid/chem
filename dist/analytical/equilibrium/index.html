@@ -14,71 +14,187 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f3f7f4">
-<title>溶液内の化学平衡 | Chem</title>
+<title>化学平衡の基礎 | Chem</title>
 <link rel="stylesheet" href="/organic/style.css?v=c747aaccfd39">
 <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
-<link rel="stylesheet" href="/analytical/analysis.css?v=9039aebba2ec">
+<link rel="stylesheet" href="/analytical/analysis.css?v=5772a1ff72fa">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
-<script defer src="/assets/language.js?v=d38d48ca1e36"></script>
+<script defer src="/assets/language.js?v=b18e51776c67"></script>
 <!-- /chem:language -->
 <script defer src="/assets/directory-return.js?v=428e5ed4fcbb"></script>
-<script defer src="../math.js?v=8db63d0064b5"></script>
-<script defer src="../lab.js?v=7d228daf2868"></script>
+<script defer src="../math.js?v=2bb259b8a8bb"></script>
+<script defer src="../lab.js?v=14471d84e62d"></script>
 </head>
 <body>
 <main class="chapter-view">
-  <nav aria-label="上位ページ"><a href="/">化学ツール一覧</a> / <a href="../">分析化学</a></nav>
-<div class="chapter-title"><h1>溶液内の化学平衡 <small lang="en">Chemical Equilibria in Solution</small></h1><svg viewBox="0 0 80 52" aria-hidden="true" class="sketch" stroke-width="2.2" fill="none" stroke="var(--directory-green,#286b5e)" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20H72L61 10 M72 32H8L19 42"/><path stroke="var(--directory-purple,#ad8bd5)" stroke-width="2.6" d="M32 10H45 M35 42H48"/></svg></div>
-<nav class="jump"><a href="#shift">共通イオン効果</a> <a href="#direction">反応商と平衡定数</a> <a href="#ice">平衡濃度の求め方</a> <a href="#balance">物質収支と電荷均衡</a> <a href="#activity">イオン強度と活量</a></nav>
-<section class="panel" id="shift">
-<h2>共通イオン効果</h2>
-<p>難溶性塩の固体が十分に残る系に、B⁻ を含む可溶性塩を加える。加えた B⁻ の濃度を c、溶けた AB の濃度を s とし、活量係数は 1 とする。</p>
-<p class="equation">AB(s) ⇌ A⁺ + B⁻　　Kₛₚ = s(s + c)</p>
-<form class="lab" data-lab="solid" novalidate>
-<div class="inputs"><label class="wide slider"><span>pKₛₚ</span><output>8</output><input type="range" name="logK" value="8" min="5" max="12" step="0.5"></label>
-<label class="wide slider"><span>添加した B⁻（mmol/L）</span><output>0.5</output><input type="range" name="c" value="0.5" min="0" max="5" step="0.01"></label></div>
-<div class="answer" aria-live="polite"></div><button type="reset">初期値に戻す</button></form>
-<p class="hint">純固体の活量は 1。温度を固定すると、B⁻ の添加で溶解度は下がるが、熱力学的な溶解度積は変わらない。</p>
-</section>
+  <nav aria-label="上位ページ"><a href="/">化学ツール一覧</a> / <a href="../">分析化学</a> / <a href="../equilibria/">溶液内の化学平衡</a></nav>
+<div class="chapter-title"><h1>化学平衡の基礎 <small lang="en">Fundamentals of Chemical Equilibrium</small></h1><svg viewBox="0 0 80 52" aria-hidden="true" class="sketch" stroke-width="2.2" fill="none" stroke="var(--directory-green,#286b5e)" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20H72L61 10 M72 32H8L19 42"/><path stroke="var(--directory-purple,#ad8bd5)" stroke-width="2.6" d="M32 10H45 M35 42H48"/></svg></div>
+<nav class="jump"><a href="#direction">反応商と平衡定数</a> <a href="#ice">平衡濃度の求め方</a> <a href="#shift">共通イオン効果</a> <a href="#balance">物質収支と電荷均衡</a> <a href="#activity">イオン強度と活量</a></nav>
 <section class="panel" id="direction">
 <h2>反応商と平衡定数</h2>
-<p class="equation">aA + bB ⇌ cC + dD　　Q = a(C)ᶜ a(D)ᵈ / [a(A)ᵃ a(B)ᵇ]</p>
+<p>まず反応の向きを予測し、次にどこまで進むかを計算する。酸塩基平衡では、この計算で得た H⁺ の活量から pH が決まる。</p>
+
+<div class="reaction-pair">
+  <span>aA + bB</span>
+  <span class="reversible"><svg role="img" aria-label="⇌" viewBox="0 0 64 26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9H61L52 2M61 17H3L12 24"/></svg></span>
+  <span>cC + dD</span>
+</div>
+<p class="equation">Q = a(C)ᶜ a(D)ᵈ / [a(A)ᵃ a(B)ᵇ]</p>
 <p>a(X) は化学種 X の活量。現在の状態で Q を計算し、同じ温度での平衡定数 K と比較する。濃度を変えた直後に Q が変化し、新しい平衡へ向かう。</p>
 <dl class="pairs"><div><dt>Q &lt; K</dt><dd>正方向へ進む。</dd></div><div><dt>Q = K</dt><dd>動的平衡。正逆の速度は等しいが、各成分の濃度が等しいとは限らない。</dd></div><div><dt>Q &gt; K</dt><dd>逆方向へ進む。</dd></div></dl>
 <h3>ルシャトリエの原理</h3><p>平衡にある系は、加えた変化を弱める向きに応答する。触媒は平衡への到達を速めるが K は変えない。反応速度式の次数は一般に反応式の係数だけでは決まらない。</p>
+
+<details class="practice"><summary>小テスト · ルシャトリエの原理を説明する</summary><div>
+<p>平衡は加えた変化を緩和する向きに移る。反応物の添加ではそれを消費する側、加熱では吸熱側、理想気体の等温圧縮では気体の物質量が少ない側が有利になる。温度が変われば K も変わりうる。</p>
+</div></details>
+<details class="practice"><summary>平衡定数と反応速度式で指数が異なる理由</summary><div>
+<p class="equation">A + B ⇌ C + D　　k₊[A][B] = k₋[C][D]　→　Kc = k₊ / k₋</p><p>可逆な素反応では正逆の速度を等置して濃度平衡定数を速度定数の比で表せる。多段階の反応では機構を考える。下の反応では Q の分母に I⁻ の活量が 3 乗で入るが、観測される速度は I⁻ に 1 次となる。</p>
+<p class="equation">S₂O₈²⁻ + 3I⁻ ⇌ 2SO₄²⁻ + I₃⁻</p>
+<p class="equation">v = k[S₂O₈²⁻][I⁻]</p>
+</div></details>
+<details class="practice"><summary>ギブズエネルギーと反応の向き</summary><div>
+<p class="equation">G = H − TS　　ΔG = ΔH − TΔS　(T = const.)</p>
+<p class="equation">ΔᵣG = RT ln(Q/K)　　ΔᵣG° = −RT ln K</p>
+<p>定温・定圧で Q &lt; K なら反応ギブズエネルギーは負で、正方向へ進む。平衡でゼロになるのは ΔᵣG。H はエンタルピー、S はエントロピー、T は絶対温度。</p>
+</div></details>
+<details class="practice"><summary>平衡の種類と定数の読み方</summary><div>
+<p>酸の解離には Kₐ、難溶性塩の溶解には Kₛₚ、錯形成には Kf、酸化還元には反応全体の K を使う。溶媒抽出では同じ化学種の有機相と水相での濃度比を分配係数 Kᴅ で表す。</p>
+<p class="equation">M + nL ⇌ MLₙ　　Kf ≈ [MLₙ] / ([M][L]ⁿ)</p>
+<p class="equation">A(red) + B(ox) ⇌ A(ox) + B(red)</p><p class="equation">Kᴅ = [A](org) / [A](aq)</p>
+</div></details>
 </section>
 <section class="panel" id="ice">
 <h2>平衡濃度の求め方</h2>
 <p>A と B をそれぞれ 0.20 mol、0.50 mol 混合し、全体積を 1.00 L とする。初めに C と D は存在しない。変化量 x を一つ置けば、四つの平衡濃度を表せる。</p>
-<p class="equation">A + B ⇌ C + D</p>
+<div class="reaction-pair">
+  <span>A + B</span>
+  <span class="reversible"><svg role="img" aria-label="⇌" viewBox="0 0 64 26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9H61L52 2M61 17H3L12 24"/></svg></span>
+  <span>C + D</span>
+</div>
 <p class="equation">K = x² / [(0.20 − x)(0.50 − x)]</p>
+<p class="equation">K = 0.30　→　x ≈ 0.106 mol/L</p>
+<details class="practice"><summary>K を変えて平衡濃度を計算する</summary>
 <form class="lab" data-lab="ice" novalidate>
-<div class="inputs"><label class="wide slider"><span>log₁₀ K</span><output>-0.52</output><input type="range" name="lg" value="-0.52" min="-5" max="5" step="0.01"></label></div>
+<div class="inputs"><label><span>K</span><input type="number" name="k" value="0.30" min="0.00001" max="100000" step="any" required></label></div>
 <div class="answer" aria-live="polite"></div><button type="reset">初期値に戻す</button></form>
-<details class="practice"><summary>K = 0.30 でどちらの解を選ぶ？</summary><div><p class="equation">0.70x² + 0.21x − 0.030 = 0</p><p>x は 0 以上 0.20 以下。負の解を除き、x ≈ 0.106 mol/L を得る。K が大きくても、少ない方の A を超えて反応は進めない。</p></div></details>
+</details>
+<details class="practice"><summary>K = 0.30 でどちらの解を選ぶ？</summary><div><p class="equation">0.70x² + 0.21x − 0.030 = 0</p><p class="equation">[A] ≈ 0.094 mol/L　[B] ≈ 0.394 mol/L　[C] = [D] ≈ 0.106 mol/L</p><p>x は 0 以上 0.20 以下。負の解を除き、x ≈ 0.106 mol/L を得る。K が大きくても、少ない方の A を超えて反応は進めない。</p></div></details>
+
+<details class="practice"><summary>同じ初期濃度で K = 2.0 × 10¹⁶ のとき、A はどれだけ残る？</summary><div>
+<p>今度は残った A の濃度を x とする。B は過剰なので、A がほぼ消費されても 0.30 mol/L 残る。</p>
+<p class="equation">K = (0.20 − x)² / [x(0.30 + x)] ≈ 0.20² / (0.30x)</p>
+<p class="equation">[A] ≈ 6.7 × 10⁻¹⁸ mol/L　[B] ≈ 0.30 mol/L　[C] = [D] ≈ 0.20 mol/L</p>
+</div></details>
+<details class="practice"><summary>A + 2B ⇌ 2C で K = 1.0 × 10¹⁰ の場合は？</summary><div>
+<p>初濃度は A が 0.10、B が 0.20、C が 0 mol/L。残った A を x とおくと、B は 2x 残る。</p>
+<p class="equation">K = (0.20 − 2x)² / [x(2x)²] ≈ 0.20² / (4x³)</p>
+<p class="equation">[A] ≈ 1.0 × 10⁻⁴ mol/L　[B] ≈ 2.0 × 10⁻⁴ mol/L　[C] ≈ 0.20 mol/L</p>
+<p class="equation">2x / 0.20 ≈ 0.1%</p>
+</div></details>
+<details class="practice"><summary>弱電解質 AB と弱酸 HA の解離量を比べる</summary><div>
+<p>ともに初濃度は 0.10 mol/L。生成する各イオンの濃度を x とおく。解離度は x を初濃度で割った値。</p>
+<p class="equation">AB ⇌ A⁺ + B⁻　　K = x² / (0.10 − x) ≈ x² / 0.10</p>
+<p class="equation">K = 3.0 × 10⁻⁶　→　[A⁺] = [B⁻] ≈ 5.5 × 10⁻⁴ mol/L</p>
+<p class="equation">HA ⇌ H⁺ + A⁻　　Kₐ = 2.4 × 10⁻⁵</p>
+<p class="equation">[H⁺] ≈ √(0.10 Kₐ) ≈ 1.5 × 10⁻³ mol/L　→　α ≈ 1.5%</p>
+</div></details>
+</section>
+<section class="panel" id="shift">
+<h2>共通イオン効果</h2><div class="reaction-pair">
+  <span>AB(aq)</span>
+  <span class="reversible"><svg role="img" aria-label="⇌" viewBox="0 0 64 26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9H61L52 2M61 17H3L12 24"/></svg></span>
+  <span>A⁺ + B⁻</span>
+</div>
+<p>溶液に B⁻ を加えると、一時的に Q が K を超える。A⁺ と B⁻ が結びつく逆反応が優勢になり、新しい平衡で正逆の速度が再び等しくなる。</p>
+<details class="practice"><summary>溶けた AB に MB を加えた場合の物質収支と電荷均衡</summary><div>
+<p>混合後の分析濃度は AB が 0.10、完全解離する MB が 0.20 mol/L。ここでは AB も水溶液中にあり、その濃度を式に含める。</p>
+<p class="equation">AB(aq) ⇌ A⁺ + B⁻　　MB → M⁺ + B⁻</p>
+<p class="equation">[AB] + [A⁺] = 0.10　　[AB] + [B⁻] = 0.30　　[M⁺] = 0.20</p>
+<p class="equation">[A⁺] + [M⁺] + [H⁺] = [B⁻] + [OH⁻]</p>
+<p class="equation">K = x(0.20 + x) / (0.10 − x) ≈ 2x = 3.0 × 10⁻⁶</p>
+<p class="equation">[A⁺] ≈ 1.5 × 10⁻⁶ mol/L　　[B⁻] ≈ 0.20 mol/L</p>
+<p>小さくなるのは AB から生じた分。B⁻ の全濃度には MB からの分も含む。添加前と比べて A⁺ は約 1/367 になる。</p>
+</div></details>
+<h3>固体が残る場合</h3>
+
+<p>難溶性塩の固体が十分に残る系に、B⁻ を含む可溶性塩を加える。加えた B⁻ の濃度を c、溶けた AB の濃度を s とし、活量係数は 1 とする。</p>
+<div class="reaction-pair">
+  <span>AB(s)</span>
+  <span class="reversible"><svg role="img" aria-label="⇌" viewBox="0 0 64 26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9H61L52 2M61 17H3L12 24"/></svg></span>
+  <span>A⁺ + B⁻</span>
+</div><p class="equation">Kₛₚ = s(s + c)</p>
+<details class="practice"><summary>共通イオン濃度と溶解度のグラフを見る</summary>
+<form class="lab" data-lab="solid" novalidate>
+<div class="inputs"><label><span>Kₛₚ</span><input type="number" name="k" value="1e-8" min="1e-12" max="1e-5" step="any" required></label>
+<label><span>添加した B⁻（mmol/L）</span><input type="number" name="c" value="0.5" min="0" max="5" step="any" required></label></div>
+<div class="answer" aria-live="polite"></div><button type="reset">初期値に戻す</button></form>
+</details>
+<p class="hint">純固体の活量は 1。温度を固定すると、B⁻ の添加で溶解度は下がるが、熱力学的な溶解度積は変わらない。</p>
+
+<details class="practice"><summary>CaF₂ の固体を追加しても濃度が変わらない理由</summary><div>
+<p class="equation">CaF₂(s) ⇌ Ca²⁺ + 2F⁻　　Kₛₚ ≈ [Ca²⁺][F⁻]²</p>
+<p>溶液だけの均一系と違い、固体と溶液が共存する不均一系では純固体の活量は 1。飽和後に同じ固体を増やしても平衡濃度は変わらない。希薄水溶液では溶媒の水の活量も約 1 と扱う。</p>
+</div></details>
 </section>
 <section class="panel" id="balance">
 <h2>物質収支と電荷均衡</h2>
+<p>反応式と平衡定数を書き、保存する成分ごとに物質収支を立てる。次に電荷の合計をゼロにして解き、近似した項の大きさを確かめる。</p>
+<p class="equation">NH₄Cl → NH₄⁺ + Cl⁻　　NH₄⁺ ⇌ NH₃ + H⁺　　C = 0.10 mol/L</p>
+
 <p>NH₄Cl を水に溶かしたとき、窒素の総濃度は保存される。一方、電荷の合計は水のイオンも含めてゼロになる。</p>
 <p class="equation">C = [NH₄⁺] + [NH₃] = [Cl⁻]</p>
 <p class="equation">[H⁺] + [NH₄⁺] = [Cl⁻] + [OH⁻]</p>
 <p>これにアンモニウムイオンの酸解離平衡と水のイオン積を加える。未知の濃度と独立な式の数をそろえて解く。</p>
-<details class="practice"><summary>H₂S 水溶液で S²⁻ の係数が二つの式で異なるのはなぜ？</summary><div><p class="equation">C = [H₂S] + [HS⁻] + [S²⁻]</p><p class="equation">[H⁺] = [OH⁻] + [HS⁻] + 2[S²⁻]</p><p>S²⁻ は硫黄原子を1個、負電荷を2単位もつ。</p></div></details>
+<details class="practice"><summary>H₂S 水溶液で S²⁻ の係数が二つの式で異なるのはなぜ？</summary><div><p class="equation">H₂S ⇌ H⁺ + HS⁻　　HS⁻ ⇌ H⁺ + S²⁻</p><p class="equation">C = [H₂S] + [HS⁻] + [S²⁻]</p><p class="equation">[H⁺] = [OH⁻] + [HS⁻] + 2[S²⁻]</p><p>S²⁻ は硫黄原子を1個、負電荷を2単位もつ。</p></div></details>
+
+<details class="practice"><summary>0.10 mol/L HCl の場合</summary><div>
+<p class="equation">HCl + H₂O → H₃O⁺ + Cl⁻</p>
+<p class="equation">[Cl⁻] = 0.10 mol/L　　[H⁺] = [Cl⁻] + [OH⁻]</p>
+</div></details>
+<details class="practice"><summary>リン酸 H₃PO₄ の場合</summary><div>
+<p class="equation">C = [H₃PO₄] + [H₂PO₄⁻] + [HPO₄²⁻] + [PO₄³⁻]</p>
+<p class="equation">[H⁺] = [OH⁻] + [H₂PO₄⁻] + 2[HPO₄²⁻] + 3[PO₄³⁻]</p>
+<p>リン原子はどの化学種にも 1 個。電荷だけが段階ごとに変わる。</p><p><a href="../acid-base/#phosphate">リン酸の分布図で確かめる</a></p>
+</div></details>
+<details class="practice"><summary>酢酸ナトリウム CH₃COONa の場合</summary><div>
+<p class="equation">CH₃COO⁻ + H₂O ⇌ CH₃COOH + OH⁻</p>
+<p class="equation">C = [Na⁺] = [CH₃COO⁻] + [CH₃COOH]</p>
+<p class="equation">[Na⁺] + [H⁺] = [CH₃COO⁻] + [OH⁻]</p>
+</div></details>
 </section>
 <section class="panel" id="activity">
 <h2>イオン強度と活量</h2>
 <p class="equation">I = ½ Σ cᵢ zᵢ²　　aᵢ = γᵢ cᵢ / c°</p>
 <p>全イオンの濃度を電荷の二乗で重み付けする。希薄な水溶液の例で、同じ濃度の NaCl と CaCl₂ を比べる。ここでは c° = 1 mol/L。</p>
+<details class="practice"><summary>電解質を選んでイオン強度を計算する</summary>
 <form class="lab" data-lab="ionic" novalidate>
 <div class="inputs"><label><span>電解質</span><select name="salt"><option value="0">NaCl</option><option value="1">CaCl₂</option><option value="2">LaCl₃</option></select></label>
-<label class="wide slider"><span>c (mmol/L)</span><output>0.5</output><input type="range" name="c" value="0.5" min="0.01" max="1.5" step="0.01"></label></div>
+<label><span>c (mmol/L)</span><input type="number" name="c" value="0.5" min="0.01" max="1.5" step="any" required></label></div>
 <div class="answer" aria-live="polite"></div><button type="reset">初期値に戻す</button></form>
+</details>
 <p class="hint">25 ℃、完全解離を仮定した比較。極希薄溶液でのデバイ・ヒュッケルの極限則 log₁₀γᵢ ≈ −0.509 zᵢ² √(I/c°) による概算。多価イオンや高濃度ではずれが大きくなる。</p>
 <details class="practice"><summary>CaCl₂ で I = 3c になる理由</summary><div><p class="equation">I = ½ [c × 2² + 2c × (−1)²] = 3c</p></div></details>
 <p>熱力学的平衡定数は活量で表す。濃度で表した見かけの平衡定数は、イオン強度によって変わり得る。</p>
+
+<details class="practice"><summary>0.10 mol/L Al₂(SO₄)₃ のイオン強度</summary><div>
+<p class="equation">Al₂(SO₄)₃ → 2Al³⁺ + 3SO₄²⁻</p>
+<p class="equation">I = ½ [0.20 × 3² + 0.30 × (−2)²] = 1.50 mol/L</p>
+<p>完全解離を仮定した値。この濃度で希薄溶液の極限則は使えない。</p>
+</div></details>
+<details class="practice"><summary>0.10 mol/L KCl の平均活量係数を求める</summary><div>
+<p>25 ℃ の拡張デバイ・ヒュッケル式で、I は mol/L、イオンサイズ αᵢ は Å での数値を用いる。K⁺ と Cl⁻ はともに αᵢ = 3 Å と仮定する。</p>
+<p class="equation">−log₁₀ γᵢ ≈ 0.51 zᵢ² √I / (1 + 0.33 αᵢ √I)</p>
+<p class="equation">I = 0.10 mol/L　　−log₁₀ γᵢ ≈ 0.123</p>
+<p class="equation">γ±^(m+n) = γ₊^m γ₋^n　　γ±(KCl) = √(γ₊γ₋) ≈ 0.754</p>
+</div></details>
+<details class="practice"><summary>小テスト · 活量とは何か？</summary><div>
+<p>活量はイオン間の相互作用を含めた、平衡を決める実効的な濃度を標準濃度に対して表した無次元量。無限希釈で γᵢ は 1 に近づく。</p>
+<p class="equation">AB(aq) ⇌ A⁺ + B⁻　　K° = (γ₊γ₋ / γ_AB) Kc</p>
+<p>各濃度を c° で割って Kc を定義する。共通イオンを含まない塩を加え、遮蔽で γ₊ と γ₋ が小さくなると、γ_AB ≈ 1 なら Kc は増大し、解離が進むことがある。</p>
+</div></details>
 </section>
-<nav class="chapter-navigation"><a href="../quality/">← <span>分析の品質保証</span></a> <a href="../acid-base/"><span>酸塩基平衡</span> →</a></nav><p class="refs"><span>参考資料</span> · <cite>Christian’s Analytical Chemistry</cite>, Ch. 6</p>
+<nav class="chapter-navigation"><a href="../equilibria/">← <span>溶液内の化学平衡</span></a> <a href="../acid-base/"><span>酸塩基平衡</span> →</a></nav><p class="refs"><span>参考資料</span> · <cite>Christian’s Analytical Chemistry</cite>, Ch. 6</p>
 </main>
 </body>
 </html>

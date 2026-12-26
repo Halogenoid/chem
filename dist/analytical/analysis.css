@@ -58,3 +58,21 @@ input:focus-visible,select:focus-visible,summary:focus-visible {outline:2px soli
 .lab td,.lab th {text-align:center;border-top:1px solid #d7e5dd;padding:.3rem .12rem}
 .lab th:first-child {text-align:left}
 @media(max-width:500px){.lab table{font-size:.77rem}.lab td{font-variant-numeric:normal}}
+
+.analysis-index .chapters a[aria-disabled] {cursor:default;background:transparent}
+.analysis-index .chapters a[aria-disabled] .sketch {opacity:.68}
+.practice summary::after {margin-left:.75rem}
+
+.reaction-pair {
+  display:grid;grid-template-columns:minmax(0,1fr) clamp(2rem,8vw,4rem) minmax(0,1fr);
+  align-items:center;gap:.65rem;margin:.85rem 0;padding:1rem .5rem;
+  background:#edf5ee;border-radius:10px;font-size:clamp(1rem,2vw,1.25rem);
+  font-weight:600;line-height:1.5;color:#195c4e
+}
+.reaction-pair>span:first-child {text-align:right}
+.reaction-pair>span {overflow-wrap:normal}
+.reversible {font-size:0;line-height:0;color:#286b5e}
+.reversible svg {display:block;width:100%;transform:translateY(-2px)}
+@media(max-width:420px){.reaction-pair{gap:.35rem;padding:.75rem .25rem;font-size:.94rem}}
+.shifts dt {color:#744497}
+.shifts dd {font-weight:550}

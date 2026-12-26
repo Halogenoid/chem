@@ -17,14 +17,14 @@
 <title>分析の品質保証 | Chem</title>
 <link rel="stylesheet" href="/organic/style.css?v=c747aaccfd39">
 <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
-<link rel="stylesheet" href="/analytical/analysis.css?v=9039aebba2ec">
+<link rel="stylesheet" href="/analytical/analysis.css?v=5772a1ff72fa">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
-<script defer src="/assets/language.js?v=d38d48ca1e36"></script>
+<script defer src="/assets/language.js?v=b18e51776c67"></script>
 <!-- /chem:language -->
 <script defer src="/assets/directory-return.js?v=428e5ed4fcbb"></script>
-<script defer src="../math.js?v=8db63d0064b5"></script>
-<script defer src="../lab.js?v=7d228daf2868"></script>
+<script defer src="../math.js?v=2bb259b8a8bb"></script>
+<script defer src="../lab.js?v=14471d84e62d"></script>
 </head>
 <body>
 <main class="chapter-view">
@@ -49,6 +49,10 @@
 <p class="equation">LOD ≈ 3sᵦ / ‖m‖　·　LOQ ≈ 10sᵦ / ‖m‖</p>
 <p>上の計算はブランクの平均信号が切片に等しい場合の概算。sᵦ は繰り返し測定したブランク信号の標準偏差。ND はゼロを意味しない。</p>
 <details class="practice"><summary>傾きが2倍になると LOD は？</summary><div><p>ブランクのばらつきが同じなら半分になる。検量線の傾きは感度を表す。</p></div></details>
+
+<details class="practice"><summary>小テスト · 検出限界と定量限界をどう区別する？</summary><div>
+<p>検出限界は存在を判別できる最低濃度、定量限界は必要な精度と正確さで値を報告できる最低濃度。信号が濃度とともに増す場合、目安はそれぞれブランク平均に 3sᵦ、10sᵦ を加えた信号に対応する濃度。</p>
+</div></details>
 </section>
 <section class="panel" id="methods">
 <h2>校正法の選び方</h2>
@@ -68,8 +72,24 @@
 <p>使用目的を先に決める。妨害成分があっても測れるか、必要な濃度範囲で正確さと精度が保たれるか、温度や pH の小さな変化に耐えられるかを評価する。</p>
 <dl class="pairs"><div><dt>GLP</dt><dd>試験の計画、実施、記録、報告と保存を管理するための原則。</dd></div><div><dt>SOP</dt><dd>操作手順、使用器具、判定基準を文書にしてそろえる。</dd></div><div><dt>添加回収率</dt><dd>同じ体積基準で、添加後と添加前の濃度差を添加濃度で割り、100 を掛ける。</dd></div></dl>
 <details class="practice"><summary>2.00 mg/L に 1.00 mg/L を添加し、2.94 mg/L を得た。回収率は？</summary><div><p class="equation">(2.94 − 2.00) / 1.00 × 100% = 94%</p></div></details>
+
+<details class="practice"><summary>GLP・SOP・QAU と品質保証の関係</summary><div>
+<p>GLP の下で試料の受け渡しから報告までを記録する。試験計画と SOP に沿って作業し、独立した品質保証ユニット（QAU）が記録と実施状況を点検する。妥当性確認後も性能を継続的に確認し、記録するのが品質保証（QA）である。</p>
+</div></details>
+<details class="practice"><summary>選択性・直線性・感度・範囲の調べ方</summary><div>
+<p>共存成分の有無で応答を比べ、試料マトリックスによる増感・減感を調べる。標準液の直線の傾きが感度。正確さと精度を満たす濃度域が使用範囲になる。</p>
+<p>設計例では目標濃度の 50～150% に 5 水準を設け、各 3 回以上測る。R² &gt; 0.998、切片の大きさが目標応答の 2% 以下などは判定例であり、基準は目的に応じて決める。</p>
+</div></details>
+<details class="practice"><summary>正確さ・精度・堅牢性・頑健性の違い</summary><div>
+<p>正確さは組成の近い標準物質（SRM）、独立した方法との比較、添加回収で確かめる。精度は反復測定のばらつき。注入だけを繰り返す場合と前処理から繰り返す場合を分ける。段階ごとに 7 回以上測る設計例がある。</p>
+<p>堅牢性は日・担当者・装置・試薬の違い、頑健性は温度・pH・反応時間などの小さな変動に対する安定性を調べる。報告の桁数は実際に識別できる差に合わせる。</p>
+</div></details>
+<details class="practice"><summary>研究室間のばらつきは濃度でどう変わる？</summary><div>
+<p>質量分率 C に対する経験式。標準偏差 s_R を C で割ると相対標準偏差になる。濃度が 1/100 になると相対標準偏差は約 2 倍。研究室内より研究室間の変動が大きくなることがある。</p>
+<p class="equation">s_R ≈ 0.02 C^(0.85)　→　RSD ≈ 2 C^(−0.15) %　→　1 ppm (C = 10⁻⁶) ≈ 16%</p>
+</div></details>
 </section>
-<nav class="chapter-navigation"><a href="../statistics/">← <span>データ処理と統計</span></a> <a href="../equilibrium/"><span>溶液内の化学平衡</span> →</a></nav><p class="refs"><span>参考資料</span> · <cite>Christian’s Analytical Chemistry</cite>, Ch. 4</p>
+<nav class="chapter-navigation"><a href="../statistics/">← <span>データ処理と統計</span></a> <a href="../equilibria/"><span>溶液内の化学平衡</span> →</a></nav><p class="refs"><span>参考資料</span> · <cite>Christian’s Analytical Chemistry</cite>, Ch. 4</p>
 </main>
 </body>
 </html>

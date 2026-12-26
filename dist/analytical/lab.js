@@ -140,8 +140,7 @@
       if(s1<=s0)fail('このモデルでは添加後の信号が添加前より大きい必要があります。');
       return result(['cₓ',fmt(cs*vs/vx*s0/(s1-s0))+' mg/L'],['S₁ − S₀',fmt(s1-s0)])+hint(cs+' × ('+vs+' / '+vx+') × '+s0+' / '+fmt(s1-s0));
     },
-    ice({lg}){
-      const k=10**lg;
+    ice({k}){
       let lo=0,hi=.2;
       for(let i=0;i<55;i++){
         const x=(lo+hi)/2;
@@ -158,8 +157,8 @@
       return result(['無水 NaH₂PO₄',fmt(y*volume*.120)+' g'],['無水 Na₂HPO₄',fmt(x*volume*.142)+' g'],['x / y',fmt(r)])+
         hint('x ≈ '+fmt(x)+' mol/L, y ≈ '+fmt(y)+' mol/L');
     },
-    solid({logK,c}){
-      const k=10**(-logK),added=c/1000,s=M.solubility(k,added),s0=Math.sqrt(k);
+    solid({k,c}){
+      const added=c/1000,s=M.solubility(k,added),s0=Math.sqrt(k);
       return plot({x1:5,y1:1000*s0,nx:5,ylabel:'s (mmol/L)',xlabel:'c (mmol/L)',at:[c,1000*s],
         lines:[[grid(0,1,180).map(t=>[5*t*t,1000*M.solubility(k,.005*t*t)]),green]]})+
         result(['s',fmt(s)+' mol/L'],['s (c = 0)',fmt(s0)+' mol/L'],['s / s₀',percent(s/s0)],['[B⁻]',fmt(s+added)+' mol/L'])+hint('Kₛₚ = '+fmt(s)+' × '+fmt(s+added)+' ≈ '+fmt(k));
@@ -179,8 +178,8 @@
         vol===10?'半当量点。酸の半分を中和した。':
         '当量点より前。橙の線は当量体積を示す。');
     },
-    ph({kind,power}){
-      const c=10**(-power),ph=M.solute(kind,c);
+    ph({kind,c}){
+      const ph=M.solute(kind,c);
       return result(['pH',ph.toFixed(4)],['pOH',(14-ph).toFixed(4)],['c',fmt(c)+' mol/L'],['[H⁺]',fmt(10**(-ph))+' mol/L'],['[OH⁻]',fmt(10**(ph-14))+' mol/L'])+
         hint(['HCl → H⁺ + Cl⁻','NaOH → Na⁺ + OH⁻','CH₃COOH ⇌ CH₃COO⁻ + H⁺','NH₃ + H₂O ⇌ NH₄⁺ + OH⁻','CH₃COO⁻ + H₂O ⇌ CH₃COOH + OH⁻','NH₄⁺ ⇌ NH₃ + H⁺'][kind]);
     },
@@ -219,7 +218,7 @@
   for(const form of document.querySelectorAll('form[data-lab]')){
     form.addEventListener('input',()=>render(form));
     form.addEventListener('submit',e=>{e.preventDefault();render(form)});
-    form.addEventListener('reset',()=>queueMicrotask(()=>render(form)));
+    form.addEventListener('reset',()=>setTimeout(()=>render(form),0));
     for(const b of form.querySelectorAll('button[data-vol]'))b.addEventListener('click',()=>{
       form.elements.namedItem('vol').value=b.dataset.vol;render(form);
     });
