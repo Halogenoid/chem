@@ -4,6 +4,8 @@ import colorsys, re, html, sys
 from collections import defaultdict
 roles = dict(row.split(' ',1) for row in """AD8BD5 选择性示意图 · 排除路径
 744497 反应中心、弯箭头
+9265B4 微孔板 · 紫色溶液
+DAC9EC 微孔板 · 浅紫色溶液
 286B5E 首页骨架、坐标轴
 347266 有机栏目 · 分子骨架
 18824C 断裂键 · 绿色虚线
