@@ -26,7 +26,7 @@
 | 中性色 | `#E5F3ED` |  | organic/guide-search.css |
 | 中性色 | `#E6F2EB` |  | organic/selectivity/guide.css |
 | 中性色 | `#E6F3ED` |  | organic/chapter.css, organic/directory.css, organic/guide-search.css, organic/notation/notation.css |
-| 中性色 | `#E7F0EB` |  | assets/language.css |
+| 中性色 | `#E7F0EB` |  | assets/language.css, physical/quantum/lesson.css |
 | 中性色 | `#E8F1EB` |  | inorganic/solid-state/crystal-structures/crystals.css |
 | 中性色 | `#E8F3ED` |  | organic/carboxylic-acids/acid.css |
 | 中性色 | `#EAF3ED` |  | analytical/analysis.css, electron-configuration/index.html, inorganic/solid-state/crystal-structures/crystals.css, organic/directory.css, organic/substitution-elimination/index.html |
@@ -80,7 +80,7 @@
 | 紫色 | `#BBA3DD` | 新增阴离子中间色 | ionic-radius/model.js, physical/quantum/lesson.css |
 | 紫色 | `#DAC9EC` | 微孔板 · 浅紫色溶液 | assets/analytical.svg, physical/quantum/models/box/index.html |
 | 紫色 | `#E9DEFF` | 新增阴离子亮部 | ionic-radius/model.js |
-| 紫色 | `#EEE6F9` | 晶体 C 层标记底色 | inorganic/solid-state/crystal-structures/crystals.css |
+| 紫色 | `#EEE6F9` | 晶体 C 层标记底色 | inorganic/solid-state/crystal-structures/crystals.css, physical/quantum/fundamentals/index.html, physical/quantum/models/box/index.html, physical/quantum/models/index.html |
 | 紫色 | `#EEE7FF` | 晶体 C 层亮部 | inorganic/solid-state/crystal-structures/viewer.mjs |
 | 红色 | `#963F30` |  | inorganic/solid-state/crystal-structures/viewer.mjs |
 | 红色 | `#A03E43` | 反应模型 · 氧 | organic/carbonyl/addition/index.html, organic/reaction-view.js |
@@ -90,7 +90,7 @@
 | 红色 | `#BA3936` |  | organic/selectivity/guide.css |
 | 红色 | `#BC3936` |  | organic/selectivity/model.js |
 | 红色 | `#BD3935` |  | organic/selectivity/guide.css |
-| 红色 | `#C33838` | 首页氧原子、能级 | analytical/lab.js, assets/cobalt-en-v2.svg, assets/organic.svg, assets/physical.svg, inorganic/index.html, organic/directory.css, physical/quantum/models/box/index.html |
+| 红色 | `#C33838` | 首页氧原子、能级 | analytical/lab.js, assets/cobalt-en-v2.svg, assets/organic.svg, assets/physical.svg, inorganic/index.html, organic/directory.css, physical/quantum/lesson.css, physical/quantum/models/box/index.html |
 | 红色 | `#C54B43` |  | organic/selectivity/model.js |
 | 红色 | `#C63536` | 生成键 · 红色实线 | organic/directory.css, organic/guide-search.css |
 | 红色 | `#D78978` |  | inorganic/solid-state/crystal-structures/viewer.mjs |
@@ -236,7 +236,7 @@
 | 绿色 | `#81AD9D` |  | organic/carbonyl/addition/addition.css |
 | 绿色 | `#83AD9C` |  | organic/carbonyl/addition/addition.css |
 | 绿色 | `#86C5AF` |  | ionic-radius/model.js |
-| 绿色 | `#88B3A5` | 八面体后侧棱线 | assets/cobalt-en-v2.svg, assets/inorganic.svg, inorganic/index.html, inorganic/solid-state/index.html, organic/directory.css, physical/quantum/models/box/index.html |
+| 绿色 | `#88B3A5` | 八面体后侧棱线 | assets/cobalt-en-v2.svg, assets/inorganic.svg, inorganic/index.html, inorganic/solid-state/index.html, organic/directory.css, physical/quantum/atomic-structure/index.html, physical/quantum/lesson.css, physical/quantum/models/box/index.html |
 | 绿色 | `#89AF9E` |  | organic/guide-search.css |
 | 绿色 | `#89B1A5` | 电子配置 · 轨道边框 | assets/fe-orbitals.svg, index.html |
 | 绿色 | `#8AA89A` |  | organic/selectivity/guide.css |
@@ -370,7 +370,7 @@
 | 黄橙棕色 | `#BC7029` |  | ionic-radius/model.js |
 | 黄橙棕色 | `#BE8954` |  | inorganic/solid-state/crystal-structures/crystals.css |
 | 黄橙棕色 | `#C98139` |  | electron-configuration/index.html, history/style.css, organic/directory.css, organic/ether/guide.css, organic/notation/notation.css, organic/selectivity/guide.css, organic/style.css |
-| 黄橙棕色 | `#DC8B30` | 八面体中心原子 | analytical/lab.js, assets/inorganic.svg, inorganic/solid-state/index.html |
+| 黄橙棕色 | `#DC8B30` | 八面体中心原子、箱中粒子、质心 | analytical/lab.js, assets/inorganic.svg, inorganic/solid-state/index.html, physical/quantum/lesson.css |
 | 黄橙棕色 | `#DEA86A` | 晶体 B 层中间色 | inorganic/solid-state/crystal-structures/viewer.mjs |
 | 黄橙棕色 | `#E5BB43` | 晶体空隙 | inorganic/solid-state/crystal-structures/viewer.mjs |
 | 黄橙棕色 | `#ECA047` |  | ionic-radius/model.js |

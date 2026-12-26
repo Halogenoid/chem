@@ -65,3 +65,27 @@
 }
 .quantum .examples {padding:.4rem 0}
 .quantum .examples a {display:block;padding:.3rem 0}
+
+/* The same symbols and line styles are used in the model and its derivation. */
+.quantum .science {margin:1.35rem auto}
+.quantum .science svg {max-width:30rem;font-family:system-ui,sans-serif}
+.science .green {color:#286b5e}
+.science .muted {color:#88b3a5}
+.science .purple {color:#744497}
+.science .gold {color:#dc8b30}
+.science .red {color:#c33838}
+.science path {stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.science text {fill:currentColor;text-anchor:middle;font-variant-numeric:tabular-nums}
+.quantum .science figcaption {max-width:34rem;margin:.7rem auto}
+.quantum .model-map {width:100%;margin:1rem auto}
+.quantum .model-map :is(td,th) {text-align:left;padding:.44rem;line-height:1.45}
+.quantum .model-map th {background:#e7f0eb}
+.quantum details[open] {padding:.3rem .75rem .6rem;border-left:2px solid #88b3a5}
+.quantum .application, .quantum h3 {text-wrap:pretty}
+@media(max-width:540px){
+  .quantum .science {margin:1.2rem auto}
+  .quantum table {font-size:.9rem}
+  .quantum .model-map :is(td,th) {padding:.35rem .2rem}
+  .quantum details[open] {padding-inline:.4rem 0}
+  .quantum .eq {font-size:.95rem}
+}

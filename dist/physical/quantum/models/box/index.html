@@ -19,32 +19,44 @@
   <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
-<script defer src="/assets/language.js?v=b8f4719d1faf"></script>
+<script defer src="/assets/language.js?v=d38d48ca1e36"></script>
 <!-- /chem:language -->
 
 <link rel="stylesheet" href="/vendor/katex-0.16.22/katex.min.css?v=b075123b50e5">
 <script defer src="/vendor/katex-0.16.22/katex.min.js?v=e8d885505949"></script>
 <script defer src="/physical/quantum/lesson.js?v=7948e8f69de4"></script>
-<link rel="stylesheet" href="/physical/quantum/lesson.css?v=c2ff073ca890">
+<link rel="stylesheet" href="/physical/quantum/lesson.css?v=d2e65e9e7f00">
 </head>
 <body>
 <main class="chapter-view quantum" id="top">
 <nav aria-label="上位ページ"><a href="/">化学ツール一覧</a> / <a href="/physical/">物理化学</a> / <a href="/physical/quantum/">量子化学</a> / <a href="/physical/quantum/models/">量子力学モデル</a></nav>
 <h1>一次元の箱の中の粒子 <small lang="en">Particle in a One-Dimensional Box</small></h1>
-<p>両端で波動関数がゼロになると、箱に収まる波の形が限られる。この条件から、粒子がとれるエネルギーと位置の確率分布を求める。</p>
+<p>電子が動ける範囲を狭めると、吸収する光の色はどう変わるのだろう。まず、電子が一本の線の上しか動けないと考える。求めたいのは、どんなエネルギーが許されるか、そしてどこに電子が見つかりやすいかの二つだ。</p>
+
 <nav class="jump"><a href="#walls">境界条件</a><a href="#energy">エネルギー準位</a><a href="#wave">規格化と波動関数</a><a href="#probability">区間内の存在確率</a><a href="#moments">位置と運動量</a><a href="#orthogonality">波動関数の直交性</a><a href="#absorption">共役ポリエンの光吸収</a><a class="reference" href="/physical/quantum/formulas/">公式一覧</a></nav>
 <article class="panel">
 <section id="walls">
-<h2>境界条件</h2>
+<h2>箱の形から境界条件を決める</h2>
 <p>質量 m の粒子を長さ a の箱に閉じ込める。箱の中ではポテンシャルエネルギーがゼロで、両端には無限に高い壁がある。</p>
+<figure class="science"><svg viewBox="0 0 400 211" aria-hidden="true">
+<rect x="43" y="28" width="63" height="120" fill="#eee6f9"/><rect x="305" y="28" width="60" height="120" fill="#eee6f9"/><path class="green" stroke-width="2" d="M36 148L384 148M384 148l-6.14 3.36M384 148l-6.14 -3.36"/><path class="green" stroke-width="2" d="M36 148L36 10M36 10l3.36 6.14M36 10l-3.36 6.14"/><text x="18" y="18" class="green" font-size="15">U(x)</text><text x="389" y="165" class="green" font-size="15">x</text><path class="purple" stroke-width="3" d="M106 19V148H305V19"/><path class="purple" stroke-width="2" d="M106 44L106 14M106 14l3.36 6.14M106 14l-3.36 6.14"/><path class="purple" stroke-width="2" d="M305 44L305 14M305 14l3.36 6.14M305 14l-3.36 6.14"/><text x="75" y="78" class="purple" font-size="22">∞</text><text x="335" y="78" class="purple" font-size="22">∞</text><text x="205" y="53" class="green" font-size="15">U(x) = 0</text><circle cx="192" cy="95" r="9" class="gold" fill="currentColor"/><text x="192" y="78" class="green" font-size="15">m</text><path class="green" stroke-width="2" d="M178 95L137 95M137 95l6.14 -3.36M137 95l6.14 3.36"/><path class="green" stroke-width="2" d="M206 95L250 95M250 95l-6.14 3.36M250 95l-6.14 -3.36"/><text x="106" y="167" class="green" font-size="15">0</text><text x="305" y="167" class="green" font-size="15">a</text><path class="muted" stroke-width="1.4" d="M106 175v16M305 175v16"/><path class="purple" stroke-width="2" d="M201 183L106 183M106 183l6.14 -3.36M106 183l6.14 3.36"/><path class="purple" stroke-width="2" d="M213 183L305 183M305 183l-6.14 3.36M305 183l-6.14 -3.36"/><text x="207" y="203" class="purple" font-size="15">a</text>
+</svg><figcaption>横軸は位置、縦軸はポテンシャルエネルギー。粒子が動けるのは白い区間だけで、橙の点は粒子を模式的に示す。</figcaption></figure>
+<p>壁の外で粒子を見つける確率はゼロだ。無限に高い壁では、波動関数は両端でもゼロになる。これが箱の形から決まる境界条件である。</p>
 <div class="eq" data-no-i18n>\psi(0)=\psi(a)=0</div>
+<h3>箱の中で許される波の形</h3>
+<p>壁の位置は決まった。次に、その間で波がどんな形をとるかを調べよう。出発点はポテンシャル U を含む式である。</p>
+<div class="eq" data-no-i18n>-\frac{\hbar^2}{2m}\psi^{\prime\prime}+U(x)\psi=E\psi</div>
 <p>箱の中では、時間に依存しないシュレディンガー方程式に運動エネルギーの項だけが残る。</p>
 <div class="eq" data-no-i18n>-\frac{\hbar^2}{2m}\frac{d^2\psi}{dx^2}=E\psi</div>
 <div class="eq" data-no-i18n>\psi^{\prime\prime}+k^2\psi=0,\quad k^2=\frac{2mE}{\hbar^2}</div>
 <p>一般解に左端の条件を代入すると、余弦の係数 A がゼロになる。</p>
 <div class="eq" data-no-i18n>\psi(x)=A\cos kx+B\sin kx</div>
 <div class="eq" data-no-i18n>\psi(0)=A=0,\quad \psi(a)=B\sin ka=0</div>
+<figure class="science"><svg viewBox="0 0 400 158" aria-hidden="true">
+<path class="muted" stroke-width="1.8" d="M28 25V117M172 25V117M28 71h144"/><path class="green" stroke-width="2.3" d="M28,71.00 30,67.95 32,64.92 34,61.94 36,59.03 38,56.21 40,53.50 42,50.92 44,48.50 46,46.25 48,44.19 50,42.33 52,40.69 54,39.28 56,38.11 58,37.19 60,36.53 62,36.13 64,36.00 66,36.13 68,36.53 70,37.19 72,38.11 74,39.28 76,40.69 78,42.33 80,44.19 82,46.25 84,48.50 86,50.92 88,53.50 90,56.21 92,59.03 94,61.94 96,64.92 98,67.95 100,71.00 102,74.05 104,77.08 106,80.06 108,82.97 110,85.79 112,88.50 114,91.08 116,93.50 118,95.75 120,97.81 122,99.67 124,101.31 126,102.72 128,103.89 130,104.81 132,105.47 134,105.87 136,106.00 138,105.87 140,105.47 142,104.81 144,103.89 146,102.72 148,101.31 150,99.67 152,97.81 154,95.75 156,93.50 158,91.08 160,88.50 162,85.79 164,82.97 166,80.06 168,77.08 170,74.05 172,71.00"/><circle cx="28" cy="71" r="4" class="green" fill="currentColor"/><circle cx="172" cy="71" r="4" class="green" fill="currentColor"/><text x="28" y="135" class="green" font-size="15">0</text><text x="172" y="135" class="green" font-size="15">a</text><text x="100" y="18" class="green" font-size="15">ψ(a) = 0</text><path class="green" stroke-width="3" d="M90 142l7 7 13 -14"/><path class="muted" stroke-width="1.8" d="M228 25V117M372 25V117M228 71h144"/><path class="green" stroke-width="2.3" d="M228,71.00 230,68.71 232,66.43 234,64.17 236,61.94 238,59.75 240,57.61 242,55.52 244,53.50 246,51.56 248,49.69 250,47.92 252,46.25 254,44.69 256,43.23 258,41.90 260,40.69 262,39.61 264,38.66 266,37.86 268,37.19 270,36.67 272,36.30 274,36.07 276,36.00 278,36.07 280,36.30 282,36.67 284,37.19 286,37.86 288,38.66 290,39.61 292,40.69 294,41.90 296,43.23 298,44.69 300,46.25 302,47.92 304,49.69 306,51.56 308,53.50 310,55.52 312,57.61 314,59.75 316,61.94 318,64.17 320,66.43 322,68.71 324,71.00 326,73.29 328,75.57 330,77.83 332,80.06 334,82.25 336,84.39 338,86.48 340,88.50 342,90.44 344,92.31 346,94.08 348,95.75 350,97.31 352,98.77 354,100.10 356,101.31 358,102.39 360,103.34 362,104.14 364,104.81 366,105.33 368,105.70 370,105.93 372,106.00"/><circle cx="228" cy="71" r="4" class="green" fill="currentColor"/><circle cx="372" cy="106" r="4" class="red" fill="currentColor"/><text x="228" y="135" class="green" font-size="15">0</text><text x="372" y="135" class="green" font-size="15">a</text><text x="300" y="18" class="red" font-size="15">ψ(a) ≠ 0</text><path class="red" stroke-width="3" d="M292 135l15 15m-15 0l15 -15"/>
+</svg><figcaption>左の波は両端でゼロ。右の波は右端の赤い点でゼロにならず、箱の中の状態として使えない。</figcaption></figure>
 <p>B までゼロにすると全域で波動関数が消え、規格化できない。したがって右端で sin ka = 0 が必要になる。</p>
+<div class="eq" data-no-i18n>ka=n\pi,\qquad k=\frac{2\pi}{\lambda}</div>
 <div class="result"><strong>許される波数と波長</strong>
 <div class="eq" data-no-i18n>k_n=\frac{n\pi}{a},\quad\lambda_n=\frac{2a}{n}</div>
 <div class="eq" data-no-i18n>n=1,2,3,\ldots</div>
@@ -53,6 +65,8 @@
 </section>
 <section id="energy">
 <h2>エネルギー準位</h2>
+<p>波の形を選ぶだけで、なぜエネルギーまで決まるのか。箱の中では運動エネルギーだけが残り、波数 k の二乗がその大きさを決める。</p>
+
 <p>k² と E の関係に、境界条件から得た kₙ を代入する。ここで ℏ = h/(2π) である。</p>
 <div class="eq" data-no-i18n>E_n=\frac{\hbar^2 k_n^2}{2m}=\frac{\hbar^2}{2m}\left(\frac{n\pi}{a}\right)^2</div>
 <div class="result"><strong>エネルギー固有値（1）</strong>
@@ -67,24 +81,31 @@
 <path d="M53 137h159" stroke="#c33838" stroke-width="2"/><text x="222" y="141">n = 2</text><text x="277" y="141">4E₁</text>
 <path d="M53 92h159" stroke="#c33838" stroke-width="2"/><text x="222" y="96">n = 3</text><text x="277" y="96">9E₁</text>
 <path d="M53 29h159" stroke="#c33838" stroke-width="2"/><text x="222" y="33">n = 4</text><text x="277" y="33">16E₁</text>
-</svg><figcaption>下から順にエネルギーは基底状態の 1、4、9、16 倍。赤い線の間隔は上ほど広い。</figcaption></figure><div class="eq" data-no-i18n>(n+1)^2-n^2=2n+1</div>
+</svg><figcaption>下から順にエネルギーは基底状態の 1、4、9、16 倍。赤い線の間隔は上ほど広い。</figcaption></figure><p>光を吸収して一つ上の準位に移るときに必要なのは、二本の赤い線の間のエネルギー差である。式（1）を隣り合う二つの準位に使って引き算する。</p>
+<div class="eq" data-no-i18n>(n+1)^2-n^2=2n+1</div>
 <div class="result"><strong>隣り合う準位の間隔</strong>
 <div class="eq" data-no-i18n>E_{n+1}-E_n=(2n+1)\frac{h^2}{8ma^2}</div>
 </div>
+<p>同じ n で箱を長くすると準位の間隔は狭くなる。壁を遠ざけるほど準位は密になり、自由粒子の連続的なエネルギーに近づく。この間隔は最後に光の振動数を求めるときに使う。</p>
 </section>
 <section id="wave">
 <h2>規格化と波動関数</h2>
+<p>エネルギーが決まっても、粒子がどこに現れやすいかはまだわからない。境界条件から得た波をもう一度見ると、振幅 B が残っている。両端がゼロという条件だけでは、波の高さは決まらない。</p>
+<div class="eq" data-no-i18n>\psi_n=B\sin\frac{n\pi x}{a},\qquad \rho_n=|\psi_n|^2</div>
+
 <p>粒子は必ず箱の中にあるので、確率密度を箱全体で積分すると 1 になる。これを使って係数 B を決める。</p>
 <div class="eq" data-no-i18n>1=|B|^2\int_0^a\sin^2\frac{n\pi x}{a}\,dx=|B|^2\frac a2</div>
 <details><summary>積分が a/2 になるまで</summary>
 <div class="eq" data-no-i18n>z=\frac{n\pi x}{a},\qquad dx=\frac{a}{n\pi}\,dz</div>
 <div class="eq" data-no-i18n>\begin{aligned}I&amp;=\frac a{n\pi}\int_0^{n\pi}\frac{1-\cos 2z}{2}\,dz\\&amp;=\frac a{2n\pi}\left[z-\frac{\sin 2z}2\right]_0^{n\pi}=\frac a2\end{aligned}</div>
 </details>
+<div class="eq" data-no-i18n>|B|^2\frac a2=1\quad\Rightarrow\quad |B|=\sqrt{\frac2a}</div>
 <p>B を正の実数に選ぶ。箱の外では ψₙ = 0 である。</p>
 <div class="result"><strong>規格化した波動関数（2）</strong>
 <div class="eq" data-no-i18n>\psi_n(x)=\sqrt{\frac{2}{a}}\sin\frac{n\pi x}{a}</div>
 <div class="eq" data-no-i18n>0\le x\le a</div>
 </div>
+<p>同じ n について、波動関数の山と谷を確率密度の山と見比べよう。例えば n = 2 では、右半分で負だった波も二乗すると正になる。</p>
 <div class="plot"><figure><strong>波動関数 ψₙ</strong><svg aria-hidden="true" viewBox="0 0 308 244" font-size="15" font-family="system-ui" fill="currentColor">
 <text x="0" y="49">n = 1</text>
 <path d="M52 55h240" stroke="#88b3a5"/>
@@ -118,26 +139,40 @@
 <div class="eq" data-no-i18n>P(u\le x\le v)=\int_u^v|\psi_n(x)|^2\,dx</div>
 <div class="eq" data-no-i18n>=\left[\frac{x}{a}-\frac{\sin(2n\pi x/a)}{2n\pi}\right]_u^v</div>
 </div>
+<details><summary>区間の公式を導く</summary>
+<div class="eq" data-no-i18n>|\psi_n|^2=\frac1a\left(1-\cos\frac{2n\pi x}a\right)</div>
+<div class="eq" data-no-i18n>\int\cos(bx)\,dx=\frac{\sin(bx)}b+C</div>
+<div class="eq" data-no-i18n>b=\frac{2n\pi}a</div>
+</details>
 <h3 class="application" id="half">応用｜箱の左半分</h3><p>長さ a の一次元の箱で、量子数 n の定常状態にある粒子を 0 から a/2 の間に見いだす確率を求める。</p>
 <div class="eq" data-no-i18n>P=\frac2a\int_0^{a/2}\sin^2\frac{n\pi x}a\,dx</div>
 <div class="eq" data-no-i18n>z=\frac{n\pi x}a,\quad dx=\frac a{n\pi}\,dz</div>
 <div class="eq" data-no-i18n>\begin{aligned}P&amp;=\frac2{n\pi}\int_0^{n\pi/2}\sin^2 z\,dz\\&amp;=\frac1{n\pi}\int_0^{n\pi/2}(1-\cos 2z)\,dz\\&amp;=\frac1{n\pi}\left[z-\frac{\sin 2z}2\right]_0^{n\pi/2}\\&amp;=\frac1{n\pi}\cdot\frac{n\pi}2=\frac12\end{aligned}</div>
 <p class="takeaway">どの n でも確率密度は中央に対して左右対称なので、左半分の確率は常に 1/2 になる。</p>
+<h3>対応原理と分布の変化</h3>
+<p>左半分の面積はいつも同じでも、その中の分布は変わる。積分の上端を a/4 に移すと、n による違いが見えてくる。</p>
+<div class="eq" data-no-i18n>P(0\le x\le a/4)=\frac14-\frac{\sin(n\pi/2)}{2n\pi}</div>
 <p>n が大きくなると山と谷が細かくなる。一定の幅で平均した密度は古典的な一様分布 1/a に近づく。</p>
+<p>偶数の n では補正項が消える。奇数の n でも、この項の大きさは 1/(2nπ) まで小さくなる。四つの区間の確率がどれも 1/4 に近づくことが、対応原理の一例である。</p>
 </section>
 <section id="moments">
 <h2>位置と運動量</h2>
+<p>区間を一つずつ指定する代わりに、分布全体を平均位置と広がりで表してみよう。</p>
+
 <p>左右対称性から位置の平均は箱の中央になる。n = 2 では中央が節になるため、平均位置と最も見つかりやすい位置が異なることがわかる。</p>
 <div class="eq" data-no-i18n>\langle x\rangle=\int_0^a x|\psi_n|^2\,dx=\frac a2</div>
-<details><summary>位置の二乗の平均を求める</summary>
+<p>平均位置だけでは広がりがわからない。後で分散を求めるために位置の二乗も平均しておく。同じ手順を運動量にも使う。</p><details><summary>位置の二乗の平均を求める</summary>
 <p>b = 2nπ/a とおき、半角公式を使う。余弦を含む項は 2 回部分積分する。</p>
 <div class="eq" data-no-i18n>\langle x^2\rangle=\frac1a\int_0^a x^2(1-\cos bx)\,dx</div>
 <div class="eq" data-no-i18n>\begin{aligned}I&amp;=\int_0^a x^2\cos bx\,dx\\&amp;=-\frac2b\int_0^a x\sin bx\,dx\\&amp;=-\frac2b\left[-\frac{x\cos bx}b+\frac{\sin bx}{b^2}\right]_0^a\\&amp;=\frac{2a}{b^2}\end{aligned}</div>
 <div class="eq" data-no-i18n>\langle x^2\rangle=\frac{a^2}3-\frac{I}a=\frac{a^2}3-\frac2{b^2}</div>
 </details>
+
 <p>運動量演算子は右側の波動関数に作用する。式（2）の ψₙ は実関数なので、積分は両端での値の差に帰着する。</p>
 <div class="eq" data-no-i18n>\begin{aligned}\langle p_x\rangle&amp;=-i\hbar\int_0^a\psi_n\frac{d\psi_n}{dx}\,dx\\&amp;=-\frac{i\hbar}2[\psi_n^2]_0^a=0\end{aligned}</div>
 <div class="eq" data-no-i18n>-\hbar^2\psi_n^{\prime\prime}=2mE_n\psi_n</div>
+<p>二階微分には箱の中の方程式がそのまま使える。規格化した波の積分は 1 なので、定数 2mEₙ が残る。</p>
+<div class="eq" data-no-i18n>\langle p_x^2\rangle=2mE_n\int_0^a|\psi_n|^2dx=2mE_n</div>
 <div class="result"><strong>期待値と二乗の期待値</strong>
 <div class="eq" data-no-i18n>\langle x\rangle=\frac a2,\quad\langle p_x\rangle=0</div>
 <div class="eq" data-no-i18n>\langle x^2\rangle=a^2\left(\frac13-\frac{1}{2n^2\pi^2}\right)</div>
@@ -145,6 +180,9 @@
 </div>
 <p class="takeaway">平均運動量がゼロでも、運動エネルギーの平均は ⟨pₓ²⟩/(2m) = Eₙ &gt; 0 である。</p>
 <h3>位置と運動量の不確かさ</h3>
+<figure class="science"><svg viewBox="0 0 400 131" aria-hidden="true">
+<path class="muted" stroke-width="1.5" d="M17 103h170M102 15v88" stroke-dasharray="4 3"/><path class="purple" stroke-width="2.3" d="M18,103.00 20,103.00 22,102.99 24,102.99 26,102.98 28,102.97 30,102.96 32,102.94 34,102.91 36,102.86 38,102.80 40,102.71 42,102.59 44,102.41 46,102.18 48,101.86 50,101.44 52,100.89 54,100.19 56,99.28 58,98.15 60,96.75 62,95.03 64,92.96 66,90.50 68,87.63 70,84.31 72,80.55 74,76.35 76,71.73 78,66.74 80,61.46 82,55.96 84,50.37 86,44.80 88,39.39 90,34.31 92,29.69 94,25.68 96,22.41 98,19.99 100,18.50 102,18.00 104,18.50 106,19.99 108,22.41 110,25.68 112,29.69 114,34.31 116,39.39 118,44.80 120,50.37 122,55.96 124,61.46 126,66.74 128,71.73 130,76.35 132,80.55 134,84.31 136,87.63 138,90.50 140,92.96 142,95.03 144,96.75 146,98.15 148,99.28 150,100.19 152,100.89 154,101.44 156,101.86 158,102.18 160,102.41 162,102.59 164,102.71 166,102.80 168,102.86 170,102.91 172,102.94 174,102.96 176,102.97 178,102.98 180,102.99 182,102.99 184,103.00 186,103.00"/><text x="102" y="123" class="green" font-size="15">⟨x⟩</text><path class="muted" stroke-width="1.5" d="M213 103h170M298 15v88" stroke-dasharray="4 3"/><path class="purple" stroke-width="2.3" d="M214,99.87 216,99.46 218,99.01 220,98.52 222,97.98 224,97.39 226,96.75 228,96.06 230,95.31 232,94.51 234,93.66 236,92.74 238,91.78 240,90.75 242,89.67 244,88.54 246,87.37 248,86.14 250,84.87 252,83.57 254,82.23 256,80.87 258,79.48 260,78.08 262,76.68 264,75.28 266,73.90 268,72.53 270,71.20 272,69.90 274,68.65 276,67.47 278,66.34 280,65.30 282,64.34 284,63.47 286,62.70 288,62.04 290,61.49 292,61.06 294,60.75 296,60.56 298,60.50 300,60.56 302,60.75 304,61.06 306,61.49 308,62.04 310,62.70 312,63.47 314,64.34 316,65.30 318,66.34 320,67.47 322,68.65 324,69.90 326,71.20 328,72.53 330,73.90 332,75.28 334,76.68 336,78.08 338,79.48 340,80.87 342,82.23 344,83.57 346,84.87 348,86.14 350,87.37 352,88.54 354,89.67 356,90.75 358,91.78 360,92.74 362,93.66 364,94.51 366,95.31 368,96.06 370,96.75 372,97.39 374,97.98 376,98.52 378,99.01 380,99.46 382,99.87"/><text x="298" y="123" class="green" font-size="15">⟨x⟩</text>
+</svg><figcaption>平均位置が同じ二つの分布の模式図。右の方が平均から遠くにも分布し、標準偏差が大きい。</figcaption></figure>
 <p>分散は二乗の平均から平均の二乗を引いた値で、その平方根が標準偏差 σ である。</p>
 <div class="eq" data-no-i18n>\sigma_x^2=\langle x^2\rangle-\langle x\rangle^2</div>
 <div class="eq" data-no-i18n>=a^2\left(\frac13-\frac1{2n^2\pi^2}-\frac14\right)</div>
@@ -157,6 +195,8 @@
 </section>
 <section id="orthogonality">
 <h2>波動関数の直交性</h2>
+<p>ここまでは一つの状態を調べてきた。光の吸収では電子が別の状態へ移る。その二つの状態がどのように区別できるか、規格化で使った積分を少し変えて確かめよう。</p>
+
 <p>二つの波動関数の内積では、一方の複素共役と他方を同じ位置で掛け、全域で積分する。異なる量子数なら 0、同じなら規格化により 1 になる。</p>
 <div class="result"><strong>規格直交条件</strong>
 <div class="eq" data-no-i18n>\int_0^a\psi_j^*(x)\psi_n(x)\,dx=\delta_{jn}</div>
@@ -170,11 +210,20 @@
 </section>
 <section id="absorption">
 <h2>共役ポリエンの光吸収</h2>
+<p>内積からは二つの状態が直交するとわかった。吸収する光の振動数を知るには、ここでエネルギー準位の図に戻る。電子がどの準位からどこへ移るのかを決め、二つのエネルギーの差をとる。</p>
+
+
 <p>共役鎖に広がる π 電子を箱の中の粒子とみなす。各準位に逆向きのスピンの電子が 2 個まで入る。最初の励起では、占有された最も高い準位から一つ上の空いた準位へ電子が移る。</p>
 <div class="result"><strong>吸収する光のエネルギー</strong>
 <div class="eq" data-no-i18n>\Delta E=h\nu=hc\tilde\nu</div>
 </div>
 <p>ブタジエンの π 電子は 4 個なので、遷移は n = 2 から 3 へ起こる。式（1）で a = 578 pm とすると、吸収波数は約 4.54 × 10⁴ cm⁻¹ となり、実測値 4.61 × 10⁴ cm⁻¹ に近い。</p>
+<details><summary>ブタジエンの箱の長さと準位差</summary>
+<p>二重結合 2 本と単結合 1 本の長さに、両端の炭素の外側まで電子が広がる分を加える。</p>
+<div class="eq" data-no-i18n>a=(2\times135+154+2\times77)\,\mathrm{pm}</div>
+<div class="eq" data-no-i18n>=578\,\mathrm{pm}</div>
+<div class="eq" data-no-i18n>\Delta E=\frac{(3^2-2^2)h^2}{8m_ea^2}=\frac{5h^2}{8m_ea^2}</div>
+</details>
 <h3 class="application" id="carotene">応用｜β-カロテンの吸収振動数</h3><p>β-カロテンの共役鎖を、22 個の炭素原子が単結合 10 本と二重結合 11 本で交互につながった直線とみなす。各結合長を 140 pm とし、基底状態から最初の励起状態へ移るときの吸収振動数を Hz で有効数字 3 桁まで求める。</p>
 <div class="eq" data-no-i18n>h=6.626\times10^{-34}\ \mathrm{J\,s}</div>
 <div class="eq" data-no-i18n>m_e=9.109\times10^{-31}\ \mathrm{kg}</div>
@@ -187,6 +236,7 @@
 <div class="eq" data-no-i18n>\nu\approx 2.42\times10^{14}\ \mathrm{Hz}</div>
 </div>
 <p class="takeaway">この値は直線状の箱で近似した結果である。実際の分子では、結合長の違いや電子間の相互作用も吸収に影響する。</p>
+<p>同じ準位間の遷移なら、箱が短いほど準位差が大きい。したがって吸収する光の振動数は高く、波長は短くなる。異なる分子を比べるときは、箱の長さと電子数の両方を確かめよう。</p>
 </section>
 </article>
 <nav class="topic-navigation"><a href="/physical/quantum/fundamentals/">前の項目</a><a href="/physical/quantum/">量子化学の目次</a><a href="/physical/quantum/models/#multi">次の項目</a></nav>

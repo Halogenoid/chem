@@ -19,13 +19,13 @@
   <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
-<script defer src="/assets/language.js?v=b8f4719d1faf"></script>
+<script defer src="/assets/language.js?v=d38d48ca1e36"></script>
 <!-- /chem:language -->
 
 <link rel="stylesheet" href="/vendor/katex-0.16.22/katex.min.css?v=b075123b50e5">
 <script defer src="/vendor/katex-0.16.22/katex.min.js?v=e8d885505949"></script>
 <script defer src="/physical/quantum/lesson.js?v=7948e8f69de4"></script>
-<link rel="stylesheet" href="/physical/quantum/lesson.css?v=c2ff073ca890">
+<link rel="stylesheet" href="/physical/quantum/lesson.css?v=d2e65e9e7f00">
 </head>
 <body>
 <main class="chapter-view quantum" id="top">
@@ -34,7 +34,8 @@
 <p>見出しを選ぶと、式の意味と導出を確認できる。h はプランク定数、ℏ = h/(2π)、c は光速、ν は振動数、ν̃ は波数。</p>
 <nav class="jump"><a href="#group0">量子力学の基礎</a><a href="#group1">一次元の箱の中の粒子</a><a href="#group2">量子力学モデル</a><a href="#group3">原子の構造</a></nav><h2 id="group0">量子力学の基礎</h2>
 <p>光子には E = hν、物質波には λ = h/p を使う。p は運動量。</p>
-<article class="sheet panel"><section><h2><a href="/physical/quantum/fundamentals/#quanta">エネルギーの量子化</a></h2><div class="eq" data-no-i18n>E=h\nu=hc/\lambda</div>
+<article class="sheet panel"><section><h2><a href="/physical/quantum/fundamentals/#quanta">エネルギーの量子化</a></h2><div class="eq" data-no-i18n>E_n=nh\nu,\quad n=0,1,2,\dots</div>
+<div class="eq" data-no-i18n>E=h\nu=hc/\lambda</div>
 </section>
 <section><h2><a href="/physical/quantum/fundamentals/#duality">波動性と粒子性</a></h2><div class="eq" data-no-i18n>\lambda=h/p,\quad \Delta x\,\Delta p_x\ge\hbar/2</div>
 <div class="examples"><a href="/physical/quantum/fundamentals/#bullet">応用｜弾丸の位置の不確かさ</a></div></section>
@@ -68,11 +69,15 @@
 <p>長方形の辺は a、b。二原子分子では μ は換算質量、k は力の定数、I は慣性モーメント、r は結合長。</p>
 <article class="sheet panel"><section><h2><a href="/physical/quantum/models/#multi">多次元の箱の中の粒子</a></h2><div class="eq" data-no-i18n>E=\frac{h^2}{8m}\left(\frac{n_x^2}{a^2}+\frac{n_y^2}{b^2}\right)</div>
 </section>
-<section><h2><a href="/physical/quantum/models/#vibration">調和振動子</a></h2><div class="eq" data-no-i18n>\mu=\frac{m_1m_2}{m_1+m_2}</div>
+<section><h2><a href="/physical/quantum/models/#vibration">調和振動子</a></h2><div class="eq" data-no-i18n>k=\mu(2\pi c\tilde\nu)^2</div>
+<div class="eq" data-no-i18n>\langle x^2\rangle=\left(v+\tfrac12\right)\frac{\hbar}{\mu\omega}</div>
+<div class="eq" data-no-i18n>\mu=\frac{m_1m_2}{m_1+m_2}</div>
 <div class="eq" data-no-i18n>E_v=\left(v+\frac12\right)\hbar\omega</div>
 <div class="eq" data-no-i18n>\tilde\nu=\frac1{2\pi c}\sqrt{\frac k\mu}</div>
 <div class="examples"><a href="/physical/quantum/models/#mass">応用｜¹H³⁵Cl の換算質量</a><a href="/physical/quantum/models/#force">応用｜¹H³⁵Cl の力の定数</a></div></section>
-<section><h2><a href="/physical/quantum/models/#rotation">剛体回転子</a></h2><div class="eq" data-no-i18n>E_J=\frac{\hbar^2}{2I}J(J+1)</div>
+<section><h2><a href="/physical/quantum/models/#rotation">剛体回転子</a></h2><div class="eq" data-no-i18n>B=\frac{h}{8\pi^2I},\quad\tilde B=\frac{B}{c}</div>
+<div class="eq" data-no-i18n>\nu_J=2B(J+1),\quad r=\sqrt{\frac{I}{\mu}}</div>
+<div class="eq" data-no-i18n>E_J=\frac{\hbar^2}{2I}J(J+1)</div>
 <div class="eq" data-no-i18n>I=\mu r^2,\quad\Delta\nu=\frac h{4\pi^2I}</div>
 <div class="examples"><a href="/physical/quantum/models/#bond">応用｜¹H³⁵Cl の結合長</a></div></section>
 </article><h2 id="group3">原子の構造</h2>

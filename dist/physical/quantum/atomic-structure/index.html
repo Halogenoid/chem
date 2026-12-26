@@ -19,30 +19,39 @@
   <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
-<script defer src="/assets/language.js?v=b8f4719d1faf"></script>
+<script defer src="/assets/language.js?v=d38d48ca1e36"></script>
 <!-- /chem:language -->
 
 <link rel="stylesheet" href="/vendor/katex-0.16.22/katex.min.css?v=b075123b50e5">
 <script defer src="/vendor/katex-0.16.22/katex.min.js?v=e8d885505949"></script>
 <script defer src="/physical/quantum/lesson.js?v=7948e8f69de4"></script>
-<link rel="stylesheet" href="/physical/quantum/lesson.css?v=c2ff073ca890">
+<link rel="stylesheet" href="/physical/quantum/lesson.css?v=d2e65e9e7f00">
 </head>
 <body>
 <main class="chapter-view quantum" id="top">
 <nav aria-label="上位ページ"><a href="/">化学ツール一覧</a> / <a href="/physical/">物理化学</a> / <a href="/physical/quantum/">量子化学</a></nav>
 <h1>原子の構造 <small lang="en">Atomic Structure</small></h1>
+<p>水素の発光スペクトルに並ぶ線の位置を、電子のエネルギーから予測したい。まず電子がとれるエネルギーを求め、次にその差を光の波長に換算する。</p>
 <nav class="jump"><a href="#bohr">ボーアの原子モデル</a><a href="#spectrum">水素原子スペクトル</a><a class="reference" href="/physical/quantum/formulas/">公式一覧</a></nav>
 <article class="panel">
 <section id="bohr">
 <h2>ボーアの原子モデル</h2>
+<p>薄い金属箔に入射した α 粒子の大部分は直進するが、ごく一部は大きく曲がる。正電荷が小さな原子核に集中していれば、この散乱を説明できる。次の課題は、原子核に引かれる電子のエネルギーを決めることである。</p>
+
 <p>水素原子の電子が陽子の周りを円運動すると仮定する。クーロン引力が向心力となり、軌道に電子の波長が整数個収まると角運動量は nℏ になる。</p>
+<figure class="science"><svg viewBox="0 0 400 198" aria-hidden="true">
+<circle cx="180" cy="100" r="76" fill="none" stroke="#88b3a5" stroke-width="2"/><circle cx="180" cy="100" r="11" class="gold" fill="currentColor"/><text x="180" y="105" class="green" font-size="15">+</text><path class="purple" stroke-width="2" d="M180 100L256 100" stroke-dasharray="4 4"/><text x="218" y="123" class="purple" font-size="15">rₙ</text><circle cx="256" cy="100" r="7" class="purple" fill="currentColor"/><text x="278" y="105" class="green" font-size="15">e⁻</text><path class="purple" stroke-width="2" d="M256 89L256 32M256 32l3.36 6.14M256 32l-3.36 6.14"/><text x="274" y="56" class="green" font-size="15">v</text><path class="green" stroke-width="2" d="M246 93L193 93M193 93l6.14 -3.36M193 93l6.14 3.36"/><text x="218" y="80" class="green" font-size="15">F</text>
+</svg><figcaption>ボーア模型の円軌道。速度は円の接線方向、クーロン力は中心方向を向く。</figcaption></figure>
+<p>箱では両端で波がゼロになった。円では一周後に同じ波がつながる必要がある。円周が波長の整数倍になるのはこのためである。</p>
 <div class="eq" data-no-i18n>\frac{e^2}{4\pi\varepsilon_0 r_n^2}=\frac{m_ev^2}{r_n}</div>
 <div class="eq" data-no-i18n>2\pi r_n=n\frac h{m_ev},\quad m_evr_n=n\hbar</div>
 <h3 class="application" id="radius">応用｜水素原子の半径とエネルギー</h3><p>まず力のつり合いと量子条件から軌道半径を求める。次に量子条件で全エネルギーの式から速度を消去し、得られた半径を代入してエネルギーを求める。</p>
 <div class="eq" data-no-i18n>v=\frac{n\hbar}{m_er_n},\quad \frac{e^2}{4\pi\varepsilon_0r_n^2}=\frac{n^2\hbar^2}{m_er_n^3}</div>
 <div class="result"><strong>許される軌道半径</strong>
 <div class="eq" data-no-i18n>r_n=\frac{4\pi\varepsilon_0\hbar^2}{m_e e^2}n^2</div>
-</div>
+</div><p>n = 1 の半径をボーア半径 a₀ と呼ぶ。半径が決まったので、次は運動エネルギーとクーロン引力による位置エネルギーを足す。</p>
+<div class="eq" data-no-i18n>r_n=n^2a_0,\qquad a_0\simeq52.9\,\mathrm{pm}</div>
+
 <div class="eq" data-no-i18n>\begin{aligned}E_n&amp;=\frac12m_ev^2-\frac{e^2}{4\pi\varepsilon_0r_n}\\&amp;=\frac{n^2\hbar^2}{2m_er_n^2}-\frac{e^2}{4\pi\varepsilon_0r_n}\\&amp;=-\frac{e^2}{8\pi\varepsilon_0r_n}\end{aligned}</div>
 <div class="result"><strong>水素原子のエネルギー準位</strong>
 <div class="eq" data-no-i18n>E_n=-\frac{m_e e^4}{8\varepsilon_0^2h^2n^2}</div>
@@ -52,13 +61,20 @@
 </section>
 <section id="spectrum">
 <h2>水素原子スペクトル</h2>
+<p>電子が光を吸収すると上の準位へ移り、光を放出すると下の準位へ移る。どちらの場合も、光子のエネルギーは二つの準位の差に等しい。</p>
+
 <p>上の準位 n₂ から下の準位 n₁ に電子が移ると、準位の差に等しいエネルギーをもつ光子が放出される。差を hc で割れば、波長の逆数である波数になる。</p>
 <div class="eq" data-no-i18n>\tilde\nu=\frac1\lambda=\frac{E_{n_2}-E_{n_1}}{hc}</div>
 <div class="result"><strong>リュードベリの式</strong>
 <div class="eq" data-no-i18n>\tilde\nu=\tilde R_{\rm H}\left(\frac1{n_1^2}-\frac1{n_2^2}\right)</div>
 <div class="eq" data-no-i18n>n_2=n_1+1,n_1+2,\ldots</div>
 </div>
+<figure class="science"><svg viewBox="0 0 400 270" aria-hidden="true">
+<path class="muted" stroke-width="1.5" d="M42 19H364" stroke-dasharray="5 5"/><text x="22" y="24" class="green" font-size="15">∞</text><path class="red" stroke-width="1.9" d="M42 189H364"/><text x="21" y="193" class="red" font-size="13">n=2</text><path class="red" stroke-width="1.9" d="M42 95H364"/><text x="21" y="99" class="red" font-size="13">n=3</text><path class="purple" stroke-width="2" d="M102 97L102 186M102 186l-3.36 -6.14M102 186l3.36 -6.14"/><text x="83" y="149" class="purple" font-size="14">A</text><path class="red" stroke-width="1.9" d="M42 62H364"/><text x="21" y="66" class="red" font-size="13">n=4</text><path class="purple" stroke-width="2" d="M204 64L204 186M204 186l-3.36 -6.14M204 186l3.36 -6.14"/><text x="185" y="149" class="purple" font-size="14">B</text><path class="red" stroke-width="1.9" d="M42 46H364"/><text x="382" y="50" class="red" font-size="13">n=5</text><path class="purple" stroke-width="2" d="M306 48L306 186M306 186l-3.36 -6.14M306 186l3.36 -6.14"/><text x="287" y="149" class="purple" font-size="14">C</text><path class="green" stroke-width="2" d="M50 257L368 257M368 257l-6.14 3.36M368 257l-6.14 -3.36"/><text x="384" y="262" class="green" font-size="15">ν̃</text><path class="purple" stroke-width="2" d="M100 224V257"/><text x="100" y="217" class="purple" font-size="14">A</text><path class="purple" stroke-width="2" d="M209 224V257"/><text x="209" y="217" class="purple" font-size="14">B</text><path class="purple" stroke-width="2" d="M260 224V257"/><text x="260" y="217" class="purple" font-size="14">C</text><path class="purple" stroke-width="1.4" d="M288 224V257"/><path class="purple" stroke-width="1.4" d="M304 224V257"/><path class="purple" stroke-width="1.4" d="M315 224V257"/><path class="purple" stroke-width="1.4" d="M322 224V257"/><path class="purple" stroke-width="1.4" d="M328 224V257"/><path class="purple" stroke-width="1.4" d="M331 224V257"/><path class="purple" stroke-width="1.4" d="M334 224V257"/><path class="muted" stroke-width="1.6" d="M350 215V263" stroke-dasharray="4 3"/><text x="350" y="207" class="green" font-size="15">∞</text>
+</svg><figcaption>バルマー系列。A、B、C はそれぞれ n = 3、4、5 から 2 への発光。下の横軸は波数で、右へ行くほど線が系列極限に集まる。</figcaption></figure>
 <p class="takeaway">系列は下の準位 n₁ で決まる。最小波数は n₂ = n₁ + 1、最大波数は n₂ → ∞ の系列極限に対応する。</p>
+<details><summary>下の準位と系列名の対応</summary>
+<table><thead><tr><th>n₁</th><th>系列</th><th>主な領域</th></tr></thead><tbody><tr><td>1</td><td>ライマン</td><td>紫外</td></tr><tr><td>2</td><td>バルマー</td><td>可視・近紫外</td></tr><tr><td>3</td><td>パッシェン</td><td>赤外</td></tr><tr><td>4</td><td>ブラケット</td><td>赤外</td></tr><tr><td>5</td><td>プント</td><td>赤外</td></tr></tbody></table></details>
 <h3 class="application" id="lyman">応用｜ライマン系列の短波長端</h3><p>ライマン系列（n₁ = 1）の最大波数を cm⁻¹、最短波長を nm で求める。水素のリュードベリ定数を 1.10 × 10⁵ cm⁻¹ とし、有効数字 3 桁で途中式を示す。</p>
 <div class="eq" data-no-i18n>\lim_{n_2\to\infty}\left(1-\frac1{n_2^2}\right)=1</div>
 <div class="eq" data-no-i18n>\tilde\nu_{\max}=1.10\times10^5\ \mathrm{cm^{-1}}</div>
