@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- chem:app -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Chem">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico?v=147" type="image/x-icon" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=147">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png?v=147">
+<!-- /chem:app -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3f7f4">
+<title>溶液内の化学平衡 | Chem</title>
+<link rel="stylesheet" href="/organic/style.css?v=c747aaccfd39">
+<link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
+<link rel="stylesheet" href="/analytical/analysis.css?v=9039aebba2ec">
+<!-- chem:language -->
+<link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
+<script defer src="/assets/language.js?v=f9b3d5398c93"></script>
+<!-- /chem:language -->
+<script defer src="/assets/directory-return.js?v=428e5ed4fcbb"></script>
+<script defer src="../math.js?v=8db63d0064b5"></script>
+<script defer src="../lab.js?v=7d228daf2868"></script>
+</head>
+<body>
+<main class="chapter-view">
+  <nav aria-label="上位ページ"><a href="/">化学ツール一覧</a> / <a href="../">分析化学</a></nav>
+<div class="chapter-title"><h1>溶液内の化学平衡 <small lang="en">Chemical Equilibria in Solution</small></h1><svg viewBox="0 0 80 52" aria-hidden="true" class="sketch" stroke-width="2.2" fill="none" stroke="var(--directory-green,#286b5e)" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20H72L61 10 M72 32H8L19 42"/><path stroke="var(--directory-purple,#ad8bd5)" stroke-width="2.6" d="M32 10H45 M35 42H48"/></svg></div>
+<nav class="jump"><a href="#shift">共通イオン効果</a> <a href="#direction">反応商と平衡定数</a> <a href="#ice">平衡濃度の求め方</a> <a href="#balance">物質収支と電荷均衡</a> <a href="#activity">イオン強度と活量</a></nav>
+<section class="panel" id="shift">
+<h2>共通イオン効果</h2>
+<p>難溶性塩の固体が十分に残る系に、B⁻ を含む可溶性塩を加える。加えた B⁻ の濃度を c、溶けた AB の濃度を s とし、活量係数は 1 とする。</p>
+<p class="equation">AB(s) ⇌ A⁺ + B⁻　　Kₛₚ = s(s + c)</p>
+<form class="lab" data-lab="solid" novalidate>
+<div class="inputs"><label class="wide slider"><span>pKₛₚ</span><output>8</output><input type="range" name="logK" value="8" min="5" max="12" step="0.5"></label>
+<label class="wide slider"><span>添加した B⁻（mmol/L）</span><output>0.5</output><input type="range" name="c" value="0.5" min="0" max="5" step="0.01"></label></div>
+<div class="answer" aria-live="polite"></div><button type="reset">初期値に戻す</button></form>
+<p class="hint">純固体の活量は 1。温度を固定すると、B⁻ の添加で溶解度は下がるが、熱力学的な溶解度積は変わらない。</p>
+</section>
+<section class="panel" id="direction">
+<h2>反応商と平衡定数</h2>
+<p class="equation">aA + bB ⇌ cC + dD　　Q = a(C)ᶜ a(D)ᵈ / [a(A)ᵃ a(B)ᵇ]</p>
+<p>a(X) は化学種 X の活量。現在の状態で Q を計算し、同じ温度での平衡定数 K と比較する。濃度を変えた直後に Q が変化し、新しい平衡へ向かう。</p>
+<dl class="pairs"><div><dt>Q &lt; K</dt><dd>正方向へ進む。</dd></div><div><dt>Q = K</dt><dd>動的平衡。正逆の速度は等しいが、各成分の濃度が等しいとは限らない。</dd></div><div><dt>Q &gt; K</dt><dd>逆方向へ進む。</dd></div></dl>
+<h3>ルシャトリエの原理</h3><p>平衡にある系は、加えた変化を弱める向きに応答する。触媒は平衡への到達を速めるが K は変えない。反応速度式の次数は一般に反応式の係数だけでは決まらない。</p>
+</section>
+<section class="panel" id="ice">
+<h2>平衡濃度の求め方</h2>
+<p>A と B をそれぞれ 0.20 mol、0.50 mol 混合し、全体積を 1.00 L とする。初めに C と D は存在しない。変化量 x を一つ置けば、四つの平衡濃度を表せる。</p>
+<p class="equation">A + B ⇌ C + D</p>
+<p class="equation">K = x² / [(0.20 − x)(0.50 − x)]</p>
+<form class="lab" data-lab="ice" novalidate>
+<div class="inputs"><label class="wide slider"><span>log₁₀ K</span><output>-0.52</output><input type="range" name="lg" value="-0.52" min="-5" max="5" step="0.01"></label></div>
+<div class="answer" aria-live="polite"></div><button type="reset">初期値に戻す</button></form>
+<details class="practice"><summary>K = 0.30 でどちらの解を選ぶ？</summary><div><p class="equation">0.70x² + 0.21x − 0.030 = 0</p><p>x は 0 以上 0.20 以下。負の解を除き、x ≈ 0.106 mol/L を得る。K が大きくても、少ない方の A を超えて反応は進めない。</p></div></details>
+</section>
+<section class="panel" id="balance">
+<h2>物質収支と電荷均衡</h2>
+<p>NH₄Cl を水に溶かしたとき、窒素の総濃度は保存される。一方、電荷の合計は水のイオンも含めてゼロになる。</p>
+<p class="equation">C = [NH₄⁺] + [NH₃] = [Cl⁻]</p>
+<p class="equation">[H⁺] + [NH₄⁺] = [Cl⁻] + [OH⁻]</p>
+<p>これにアンモニウムイオンの酸解離平衡と水のイオン積を加える。未知の濃度と独立な式の数をそろえて解く。</p>
+<details class="practice"><summary>H₂S 水溶液で S²⁻ の係数が二つの式で異なるのはなぜ？</summary><div><p class="equation">C = [H₂S] + [HS⁻] + [S²⁻]</p><p class="equation">[H⁺] = [OH⁻] + [HS⁻] + 2[S²⁻]</p><p>S²⁻ は硫黄原子を1個、負電荷を2単位もつ。</p></div></details>
+</section>
+<section class="panel" id="activity">
+<h2>イオン強度と活量</h2>
+<p class="equation">I = ½ Σ cᵢ zᵢ²　　aᵢ = γᵢ cᵢ / c°</p>
+<p>全イオンの濃度を電荷の二乗で重み付けする。希薄な水溶液の例で、同じ濃度の NaCl と CaCl₂ を比べる。ここでは c° = 1 mol/L。</p>
+<form class="lab" data-lab="ionic" novalidate>
+<div class="inputs"><label><span>電解質</span><select name="salt"><option value="0">NaCl</option><option value="1">CaCl₂</option><option value="2">LaCl₃</option></select></label>
+<label class="wide slider"><span>c (mmol/L)</span><output>0.5</output><input type="range" name="c" value="0.5" min="0.01" max="1.5" step="0.01"></label></div>
+<div class="answer" aria-live="polite"></div><button type="reset">初期値に戻す</button></form>
+<p class="hint">25 ℃、完全解離を仮定した比較。極希薄溶液でのデバイ・ヒュッケルの極限則 log₁₀γᵢ ≈ −0.509 zᵢ² √(I/c°) による概算。多価イオンや高濃度ではずれが大きくなる。</p>
+<details class="practice"><summary>CaCl₂ で I = 3c になる理由</summary><div><p class="equation">I = ½ [c × 2² + 2c × (−1)²] = 3c</p></div></details>
+<p>熱力学的平衡定数は活量で表す。濃度で表した見かけの平衡定数は、イオン強度によって変わり得る。</p>
+</section>
+<nav class="chapter-navigation"><a href="../quality/">← <span>分析の品質保証</span></a> <a href="../acid-base/"><span>酸塩基平衡</span> →</a></nav><p class="refs"><span>参考資料</span> · <cite>Christian’s Analytical Chemistry</cite>, Ch. 6</p>
+</main>
+</body>
+</html>

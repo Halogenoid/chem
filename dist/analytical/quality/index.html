@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- chem:app -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Chem">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico?v=147" type="image/x-icon" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=147">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png?v=147">
+<!-- /chem:app -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3f7f4">
+<title>分析の品質保証 | Chem</title>
+<link rel="stylesheet" href="/organic/style.css?v=c747aaccfd39">
+<link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
+<link rel="stylesheet" href="/analytical/analysis.css?v=9039aebba2ec">
+<!-- chem:language -->
+<link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
+<script defer src="/assets/language.js?v=f9b3d5398c93"></script>
+<!-- /chem:language -->
+<script defer src="/assets/directory-return.js?v=428e5ed4fcbb"></script>
+<script defer src="../math.js?v=8db63d0064b5"></script>
+<script defer src="../lab.js?v=7d228daf2868"></script>
+</head>
+<body>
+<main class="chapter-view">
+  <nav aria-label="上位ページ"><a href="/">化学ツール一覧</a> / <a href="../">分析化学</a></nav>
+<div class="chapter-title"><h1>分析の品質保証 <small lang="en">Quality Assurance</small></h1><svg viewBox="0 0 80 52" aria-hidden="true" class="sketch" stroke-width="2.2" fill="none" stroke="var(--directory-green,#286b5e)" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5V45H74 M12 41L69 6"/><path stroke="var(--directory-purple,#ad8bd5)" stroke-width="5" d="M18 35h.1 M29 33h.1 M41 21h.1 M52 20h.1 M65 8h.1"/></svg></div>
+<nav class="jump"><a href="#calibration">検量線と最小二乗法</a> <a href="#limits">検出限界と定量限界</a> <a href="#methods">校正法の選び方</a> <a href="#validation">分析法の妥当性確認</a></nav>
+<section class="panel" id="calibration">
+<h2>検量線と最小二乗法</h2>
+<p>標準液の濃度 x と信号 y を同じ順で入力する。縦方向の残差の二乗和が最小になる直線を求め、未知試料の信号から濃度を逆算する。</p>
+<p class="equation">y = mx + b　→　x = (y − b) / m</p>
+<form class="lab" data-lab="calibrate" novalidate>
+<div class="inputs"><label class="wide"><span>標準液 x（mg/L）</span><input type="text" name="x" value="0 1 2 3 4 5" autocomplete="off" maxlength="1200" required></label>
+<label class="wide"><span>信号 y</span><input type="text" name="y" value="0.010 0.111 0.207 0.314 0.408 0.510" autocomplete="off" maxlength="1200" required></label>
+<label><span>試料の信号</span><input type="number" name="signal" step="any" min="-1000000.0" max="1000000.0" value="0.263" required></label>
+<label><span>ブランクの標準偏差</span><input type="number" name="noise" step="any" min="1e-09" max="1000000.0" value="0.003" required></label></div>
+<div class="answer" aria-live="polite"></div><button type="reset">初期値に戻す</button></form>
+<p class="hint">無重みの直線回帰。x の誤差が十分小さく、信号の分散がほぼ一定の場合を想定する。R² が大きくても残差が曲線状なら直線性を再検討する。</p>
+</section>
+<section class="panel" id="limits">
+<h2>検出限界と定量限界</h2>
+<dl class="pairs"><div><dt>LOD</dt><dd>ブランクと区別できる濃度の目安。検出できても、十分な精度で定量できるとは限らない。</dd></div><div><dt>LOQ</dt><dd>定めた精度と正確さで定量できる最低濃度。低濃度試料で実際の性能を確かめる。</dd></div></dl>
+<p class="equation">LOD ≈ 3sᵦ / ‖m‖　·　LOQ ≈ 10sᵦ / ‖m‖</p>
+<p>上の計算はブランクの平均信号が切片に等しい場合の概算。sᵦ は繰り返し測定したブランク信号の標準偏差。ND はゼロを意味しない。</p>
+<details class="practice"><summary>傾きが2倍になると LOD は？</summary><div><p>ブランクのばらつきが同じなら半分になる。検量線の傾きは感度を表す。</p></div></details>
+</section>
+<section class="panel" id="methods">
+<h2>校正法の選び方</h2>
+<dl class="pairs"><div><dt>外部標準法</dt><dd>別に用意した標準液の検量線を使う。試料と標準液で感度が一致することを確かめる。</dd></div><div><dt>標準添加法</dt><dd>試料自身に既知量を加える。共存成分が感度を変えるときに有効。</dd></div><div><dt>内標準法</dt><dd>全試料に同じ濃度の内標準を加え、信号比を使う。注入量など両信号に共通する変動を補う。</dd></div></dl>
+<h3>1点標準添加法</h3><p>試料を同量ずつ取り、一方だけに標準液を加え、両方を同じ体積にする。ブランク補正後の信号が濃度に比例すると仮定する。</p>
+<p class="equation">cₓ = cₛ (Vₛ / Vₓ) · S₀ / (S₁ − S₀)</p>
+<form class="lab" data-lab="spike" novalidate>
+<div class="inputs"><label><span>cₛ (mg/L)</span><input type="number" name="cs" step="any" min="1e-09" max="1000000.0" value="10" required></label>
+<label><span>Vₛ (mL)</span><input type="number" name="vs" step="any" min="1e-09" max="1000000.0" value="1" required></label>
+<label><span>Vₓ (mL)</span><input type="number" name="vx" step="any" min="1e-09" max="1000000.0" value="10" required></label>
+<label><span>S₀</span><input type="number" name="s0" step="any" min="0" max="1000000.0" value="0.2" required></label>
+<label><span>S₁</span><input type="number" name="s1" step="any" min="1e-09" max="1000000.0" value="0.3" required></label></div>
+<div class="answer" aria-live="polite"></div><button type="reset">初期値に戻す</button></form>
+</section>
+<section class="panel" id="validation">
+<h2>分析法の妥当性確認</h2>
+<p>使用目的を先に決める。妨害成分があっても測れるか、必要な濃度範囲で正確さと精度が保たれるか、温度や pH の小さな変化に耐えられるかを評価する。</p>
+<dl class="pairs"><div><dt>GLP</dt><dd>試験の計画、実施、記録、報告と保存を管理するための原則。</dd></div><div><dt>SOP</dt><dd>操作手順、使用器具、判定基準を文書にしてそろえる。</dd></div><div><dt>添加回収率</dt><dd>同じ体積基準で、添加後と添加前の濃度差を添加濃度で割り、100 を掛ける。</dd></div></dl>
+<details class="practice"><summary>2.00 mg/L に 1.00 mg/L を添加し、2.94 mg/L を得た。回収率は？</summary><div><p class="equation">(2.94 − 2.00) / 1.00 × 100% = 94%</p></div></details>
+</section>
+<nav class="chapter-navigation"><a href="../statistics/">← <span>データ処理と統計</span></a> <a href="../equilibrium/"><span>溶液内の化学平衡</span> →</a></nav><p class="refs"><span>参考資料</span> · <cite>Christian’s Analytical Chemistry</cite>, Ch. 4</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- chem:app -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Chem">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico?v=147" type="image/x-icon" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=147">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png?v=147">
+<!-- /chem:app -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3f7f4">
+<title>データ処理と統計 | Chem</title>
+<link rel="stylesheet" href="/organic/style.css?v=c747aaccfd39">
+<link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
+<link rel="stylesheet" href="/analytical/analysis.css?v=9039aebba2ec">
+<!-- chem:language -->
+<link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
+<script defer src="/assets/language.js?v=f9b3d5398c93"></script>
+<!-- /chem:language -->
+<script defer src="/assets/directory-return.js?v=428e5ed4fcbb"></script>
+<script defer src="../math.js?v=8db63d0064b5"></script>
+<script defer src="../lab.js?v=7d228daf2868"></script>
+</head>
+<body>
+<main class="chapter-view">
+  <nav aria-label="上位ページ"><a href="/">化学ツール一覧</a> / <a href="../">分析化学</a></nav>
+<div class="chapter-title"><h1>データ処理と統計 <small lang="en">Data Analysis and Statistics</small></h1><svg viewBox="0 0 80 52" aria-hidden="true" class="sketch" stroke-width="2.2" fill="none" stroke="var(--directory-green,#286b5e)" stroke-linecap="round" stroke-linejoin="round"><path d="M4 45H76 M5 42C27 42 26 6 40 6S53 42 75 42"/><path stroke="var(--directory-purple,#ad8bd5)" stroke-width="2.6" d="M40 6V45 M25 27V45 M55 27V45"/></svg></div>
+<nav class="jump"><a href="#sample">平均値と信頼区間</a> <a href="#tests">F検定とt検定</a> <a href="#uncertainty">誤差と有効数字</a></nav>
+<section class="panel" id="sample">
+<h2>平均値と信頼区間</h2>
+<p>独立に繰り返した測定値を空白またはコンマで区切って入力する。標準偏差 s は個々の値の散らばり、標準誤差 s/√n は平均値のばらつきの目安になる。</p>
+<form class="lab" data-lab="sample" novalidate>
+<div class="inputs"><label class="wide"><span>測定値（2～100個）</span><input type="text" name="a" value="3.5 3.1 3.3 4.0 3.2 3.8 4.5" autocomplete="off" maxlength="1200" required></label>
+<label><span>Q検定の対象</span><select name="end"><option value="0">最大値</option><option value="1">最小値</option></select></label></div>
+<div class="answer" aria-live="polite"></div><button type="reset">初期値に戻す</button></form>
+<p class="equation">s² = Σ(xᵢ − x̄)² / (n − 1)　·　95% CI = x̄ ± t* s / √n</p>
+<p class="hint">t* は自由度 n − 1 の t 分布の 97.5 パーセンタイル。</p>
+<p class="hint">正規母集団を仮定し、母分散が未知の場合の区間。同じ手順を何度も繰り返すと、作った区間の約95%が母平均を含む。</p>
+<h3>外れ値と Dixon の Q 検定</h3><p class="equation">Q = Δ / (xₘₐₓ − xₘᵢₙ)</p>
+<p>端の疑わしい1点と隣の値との差が Δ。ここでは 3～10 個の測定値で簡易 Q 検定を行う。判定後も元の値は残し、測定記録と原因を確認する。</p>
+<details class="practice"><summary>4.5 ppb は棄却できるか？</summary><div><p class="equation">Q = (4.5 − 4.0) / (4.5 − 3.1) = 0.357 &lt; 0.568</p><p>初期データでは棄却できない。最大値が平均から遠いという印象だけで削除しない。</p></div></details>
+</section>
+<section class="panel" id="tests">
+<h2>F検定とt検定</h2>
+<p>独立な二群の分散を F 検定で、平均を t 検定で比較する。どちらも正規性を仮定した両側検定で、有意水準は 5%。</p>
+<form class="lab" data-lab="compare" novalidate>
+<div class="inputs"><label class="wide"><span>A</span><input type="text" name="a" value="50 47 42 45 41 52" autocomplete="off" maxlength="1200" required></label>
+<label class="wide"><span>B</span><input type="text" name="b" value="55 53 40 42 48 45" autocomplete="off" maxlength="1200" required></label>
+<label><span>平均値の比較</span><select name="kind"><option value="0">等分散を仮定</option><option value="1">等分散を仮定しない</option><option value="2">対応あり</option></select></label></div>
+<div class="answer" aria-live="polite"></div><button type="reset">初期値に戻す</button></form>
+<dl class="pairs"><div><dt>F</dt><dd>F = sₐ² / sᵦ²。分散比が 1 からどれだけ離れたかを見る。</dd></div><div><dt>Welch</dt><dd>分散が等しいと仮定できないときに使う。F 検定で有意差がなくても等分散の証明にはならない。</dd></div><div><dt>対応あり</dt><dd>同じ試料を二つの方法で測った場合など、組ごとの差を検定する。入力順をそろえる。</dd></div></dl>
+<details class="practice"><summary>等分散を仮定したときの計算式</summary><div><p class="equation">sₚ² = [(nₐ−1)sₐ² + (nᵦ−1)sᵦ²] / (nₐ+nᵦ−2)</p><p class="equation">t = (x̄ₐ − x̄ᵦ) / [sₚ √(1/nₐ + 1/nᵦ)]</p></div></details>
+</section>
+<section class="panel" id="uncertainty">
+<h2>誤差と有効数字</h2>
+<dl class="pairs"><div><dt>正確さと精度</dt><dd>基準値にどれだけ近いかと、繰り返した値がどれだけそろうかは別の性質。</dd></div><div><dt>系統誤差と偶然誤差</dt><dd>偏りには校正やブランクを検討する。独立な偶然誤差は平均を取ることで影響を小さくできる。</dd></div><div><dt>相対誤差</dt><dd>基準値 10.00 に対して 9.80 なら、差は −0.20、相対誤差は −2.0%。基準値が 0 なら定義できない。</dd></div><div><dt>有効数字</dt><dd>加減算は小数位、乗除算は有効数字の少ない方に合わせるのが目安。途中では丸めない。</dd></div></dl>
+<h3>独立な標準不確かさの伝播</h3><p class="equation">z = a ± b　→　u(z) = √[u(a)² + u(b)²]</p>
+<p class="equation">z = ab　→　u(z) ≈ √[b²u(a)² + a²u(b)²]</p>
+<form class="lab" data-lab="propagate" novalidate>
+<div class="inputs"><label><span>演算</span><select name="op"><option value="0">a + b</option><option value="1">a − b</option><option value="2">a × b</option><option value="3">a / b</option></select></label>
+<label><span>a</span><input type="number" name="a" step="any" min="-1000000.0" max="1000000.0" value="25" required></label>
+<label><span>u(a)</span><input type="number" name="u" step="any" min="0" max="1000000.0" value="0.03" required></label>
+<label><span>b</span><input type="number" name="b" step="any" min="-1000000.0" max="1000000.0" value="10" required></label>
+<label><span>u(b)</span><input type="number" name="v" step="any" min="0" max="1000000.0" value="0.02" required></label></div>
+<div class="answer" aria-live="polite"></div><button type="reset">初期値に戻す</button></form>
+<details class="practice"><summary>引き算でも分散を足すのはなぜ？</summary><div><p>独立な入力では共分散がゼロで、係数 −1 を二乗すると 1 になる。例えば 115.2 + 1085 − 538 = 662.2 で、各標準不確かさが 2、8、4 なら次のようになる。</p><p class="equation">u = √(2² + 8² + 4²) ≈ 9.17　→　662 ± 9</p></div></details>
+</section>
+<nav class="chapter-navigation"><a href="../concentration/">← <span>化学量論と濃度</span></a> <a href="../quality/"><span>分析の品質保証</span> →</a></nav><p class="refs"><span>参考資料</span> · <cite>Christian’s Analytical Chemistry</cite>, Ch. 3 · <a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda353.htm">NIST · t-test</a> · <a href="https://chem.libretexts.org/Bookshelves/Analytical_Chemistry/Analytical_Chemistry_2.1_by_David_Harvey/Analytical_Chemistry_Volume_I_(Harvey)/10%3A_Appendix/10.06%3A_Critical_Values_for_Dixon%27s_Q-Test">Dixon Q</a></p>
+</main>
+</body>
+</html>

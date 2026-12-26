@@ -27,7 +27,7 @@
     }
     .tools {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 1rem;
       width: min(820px, 100%);
       margin-inline: auto;
@@ -144,10 +144,18 @@
       .credit-label { grid-template-columns: 1fr; row-gap: 0; }
       .credit-label dt:not(:first-child) { margin-top: .45rem; }
     }
+    @media (min-width:45.01rem) {
+      .tools,.credit {width:min(1020px,100%)}
+      .site-toolbar:has(+ main.tools) {max-width:1020px}
+      .name {overflow-wrap:anywhere}
+    }
+    @media (max-width:45rem) {
+      .tool:last-child:nth-child(odd) {grid-column:1/-1;width:calc(50% - .375rem);justify-self:center}
+    }
   </style>
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
-<script defer src="/assets/language.js?v=1fb660e87492"></script>
+<script defer src="/assets/language.js?v=f9b3d5398c93"></script>
 <!-- /chem:language -->
 <script defer src="/assets/directory-return.js?v=428e5ed4fcbb"></script>
 </head>
@@ -169,6 +177,10 @@
       <span class="name">無機化学 <small class="card-english" lang="en">Inorganic Chemistry</small></span>
     </a>
     <a class="tool" href="/organic/"><div class="preview"><img src="/assets/organic.svg?v=182" width="410" height="279" alt=""></div><span class="name">有機化学 <small class="card-english" lang="en">Organic Chemistry</small></span></a>
+    <a class="tool" href="/analytical/">
+      <div class="preview"><img src="/assets/analytical.svg?v=208" width="410" height="279" alt=""></div>
+      <span class="name">分析化学 <small class="card-english" lang="en">Analytical Chemistry</small></span>
+    </a>
   </main>
   <footer class="credit" aria-label="Credits">
     <div class="credit-box" lang="en">
@@ -181,7 +193,7 @@
       <small class="credit-meta">
         <span>Launched <time datetime="2026-07-17">2026-07-17</time></span>
         <a class="credit-history" href="/history/" title="Version History">
-          <span class="credit-version">Version 207</span>
+          <span class="credit-version">Version 208</span>
           <span class="credit-arrow" aria-hidden="true"></span>
         </a>
       </small>

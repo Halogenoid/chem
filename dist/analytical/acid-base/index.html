@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- chem:app -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Chem">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico?v=147" type="image/x-icon" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=147">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png?v=147">
+<!-- /chem:app -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3f7f4">
+<title>酸塩基平衡 | Chem</title>
+<link rel="stylesheet" href="/organic/style.css?v=c747aaccfd39">
+<link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
+<link rel="stylesheet" href="/analytical/analysis.css?v=9039aebba2ec">
+<!-- chem:language -->
+<link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
+<script defer src="/assets/language.js?v=f9b3d5398c93"></script>
+<!-- /chem:language -->
+<script defer src="/assets/directory-return.js?v=428e5ed4fcbb"></script>
+<script defer src="../math.js?v=8db63d0064b5"></script>
+<script defer src="../lab.js?v=7d228daf2868"></script>
+</head>
+<body>
+<main class="chapter-view">
+  <nav aria-label="上位ページ"><a href="/">化学ツール一覧</a> / <a href="../">分析化学</a></nav>
+<div class="chapter-title"><h1>酸塩基平衡 <small lang="en">Acid–Base Equilibria</small></h1><svg viewBox="0 0 80 52" aria-hidden="true" class="sketch" stroke-width="2.2" fill="none" stroke="var(--directory-green,#286b5e)" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4V46H76 M10 42Q17 33 29 31C52 27 33 9 53 7L73 5"/><path stroke="var(--directory-purple,#ad8bd5)" stroke-width="2.6" d="M7 21H42V46"/></svg></div>
+<nav class="jump"><a href="#titration">酸塩基滴定</a> <a href="#ph">酸・塩基と塩のpH</a> <a href="#buffer">緩衝溶液</a> <a href="#phosphate">多価酸と両性塩</a> <a href="#prepare">リン酸緩衝液の計算</a></nav>
+<section class="panel" id="titration">
+<h2>酸塩基滴定</h2>
+<p>酸 20.00 mL を同じモル濃度の NaOH で滴定する。酸を切り替えて、半当量点と当量点の pH を比べよう。</p>
+<form class="lab" data-lab="titrate" novalidate>
+<div class="inputs"><label><span>酸の種類</span><select name="acid"><option value="0">CH₃COOH</option><option value="1">HCl</option></select></label>
+<label><span>c (mol/L)</span><select name="level"><option value="0">0.100</option><option value="1">0.010</option><option value="2">0.001</option></select></label>
+<label class="wide slider"><span>NaOH (mL)</span><output>10</output><input type="range" name="vol" value="10" min="0" max="40" step="0.01"></label>
+<div class="wide bar"><button type="button" data-vol="0">0 mL</button><button type="button" data-vol="10">10 mL</button><button type="button" data-vol="19.99">19.99 mL</button><button type="button" data-vol="20">20 mL</button><button type="button" data-vol="20.01">20.01 mL</button><button type="button" data-vol="40">40 mL</button></div></div>
+<div class="answer" aria-live="polite"></div><button type="reset">初期値に戻す</button></form>
+<p class="hint">25 ℃ の理想希薄溶液モデル。酢酸の Kₐ = 1.75 × 10⁻⁵。体積の和を用い、水の自己解離と電荷均衡を含めて計算する。</p>
+<dl class="pairs"><div><dt>半当量点</dt><dd>酢酸と酢酸イオンの量がほぼ等しくなり、pH ≈ pKₐ。強酸にはこの関係を使わない。</dd></div><div><dt>当量点</dt><dd>酸と塩基が化学量論比で反応した点。酢酸イオンの加水分解で、酢酸の滴定では当量点が塩基性になる。</dd></div><div><dt>終点と指示薬</dt><dd>色の変化で判断する終点と当量点は区別する。変色域が急変部に入る指示薬を選ぶ。例はフェノールフタレイン（約 pH 8.2～10）。</dd></div></dl>
+<details class="practice"><summary>酢酸の曲線をどう計算する？</summary><div><p>混合後の酢酸の全濃度を C、ナトリウムイオン濃度を B、[H⁺] を h とおく。左辺と右辺が一致する h を二分法で求める。</p><p class="equation">h + B = Kw/h + CKₐ/(Kₐ + h)</p></div></details>
+</section>
+<section class="panel" id="ph">
+<h2>酸・塩基と塩のpH</h2>
+<p class="equation">pH = −log₁₀ a(H⁺)　　pH + pOH = pKw ≈ 14.00 (25 °C)</p>
+<p>以下は活量係数を 1 とした 25 ℃ の計算。弱酸と弱塩基では電離の割合が濃度で変わる。強酸でも極めて薄い場合には水の自己解離を無視できない。</p>
+<form class="lab" data-lab="ph" novalidate>
+<div class="inputs"><label><span>溶質</span><select name="kind"><option value="0">HCl</option><option value="1">NaOH</option><option value="2">CH₃COOH</option><option value="3">NH₃</option><option value="4">CH₃COONa</option><option value="5">NH₄Cl</option></select></label>
+<label class="wide slider"><span>−log₁₀(c / mol L⁻¹)</span><output>3</output><input type="range" name="power" value="3" min="1" max="10" step="0.1"></label></div>
+<div class="answer" aria-live="polite"></div><button type="reset">初期値に戻す</button></form>
+<p class="hint">酢酸の Kₐ = 1.75 × 10⁻⁵、アンモニアの Kᵦ = 1.8 × 10⁻⁵。共役酸塩基対では KₐKᵦ = Kw。</p>
+<details class="practice"><summary>弱酸の近似式をいつ使えるか？</summary><div><p class="equation">Kₐ = x² / (C − x)　→　x ≈ √(KₐC)</p><p>水からの H⁺ が十分少なく、x が C に比べて小さい場合。計算後に x/C を確認する。5% 以下はよく使う目安で、必要な精度に応じて判断する。</p></div></details>
+<p><a href="/organic/acid-base/">有機分子の構造から酸性・塩基性を比べる</a></p>
+</section>
+<section class="panel" id="buffer">
+<h2>緩衝溶液</h2>
+<p>0.10 mol/L の酢酸と 0.050 mol/L の酢酸ナトリウムを含む溶液 100 mL に 1.0 mol/L HCl を加える。まず中和後の物質量を求める。</p>
+<p class="equation">CH₃COO⁻ + H⁺ → CH₃COOH</p>
+<form class="lab" data-lab="buffer" novalidate>
+<div class="inputs"><label class="wide slider"><span>HCl (mL)</span><output>3</output><input type="range" name="v" value="3" min="0" max="8" step="0.01"></label></div>
+<div class="answer" aria-live="polite"></div><button type="reset">初期値に戻す</button></form>
+<h3>Henderson–Hasselbalch</h3><p class="equation">pH ≈ pKₐ + log₁₀[n(A⁻) / n(HA)]</p>
+<p>両成分が十分に残るときは中和後の物質量で近似できる。5 mL 付近では近似が崩れるため、上の pH は全域で電荷均衡から求めている。</p>
+<details class="practice"><summary>同じ比率のまま薄めるとどうなる？</summary><div><p>適度な希釈なら pH はあまり変わらないが、単位体積あたりに受け止められる酸や塩基の量は減る。これが緩衝能の違い。</p></div></details>
+</section>
+<section class="panel" id="phosphate">
+<h2>多価酸と両性塩</h2>
+<p class="equation">H₃PO₄ ⇌ H₂PO₄⁻ ⇌ HPO₄²⁻ ⇌ PO₄³⁻</p>
+<p>リン酸の各段階で H⁺ が一つずつ外れる。隣り合う二つの化学種が等量になる pH が、その段階の pKₐ に対応する。</p>
+<form class="lab" data-lab="phosphate" novalidate>
+<div class="inputs"><label class="wide slider"><span>pH</span><output>7.12</output><input type="range" name="ph" value="7.12" min="0" max="14" step="0.01"></label></div>
+<div class="answer" aria-live="polite"></div><button type="reset">初期値に戻す</button></form>
+<p class="hint">分布図には一組の例として pKₐ = 1.96、7.12、12.32 を使用。温度やイオン強度に応じて適切な値を選ぶ。</p>
+<h3>塩の濃度が式から消える理由</h3><p class="equation">NaH₂PO₄ → pH ≈ (pKₐ₁ + pKₐ₂) / 2 = 4.54</p>
+<p class="equation">Na₂HPO₄ → pH ≈ (pKₐ₂ + pKₐ₃) / 2 = 9.72</p>
+<p>H₂PO₄⁻ が H⁺ を受け取ってできる H₃PO₄ と、放出してできる HPO₄²⁻ がほぼ等量なら、隣り合う二つの Kₐ を掛けた式で両者が消える。極端な希釈や活量の影響が大きい条件ではこの近似を見直す。</p>
+<details class="practice"><summary>pH 7.40 での [HPO₄²⁻]/[H₂PO₄⁻] は？</summary><div><p class="equation">10^(7.40 − 7.12) ≈ 1.91</p><p>第2段階の酸と共役塩基を比べるので pKₐ₂ を選ぶ。</p></div></details>
+</section>
+<section class="panel" id="prepare">
+<h2>リン酸緩衝液の計算</h2>
+<p>pH とイオン強度 I から、必要な二つの塩の量を逆算する。x = [HPO₄²⁻]、y = [H₂PO₄⁻] とし、Na⁺ もイオン強度に含める。</p>
+<p class="equation">I = ½ [(2x + y) + 4x + y] = 3x + y</p>
+<p class="equation">r = x/y = 10^(pH − pKₐ₂)　→　y = I / (3r + 1)</p>
+<form class="lab" data-lab="prepare" novalidate>
+<div class="inputs"><label class="wide slider"><span>pH</span><output>7.45</output><input type="range" name="target" value="7.45" min="6.2" max="8.1" step="0.01"></label>
+<label><span>I (mol/L)</span><input type="number" name="strength" step="any" min="0.001" max="0.2" value="0.1" required></label>
+<label><span>V (mL)</span><input type="number" name="volume" step="any" min="1" max="10000" value="1000" required></label></div>
+<div class="answer" aria-live="polite"></div><button type="reset">初期値に戻す</button></form>
+<p class="hint">演習用の近似。条件付き pKₐ₂ を 7.12 に固定し、他のイオンを無視する。無水塩のモル質量は 120.0 と 142.0 g/mol。実際には水和数・温度・活量を確認し、調製後に pH を測る。</p>
+<p><a href="../equilibrium/#activity">イオン強度の式に戻る</a></p>
+</section>
+<nav class="chapter-navigation"><a href="../equilibrium/">← <span>溶液内の化学平衡</span></a></nav><p class="refs"><span>参考資料</span> · <cite>Christian’s Analytical Chemistry</cite>, Ch. 7 · <a href="https://goldbook.iupac.org/terms/view/P04524">IUPAC · pH</a> · <a href="https://chem.libretexts.org/Bookshelves/Analytical_Chemistry/Analytical_Chemistry_2.1_by_David_Harvey/Analytical_Chemistry_Volume_I_(Harvey)/09%3A_Titrimetric_Methods/9.02%3A_AcidBase_Titrations">Harvey · 9.2</a></p>
+</main>
+</body>
+</html>

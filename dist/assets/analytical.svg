@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="410" height="279" viewBox="0 0 410 279">
+<title>分析化学 — 滴定と当量点</title>
+<rect width="410" height="279" fill="#edf5ee"/>
+<g stroke="#286b5e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<path d="M56 122H135M63 122V153L23 224Q14 243 36 243H155Q176 243 167 224L128 153V122"/>
+<path fill="#ad8bd5" fill-opacity=".5" stroke="none" d="M47 188Q71 180 96 188T145 188L165 227Q171 240 154 240H36Q19 240 26 227Z"/>
+<path stroke="#744497" stroke-width="4" d="M47 188Q71 180 96 188T145 188"/>
+<path d="M81 21V56L91 67V85H100V67L110 56V21M81 29H95M81 43H91M65 56H126"/>
+<path d="M95 94Q80 112 95 114Q110 112 95 94Z" fill="#dc8b30" stroke="#dc8b30" stroke-width="2"/>
+<path d="M197 45V235H384M207 215C220 181 249 182 267 170S284 146 285 117S287 79 303 70S354 56 378 54" stroke-width="6"/>
+<path d="M197 123H285V235" stroke="#88b3a5" stroke-dasharray="7 10" stroke-width="4"/>
+<circle cx="285" cy="123" r="8" fill="#c33838" stroke="none"/>
+</g></svg>

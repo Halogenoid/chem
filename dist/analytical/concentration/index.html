@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- chem:app -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Chem">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico?v=147" type="image/x-icon" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=147">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png?v=147">
+<!-- /chem:app -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3f7f4">
+<title>化学量論と濃度 | Chem</title>
+<link rel="stylesheet" href="/organic/style.css?v=c747aaccfd39">
+<link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
+<link rel="stylesheet" href="/analytical/analysis.css?v=9039aebba2ec">
+<!-- chem:language -->
+<link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
+<script defer src="/assets/language.js?v=f9b3d5398c93"></script>
+<!-- /chem:language -->
+<script defer src="/assets/directory-return.js?v=428e5ed4fcbb"></script>
+<script defer src="../math.js?v=8db63d0064b5"></script>
+<script defer src="../lab.js?v=7d228daf2868"></script>
+</head>
+<body>
+<main class="chapter-view">
+  <nav aria-label="上位ページ"><a href="/">化学ツール一覧</a> / <a href="../">分析化学</a></nav>
+<div class="chapter-title"><h1>化学量論と濃度 <small lang="en">Stoichiometry and Concentration</small></h1><svg viewBox="0 0 80 52" aria-hidden="true" class="sketch" stroke-width="2.2" fill="none" stroke="var(--directory-green,#286b5e)" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H23 M11 4V21C-1 29 1 45 12 48H20C32 45 33 29 21 21V4 M53 4H67 M55 4V21C43 29 45 45 56 48H64C76 45 77 29 65 21V4 M32 25H46L41 20M46 25L41 30"/><path stroke="var(--directory-purple,#ad8bd5)" stroke-width="2.6" d="M10 14H22M54 14H66 M6 31H26M50 31H70"/></svg></div>
+<nav class="jump"><a href="#density">質量分率とモル濃度</a> <a href="#dilute">希釈と混合</a> <a href="#trace">微量成分の単位</a> <a href="#ratio">反応式と定量</a></nav>
+<section class="panel" id="density">
+<h2>質量分率とモル濃度</h2>
+<p>溶液 1 L を基準に考える。密度から溶液の質量を求め、質量分率を掛けて溶質だけの質量に直し、モル質量で割る。</p>
+<p class="equation">c = 1000 ρ (w / 100) / M</p>
+<form class="lab" data-lab="density" novalidate>
+<div class="inputs"><label><span>質量百分率 w（%）</span><input type="number" name="w" step="any" min="0" max="100" value="38" required></label>
+<label><span>密度 ρ（g/mL）</span><input type="number" name="rho" step="any" min="1e-09" max="30" value="1.188" required></label>
+<label><span>モル質量 M（g/mol）</span><input type="number" name="M" step="any" min="1e-09" max="1000000.0" value="36.46" required></label></div>
+<div class="answer" aria-live="polite"></div><button type="reset">初期値に戻す</button></form>
+<p class="hint">初期値は塩酸の計算例。質量モル濃度の分母は溶媒の質量（kg）で、溶液の体積ではない。</p>
+</section>
+<section class="panel" id="dilute">
+<h2>希釈と混合</h2>
+<p>溶媒を加えても溶質の物質量 n は変わらない。原液の体積 V₁ と希釈後の全体積 V₂ を区別する。</p>
+<p class="equation">n = c₁V₁ = c₂V₂</p>
+<form class="lab" data-lab="dilute" novalidate>
+<div class="inputs"><label><span>c₁ (mol/L)</span><input type="number" name="c" step="any" min="1e-09" max="1000000.0" value="0.1" required></label>
+<label><span>V₁ (mL)</span><input type="number" name="a" step="any" min="1e-09" max="1000000.0" value="10" required></label>
+<label><span>V₂ (mL)</span><input type="number" name="b" step="any" min="1e-09" max="1000000.0" value="100" required></label></div>
+<div class="answer" aria-live="polite"></div><button type="reset">初期値に戻す</button></form>
+<details class="practice"><summary>同じ溶質の溶液を混ぜるときは？</summary><div><p>反応がなければ物質量を足して、混合後の実際の体積で割る。</p><p class="equation">c = (c₁V₁ + c₂V₂) / Vₘᵢₓ</p></div></details>
+</section>
+<section class="panel" id="trace">
+<h2>微量成分の単位</h2>
+<p class="equation">1 ppm = 1 mg/kg　·　1 ppb = 1 μg/kg　·　1 ppt = 1 ng/kg</p>
+<p>ここでは質量比で表す。mg/L に直すには mg/kg に密度（kg/L）を掛ける。密度が 1 kg/L に近い希薄水溶液では、数値がほぼ一致する。</p>
+<form class="lab" data-lab="trace" novalidate>
+<div class="inputs"><label><span>質量比（ppb）</span><input type="number" name="v" step="any" min="0" max="1000000.0" value="25" required></label>
+<label><span>密度（kg/L）</span><input type="number" name="rho" step="any" min="1e-09" max="30" value="1" required></label></div>
+<div class="answer" aria-live="polite"></div><button type="reset">初期値に戻す</button></form>
+</section>
+<section class="panel" id="ratio">
+<h2>反応式と定量</h2>
+<p class="equation">H₂A + 2 OH⁻ → A²⁻ + 2 H₂O</p>
+<p>二価の酸を完全に中和するには酸 1 mol あたり OH⁻ が 2 mol 必要になる。第2当量点では n(H₂A) = n(OH⁻)/2。</p>
+<details class="practice"><summary>酸 20.00 mL に 0.1000 mol/L NaOH を 16.40 mL 要した。酸の濃度は？</summary><div><p class="equation">n(OH⁻) = 1.640 mmol → n(H₂A) = 0.8200 mmol</p><p class="equation">c(H₂A) = 0.8200 mmol / 20.00 mL = 0.04100 mol/L</p></div></details>
+<p><a href="../acid-base/#titration">滴定曲線で当量点を調べる</a></p>
+</section>
+<nav class="chapter-navigation"><a href="../basics/">← <span>分析化学の基礎</span></a> <a href="../statistics/"><span>データ処理と統計</span> →</a></nav><p class="refs"><span>参考資料</span> · <cite>Christian’s Analytical Chemistry</cite>, Ch. 5</p>
+</main>
+</body>
+</html>
