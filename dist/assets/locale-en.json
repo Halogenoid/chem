@@ -6413,5 +6413,10 @@
  "オマー・ヤギ教授": "Professor Omar M. Yaghi",
  "物理化学と無機化学に引用を追加しました。": "Added quotations to Physical Chemistry and Inorganic Chemistry.",
  "物理化学の引用を変更・追加しました。": "Updated and added quotations in Physical Chemistry.",
- "物理化学の目次から「準備中」の表示を削除しました。": "Removed the “Coming soon” labels from the Physical Chemistry directory."
+ "物理化学の目次から「準備中」の表示を削除しました。": "Removed the “Coming soon” labels from the Physical Chemistry directory.",
+ "優れた脱離基は、いつでもそれより劣る脱離基に置き換えることができる。そのため、合成では脱離能の差がよく利用される。": "A good leaving group can always be replaced by a poorer one. Chemists often take advantage of this difference in leaving group ability in synthesis.",
+ "合成のために、脱離しにくい基を脱離しやすい基に変える工夫が必要なこともある。": "Sometimes a synthesis calls for finding a way to turn a poor leaving group into a good one.",
+ "人間も同じだ。": "The same goes for people.",
+ "略号・構造表記・酸塩基・反応予測・選択性": "Abbreviations, structures, acids and bases, reaction prediction and selectivity",
+ "有機化学の「共通内容」を目次の先頭に移し、ハロゲン化アルキルに引用を追加しました。": "Moved Core Concepts to the top of the Organic Chemistry directory and added a quotation to Alkyl Halides."
 }

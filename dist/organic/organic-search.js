@@ -117,19 +117,11 @@ function createOrganicIndex(){
   return {entries:collect(''),search:collect};
 }
 if(typeof document!=='undefined'){
-  const common=document.getElementById('common').closest('details');
-  const cards=[...common.querySelectorAll('.guides a')];
-  if(location.hash==='#common'){
-    const url=new URL(location.href);
-    url.hash='';
-    history.replaceState(history.state,'',url);
-    common.open=true;
-    const key=url.searchParams.get('locate');
-    for(const card of cards)card.classList.toggle('trail-target',!!key&&card.pathname==='/organic/'+key+'/');
+  function followCommonBookmark(){
+    if(location.hash==='#common')location.replace('common/'+location.search+'#common');
   }
-  window.addEventListener('hashchange',()=>{
-    if(location.hash==='#common')common.open=true;
-  });
+  followCommonBookmark();
+  window.addEventListener('hashchange',followCommonBookmark);
   mountGuideSearch({
     input:document.getElementById('organicFilter'),
     directory:document.getElementById('organicDirectory'),

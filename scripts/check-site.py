@@ -78,12 +78,13 @@ palette = (dist / 'organic/directory.css').read_text(encoding='utf-8')
 if re.findall(r'--directory-purple\s*:\s*([^;]+);', palette.lower()) != ['#ad8bd5']:
     issues.append('Directory purple must be #AD8BD5')
 for section, topics in [('physical', ('quantum', 'kinetics', 'thermodynamics')),
-                        ('organic', ('selectivity',))]:
+                        ('organic/common', ('selectivity',))]:
     source = (dist / section / 'index.html').read_text(encoding='utf-8')
     if not re.search(r'href="(?:/organic/)?directory\.css(?:\?[^"]*)?"', source):
         issues.append(f'{section}: missing shared directory stylesheet')
+    prefix = '../' if section == 'organic/common' else ''
     for topic in topics:
-        card = re.search(fr'<a href="{topic}/">\s*(<svg\b.*?</svg>)', source, re.S)
+        card = re.search(fr'<a href="{prefix}{topic}/">\s*(<svg\b.*?</svg>)', source, re.S)
         if not card or 'var(--directory-purple)' not in card[1]:
             issues.append(f'{section}/{topic}: missing shared purple')
         elif re.search(r'#[0-9a-f]{6}\b', card[1], re.I):
