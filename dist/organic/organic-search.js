@@ -22,6 +22,7 @@ function createOrganicIndex(){
     ['E1 と E2 の比較','elimination','脱離反応 β-H 塩基 配座']
   ].map(([title,id,terms])=>({title,href:mechanism+'#'+id,terms:halides+' '+terms,group:id==='substitution'?'求核置換反応':'脱離反応',textOnly:true}));
   const references=[
+    ['有機反応の基礎因子','reaction-guide/','早見表 反応予測 反应预测速查表 有机反应的基本因素 key factors in organic reactions reaction prediction guide'],
     ["有機反応の選択性", "selectivity/", "selectivity 选择性 選択性"],
     ["化学選択性", "selectivity/#chemical", "NaBH4 LiAlH4 還元 化学选择性 chemoselectivity"],
     ["位置選択性", "selectivity/#region", "区域选择性 位置选择性 马氏规则 Markovnikov Zaitsev Hofmann エポキシド regioselectivity"],
