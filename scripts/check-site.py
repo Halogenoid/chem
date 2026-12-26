@@ -48,6 +48,12 @@ for page in pages:
     base = urljoin(origin, name)
     if name != 'index.html' and not page.redirect and not page.home:
         issues.append(f'{name}: missing home link in breadcrumb')
+    # MathML and visual markup are both present. KaTeX CSS hides the
+    # accessible copy visually and positions fractions, roots and scripts.
+    assets = {urlsplit(item).path for item in page.links}
+    for asset in assets:
+        if asset.endswith('/katex.min.js') and asset[:-3] + '.css' not in assets:
+            issues.append(f'{name}: missing matching KaTeX stylesheet')
     for link in page.links:
         url = urljoin(base, link)
         if not url.startswith(origin):
