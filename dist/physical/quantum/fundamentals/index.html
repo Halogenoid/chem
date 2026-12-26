@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
-<script defer src="/assets/language.js?v=79c7966339cf"></script>
+<script defer src="/assets/language.js?v=10b42db390ff"></script>
 <!-- /chem:language -->
 
 <link rel="stylesheet" href="/vendor/katex-0.16.22/katex.min.css?v=b075123b50e5">
@@ -148,19 +148,14 @@
 <div class="eq" data-no-i18n>-\frac{\hbar^2}{2m}\psi^{\prime\prime}+U(x)\psi=E\psi</div>
 </div>
 <details><summary>物質波の波長から同じ式をたどる</summary>
-<p>ポテンシャルが一定の区間で、正弦波の二階微分にド・ブロイの関係を代入する。</p>
+<p>弦の振動と同じように、変位を位置の関数と時間の関数に分ける。波の速さを v とし、時間の部分を cos ωt とすると、時間で 2 回微分したときに −ω² が現れる。</p>
+<div class="eq" data-no-i18n>u(x,t)=\psi(x)\cos\omega t,\quad u_{xx}=\frac{u_{tt}}{v^2}</div>
+<div class="eq" data-no-i18n>\psi^{\prime\prime}=-\frac{\omega^2}{v^2}\psi,\quad \frac{\omega}{v}=\frac{2\pi\nu}{\nu\lambda}=\frac{2\pi}{\lambda}</div>
+<p>これで空間の波形と波長が結びついた。ポテンシャルが一定の区間で、物質波の波長を運動量で表そう。</p>
 <div class="eq" data-no-i18n>\psi^{\prime\prime}=-\left(\frac{2\pi}{\lambda}\right)^2\psi</div>
 <div class="eq" data-no-i18n>\lambda=\frac hp,\quad p^2=2m(E-U)</div>
 <div class="eq" data-no-i18n>\psi^{\prime\prime}=-\frac{2m}{\hbar^2}(E-U)\psi</div>
-</details>
-<details><summary><span>補足</span> · <span>時間に依存する式との関係</span></summary>
-<p>時間に依存しないポテンシャルでは、波動関数を空間部分と時間部分の積に分けた解を探せる。両辺を積で割ると、時間だけの式と位置だけの式が等しくなる。共通の定数を E とおく。</p>
-<div class="eq" data-no-i18n>i\hbar\frac{\partial\Psi}{\partial t}=\hat H\Psi,\quad\Psi=\psi(x)T(t)</div>
-<div class="eq" data-no-i18n>i\hbar\frac{T^{\prime}}T=\frac{\hat H\psi}{\psi}=E</div>
-<div class="result"><strong>定常状態とエネルギー固有値</strong>
-<div class="eq" data-no-i18n>\hat H\psi=E\psi,\quad\Psi=\psi(x)e^{-iEt/\hbar}</div>
-</div>
-<p>時間因子の絶対値が 1 なので、確率密度は一定のまま保たれる。</p>
+<p>両辺に −ℏ²/(2m) を掛け、Uψ を左辺に移すと、先ほどの定常状態の式が得られる。</p>
 </details>
 <p>三次元では x、y、z 各方向の運動エネルギーを足す。三つの二階微分をまとめた記号がラプラシアンである。</p>
 <div class="eq" data-no-i18n>\nabla^2=\frac{\partial^2}{\partial x^2}+\frac{\partial^2}{\partial y^2}+\frac{\partial^2}{\partial z^2}</div>

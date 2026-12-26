@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
-<script defer src="/assets/language.js?v=79c7966339cf"></script>
+<script defer src="/assets/language.js?v=10b42db390ff"></script>
 <!-- /chem:language -->
 
 <link rel="stylesheet" href="/vendor/katex-0.16.22/katex.min.css?v=b075123b50e5">
@@ -51,7 +51,7 @@
 <rect x="40" y="17" width="130" height="65" fill="#eee6f9"/><path class="green" stroke-width="2" d="M40 17h130v130h-130Z"/><path class="red" stroke-width="2" d="M40 82h130" stroke-dasharray="5 4"/><text x="105" y="55" class="purple" font-size="22">+</text><text x="105" y="123" class="green" font-size="22">−</text><text x="105" y="170" class="green" font-size="15">(1, 2)</text><rect x="235" y="17" width="65" height="130" fill="#eee6f9"/><path class="green" stroke-width="2" d="M235 17h130v130h-130Z"/><path class="red" stroke-width="2" d="M300 17v130" stroke-dasharray="5 4"/><text x="267" y="88" class="purple" font-size="22">+</text><text x="333" y="88" class="green" font-size="22">−</text><text x="300" y="170" class="green" font-size="15">(2, 1)</text>
 </svg><figcaption>横が x、縦が y。符号は波動関数の正負、赤い破線は波動関数がゼロになる節線を示す。</figcaption></figure>
 <div class="eq" data-no-i18n>a=b:\quad 1^2+2^2=2^2+1^2=5</div>
-<p class="takeaway">正方形では (1, 2) と (2, 1) は節の向きが違ってもエネルギーが等しい。異なる状態が同じエネルギーをもつことを縮退という。</p>
+<p class="takeaway">正方形の箱で (1, 2) と (2, 1) のように、節線の向きが異なる二つの状態が同じエネルギーをもつのは、縮退の一例である。</p>
 <p>三次元では、さらに z 方向の波動関数を掛け、z 方向のエネルギーを加える。</p>
 <details><summary>三次元の箱への拡張</summary>
 <div class="eq" data-no-i18n>\psi=\sqrt{\frac8{abc}}\sin\frac{n_x\pi x}a\sin\frac{n_y\pi y}b\sin\frac{n_z\pi z}c</div>
@@ -60,18 +60,11 @@
 </section>
 <section id="tunnel">
 <h2>トンネル効果</h2>
-<p>前の箱の壁は無限に高かった。片側の壁を有限の高さと厚さに変えると、壁の外側にも粒子を見つける可能性が生じる。</p>
-
-<p>高さ U の有限の障壁に E &lt; U の粒子が入射する。障壁内では波動関数の二階微分が波動関数と同じ符号になり、解は振動型から指数関数型に変わる。</p>
+<p>これまでの箱は両側の壁が無限に高かった。片側だけを、有限の高さ U と厚さをもつ壁に変える。粒子のエネルギーが E &lt; U なら、古典力学では粒子は壁を越えられない。</p>
 <figure class="science"><svg viewBox="0 0 400 265" aria-hidden="true">
 <rect x="149" y="23" width="103" height="112" fill="#eee6f9"/><path class="green" stroke-width="2" d="M23 135L381 135M381 135l-6.14 3.36M381 135l-6.14 -3.36"/><path class="green" stroke-width="2" d="M23 135L23 12M23 12l3.36 6.14M23 12l-3.36 6.14"/><text x="12" y="15" class="green" font-size="15">U</text><text x="388" y="145" class="green" font-size="15">x</text><path class="green" stroke-width="2.5" d="M24 135H149V23H252V135H372"/><path class="red" stroke-width="1.6" d="M24 77H372" stroke-dasharray="6 5"/><text x="35" y="65" class="red" font-size="15">E</text><text x="201" y="15" class="green" font-size="15">U₀</text><text x="149" y="154" class="green" font-size="15">0</text><text x="252" y="154" class="green" font-size="15">d</text><text x="201" y="53" class="purple" font-size="15">E &lt; U₀</text><rect x="149" y="169" width="103" height="93" fill="#eee6f9"/><path class="muted" stroke-width="1.4" d="M24 216H380"/><text x="14" y="195" class="green" font-size="15">ψ</text><path class="purple" stroke-width="2" d="M25,252.00 27,251.57 29,250.23 31,248.02 33,244.99 35,241.22 37,236.80 39,231.85 41,226.50 43,220.88 45,215.14 47,209.41 49,203.86 51,198.62 53,193.81 55,189.58 57,186.02 59,183.23 61,181.27 63,180.21 65,180.05 67,180.81 69,182.48 71,185.00 73,188.31 75,192.33 77,196.95 79,202.06 81,207.53 83,213.21 85,218.96 87,224.64 89,230.10 91,235.20 93,239.80 95,243.80 97,247.09 99,249.58 101,251.22 103,251.96 105,251.78 107,250.68 109,248.70 111,245.88 113,242.30 115,238.05 117,233.23 119,227.98 121,222.42 123,216.69 125,210.95 127,205.33 129,199.99 131,195.06 133,190.66 135,186.91 137,183.90 139,181.72 141,180.40 143,180.00 145,180.52 147,181.94 149,184.24"/><path class="purple" stroke-width="2" d="M149,184.24 151,185.54 153,186.80 155,188.00 157,189.15 159,190.25 161,191.31 163,192.33 165,193.30 167,194.23 169,195.13 171,195.99 173,196.81 175,197.60 177,198.36 179,199.08 181,199.78 183,200.45 185,201.09 187,201.70 189,202.29 191,202.85 193,203.39 195,203.91 197,204.41 199,204.88 201,205.34 203,205.78 205,206.20 207,206.60 209,206.99 211,207.36 213,207.72 215,208.06 217,208.38 219,208.70 221,209.00 223,209.29 225,209.56 227,209.83 229,210.08 231,210.32 233,210.56 235,210.78 237,211.00 239,211.20 241,211.40 243,211.59 245,211.77 247,211.94 249,212.11 251,212.27"/><path class="purple" stroke-width="2" d="M251,212.27 253,212.32 255,212.46 257,212.69 259,213.01 261,213.40 263,213.86 265,214.38 267,214.93 269,215.51 271,216.11 273,216.70 275,217.28 277,217.82 279,218.31 281,218.75 283,219.12 285,219.40 287,219.60 289,219.71 291,219.72 293,219.64 295,219.47 297,219.20 299,218.86 301,218.44 303,217.96 305,217.43 307,216.86 309,216.27 311,215.67 313,215.09 315,214.52 317,213.99 319,213.52 321,213.11 323,212.77 325,212.51 327,212.35 329,212.27 331,212.30 333,212.41 335,212.62 337,212.92 339,213.29 341,213.73 343,214.23 345,214.78 347,215.35 349,215.95 351,216.54 353,217.12 355,217.68 357,218.19 359,218.64 361,219.03 363,219.33 365,219.56 367,219.69 369,219.73 371,219.67 373,219.52 375,219.28 377,218.96 379,218.56"/>
 </svg><figcaption>上は障壁とエネルギー、下は波動関数の模式図。紫色の領域で波は急に途切れずに減衰し、右側に小さな透過波が続く。</figcaption></figure>
-<details><summary><span>補足</span> · <span>障壁内で指数関数になる理由</span></summary>
-<p>一定の高さ U で E より大きいとき、定常状態の式を整理すると次の形になる。両端のつながりから A と B が決まる。</p>
-<div class="eq" data-no-i18n>\psi^{\prime\prime}=\kappa^2\psi,\quad\kappa=\frac{\sqrt{2m(U-E)}}{\hbar}</div>
-<div class="eq" data-no-i18n>\psi=Ae^{-\kappa x}+Be^{\kappa x}</div>
-</details>
-<p class="takeaway">有限の壁では波動関数が端で直ちにゼロにならない。壁の反対側にも透過波が現れ、同じ高さなら壁が薄いほど透過しやすい。</p>
+<p class="takeaway">壁の中でも波動関数はすぐにはゼロにならず、壁の向こうで再び振動する。E &lt; U でも反対側に粒子が見つかる現象をトンネル効果という。粒子のエネルギーと壁の高さが同じなら、薄い壁ほど通り抜けやすい。</p>
 </section>
 <section id="vibration">
 <h2>調和振動子</h2>
@@ -112,7 +105,8 @@
 <p>基底状態でも原子間距離には広がりがある。平均変位は左右の対称性からゼロだが、変位の二乗を平均すると、その広がりを測れる。</p>
 <div class="result"><strong>変位の平均と二乗平均</strong>
 <div class="eq" data-no-i18n>\langle x\rangle=0,\qquad\langle x^2\rangle=\left(v+\frac12\right)\frac{\hbar}{\mu\omega}</div>
-<div class="eq" data-no-i18n>\xi=\sqrt{\frac{\mu\omega}{\hbar}}x,\qquad\langle\xi^2\rangle_0=\frac12</div>
+<div class="eq" data-no-i18n>\xi=\sqrt{\frac{\mu\omega}{\hbar}}x</div>
+<div class="eq" data-no-i18n>\langle\xi^2\rangle_0=\frac{\mu\omega}{\hbar}\langle x^2\rangle_0=\frac{\mu\omega}{\hbar}\frac{\hbar}{2\mu\omega}=\frac12</div>
 </div>
 <details><summary>波動関数とエルミート多項式</summary>
 <div class="eq" data-no-i18n>\alpha=\sqrt{\mu\omega/\hbar},\quad \xi=\alpha x</div>
@@ -131,7 +125,8 @@
 <p>高い準位では、確率密度の大きな山が古典的な折り返し点に近づく。波動関数は折り返し点の外側でもすぐには消えない。</p>
 </details>
 <h3 id="ir">振動を赤外スペクトルで読む</h3>
-<p>ここまでに求めた振動準位の差は、実験ではどこに現れるのだろう。振動に伴って双極子モーメントが変わるとき、分子は準位差に合うエネルギーの赤外光を吸収する。</p>
+<p>ここまでに求めた振動準位の差は、実験ではどこに現れるのだろう。</p>
+<p>振動によって双極子モーメントが変化すると、準位差に合うエネルギーの赤外光を分子が吸収できる。</p>
 <p>調和振動子の基本吸収では v = 0 から 1 に移る。二つの準位の差をとり、光子のエネルギーと等しくおく。</p>
 <div class="eq" data-no-i18n>E_1-E_0=\left(\frac32-\frac12\right)\hbar\omega=hc\tilde\nu</div>
 <div class="eq" data-no-i18n>\tilde\nu=\frac{\Delta E}{hc}=\frac{\omega}{2\pi c}</div>
@@ -273,6 +268,9 @@
 <div class="eq" data-no-i18n>\frac{(\hbar m)^2}{2I}=\frac{(-\hbar m)^2}{2I}</div>
 <p>m の符号が異なる二つの波は逆向きの回転に対応する。エネルギーには m の二乗が入るため、回転の向きでエネルギーは変わらない。</p>
 <details><summary>円周上の波と角運動量</summary>
+<p>平面では x、y を半径 r と方位角 φ で表す。円周上を動くときは r が一定で、φ だけが変わる。</p>
+<div class="eq" data-no-i18n>x=r\cos\varphi,\qquad y=r\sin\varphi</div>
+<div class="eq" data-no-i18n>r=\sqrt{x^2+y^2},\qquad \tan\varphi=\frac yx</div>
 <p>回転角速度を ω とすると、角運動量は Iω である。半径が一定なら運動エネルギー演算子には角度の微分だけが残る。</p>
 <div class="eq" data-no-i18n>L_z=I\omega,\quad K=\frac12 I\omega^2=\frac{L_z^2}{2I}</div>
 <div class="eq" data-no-i18n>\nabla^2_{\rm plane}=\frac1r\partial_r(r\partial_r)+\frac1{r^2}\partial_\varphi^2</div>
@@ -289,6 +287,16 @@
 </svg><figcaption>θ は z 軸から測る角度。φ は xy 平面に下ろした射影が x 軸となす方位角。</figcaption></figure>
 <p>まず結合を xy 平面に投影する。鉛直成分は r cos θ、平面上の長さは r sin θ だ。後者を φ で x 方向と y 方向に分ける。</p>
 <div class="eq" data-no-i18n>\begin{aligned}x&=r\sin\theta\cos\varphi\\ y&=r\sin\theta\sin\varphi\\ z&=r\cos\theta\end{aligned}</div>
+<details>
+<summary>座標の逆変換と体積素片</summary>
+<p>原点からの距離が r、xy 平面への射影の長さが √(x² + y²) である。射影の長さと鉛直成分から極角 θ が決まる。</p>
+<div class="eq" data-no-i18n>r=\sqrt{x^2+y^2+z^2}</div>
+<div class="eq" data-no-i18n>\tan\theta=\frac{\sqrt{x^2+y^2}}{z},\quad\tan\varphi=\frac yx</div>
+<div class="eq" data-no-i18n>r\ge0,\quad 0\le\theta\le\pi,\quad 0\le\varphi&lt;2\pi</div>
+<p>角度は座標の符号を見て象限を選ぶ。φ = 2π と φ = 0 は同じ向きだ。</p>
+<p>小さな体積を考える。半径方向の長さは dr、極角方向の弧の長さは r dθ。方位角方向は半径 r sin θ の円に沿うため、弧の長さは r sin θ dφ となる。この三つを掛けたものが体積素片 dτ である。</p>
+<div class="eq" data-no-i18n>\begin{aligned}d\tau&amp;=dr\,(r\,d\theta)(r\sin\theta\,d\varphi)\\&amp;=r^2\sin\theta\,dr\,d\theta\,d\varphi\end{aligned}</div>
+</details>
 <h3>回転に必要な微分だけを取り出す</h3>
 <p>自由に回転する分子では、向きによってポテンシャルが変わらない。その値をゼロとすると、相対運動のハミルトニアンには運動エネルギーだけが残る。</p>
 <div class="eq" data-no-i18n>\hat H=-\frac{\hbar^2}{2\mu}\nabla^2,\quad\nabla^2=\partial_x^2+\partial_y^2+\partial_z^2</div>
@@ -312,28 +320,36 @@
 <div class="eq" data-no-i18n>\partial_x\frac{x}{r}+\partial_y\frac{y}{r}+\partial_z\frac{z}{r}=\frac3r-\frac{r^2}{r^3}=\frac2r</div>
 <p>三方向を足すと混合微分の係数はゼロになる。残る項をまとめると、上の式と一致する。</p>
 <div class="eq" data-no-i18n>\begin{aligned}\nabla^2&=\partial_r^2+\frac2r\partial_r\\&+\frac1{r^2}\left(\partial_\theta^2+\cot\theta\,\partial_\theta+\frac{\partial_\varphi^2}{\sin^2\theta}\right)\end{aligned}</div>
-<p>球面上で確率を求めるときにも座標を変換する。体積要素から半径方向の因子 r²dr を除くと、向きを数える立体角要素が残る。</p>
-<div class="eq" data-no-i18n>dV=r^2\sin\theta\,dr\,d\theta\,d\varphi</div>
-<div class="eq" data-no-i18n>d\Omega=\sin\theta\,d\theta\,d\varphi</div>
 </details>
 <p>剛体回転子では結合長 r が一定なので、波動関数は向きだけで決まる。半径方向の微分はゼロになり、残った項の μr² を慣性モーメント I に置き換えられる。</p>
 <div class="eq" data-no-i18n>\partial_r\psi=0\quad\Rightarrow\quad\nabla^2\psi=\frac{\Lambda^2\psi}{r^2}</div>
 <div class="eq" data-no-i18n>-\frac{\hbar^2}{2\mu r^2}\Lambda^2\psi=-\frac{\hbar^2}{2I}\Lambda^2\psi=E\psi</div>
 <h3>球面上で許される波とエネルギー</h3>
 <p>円周上と同じく、一周したら波動関数は元に戻る。さらに球面の両極でも値が有限で一つに決まる。この条件を満たす角度の固有関数が球面調和関数 Y である。</p>
+<p>角度を表す波動関数を Y とし、エネルギーを含む定数を β とおく。こうすると、角度の方程式を解いて β が決まれば、エネルギーも決まる。</p>
+<div class="eq" data-no-i18n>-\Lambda^2Y=\beta Y,\qquad\beta=\frac{2IE}{\hbar^2}</div>
+<details>
+<summary>θ と φ で方程式を書き下す</summary>
+<p>Λ² の式を代入し、両辺に sin² θ を掛けて分母を払う。</p>
+<div class="eq" data-no-i18n>\begin{aligned}&amp;\sin\theta\,\partial_\theta(\sin\theta\,\partial_\theta Y)\\&amp;\quad+\partial_\varphi^2 Y+\beta\sin^2\theta\,Y=0\end{aligned}</div>
+</details>
 <div class="eq" data-no-i18n>Y_{00}=\frac1{\sqrt{4\pi}},\quad Y_{10}=\sqrt{\frac3{4\pi}}\cos\theta</div>
 <p>定数の Y₀₀ はどの向きでも同じなので、微分するとゼロになる。Y₁₀ では cos θ の部分だけが変化する。</p>
 <div class="eq" data-no-i18n>\Lambda^2\cos\theta=\frac{1}{\sin\theta}\frac{d}{d\theta}(-\sin^2\theta)=-2\cos\theta</div>
 <div class="eq" data-no-i18n>E_0=0,\qquad E_1=\frac{\hbar^2}{2I}\times2</div>
-<p>一般に −Λ² の固有値は J(J + 1) となる。角運動量の二乗は −ℏ²Λ² なので、これを 2I で割れば回転エネルギーが得られる。</p>
+<p>一般に、球面上の条件を満たす解では β = J(J + 1) となる。β の定義に戻ると、回転エネルギーが求まる。</p>
+<div class="eq" data-no-i18n>E_J=\frac{\hbar^2}{2I}\beta,\qquad\beta=J(J+1)</div>
+<p>角運動量の二乗を表す演算子は −ℏ²Λ² なので、同じ関係を角運動量でも書ける。</p>
 <div class="eq" data-no-i18n>\hat H=-\frac{\hbar^2}{2I}\Lambda^2=\frac{\hat L^2}{2I}</div>
 <div class="eq" data-no-i18n>\hat L^2Y_{JM}=\hbar^2J(J+1)Y_{JM}</div>
 <div class="result"><strong>三次元の回転準位</strong>
 <div class="eq" data-no-i18n>E_J=\frac{\hbar^2}{2I}J(J+1)</div>
-<div class="eq" data-no-i18n>J=0,1,2,\ldots</div>
+<div class="eq" data-no-i18n>J=0,1,2,\ldots,\qquad g_J=2J+1</div>
 </div>
-<p>同じ J に対して磁気量子数 M は −J から J までの 2J + 1 通りある。外場がなければ、M が違ってもエネルギーは等しい。</p>
-<p>永久双極子をもつ分子の純回転遷移では ΔJ = ±1。吸収では J が 1 増える。準位差を h で割って吸収振動数を求め、次の吸収線との差をとる。</p>
+<p>外場がないとき、同じ J で磁気量子数 M が −J から J まで異なる状態はすべて同じエネルギーをもち、その数が縮重度 である。</p>
+<p>永久双極子をもつ分子の純回転遷移の選択律は ΔJ = ±1 で、吸収では J が 1 増える。</p>
+<p>隣り合う準位の差を h で割ると、吸収線の振動数が求まる。</p>
+<div class="eq" data-no-i18n>\begin{aligned}E_{J+1}-E_J&amp;=\frac{\hbar^2}{2I}(J+1)(J+2-J)\\&amp;=\frac{\hbar^2}{I}(J+1)\end{aligned}</div>
 <div class="eq" data-no-i18n>\nu_J=\frac{E_{J+1}-E_J}{h}=\frac{h(J+1)}{4\pi^2I}</div>
 <div class="result"><strong>隣り合う吸収線の間隔</strong>
 <div class="eq" data-no-i18n>I=\mu r^2,\quad\Delta\nu=\frac h{4\pi^2I}</div>
