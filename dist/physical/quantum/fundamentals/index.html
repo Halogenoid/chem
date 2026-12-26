@@ -19,14 +19,96 @@
   <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
-<script defer src="/assets/language.js?v=f9b3d5398c93"></script>
+<script defer src="/assets/language.js?v=b8f4719d1faf"></script>
 <!-- /chem:language -->
+
+<script defer src="/vendor/katex-0.16.22/katex.min.js?v=e8d885505949"></script>
+<script defer src="/physical/quantum/lesson.js?v=7948e8f69de4"></script>
+<link rel="stylesheet" href="/physical/quantum/lesson.css?v=c2ff073ca890">
 </head>
 <body>
-  <main class="chapter-view">
-    <nav aria-label="上位ページ"><a href="/">化学ツール一覧</a> / <a href="/physical/">物理化学</a> / <a href="/physical/quantum/">量子化学</a></nav>
-    <h1>量子力学の基礎 <small lang="en">Fundamentals of Quantum Mechanics</small></h1>
-    <p class="panel">準備中</p>
-  </main>
+<main class="chapter-view quantum" id="top">
+<nav aria-label="上位ページ"><a href="/">化学ツール一覧</a> / <a href="/physical/">物理化学</a> / <a href="/physical/quantum/">量子化学</a></nav>
+<h1>量子力学の基礎 <small lang="en">Fundamentals of Quantum Mechanics</small></h1>
+<nav class="jump"><a href="#quanta">エネルギーの量子化</a><a href="#duality">波動性と粒子性</a><a href="#probability">波動関数と確率</a><a href="#operators">演算子と固有値</a><a href="#schrodinger">シュレディンガー方程式</a><a class="reference" href="/physical/quantum/formulas/">公式一覧</a></nav>
+<article class="panel">
+<section id="quanta">
+<h2>エネルギーの量子化</h2>
+<p>黒体が放つ光の強さを波長ごとに比べると、温度に応じてピークが現れる。古典論のレイリー・ジーンズの式は、短波長側で強度が際限なく増えると予測してしまう。</p>
+<p>プランクの仮説では、振動数 ν の振動子は hν を単位としてエネルギーをやりとりする。ν が高いほど一度に必要なエネルギーが大きく、同じ温度では励起されにくくなる。</p>
+<div class="result"><strong>光子 1 個のエネルギー</strong>
+<div class="eq" data-no-i18n>E=h\nu=\frac{hc}{\lambda}</div>
+</div>
+<details><summary>黒体放射の分布式</summary>
+<p>単位波長あたりのエネルギー密度を比較する。T は絶対温度、k（添字 B）はボルツマン定数。長波長では指数関数を一次まで展開すると、下の古典式に戻る。</p>
+<div class="eq" data-no-i18n>u_\lambda=\frac{8\pi hc}{\lambda^5}\frac{1}{e^{hc/(\lambda k_BT)}-1}</div>
+<div class="eq" data-no-i18n>u_\lambda^{\rm RJ}=\frac{8\pi k_BT}{\lambda^4}</div>
+</details>
+</section>
+<section id="duality">
+<h2>波動性と粒子性</h2>
+<h3>光電効果</h3>
+<p>金属から電子を取り出すには仕事関数 Φ 以上のエネルギーが必要になる。光子 1 個から受け取ったエネルギーの残りが、放出電子の最大運動エネルギーになる。</p>
+<div class="result"><strong>光電子の最大運動エネルギー</strong>
+<div class="eq" data-no-i18n>K_{\max}=h\nu-\Phi,\qquad \nu\ge\frac\Phi h</div>
+</div>
+<p>電子線も結晶で回折する。運動量 p の粒子には波長 h/p が対応し、逆向きに進む同じ振幅と振動数の波を重ねると、節の位置が動かない定在波ができる。</p>
+<div class="result"><strong>ド・ブロイ波長と不確定性原理</strong>
+<div class="eq" data-no-i18n>\lambda=\frac hp,\qquad \Delta x\,\Delta p_x\ge\frac h{4\pi}</div>
+</div>
+<p>Δ は同じ状態を繰り返し測ったときの標準偏差を表す。位置を狭い範囲に限るには、異なる運動量の波を重ねる必要がある。</p>
+<h3 class="application" id="bullet">応用｜弾丸の位置の不確かさ</h3><p>質量 1.0 g の弾丸の速さの不確かさを 1 μm/s とする。h = 6.626 × 10⁻³⁴ J s を用い、位置の不確かさの下限を m で有効数字 1 桁まで求める。</p>
+<div class="eq" data-no-i18n>\Delta p_x=m\Delta v=10^{-9}\ \mathrm{kg\,m/s}</div>
+<div class="eq" data-no-i18n>\Delta x_{\min}=\frac{6.626\times10^{-34}}{4\pi\times10^{-9}}\,\mathrm m</div>
+<div class="eq" data-no-i18n>\approx5.27\times10^{-26}\,\mathrm m\approx5\times10^{-26}\,\mathrm m</div>
+<p class="takeaway">同じ速度の不確かさなら、質量が小さいほど位置の不確かさの下限は大きい。電子を扱うときにこの制限が重要になる。</p>
+</section>
+<section id="probability">
+<h2>波動関数と確率</h2>
+<p>波動関数 ψ は状態を表す。ボルンの解釈では、位置の確率密度は ψ とその複素共役の積である。粒子がどこかにある確率を 1 にする操作を規格化という。</p>
+<div class="result"><strong>確率密度と規格化</strong>
+<div class="eq" data-no-i18n>\rho(x)=\psi^*(x)\psi(x)=|\psi(x)|^2</div>
+<div class="eq" data-no-i18n>\int_{-\infty}^{\infty}\rho(x)\,dx=1</div>
+</div>
+<p>観測値をその確率で重み付けして足すと期待値になる。連続的な位置では、和を積分に置き換える。</p>
+<div class="eq" data-no-i18n>\langle f\rangle=\sum_i f_i p_i,\qquad\langle x\rangle=\int x\rho(x)\,dx</div>
+<h3 class="application" id="dice">応用｜N 個のサイコロの平均</h3><p>公平なサイコロを N 個同時に 1 回投げる。出た目の平均値を考える。j 番目の目を fⱼ とすると、実際の平均とその期待値は次のように区別できる。</p>
+<div class="eq" data-no-i18n>\bar f=\frac1N\sum_{j=1}^N f_j,\quad\langle f_j\rangle=\frac{1+2+3+4+5+6}{6}</div>
+<div class="eq" data-no-i18n>\langle\bar f\rangle=\frac1N\sum_{j=1}^N\langle f_j\rangle=\frac1N N\frac72=3.5</div>
+<p class="takeaway">一度の平均は必ずしも 3.5 にならない。電子の位置も、測定ごとの値と多くの測定から得る期待値を区別する。</p>
+</section>
+<section id="operators">
+<h2>演算子と固有値</h2>
+<p>演算子は関数に作用する。作用させた結果が元の関数の定数倍なら、その関数を固有関数、倍率を固有値と呼ぶ。</p>
+<div class="result"><strong>固有値方程式と期待値</strong>
+<div class="eq" data-no-i18n>\hat A\psi=\alpha\psi</div>
+<div class="eq" data-no-i18n>\langle A\rangle=\int\psi^*(\hat A\psi)\,dx</div>
+</div>
+<p>位置演算子は x を掛ける。運動量演算子は対応する座標で偏微分する。偏微分では他の変数を固定する。</p>
+<div class="eq" data-no-i18n>\hat x=x,\quad\hat p_q=-i\hbar\frac{\partial}{\partial q}\quad(q=x,y,z)</div>
+<h3 class="application" id="gas">応用｜理想気体の圧力と体積</h3><p>状態方程式 pV = nRT を使い、物質量 n と温度 T を固定して圧力 p の体積 V による偏微分を求める。</p>
+<div class="eq" data-no-i18n>p=nRTV^{-1}</div>
+<div class="eq" data-no-i18n>\left(\frac{\partial p}{\partial V}\right)_{n,T}=-\frac{nRT}{V^2}=-\frac pV</div>
+<p class="takeaway">負の符号は等温膨張で圧力が下がることを示す。運動量演算子でも、どの変数だけを動かすかが重要になる。</p>
+<h3 class="application" id="plane">応用｜平面波の運動量</h3><p>平面波が x 方向の運動量演算子の固有関数であることを示し、固有値を求める。</p>
+<div class="eq" data-no-i18n>\begin{aligned}\hat p_x e^{ikx}&amp;=-i\hbar\frac{\partial}{\partial x}e^{ikx}\\&amp;=-i\hbar(ik)e^{ikx}\\&amp;=\hbar k e^{ikx}\end{aligned}</div>
+<p class="takeaway">固有値は ℏk。電子の波長 λ がわかれば、k = 2π/λ から運動量の大きさ h/λ が得られる。</p>
+</section>
+<section id="schrodinger">
+<h2>シュレディンガー方程式</h2>
+<p>運動エネルギーとポテンシャルエネルギーを足した演算子をハミルトニアンと呼ぶ。運動量演算子を 2 回作用させると二階微分が現れる。</p>
+<div class="eq" data-no-i18n>\hat H=\frac{\hat p_x^2}{2m}+U(x)=-\frac{\hbar^2}{2m}\frac{d^2}{dx^2}+U(x)</div>
+<p>時間に依存しないポテンシャルでは、波動関数を空間部分と時間部分の積に分けた解を探せる。両辺を積で割ると、時間だけの式と位置だけの式が等しくなる。共通の定数を E とおく。</p>
+<div class="eq" data-no-i18n>i\hbar\frac{\partial\Psi}{\partial t}=\hat H\Psi,\quad\Psi=\psi(x)T(t)</div>
+<div class="eq" data-no-i18n>i\hbar\frac{T^{\prime}}T=\frac{\hat H\psi}{\psi}=E</div>
+<div class="result"><strong>定常状態とエネルギー固有値</strong>
+<div class="eq" data-no-i18n>\hat H\psi=E\psi,\quad\Psi=\psi(x)e^{-iEt/\hbar}</div>
+</div>
+<p>時間因子の絶対値は 1 なので、確率密度は時間で変わらない。三次元では二階微分を次のラプラシアンに置き換える。</p>
+<div class="eq" data-no-i18n>\nabla^2=\frac{\partial^2}{\partial x^2}+\frac{\partial^2}{\partial y^2}+\frac{\partial^2}{\partial z^2}</div>
+</section>
+</article>
+<nav class="topic-navigation"><a href="/physical/quantum/">量子化学の目次</a><a href="/physical/quantum/models/box/">次の項目</a></nav>
+</main>
 </body>
 </html>

@@ -3,7 +3,8 @@ from pathlib import Path
 import colorsys, re, html, sys
 from collections import defaultdict
 roles = dict(row.split(' ',1) for row in """AD8BD5 选择性示意图 · 排除路径
-744497 反应中心、弯箭头
+744497 反应中心、弯箭头、量子化学重点公式
+F7F2FC 量子化学 · 公式背景
 9265B4 微孔板 · 紫色溶液
 DAC9EC 微孔板 · 浅紫色溶液
 286B5E 首页骨架、坐标轴
@@ -53,6 +54,7 @@ FFFFFF 卡片底色
 BFD5C9 卡片边框""".splitlines())
 sources=defaultdict(set)
 for p in sorted(Path('dist').rglob('*')):
+    if p.parts[1]=="vendor": continue  # Third-party library defaults are not site colors.
     if p.suffix not in ('.html','.css','.js','.mjs','.svg','.webmanifest','.json'):continue
     s=p.read_text().replace('%23','#')
     def add(k):

@@ -1,0 +1,67 @@
+.quantum {
+  --ink:#744497;
+  --tint:#f7f2fc;
+  --rim:#bba3dd;
+  --line:#d7e5dd;
+  padding-bottom:3rem;
+}
+.quantum h1 {text-wrap:pretty}
+.quantum .jump {margin:1rem 0;gap:.4rem 1rem}
+.quantum a {text-underline-offset:.22em}
+.quantum .jump a {padding:.25rem 0}
+.quantum .reference {color:var(--ink);font-weight:650}
+.quantum article {padding:0 clamp(1rem,4vw,2rem);line-height:1.8}
+.quantum section {padding:1.5rem 0;scroll-margin-top:.5rem}
+.quantum section+section {border-top:1px solid var(--line)}
+.quantum section h2 {font-size:1.23rem;margin:0 0 .65rem;line-height:1.45}
+.quantum h3 {font-size:1.05rem;margin:1.45rem 0 .45rem}
+.quantum p {text-wrap:pretty;overflow-wrap:break-word}
+.quantum figure {margin:1rem auto}
+.quantum figure svg {display:block;width:100%;height:auto;margin:auto;max-width:34rem}
+.quantum .plot {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;text-align:center}
+.quantum figcaption {color:#466a60;line-height:1.65;font-size:.93rem;margin:.55rem 0}
+.quantum .eq {overflow-x:auto;overflow-y:hidden;padding:.3rem 0;margin:.35rem 0;text-align:center}
+.quantum .katex-display {margin:.15rem auto;width:max-content}
+.quantum .katex {font-size:1.16em}
+.quantum .result {margin:.9rem 0;padding:.7rem .85rem;background:var(--tint);border:1px solid var(--rim);border-radius:.7rem}
+.quantum .result strong {display:block;font-size:.95rem;color:var(--ink)}
+.quantum .result .eq:last-child {margin-bottom:0}
+.quantum .takeaway {border-left:3px solid var(--ink);padding-left:.85rem;margin:1rem 0 .2rem;font-weight:600}
+.quantum details {margin:.8rem 0}
+.quantum summary {color:#246457;font-weight:600;cursor:pointer;padding:.4rem 0}
+.quantum .topic-navigation {display:flex;justify-content:space-between;gap:1rem;margin-top:1rem}
+.quantum .topic-navigation a {padding:.45rem 0}
+.quantum .direct-card {margin:.7rem 0;--structure-size:4.35rem}
+.quantum .direct-card svg {width:100%}
+.quantum .direct-card small {display:block;font-size:.88rem;font-weight:450;color:#466a60}
+.quantum .direct-card:only-of-type {border-radius:14px}
+.quantum .sheet section {padding:1rem 0}
+.quantum .sheet h2 {font-size:1.05rem}
+@media(max-width:540px){
+  main.quantum {padding-inline:.75rem}
+  .quantum article {padding-inline:.8rem}
+  .quantum .result {padding:.6rem}
+  .quantum .katex {font-size:1.04em}
+  .quantum .plot {grid-template-columns:1fr;gap:.2rem}
+  .quantum .plot svg {max-width:21rem}
+  .quantum .plot figure {margin:.2rem auto;width:100%}
+}
+@media print {
+  .quantum .jump,.site-toolbar,.quantum .topic-navigation {display:none}
+  .quantum article {padding:0;border:0}
+  .quantum .result,.quantum .eq,.quantum figure {break-inside:avoid}
+  .quantum h2,.quantum h3 {break-after:avoid}
+}
+.quantum .application {color:var(--ink);border-top:1px dashed var(--rim);padding-top:1rem;scroll-margin-top:1rem}
+.quantum table {border-collapse:collapse;margin:1rem auto;width:min(100%,28rem);font-variant-numeric:tabular-nums}
+.quantum td,.quantum th {text-align:right;border-bottom:1px solid var(--line);padding:.2rem}
+.quantum td:first-child,.quantum th:first-child {text-align:left}
+.quantum details summary {display:list-item;list-style:revert;border:none;background:none;border-radius:0}
+.quantum details summary::after {display:none}
+/* Keep directory typography out of KaTeX's nested spans. */
+.quantum .direct-card {
+  --directory-green:#286b5e;
+  --directory-purple:#ad8bd5;
+}
+.quantum .examples {padding:.4rem 0}
+.quantum .examples a {display:block;padding:.3rem 0}

@@ -19,14 +19,101 @@
   <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
-<script defer src="/assets/language.js?v=f9b3d5398c93"></script>
+<script defer src="/assets/language.js?v=b8f4719d1faf"></script>
 <!-- /chem:language -->
+
+<script defer src="/vendor/katex-0.16.22/katex.min.js?v=e8d885505949"></script>
+<script defer src="/physical/quantum/lesson.js?v=7948e8f69de4"></script>
+<link rel="stylesheet" href="/physical/quantum/lesson.css?v=c2ff073ca890">
 </head>
 <body>
-  <main class="chapter-view">
-    <nav aria-label="上位ページ"><a href="/">化学ツール一覧</a> / <a href="/physical/">物理化学</a> / <a href="/physical/quantum/">量子化学</a></nav>
-    <h1>量子力学モデル <small lang="en">Quantum Mechanical Models</small></h1>
-    <p class="panel">準備中</p>
-  </main>
+<main class="chapter-view quantum" id="top">
+<nav aria-label="上位ページ"><a href="/">化学ツール一覧</a> / <a href="/physical/">物理化学</a> / <a href="/physical/quantum/">量子化学</a></nav>
+<h1>量子力学モデル <small lang="en">Quantum Mechanical Models</small></h1>
+<a class="direct-card panel" href="box/"><svg viewBox="0 0 410 279" aria-hidden="true" fill="none" stroke-linecap="round" stroke-width="11">
+<path stroke="var(--directory-green)" d="M48 32V245H362V32M48 139H362" />
+<path stroke="var(--directory-purple)" d="M48 139C100 6 153 6 205 139S310 272 362 139"/>
+</svg><strong>一次元の箱の中の粒子 <small lang="en">Particle in a One-Dimensional Box</small></strong></a><nav class="jump"><a href="#multi">多次元の箱の中の粒子</a><a href="#tunnel">トンネル効果</a><a href="#vibration">調和振動子</a><a href="#rotation">剛体回転子</a><a class="reference" href="/physical/quantum/formulas/">公式一覧</a></nav>
+<article class="panel">
+<section id="multi">
+<h2>多次元の箱の中の粒子</h2>
+<p>辺の長さが a、b の長方形では、波動関数を X(x)Y(y) とおける。シュレディンガー方程式を XY で割ると、各方向のエネルギーの和に分かれる。</p>
+<div class="eq" data-no-i18n>-\frac{\hbar^2}{2m}\left(\frac{X^{\prime\prime}}X+\frac{Y^{\prime\prime}}Y\right)=E_x+E_y</div>
+<div class="result"><strong>二次元の箱の固有状態</strong>
+<div class="eq" data-no-i18n>\psi=\frac2{\sqrt{ab}}\sin\frac{n_x\pi x}a\sin\frac{n_y\pi y}b</div>
+<div class="eq" data-no-i18n>E=\frac{h^2}{8m}\left(\frac{n_x^2}{a^2}+\frac{n_y^2}{b^2}\right)</div>
+</div>
+<p class="takeaway">正方形では (1, 2) と (2, 1) は節の向きが違ってもエネルギーが等しい。異なる状態が同じエネルギーをもつことを縮退という。</p>
+<p>三次元では、さらに z 方向の波動関数を掛け、z 方向のエネルギーを加える。</p>
+</section>
+<section id="tunnel">
+<h2>トンネル効果</h2>
+<p>高さ U の有限の障壁に E &lt; U の粒子が入射する。障壁内では波動関数の二階微分が波動関数と同じ符号になり、解は振動型から指数関数型に変わる。</p>
+<div class="eq" data-no-i18n>\psi^{\prime\prime}=\kappa^2\psi,\quad\kappa=\frac{\sqrt{2m(U-E)}}{\hbar}</div>
+<div class="eq" data-no-i18n>\psi=Ae^{-\kappa x}+Be^{\kappa x}</div>
+<p class="takeaway">有限の壁では波動関数が端で直ちにゼロにならない。壁の反対側にも透過波が現れ、同じ高さなら壁が薄いほど透過しやすい。</p>
+</section>
+<section id="vibration">
+<h2>調和振動子</h2>
+<p>二原子分子の結合長が平衡値から x だけずれると、復元力は小さな変位で F = −kx と近似できる。k は力の定数で、ポテンシャルは U = kx²/2 となる。</p>
+<p>二つの原子は逆向きに力を受ける。相対変位の加速度は二つの加速度の差なので、質量の逆数が足し合わされる。</p>
+<div class="eq" data-no-i18n>\ddot x=-kx\left(\frac1{m_1}+\frac1{m_2}\right)=-\frac k\mu x</div>
+<div class="result"><strong>換算質量と角振動数</strong>
+<div class="eq" data-no-i18n>\mu=\frac{m_1m_2}{m_1+m_2}</div>
+<div class="eq" data-no-i18n>\omega=\sqrt{k/\mu}</div>
+</div>
+<h3 class="application" id="mass">応用｜¹H³⁵Cl の換算質量</h3><p>次の同位体の質量と存在率を使い、¹H³⁵Cl の換算質量を kg で有効数字 3 桁まで求める。1 u = 1.66054 × 10⁻²⁷ kg とする。</p>
+<table><thead><tr><th>核種</th><th>m / u</th><th>存在率 / %</th></tr></thead><tbody><tr><td>¹H</td><td>1.0078</td><td>99.9885</td></tr><tr><td>²H</td><td>2.0140</td><td>0.0115</td></tr><tr><td>³⁵Cl</td><td>34.9688</td><td>75.76</td></tr><tr><td>³⁷Cl</td><td>36.9651</td><td>24.24</td></tr></tbody></table><p>核種が指定されているため、¹H と ³⁵Cl の質量をそのまま選ぶ。</p>
+<div class="eq" data-no-i18n>\mu=\frac{1.0078\times34.9688}{1.0078+34.9688}\,\mathrm u</div>
+<div class="eq" data-no-i18n>=0.97957\ldots\,\mathrm u\approx1.63\times10^{-27}\,\mathrm{kg}</div>
+<h3>振動準位と零点エネルギー</h3>
+<p>調和ポテンシャルをシュレディンガー方程式に代入する。両端の無限遠で波動関数がゼロになる解だけを選ぶと、振動準位は等間隔に並ぶ。</p>
+<div class="eq" data-no-i18n>-\frac{\hbar^2}{2\mu}\psi^{\prime\prime}+\frac12kx^2\psi=E\psi</div>
+<div class="result"><strong>振動のエネルギー固有値</strong>
+<div class="eq" data-no-i18n>E_v=\left(v+\frac12\right)\hbar\omega</div>
+<div class="eq" data-no-i18n>v=0,1,2,\ldots,\quad E_0=\frac12\hbar\omega</div>
+</div>
+<details><summary>波動関数とエルミート多項式</summary>
+<div class="eq" data-no-i18n>\alpha=\sqrt{\mu\omega/\hbar},\quad \xi=\alpha x</div>
+<div class="eq" data-no-i18n>\psi_v(x)=\sqrt{\frac{\alpha}{2^v v!\sqrt\pi}}H_v(\xi)e^{-\xi^2/2}</div>
+<div class="eq" data-no-i18n>H_0=1,\quad H_1=2\xi,\quad H_2=4\xi^2-2</div>
+<p>ガウス関数が遠方での減衰を決め、多項式の零点が v 個の節を決める。基底状態では中心の確率密度が最大で、第一励起状態では中心が節になる。</p>
+</details>
+<p>振動で双極子モーメントが変化する分子では、調和近似で基本吸収は v = 0 から 1 への遷移に対応する。隣接準位の差を hc で割ると吸収波数になる。</p>
+<div class="result"><strong>振動の選択律と吸収波数</strong>
+<div class="eq" data-no-i18n>\Delta v=\pm1,\quad\Delta E=\hbar\omega</div>
+<div class="eq" data-no-i18n>\tilde\nu=\frac1{2\pi c}\sqrt{\frac k\mu}</div>
+</div>
+<h3 class="application" id="force">応用｜¹H³⁵Cl の力の定数</h3><p>基本振動の波数 2.886 × 10³ cm⁻¹ から、力の定数を N/m で有効数字 3 桁まで求める。指定値は c = 2.998 × 10⁸ m/s、μ = 1.627 × 10⁻²⁷ kg。</p>
+<div class="eq" data-no-i18n>\tilde\nu=2.886\times10^5\ \mathrm{m^{-1}}</div>
+<div class="eq" data-no-i18n>\omega=2\pi c\tilde\nu\approx5.436\times10^{14}\ \mathrm{s^{-1}}</div>
+<div class="eq" data-no-i18n>k=\mu\omega^2\approx4.81\times10^2\ \mathrm{N/m}</div>
+<p class="takeaway">換算質量が同じなら、吸収波数が高いほど結合を伸ばすのに大きな力が必要になる。</p>
+</section>
+<section id="rotation">
+<h2>剛体回転子</h2>
+<p>結合長 r を固定すると、二原子分子の回転のしにくさは慣性モーメント I = μr² で決まる。平面内では角度 φ が 2π 増えると波動関数が元に戻るため、角運動量は ℏ の整数倍になる。</p>
+<div class="eq" data-no-i18n>\psi(\varphi)\propto e^{im\varphi},\quad m=0,\pm1,\ldots</div>
+<div class="eq" data-no-i18n>E_m=\frac{m^2\hbar^2}{2I}</div>
+<p>三次元では極角 θ と方位角 φ で分子の向きを表す。角度部分の解は球面調和関数であり、同じ J について磁気量子数 M が −J から J までの 2J + 1 通りある。</p>
+<div class="eq" data-no-i18n>\hat L^2Y_{JM}=\hbar^2J(J+1)Y_{JM}</div>
+<div class="result"><strong>三次元の回転準位</strong>
+<div class="eq" data-no-i18n>E_J=\frac{\hbar^2}{2I}J(J+1)</div>
+<div class="eq" data-no-i18n>J=0,1,2,\ldots</div>
+</div>
+<p>永久双極子をもつ分子の純回転遷移では ΔJ = ±1。吸収では J が 1 増える。準位差を h で割って吸収振動数を求め、次の吸収線との差をとる。</p>
+<div class="eq" data-no-i18n>\nu_J=\frac{E_{J+1}-E_J}{h}=\frac{h(J+1)}{4\pi^2I}</div>
+<div class="result"><strong>隣り合う吸収線の間隔</strong>
+<div class="eq" data-no-i18n>I=\mu r^2,\quad\Delta\nu=\frac h{4\pi^2I}</div>
+</div>
+<h3 class="application" id="bond">応用｜¹H³⁵Cl の結合長</h3><p>マイクロ波スペクトルの等間隔の線の間隔は 6.26 × 10¹¹ Hz である。h = 6.626 × 10⁻³⁴ J s、μ = 1.627 × 10⁻²⁷ kg を用い、結合長を pm で有効数字 3 桁まで求める。</p>
+<div class="eq" data-no-i18n>I=\frac h{4\pi^2\Delta\nu}=2.681\ldots\times10^{-47}\ \mathrm{kg\,m^2}</div>
+<div class="eq" data-no-i18n>r=\sqrt{\frac I\mu}=1.2837\ldots\times10^{-10}\ \mathrm m</div>
+<div class="eq" data-no-i18n>r\approx128\ \mathrm{pm}</div>
+<p class="takeaway">同じ分子でも、赤外吸収の波数からは結合の硬さが、回転スペクトルの線間隔からは結合長がわかる。</p>
+</section>
+</article>
+<nav class="topic-navigation"><a href="/physical/quantum/models/box/">前の項目</a><a href="/physical/quantum/">量子化学の目次</a><a href="/physical/quantum/atomic-structure/">次の項目</a></nav>
+</main>
 </body>
 </html>

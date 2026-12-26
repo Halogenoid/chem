@@ -19,14 +19,57 @@
   <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
-<script defer src="/assets/language.js?v=f9b3d5398c93"></script>
+<script defer src="/assets/language.js?v=b8f4719d1faf"></script>
 <!-- /chem:language -->
+
+<script defer src="/vendor/katex-0.16.22/katex.min.js?v=e8d885505949"></script>
+<script defer src="/physical/quantum/lesson.js?v=7948e8f69de4"></script>
+<link rel="stylesheet" href="/physical/quantum/lesson.css?v=c2ff073ca890">
 </head>
 <body>
-  <main class="chapter-view">
-    <nav aria-label="上位ページ"><a href="/">化学ツール一覧</a> / <a href="/physical/">物理化学</a> / <a href="/physical/quantum/">量子化学</a></nav>
-    <h1>原子の構造 <small lang="en">Atomic Structure</small></h1>
-    <p class="panel">準備中</p>
-  </main>
+<main class="chapter-view quantum" id="top">
+<nav aria-label="上位ページ"><a href="/">化学ツール一覧</a> / <a href="/physical/">物理化学</a> / <a href="/physical/quantum/">量子化学</a></nav>
+<h1>原子の構造 <small lang="en">Atomic Structure</small></h1>
+<nav class="jump"><a href="#bohr">ボーアの原子モデル</a><a href="#spectrum">水素原子スペクトル</a><a class="reference" href="/physical/quantum/formulas/">公式一覧</a></nav>
+<article class="panel">
+<section id="bohr">
+<h2>ボーアの原子モデル</h2>
+<p>水素原子の電子が陽子の周りを円運動すると仮定する。クーロン引力が向心力となり、軌道に電子の波長が整数個収まると角運動量は nℏ になる。</p>
+<div class="eq" data-no-i18n>\frac{e^2}{4\pi\varepsilon_0 r_n^2}=\frac{m_ev^2}{r_n}</div>
+<div class="eq" data-no-i18n>2\pi r_n=n\frac h{m_ev},\quad m_evr_n=n\hbar</div>
+<h3 class="application" id="radius">応用｜水素原子の半径とエネルギー</h3><p>まず力のつり合いと量子条件から軌道半径を求める。次に量子条件で全エネルギーの式から速度を消去し、得られた半径を代入してエネルギーを求める。</p>
+<div class="eq" data-no-i18n>v=\frac{n\hbar}{m_er_n},\quad \frac{e^2}{4\pi\varepsilon_0r_n^2}=\frac{n^2\hbar^2}{m_er_n^3}</div>
+<div class="result"><strong>許される軌道半径</strong>
+<div class="eq" data-no-i18n>r_n=\frac{4\pi\varepsilon_0\hbar^2}{m_e e^2}n^2</div>
+</div>
+<div class="eq" data-no-i18n>\begin{aligned}E_n&amp;=\frac12m_ev^2-\frac{e^2}{4\pi\varepsilon_0r_n}\\&amp;=\frac{n^2\hbar^2}{2m_er_n^2}-\frac{e^2}{4\pi\varepsilon_0r_n}\\&amp;=-\frac{e^2}{8\pi\varepsilon_0r_n}\end{aligned}</div>
+<div class="result"><strong>水素原子のエネルギー準位</strong>
+<div class="eq" data-no-i18n>E_n=-\frac{m_e e^4}{8\varepsilon_0^2h^2n^2}</div>
+</div>
+<p class="takeaway">電子と陽子が無限に離れたときをエネルギーの原点とする。束縛状態のエネルギーは負で、n が大きいほど 0 に近づく。</p>
+<p>この模型は水素のスペクトルを説明できるが、多電子原子にはそのまま使えない。量子力学では電子の状態を波動関数で記述する。</p>
+</section>
+<section id="spectrum">
+<h2>水素原子スペクトル</h2>
+<p>上の準位 n₂ から下の準位 n₁ に電子が移ると、準位の差に等しいエネルギーをもつ光子が放出される。差を hc で割れば、波長の逆数である波数になる。</p>
+<div class="eq" data-no-i18n>\tilde\nu=\frac1\lambda=\frac{E_{n_2}-E_{n_1}}{hc}</div>
+<div class="result"><strong>リュードベリの式</strong>
+<div class="eq" data-no-i18n>\tilde\nu=\tilde R_{\rm H}\left(\frac1{n_1^2}-\frac1{n_2^2}\right)</div>
+<div class="eq" data-no-i18n>n_2=n_1+1,n_1+2,\ldots</div>
+</div>
+<p class="takeaway">系列は下の準位 n₁ で決まる。最小波数は n₂ = n₁ + 1、最大波数は n₂ → ∞ の系列極限に対応する。</p>
+<h3 class="application" id="lyman">応用｜ライマン系列の短波長端</h3><p>ライマン系列（n₁ = 1）の最大波数を cm⁻¹、最短波長を nm で求める。水素のリュードベリ定数を 1.10 × 10⁵ cm⁻¹ とし、有効数字 3 桁で途中式を示す。</p>
+<div class="eq" data-no-i18n>\lim_{n_2\to\infty}\left(1-\frac1{n_2^2}\right)=1</div>
+<div class="eq" data-no-i18n>\tilde\nu_{\max}=1.10\times10^5\ \mathrm{cm^{-1}}</div>
+<div class="eq" data-no-i18n>\lambda_{\min}=\frac{10^7}{1.10\times10^5}\ \mathrm{nm}=90.9\ \mathrm{nm}</div>
+<p>1 cm = 10⁷ nm なので、波数を cm⁻¹ で代入するときは逆数に 10⁷ を掛ける。</p>
+<h3 class="application" id="balmer">応用｜バルマー系列の最小波数と最大波数</h3><p>バルマー系列（n₁ = 2）の最小波数と最大波数を求める。水素のリュードベリ定数は 1.10 × 10⁵ cm⁻¹ とし、途中式を示して有効数字 3 桁で答える。</p>
+<div class="eq" data-no-i18n>\begin{aligned}\tilde\nu_{\min}&amp;=1.10\times10^5\left(\frac14-\frac19\right)\\&amp;\approx1.53\times10^4\ \mathrm{cm^{-1}}\end{aligned}</div>
+<div class="eq" data-no-i18n>\begin{aligned}\tilde\nu_{\max}&amp;=1.10\times10^5\left(\frac14-0\right)\\&amp;=2.75\times10^4\ \mathrm{cm^{-1}}\end{aligned}</div>
+<p class="takeaway">最初の線は 3 から 2 への遷移に対応する。上の準位の間隔が狭くなるため、スペクトル線も系列極限に近づくほど密になる。</p>
+</section>
+</article>
+<nav class="topic-navigation"><a href="/physical/quantum/models/#multi">前の項目</a><a href="/physical/quantum/">量子化学の目次</a></nav>
+</main>
 </body>
 </html>
