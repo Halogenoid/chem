@@ -20,13 +20,13 @@
 <link rel="stylesheet" href="/analytical/analysis.css?v=4dcdd011732c">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
-<script defer src="/assets/language.js?v=58ed37f089a6"></script>
+<script defer src="/assets/language.js?v=4cde70df6d71"></script>
 <!-- /chem:language -->
 <script defer src="/assets/directory-return.js?v=428e5ed4fcbb"></script>
 <link rel="stylesheet" href="/vendor/katex-0.16.22/katex.min.css?v=b075123b50e5">
 <script defer src="/vendor/katex-0.16.22/katex.min.js?v=e8d885505949"></script>
 <script defer src="/physical/quantum/lesson.js?v=7948e8f69de4"></script>
-<script defer src="/analytical/notation.js?v=72729242d9b7"></script>
+<script defer src="/analytical/notation.js?v=48e3ac55605c"></script>
 <script defer src="../math.js?v=b27cd5ec8ffa"></script>
 <script defer src="../lab.js?v=25f2ed6885b6"></script>
 </head>
@@ -41,13 +41,26 @@
 <div class="reaction"><div class="eq" data-no-i18n>\mathrm{CH}_3\mathrm{COOH}+\mathrm{H}_2\mathrm{O} \rightleftharpoons  \mathrm{CH}_3\mathrm{COO}^-+\mathrm{H}_3\mathrm{O}^+</div></div>
 <p>塩酸は水中でほぼ完全に電離するが、酢酸は一部しか電離しない。同じ濃度でも H⁺ の活量が違うため pH が変わる。</p>
 
-<p>講義の HOAc は酢酸 CH₃COOH、OAc⁻ は酢酸イオン CH₃COO⁻。希薄溶液では水の活量を 1 とし、さらに溶質の活量係数を 1 と近似すると濃度の式になる。</p>
-<div class="eq" data-no-i18n>\begin{aligned}K_a^\circ&amp;\approx\frac{a(\mathrm{H}^+)\,a(\mathrm{OAc}^-)}{a(\mathrm{HOAc})}\\{}K_a&amp;=\frac{[\mathrm{H}^+][\mathrm{OAc}^-]}{[\mathrm{HOAc}]}\end{aligned}</div>
+<h3 id="acetic-ka">酢酸の酸解離定数</h3>
+<p>HOAc は酢酸 CH₃COOH、OAc⁻ は酢酸イオン CH₃COO⁻ を表す。</p>
+<div class="eq" data-no-i18n>K_a^\circ=\frac{a_{\mathrm{H}_3\mathrm{O}^+}\,a_{\mathrm{OAc}^-}}{a_{\mathrm{HOAc}}\,a_{\mathrm{H}_2\mathrm{O}}}</div>
+<p>Kₐ の下付きの a は酸を表す。右上の ° は標準状態を基準にした熱力学的な定数の印。右辺の aᵢ は化学種 i の活量で、i の位置に H₃O⁺ などの化学式を入れる。</p>
+<p>希薄水溶液では水の活量がほぼ 1 なので、分母から水の項を省ける。</p>
+<div class="eq" data-no-i18n>a_{\mathrm{H}_2\mathrm{O}}\approx 1</div>
+<div class="eq" data-no-i18n>K_a^\circ\approx\frac{a_{\mathrm{H}_3\mathrm{O}^+}\,a_{\mathrm{OAc}^-}}{a_{\mathrm{HOAc}}}</div>
+<p>さらに溶質の活量係数 fᵢ を 1 と近似し、H₃O⁺ を H⁺ と略すと、次の濃度式を使える。角括弧は平衡濃度を表す。</p>
+<div class="key-formula">
+<div class="eq" data-no-i18n>K_a=\frac{[\mathrm H^+][\mathrm{OAc}^-]}{[\mathrm{HOAc}]}</div>
+</div>
+<h3 id="water-product">水のイオン積と pH</h3>
 <div class="eq" data-no-i18n>2\mathrm{H}_2\mathrm{O} \rightleftharpoons  \mathrm{H}_3\mathrm{O}^++\mathrm{OH}^-</div>
 <div class="eq" data-no-i18n>K_w\approx[\mathrm{H}^+][\mathrm{OH}^-]</div>
+<p>希薄溶液で H⁺ と OH⁻ の濃度をそれぞれ負の常用対数で表す。</p>
+<div class="eq" data-no-i18n>\mathrm{pH}=-\log_{10}a_{\mathrm H^+}\approx-\log_{10}[\mathrm H^+]</div>
+<div class="eq" data-no-i18n>\mathrm{pOH}\approx-\log_{10}[\mathrm{OH}^-]</div>
 <p>水のイオン積の両辺に −log₁₀ をとる。積が和に変わり、pH と pOH が結びつく。</p>
+<div class="eq" data-no-i18n>\begin{aligned}\mathrm pK_w&amp;=-\log_{10}K_w\\{}&amp;\approx-\log_{10}\!\left([\mathrm H^+][\mathrm{OH}^-]\right)\\{}&amp;=-\log_{10}[\mathrm H^+]-\log_{10}[\mathrm{OH}^-]\\{}&amp;\approx\mathrm{pH}+\mathrm{pOH}\end{aligned}</div>
 <div class="key-formula">
-<div class="eq" data-no-i18n>\mathrm{pH}=-\log_{10} a(\mathrm{H}^+)</div>
 <div class="eq" data-no-i18n>\mathrm{pH}+\mathrm{pOH}=\mathrm pK_w\approx14.00\quad(25{}^\circ\mathrm C)</div>
 </div>
 <p>以下は活量係数を 1 とした 25 °C の計算。弱酸と弱塩基では電離の割合が濃度で変わる。強酸でも極めて薄い場合には水の自己解離を無視できない。</p>
@@ -64,13 +77,24 @@
 <div class="eq" data-no-i18n>\mathrm{NH}_4^+ \rightleftharpoons  \mathrm{NH}_3+\mathrm{H}^+</div>
 <div class="eq" data-no-i18n>K_a(\mathrm{NH}_4^+)=\frac{K_w}{K_b(\mathrm{NH}_3)}</div>
 <div class="eq" data-no-i18n>\mathrm{OAc}^-+\mathrm{H}_2\mathrm{O} \rightleftharpoons  \mathrm{HOAc}+\mathrm{OH}^-</div>
-<div class="eq" data-no-i18n>K_b(\mathrm{OAc}^-)=\frac{K_w}{K_a(\mathrm{HOAc})}</div>
+<h3 id="conjugate">共役酸塩基対と水のイオン積</h3>
+<p>酢酸イオンの式の分子と分母に [H⁺] を掛ける。分子の [OH⁻][H⁺] が水のイオン積になり、残りは酢酸の酸解離定数の逆数になる。</p>
+<div class="eq" data-no-i18n>\begin{aligned}K_b&amp;=\frac{[\mathrm{OH}^-][\mathrm{HOAc}]}{[\mathrm{OAc}^-]}\\{}&amp;=\frac{[\mathrm{OH}^-][\mathrm H^+][\mathrm{HOAc}]}{[\mathrm{OAc}^-][\mathrm H^+]}\\{}&amp;=K_w\frac{[\mathrm{HOAc}]}{[\mathrm H^+][\mathrm{OAc}^-]}=\frac{K_w}{K_a}\end{aligned}</div>
+<div class="key-formula">
+<div class="eq" data-no-i18n>K_a(\mathrm{HOAc})\,K_b(\mathrm{OAc}^-)=K_w</div>
+</div>
 <p><a href="../equilibrium/#balance">物質収支と電荷均衡を見直す</a></p>
 <details class="practice"><summary><span>弱酸の近似式をいつ使えるか？</span></summary><div><div class="eq" data-no-i18n>\begin{aligned}K_a&amp;=\frac{x^2}{C-x}\\{}&amp;\approx\frac{x^2}{C}\qquad(x\ll C)\end{aligned}</div>
 <div class="key-formula">
 <div class="eq" data-no-i18n>x=[\mathrm{H}^+]\approx\sqrt{K_a C}</div>
 <div class="eq" data-no-i18n>\mathrm{pH}\approx\frac12(\mathrm pK_a-\log_{10} C)</div>
 </div><p>水からの H⁺ が十分少なく、x が C に比べて小さい場合。計算後に x/C を確認する。5% 以下はよく使う目安で、必要な精度に応じて判断する。</p></div></details>
+<h3 id="weak-base">弱塩基の濃度から pH を求める</h3>
+<p>25 °C で弱塩基の初濃度を C_B とする。ここで使う pKₐ は共役酸の値で、NH₃ なら NH₄⁺ の値を使う。水の電離を無視でき、塩基の電離の割合が小さい場合の近似。</p>
+<div class="eq" data-no-i18n>\begin{aligned}\mathrm{pOH}&amp;\approx\tfrac12(\mathrm pK_b-\log_{10}C_B)\\{}\mathrm{pH}&amp;\approx14-\mathrm{pOH}\\{}&amp;\approx14-\tfrac12(14-\mathrm pK_a-\log_{10}C_B)\end{aligned}</div>
+<div class="key-formula">
+<div class="eq" data-no-i18n>\mathrm{pH}\approx 7+\tfrac12\mathrm pK_a+\tfrac12\log_{10}C_B</div>
+</div>
 <p><a href="/organic/acid-base/">有機分子の構造から酸性・塩基性を比べる</a></p>
 
 <details class="practice"><summary><span>酸と塩基の定義はどう広がった？</span></summary><div>
@@ -107,7 +131,7 @@
 <p>酢酸とアンモニアには上の各定数を使う。弱酸では x = [H⁺]、弱塩基では x = [OH⁻] とおく。</p>
 <div class="eq" data-no-i18n>\begin{aligned}\mathrm{pH}&amp;\approx\frac12(\mathrm pK_a-\log_{10} C)\\{}&amp;\approx3.88\end{aligned}</div>
 <div class="eq" data-no-i18n>\begin{aligned}\mathrm{pOH}&amp;\approx\frac12(\mathrm pK_b-\log_{10} C)\\{}&amp;\approx3.88\end{aligned}</div>
-<div class="eq" data-no-i18n>\mathrm{pH}\approx10.12</div>
+<div class="eq" data-no-i18n>\begin{aligned}\mathrm pK_a(\mathrm{NH}_4^+)&amp;\approx14-4.76=9.24\\{}\mathrm{pH}&amp;\approx7+\tfrac12(9.24)+\tfrac12(-3)\\{}&amp;=10.12\end{aligned}</div>
 <p>近似で x/C ≈ 13% となり、5% の目安を超える。分母の x を残すと次の値になる。</p>
 <div class="eq" data-no-i18n>K=\frac{x^2}{C-x}</div>
 <div class="eq" data-no-i18n>\begin{aligned}x&amp;=\frac{\sqrt{K^2+4KC}-K}{2}\\{}&amp;\approx1.24\times 10^{-4}\,\mathrm{mol/L}\end{aligned}</div>
@@ -122,7 +146,11 @@
 <div><dt>塩基を加えると右へ</dt><dd><div class="eq" data-no-i18n>\mathrm{CH}_3\mathrm{COOH}+\mathrm{OH}^- \rightarrow  \mathrm{CH}_3\mathrm{COO}^-+\mathrm{H}_2\mathrm{O}</div></dd></div>
 </dl>
 
-<div class="eq" data-no-i18n>[\mathrm{H}^+]\approx K_a\frac{[\mathrm{HA}]}{[\mathrm{A}^-]}</div>
+<p>酢酸の酸解離定数の式を [H⁺] について解く。</p>
+<div class="eq" data-no-i18n>\begin{aligned}K_a&amp;=\frac{[\mathrm H^+][\mathrm{OAc}^-]}{[\mathrm{HOAc}]}\\{}[\mathrm H^+]&amp;=K_a\frac{[\mathrm{HOAc}]}{[\mathrm{OAc}^-]}\end{aligned}</div>
+<p>両辺に −log₁₀ をとる。比の分子と分母を入れ替えると、対数の前の負号が正号に変わる。</p>
+<div class="eq" data-no-i18n>\begin{aligned}-\log_{10}[\mathrm H^+]&amp;=-\log_{10} K_a\\{}&amp;\quad-\log_{10}\frac{[\mathrm{HOAc}]}{[\mathrm{OAc}^-]}\\{}\mathrm{pH}&amp;\approx\mathrm pK_a+\log_{10}\frac{[\mathrm{OAc}^-]}{[\mathrm{HOAc}]}\end{aligned}</div>
+<p>酢酸を HA、酢酸イオンを A⁻ と書くと、他の弱酸と共役塩基にも同じ式を使える。</p>
 <div class="key-formula">
 <div class="eq" data-no-i18n>\mathrm{pH}\approx\mathrm pK_a+\log_{10}\frac{[\mathrm{A}^-]}{[\mathrm{HA}]}</div>
 </div>

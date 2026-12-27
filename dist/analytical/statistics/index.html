@@ -20,13 +20,13 @@
 <link rel="stylesheet" href="/analytical/analysis.css?v=4dcdd011732c">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
-<script defer src="/assets/language.js?v=58ed37f089a6"></script>
+<script defer src="/assets/language.js?v=4cde70df6d71"></script>
 <!-- /chem:language -->
 <script defer src="/assets/directory-return.js?v=428e5ed4fcbb"></script>
 <link rel="stylesheet" href="/vendor/katex-0.16.22/katex.min.css?v=b075123b50e5">
 <script defer src="/vendor/katex-0.16.22/katex.min.js?v=e8d885505949"></script>
 <script defer src="/physical/quantum/lesson.js?v=7948e8f69de4"></script>
-<script defer src="/analytical/notation.js?v=72729242d9b7"></script>
+<script defer src="/analytical/notation.js?v=48e3ac55605c"></script>
 <script defer src="../math.js?v=b27cd5ec8ffa"></script>
 <script defer src="../lab.js?v=25f2ed6885b6"></script>
 </head>
@@ -81,7 +81,14 @@
 </section>
 <section class="panel" id="uncertainty">
 <h2>誤差と有効数字</h2>
-<dl class="pairs"><div><dt>正確さと精度</dt><dd>基準値にどれだけ近いかと、繰り返した値がどれだけそろうかは別の性質。</dd></div><div><dt>系統誤差と偶然誤差</dt><dd>偏りには校正やブランクを検討する。独立な偶然誤差は平均を取ることで影響を小さくできる。</dd></div><div><dt>相対誤差</dt><dd>基準値 10.00 に対して 9.80 なら、差は −0.20、相対誤差は −2.0%。基準値が 0 なら定義できない。</dd></div><div><dt>有効数字</dt><dd>加減算は小数位、乗除算は有効数字の少ない方に合わせるのが目安。途中では丸めない。</dd></div></dl>
+<h3 id="relative-error">相対誤差</h3>
+<p>測定値を x、真値または基準値を x₀ とする。測定値から基準値を引いた差を、基準値の絶対値で割る。基準値が 0 のときは定義できない。</p>
+<div class="key-formula">
+<div class="eq" data-no-i18n>\frac{x-x_0}{|x_0|}\times100\%</div>
+</div>
+<div class="eq" data-no-i18n>\frac{9.80-10.00}{|10.00|}\times100\%=-2.0\%</div>
+
+<dl class="pairs"><div><dt>正確さと精度</dt><dd>基準値にどれだけ近いかと、繰り返した値がどれだけそろうかは別の性質。</dd></div><div><dt>系統誤差と偶然誤差</dt><dd>偏りには校正やブランクを検討する。独立な偶然誤差は平均を取ることで影響を小さくできる。</dd></div><div><dt>有効数字</dt><dd>加減算は小数位、乗除算は有効数字の少ない方に合わせるのが目安。途中では丸めない。</dd></div></dl>
 <h3>独立な標準不確かさの伝播</h3><div class="eq" data-no-i18n>z=a\pm b</div>
 <div class="eq" data-no-i18n>u(z)=\sqrt{u(a)^2+u(b)^2}</div>
 <div class="eq" data-no-i18n>z=ab</div>

@@ -20,13 +20,13 @@
 <link rel="stylesheet" href="/analytical/analysis.css?v=4dcdd011732c">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
-<script defer src="/assets/language.js?v=58ed37f089a6"></script>
+<script defer src="/assets/language.js?v=4cde70df6d71"></script>
 <!-- /chem:language -->
 <script defer src="/assets/directory-return.js?v=428e5ed4fcbb"></script>
 <link rel="stylesheet" href="/vendor/katex-0.16.22/katex.min.css?v=b075123b50e5">
 <script defer src="/vendor/katex-0.16.22/katex.min.js?v=e8d885505949"></script>
 <script defer src="/physical/quantum/lesson.js?v=7948e8f69de4"></script>
-<script defer src="/analytical/notation.js?v=72729242d9b7"></script>
+<script defer src="/analytical/notation.js?v=48e3ac55605c"></script>
 <script defer src="../math.js?v=b27cd5ec8ffa"></script>
 <script defer src="../lab.js?v=25f2ed6885b6"></script>
 </head>
@@ -50,8 +50,17 @@
 <details class="practice"><summary><span>小テスト · ルシャトリエの原理を説明する</span></summary><div>
 <p>平衡は加えた変化を緩和する向きに移る。反応物の添加ではそれを消費する側、加熱では吸熱側、理想気体の等温圧縮では気体の物質量が少ない側が有利になる。温度が変われば K も変わりうる。</p>
 </div></details>
+<h3 id="rates">正逆の反応速度と平衡定数</h3>
 <p>大文字の K は平衡組成を表す。反応速度を決めるのは小文字の k で、下の二つは正反応と逆反応に対応する。</p>
 <div class="rate-keys"><span><i>k</i><sub>順方向</sub> = <span class="inline-eq" data-no-i18n>k_+</span></span><span><i>k</i><sub>逆方向</sub> = <span class="inline-eq" data-no-i18n>k_-</span></span></div>
+<p>反応式の係数 a、b、c、d がそのまま反応次数になる可逆な素反応を考える。正反応と逆反応の速度をそれぞれ v₊、v₋ とする。</p>
+<div class="eq" data-no-i18n>\begin{aligned}v_+&amp;=k_+[\mathrm A]^a[\mathrm B]^b\\{}v_-&amp;=k_-[\mathrm C]^c[\mathrm D]^d\end{aligned}</div>
+<p>平衡では二つの速度が等しい。生成物と反応物の濃度を左辺にまとめ、速度定数の比を右辺に残す。</p>
+<div class="eq" data-no-i18n>k_+[\mathrm A]^a[\mathrm B]^b=k_-[\mathrm C]^c[\mathrm D]^d</div>
+<div class="key-formula">
+<div class="eq" data-no-i18n>\frac{[\mathrm C]^c[\mathrm D]^d}{[\mathrm A]^a[\mathrm B]^b}=\frac{k_+}{k_-}=K</div>
+</div>
+<p>多段階反応の速度式は反応機構に依存する。全体の反応式の係数から反応次数を決めることはできない。</p>
 <details class="practice"><summary><span>平衡定数と反応速度式で指数が異なる理由</span></summary><div>
 <div class="eq" data-no-i18n>\mathrm{A}+\mathrm{B} \rightleftharpoons  \mathrm{C}+\mathrm{D}</div>
 <div class="eq" data-no-i18n>\begin{aligned}k_+[\mathrm{A}][\mathrm{B}]&amp;=k_-[\mathrm{C}][\mathrm{D}]\\{}K&amp;=\frac{[\mathrm{C}][\mathrm{D}]}{[\mathrm{A}][\mathrm{B}]}=\frac{k_+}{k_-}\end{aligned}</div><p>可逆な素反応では正逆の速度を等置して濃度平衡定数を速度定数の比で表せる。多段階の反応では機構を考える。下の反応では Q の分母に I⁻ の活量が 3 乗で入るが、観測される速度は I⁻ に 1 次となる。</p>
@@ -217,11 +226,19 @@
 <div class="eq" data-no-i18n>f_\pm(\mathrm{KCl})=\sqrt{f_{\mathrm{K}^+}f_{\mathrm{Cl}^-}}\approx0.754</div><p class="hint">対数を先に 0.123 に丸めると講義の 0.753 になる。途中で丸めずに計算すると 0.754。</p>
 
 </div></details>
+<h3 id="thermo">濃度平衡定数と熱力学的平衡定数</h3>
+<div class="eq" data-no-i18n>\mathrm{AB}(\mathrm{aq}) \rightleftharpoons  \mathrm{A}^++\mathrm{B}^-</div>
+<p>AB の解離を例に、各活量 aᵢ に fᵢ Cᵢ を代入する。濃度は mol/L での数値を用い、添字 A、B はそれぞれ A⁺、B⁻ を指す。</p>
+<div class="eq" data-no-i18n>\begin{aligned}K_{\rm eq}&amp;=\frac{[\mathrm A^+][\mathrm B^-]}{[\mathrm{AB}]}\\{}K_{\rm eq}^0&amp;=\frac{a_{\rm A}a_{\rm B}}{a_{\rm AB}}\\{}&amp;=\frac{f_{\rm A}[\mathrm A^+]\,f_{\rm B}[\mathrm B^-]}{f_{\rm AB}[\mathrm{AB}]}\\{}&amp;=\frac{f_{\rm A}f_{\rm B}}{f_{\rm AB}}K_{\rm eq}\end{aligned}</div>
+<p>濃度平衡定数について解き直すと、活量係数の比が逆になる。中性の AB の活量係数を 1 と近似すれば、分母に二つのイオンの活量係数だけが残る。</p>
+<div class="key-formula">
+<div class="eq" data-no-i18n>K_{\rm eq}=\frac{f_{\rm AB}}{f_{\rm A}f_{\rm B}}K_{\rm eq}^0</div>
+</div>
+<div class="eq" data-no-i18n>f_{\rm AB}\approx1\quad\Rightarrow\quad K_{\rm eq}\approx\frac{K_{\rm eq}^0}{f_{\rm A}f_{\rm B}}</div>
+<p>イオン強度 μ が 0 に近づくと、二つの定数は同じ値に近づく。</p>
+<div class="eq" data-no-i18n>\mu\to0\quad\Rightarrow\quad f_i\to1,\quad K_{\rm eq}\to K_{\rm eq}^0</div>
 <details class="practice"><summary><span>小テスト · 活量とは何か？</span></summary><div>
 <p>活量はイオン間の相互作用を含めた、平衡を決める実効的な濃度を標準濃度に対して表した無次元量。無限希釈で fᵢ は 1 に近づく。</p>
-<div class="eq" data-no-i18n>\mathrm{AB}(\mathrm{aq}) \rightleftharpoons  \mathrm{A}^++\mathrm{B}^-</div>
-<div class="eq" data-no-i18n>\begin{aligned}K_{\rm eq}&amp;=\frac{[\mathrm{A}^+][\mathrm{B}^-]}{[\mathrm{AB}]}\\{}K_{\rm eq}^0&amp;=\frac{f_{\rm A} f_{\rm B}}{f_{\rm AB}}K_{\rm eq}\end{aligned}</div><div class="eq" data-no-i18n>f_{\rm AB}\approx1\quad\Rightarrow \quad K_{\rm eq}\approx\frac{K_{\rm eq}^0}{f_{\rm A} f_{\rm B}}</div>
-
 <p>濃度は標準濃度に対する比で表す。温度一定で共通イオンを含まない塩を加え、遮蔽により両イオンの活量係数が下がると、未解離の AB の活量係数がほぼ 1 なら、濃度で表した定数が大きくなり解離が進み得る。</p>
 </div></details>
 </section>
