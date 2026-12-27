@@ -20,13 +20,13 @@
 <link rel="stylesheet" href="/analytical/analysis.css?v=4dcdd011732c">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
-<script defer src="/assets/language.js?v=4cde70df6d71"></script>
+<script defer src="/assets/language.js?v=44cf2a420b83"></script>
 <!-- /chem:language -->
 <script defer src="/assets/directory-return.js?v=428e5ed4fcbb"></script>
 <link rel="stylesheet" href="/vendor/katex-0.16.22/katex.min.css?v=b075123b50e5">
 <script defer src="/vendor/katex-0.16.22/katex.min.js?v=e8d885505949"></script>
 <script defer src="/physical/quantum/lesson.js?v=7948e8f69de4"></script>
-<script defer src="/analytical/notation.js?v=48e3ac55605c"></script>
+<script defer src="/analytical/notation.js?v=b9b16a4b6145"></script>
 </head>
 <body>
 <main class="chapter-view analytical-sheet">
@@ -34,7 +34,7 @@
   <nav aria-label="上位ページ"><a href="/">化学ツール一覧</a> / <a href="../">分析化学</a></nav>
 <h1>公式と記号一覧 <small lang="en">Formulas and Symbols</small></h1>
 <p>求めたい量から式を選ぶ。各見出しから、導出や計算例に戻れる。</p>
-<nav class="jump"><a href="#amount">物質量と濃度</a> <a href="#stats">測定値と信頼区間</a> <a href="#tests">分散と平均値の比較</a> <a href="#relative-error">相対誤差</a> <a href="#uncertainty">不確かさの伝播</a> <a href="#quality">検量線と定量限界</a> <a href="#spike">標準添加と回収率</a> <a href="#constants">平衡定数の使い分け</a> <a href="#ice">平衡濃度と共通イオン</a> <a href="#activity">イオン強度と活量</a> <a href="#acid">酸・塩基と水のイオン積</a> <a href="#buffer">緩衝液と滴定</a> <a href="#phosphate">リン酸の段階解離と調製</a></nav>
+<nav class="jump"><a href="#amount">物質量と濃度</a> <a href="#stats">測定値と信頼区間</a> <a href="#tests">分散と平均値の比較</a> <a href="#relative-error">相対誤差</a> <a href="#uncertainty">不確かさの伝播</a> <a href="#quality">検量線と定量限界</a> <a href="#spike">標準添加と回収率</a> <a href="#constants">平衡定数の使い分け</a> <a href="#ice">平衡濃度と共通イオン</a> <a href="#activity">イオン強度と活量</a> <a href="#acid">酸・塩基と水のイオン積</a> <a href="#buffer">緩衝溶液</a> <a href="#phosphate">リン酸の段階解離と調製</a></nav>
 <section class="panel" id="amount">
 <h2><a href="../concentration/#density">物質量と濃度</a></h2>
 <div class="eq" data-no-i18n>n=\frac{m}{M},\quad c=\frac nV=\frac{1000\rho}{M}\frac{w}{100}</div>
@@ -96,8 +96,8 @@
 <section class="panel" id="constants">
 <h2><a href="../equilibrium/#direction">平衡定数の使い分け</a></h2>
 <div class="eq" data-no-i18n>a\mathrm A+b\mathrm B\rightleftharpoons c\mathrm C+d\mathrm D</div>
-<div class="eq" data-no-i18n>Q=\frac{a(\mathrm C)^c\,a(\mathrm D)^d}{a(\mathrm A)^a\,a(\mathrm B)^b},\quad Q_{\rm eq}=K</div>
-<p>a(X) は X の活量。反応商 Q は今の組成、K は平衡での値。Q が K より小さければ右へ、大きければ左へ進む。以下の濃度式では [X] は平衡濃度の mol/L での数値。</p>
+<div class="eq" data-no-i18n>K=\frac{[\mathrm C]^c[\mathrm D]^d}{[\mathrm A]^a[\mathrm B]^b}</div>
+<p>角括弧は平衡濃度を表す。生成物を分子に、反応物を分母に置く。各濃度の指数は反応式の係数に等しい。</p>
 <h3><a href="../equilibrium/#rates">正逆の反応速度と平衡定数</a></h3>
 <p>反応式の係数 a、b、c、d がそのまま反応次数になる可逆な素反応を考える。正反応と逆反応の速度をそれぞれ v₊、v₋ とする。</p>
 <div class="eq" data-no-i18n>\begin{aligned}v_+&amp;=k_+[\mathrm A]^a[\mathrm B]^b\\{}v_-&amp;=k_-[\mathrm C]^c[\mathrm D]^d\end{aligned}</div>
@@ -136,8 +136,8 @@
 <section class="panel" id="activity">
 <h2><a href="../equilibrium/#activity">イオン強度と活量</a></h2><p>この節の μ はイオン強度。統計の母平均や量子化学の換算質量とは意味が異なる。</p>
 
-<div class="eq" data-no-i18n>\mu=\frac12\sum_i C_i z_i^2,\quad a_i=f_i\frac{C_i}{C^\circ}</div>
-<p>Cᵢ はイオン濃度、zᵢ は電荷数、fᵢ は活量係数。C° = 1 mol/L。講義では数値を使い aᵢ = fᵢ Cᵢ と書く。</p>
+<div class="eq" data-no-i18n>\mu=\frac12\sum_i C_i z_i^2,\quad a_i=f_i C_i</div>
+<p>μ はイオン強度。イオン i について、Cᵢ は濃度（mol/L での数値）、zᵢ は電荷数、aᵢ は活量、fᵢ は活量係数。</p>
 <h3><a href="../equilibrium/#thermo">濃度平衡定数と熱力学的平衡定数</a></h3>
 <div class="eq" data-no-i18n>K_{\rm eq}^{0}=\frac{a_{\mathrm A}a_{\mathrm B}}{a_{\mathrm{AB}}}=\frac{f_{\mathrm A}f_{\mathrm B}}{f_{\mathrm{AB}}}K_{\rm eq}</div>
 <div class="eq" data-no-i18n>K_{\rm eq}=\frac{f_{\rm AB}}{f_{\rm A}f_{\rm B}}K_{\rm eq}^0</div>
@@ -165,8 +165,9 @@
 <div class="eq" data-no-i18n>K_aK_b=K_w\approx[\mathrm H^+][\mathrm{OH}^-]</div>
 <p>同じ共役対を使う。pK は −log₁₀ K。25 °C での水のイオン積は約 10⁻¹⁴。</p>
 <h3><a href="../acid-base/#water-product">水のイオン積と pH</a></h3>
-<div class="eq" data-no-i18n>\mathrm{pH}=-\log_{10}a_{\mathrm H^+}\approx-\log_{10}[\mathrm H^+]</div>
-<div class="eq" data-no-i18n>\mathrm{pOH}\approx-\log_{10}[\mathrm{OH}^-]</div>
+<p>希薄水溶液では、H⁺ と OH⁻ の濃度を mol/L で表し、その数値の負の常用対数をとる。</p>
+<div class="eq" data-no-i18n>\mathrm{pH}=-\log_{10}[\mathrm H^+]</div>
+<div class="eq" data-no-i18n>\mathrm{pOH}=-\log_{10}[\mathrm{OH}^-]</div>
 <div class="eq" data-no-i18n>\mathrm{pH}+\mathrm{pOH}=\mathrm pK_w</div>
 <h3>弱酸の pH</h3>
 <div class="eq" data-no-i18n>K_a=\frac{x^2}{C-x},\quad x\approx\sqrt{K_a C}</div>
@@ -177,14 +178,11 @@
 <p>25 °C で弱塩基の初濃度を C_B とする。ここで使う pKₐ は共役酸の値で、NH₃ なら NH₄⁺ の値を使う。水の電離を無視でき、塩基の電離の割合が小さい場合の近似。</p>
 </section>
 <section class="panel" id="buffer">
-<h2><a href="../acid-base/#buffer">緩衝液と滴定</a></h2>
+<h2><a href="../acid-base/#buffer">緩衝溶液</a></h2>
 <div class="eq" data-no-i18n>\mathrm{pH}\approx\mathrm pK_a+\log_{10}\frac{[\mathrm{A}^-]}{[\mathrm{HA}]}</div>
 
 <div class="eq" data-no-i18n>\mathrm{pH}\approx\mathrm pK_a+\log_{10}\frac{n(\mathrm A^-)}{n(\mathrm{HA})}</div>
 <p>中和を先に計算し、酸と共役塩基が十分に残るときに限り物質量の比を使う。</p>
-<h3><a href="../acid-base/#titration">滴定曲線の計算</a></h3>
-<div class="eq" data-no-i18n>h+B=\frac{K_w}{h}+\frac{C K_a}{K_a+h}</div>
-<p>酢酸を NaOH で滴定したときの電荷均衡。h は [H⁺]、B は [Na⁺]、C は混合後の酢酸と酢酸イオンの濃度の和。</p>
 </section>
 <section class="panel" id="phosphate">
 <h2><a href="../acid-base/#phosphate">リン酸の段階解離と調製</a></h2>

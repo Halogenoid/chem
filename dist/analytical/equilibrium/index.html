@@ -20,31 +20,30 @@
 <link rel="stylesheet" href="/analytical/analysis.css?v=4dcdd011732c">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
-<script defer src="/assets/language.js?v=4cde70df6d71"></script>
+<script defer src="/assets/language.js?v=44cf2a420b83"></script>
 <!-- /chem:language -->
 <script defer src="/assets/directory-return.js?v=428e5ed4fcbb"></script>
 <link rel="stylesheet" href="/vendor/katex-0.16.22/katex.min.css?v=b075123b50e5">
 <script defer src="/vendor/katex-0.16.22/katex.min.js?v=e8d885505949"></script>
 <script defer src="/physical/quantum/lesson.js?v=7948e8f69de4"></script>
-<script defer src="/analytical/notation.js?v=48e3ac55605c"></script>
+<script defer src="/analytical/notation.js?v=b9b16a4b6145"></script>
 <script defer src="../math.js?v=b27cd5ec8ffa"></script>
-<script defer src="../lab.js?v=25f2ed6885b6"></script>
+<script defer src="../lab.js?v=ddf6fc8912fc"></script>
 </head>
 <body>
 <main class="chapter-view">
   <nav aria-label="上位ページ"><a href="/">化学ツール一覧</a> / <a href="../">分析化学</a> / <a href="../equilibria/">溶液内の化学平衡</a></nav>
 <div class="chapter-title"><h1>化学平衡の基礎 <small lang="en">Fundamentals of Chemical Equilibrium</small></h1><svg viewBox="0 0 80 52" aria-hidden="true" class="sketch" stroke-width="2.2" fill="none" stroke="var(--directory-green,#286b5e)" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20H72L61 10 M72 32H8L19 42"/><path stroke="var(--directory-purple,#ad8bd5)" stroke-width="2.6" d="M32 10H45 M35 42H48"/></svg></div>
-<nav class="jump"><a href="#direction">反応商と平衡定数</a> <a href="#ice">平衡濃度の求め方</a> <a href="#shift">共通イオン効果</a> <a href="#balance">物質収支と電荷均衡</a> <a href="#activity">イオン強度と活量</a> <a href="../formulas/#constants">公式と記号一覧</a></nav>
+<nav class="jump"><a href="#direction">動的平衡と平衡定数</a> <a href="#ice">平衡濃度の求め方</a> <a href="#shift">共通イオン効果</a> <a href="#balance">物質収支と電荷均衡</a> <a href="#activity">イオン強度と活量</a> <a href="../formulas/#constants">公式と記号一覧</a></nav>
 <section class="panel" id="direction">
-<h2>反応商と平衡定数</h2>
-<p>まず反応の向きを予測し、次にどこまで進むかを計算する。酸塩基平衡では、この計算で得た H⁺ の活量から pH が決まる。</p>
+<h2>動的平衡と平衡定数</h2>
+<p>平衡に達しても、正反応と逆反応は続く。両者の速度が等しくなると、各成分の濃度は一定になる。濃度が互いに等しいとは限らない。</p>
 
 <div class="reaction"><div class="eq" data-no-i18n>a\mathrm{A}+b\mathrm{B} \rightleftharpoons  c\mathrm{C}+d\mathrm{D}</div></div>
 <div class="key-formula">
-<div class="eq" data-no-i18n>Q=\frac{a(\mathrm{C})^c\,a(\mathrm{D})^d}{a(\mathrm{A})^a\,a(\mathrm{B})^b}</div>
+<div class="eq" data-no-i18n>K=\frac{[\mathrm C]^c[\mathrm D]^d}{[\mathrm A]^a[\mathrm B]^b}</div>
 </div>
-<p>a(X) は化学種 X の活量。現在の状態で Q を計算し、同じ温度での平衡定数 K と比較する。濃度を変えた直後に Q が変化し、新しい平衡へ向かう。</p>
-<dl class="pairs"><div><dt>Q &lt; K</dt><dd>正方向へ進む。</dd></div><div><dt>Q = K</dt><dd>動的平衡。正逆の速度は等しいが、各成分の濃度が等しいとは限らない。</dd></div><div><dt>Q &gt; K</dt><dd>逆方向へ進む。</dd></div></dl>
+<p>角括弧は平衡濃度を表す。生成物を分子に、反応物を分母に置く。各濃度の指数は反応式の係数に等しい。</p>
 <h3>ルシャトリエの原理</h3><p>平衡にある系は、加えた変化を弱める向きに応答する。触媒は平衡への到達を速めるが K は変えない。反応速度式の次数は一般に反応式の係数だけでは決まらない。</p>
 
 <details class="practice"><summary><span>小テスト · ルシャトリエの原理を説明する</span></summary><div>
@@ -63,17 +62,16 @@
 <p>多段階反応の速度式は反応機構に依存する。全体の反応式の係数から反応次数を決めることはできない。</p>
 <details class="practice"><summary><span>平衡定数と反応速度式で指数が異なる理由</span></summary><div>
 <div class="eq" data-no-i18n>\mathrm{A}+\mathrm{B} \rightleftharpoons  \mathrm{C}+\mathrm{D}</div>
-<div class="eq" data-no-i18n>\begin{aligned}k_+[\mathrm{A}][\mathrm{B}]&amp;=k_-[\mathrm{C}][\mathrm{D}]\\{}K&amp;=\frac{[\mathrm{C}][\mathrm{D}]}{[\mathrm{A}][\mathrm{B}]}=\frac{k_+}{k_-}\end{aligned}</div><p>可逆な素反応では正逆の速度を等置して濃度平衡定数を速度定数の比で表せる。多段階の反応では機構を考える。下の反応では Q の分母に I⁻ の活量が 3 乗で入るが、観測される速度は I⁻ に 1 次となる。</p>
+<div class="eq" data-no-i18n>\begin{aligned}k_+[\mathrm{A}][\mathrm{B}]&amp;=k_-[\mathrm{C}][\mathrm{D}]\\{}K&amp;=\frac{[\mathrm{C}][\mathrm{D}]}{[\mathrm{A}][\mathrm{B}]}=\frac{k_+}{k_-}\end{aligned}</div><p>下の反応では、平衡定数の分母に入る I⁻ の濃度は 3 乗になる。一方、実測した反応速度は I⁻ の濃度に比例する。</p>
 <div class="eq" data-no-i18n>\mathrm{S}_2\mathrm{O}_8^{2-}+3\mathrm{I}^- \rightleftharpoons  2\mathrm{SO}_4^{2-}+\mathrm{I}_3^-</div>
 <div class="eq" data-no-i18n>v=k[\mathrm{S}_2\mathrm{O}_8^{2-}][\mathrm{I}^-]</div>
 </div></details>
 <details class="practice"><summary><span>ギブズエネルギーと反応の向き</span></summary><div>
 <div class="eq" data-no-i18n>\begin{aligned}G&amp;=H-TS\\{}\Delta G&amp;=\Delta H-T\Delta S\quad(T=\text{const.})\end{aligned}</div>
-<div class="eq" data-no-i18n>\begin{aligned}\Delta_{\rm r}G&amp;=RT\ln\frac QK\\{}\Delta_{\rm r}G^\circ&amp;=-RT\ln K\end{aligned}</div>
-<p>定温・定圧で Q &lt; K なら反応ギブズエネルギーは負で、正方向へ進む。平衡でゼロになるのは ΔᵣG。H はエンタルピー、S はエントロピー、T は絶対温度。</p>
+<p>H はエンタルピー、S はエントロピー、T は絶対温度。温度と圧力が一定のとき、ΔG が負になる向きに反応が自発的に進む。</p>
 </div></details>
 <h3>反応式から平衡定数を選ぶ</h3>
-<p>平衡での濃度を [ ] で表す。まず生成物を分子に、反応物を分母に置き、係数を指数にする。純固体と希薄溶液の溶媒は活量を 1 として省く。</p>
+<p>純固体と希薄水溶液中の水は、活量を 1 として平衡定数の式から省く。</p>
 <p>講義では平衡定数を一般に K と書き、個々の反応では添字を付ける。下の濃度式は活量係数を 1 とした近似で、各濃度は mol/L での数値を使う。</p>
 <div class="constant"><strong>酸解離定数</strong>
 <div class="eq" data-no-i18n>\mathrm{HA} \rightleftharpoons  \mathrm{H}^++\mathrm{A}^-</div>
@@ -134,7 +132,7 @@
 </section>
 <section class="panel" id="shift">
 <h2>共通イオン効果</h2><div class="reaction"><div class="eq" data-no-i18n>\mathrm{AB}(\mathrm{aq}) \rightleftharpoons  \mathrm{A}^++\mathrm{B}^-</div></div>
-<p>溶液に B⁻ を加えると、一時的に Q が K を超える。A⁺ と B⁻ が結びつく逆反応が優勢になり、新しい平衡で正逆の速度が再び等しくなる。</p>
+<p>B⁻ を加えると、A⁺ と B⁻ が結びついて AB に戻る逆反応が優勢になる。新しい平衡では、加える前より A⁺ の濃度が低くなる。</p>
 <details class="practice"><summary><span>溶けた AB に MB を加えた場合の物質収支と電荷均衡</span></summary><div>
 <p>混合後の分析濃度は AB が 0.10、完全解離する MB が 0.20 mol/L。ここでは AB も水溶液中にあり、その濃度を式に含める。</p>
 <div class="eq" data-no-i18n>\begin{aligned}\mathrm{AB}(\mathrm{aq})&amp; \rightleftharpoons  \mathrm{A}^++\mathrm{B}^-\\{}\mathrm{MB}&amp; \rightarrow  \mathrm{M}^++\mathrm{B}^-\end{aligned}</div>
@@ -193,27 +191,26 @@
 </div></details>
 </section>
 <section class="panel" id="activity">
-<h2>イオン強度と活量</h2><p>Cᵢ は各イオンの濃度、zᵢ は電荷数、μ はイオン強度、fᵢ は活量係数。別の表記では μ を I、fᵢ を γᵢ と書く。</p>
+<h2>イオン強度と活量</h2><p>μ はイオン強度、Cᵢ はイオン i の濃度、zᵢ はその電荷数。すべてのイオンについて、濃度に電荷数の二乗を掛けて足し、合計を 2 で割る。</p>
 
 <div class="key-formula">
-<div class="eq" data-no-i18n>\mu=\frac12\sum_i C_i z_i^2,\qquad a_i=f_i\frac{C_i}{C^\circ}</div>
-</div><p class="hint">講義の aᵢ = fᵢ Cᵢ では、Cᵢ に mol/L での数値を入れる。標準濃度 C° を明記すると上の式になる。</p>
+<div class="eq" data-no-i18n>\mu=\frac12\sum_i C_i z_i^2,\qquad a_i=f_i C_i</div>
+</div><p class="hint">aᵢ はイオン i の活量、fᵢ はその活量係数。Cᵢ には mol/L での数値を使う。</p>
 
-<p>全イオンの濃度を電荷の二乗で重み付けする。希薄な水溶液の例で、同じ濃度の NaCl と CaCl₂ を比べる。ここでは C° = 1 mol/L。</p>
+<p>完全解離を仮定して、同じ濃度の NaCl と CaCl₂ のイオン強度を比べよう。</p>
 <details class="practice"><summary><span>電解質を選んでイオン強度を計算する</span></summary>
 <form class="lab" data-lab="ionic" novalidate>
 <div class="inputs"><label><span>電解質</span><select name="salt"><option value="0">NaCl</option><option value="1">CaCl₂</option><option value="2">LaCl₃</option></select></label>
 <label><span>c (mmol/L)</span><input type="number" name="c" value="0.5" min="0.01" max="1.5" step="any" required></label></div>
 <div class="answer" aria-live="polite"></div><button type="reset">初期値に戻す</button></form>
 </details>
-<p class="hint">25 °C、完全解離を仮定した比較。極希薄溶液でのデバイ・ヒュッケルの極限則 log₁₀fᵢ ≈ −0.509 zᵢ² √(μ/C°) による概算。多価イオンや高濃度ではずれが大きくなる。</p>
 <details class="practice"><summary><span>CaCl₂ で μ = 3c になる理由</span></summary><div><div class="eq" data-no-i18n>\begin{aligned}\mu&amp;=\frac12[c\times2^2+2c\times(-1)^2]\\{}&amp;=3c\end{aligned}</div></div></details>
 <p>熱力学的平衡定数は活量で表す。濃度で表した見かけの平衡定数は、イオン強度によって変わり得る。</p>
 
 <details class="practice"><summary><span>0.10 mol/L Al₂(SO₄)₃ のイオン強度</span></summary><div>
 <div class="eq" data-no-i18n>\mathrm{Al}_2(\mathrm{SO}_4)_3 \rightarrow  2\mathrm{Al}^{3+}+3\mathrm{SO}_4^{2-}</div>
 <div class="eq" data-no-i18n>\begin{aligned}\mu&amp;=\frac12[0.20\times3^2+0.30\times(-2)^2]\\{}&amp;=1.50\,\mathrm{mol/L}\end{aligned}</div>
-<p>完全解離を仮定した値。この濃度で希薄溶液の極限則は使えない。</p>
+<p>完全解離を仮定した値。</p>
 </div></details>
 <details class="practice"><summary><span>0.10 mol/L KCl の平均活量係数を求める</span></summary><div>
 <p>25 °C の拡張デバイ・ヒュッケル式で、μ は mol/L、イオンサイズ αᵢ は Å での数値を用いる。K⁺ と Cl⁻ はともに αᵢ = 3 Å と仮定する。</p>
@@ -238,8 +235,8 @@
 <p>イオン強度 μ が 0 に近づくと、二つの定数は同じ値に近づく。</p>
 <div class="eq" data-no-i18n>\mu\to0\quad\Rightarrow\quad f_i\to1,\quad K_{\rm eq}\to K_{\rm eq}^0</div>
 <details class="practice"><summary><span>小テスト · 活量とは何か？</span></summary><div>
-<p>活量はイオン間の相互作用を含めた、平衡を決める実効的な濃度を標準濃度に対して表した無次元量。無限希釈で fᵢ は 1 に近づく。</p>
-<p>濃度は標準濃度に対する比で表す。温度一定で共通イオンを含まない塩を加え、遮蔽により両イオンの活量係数が下がると、未解離の AB の活量係数がほぼ 1 なら、濃度で表した定数が大きくなり解離が進み得る。</p>
+<p>活量はイオン間の相互作用を考慮した実効的な濃度を表す。溶液を薄めると、活量係数 fᵢ は 1 に近づく。</p>
+<p>共通イオンを含まない塩を加えると、イオン間の引力が弱まり、弱電解質の解離が進むことがある。</p>
 </div></details>
 </section>
 <nav class="chapter-navigation"><a href="../equilibria/">← <span>溶液内の化学平衡</span></a> <a href="../acid-base/"><span>酸塩基平衡</span> →</a></nav><p class="refs"><span>参考資料</span> · <cite>Christian’s Analytical Chemistry</cite>, Ch. 6</p>

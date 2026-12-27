@@ -20,15 +20,15 @@
 <link rel="stylesheet" href="/analytical/analysis.css?v=4dcdd011732c">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
-<script defer src="/assets/language.js?v=4cde70df6d71"></script>
+<script defer src="/assets/language.js?v=44cf2a420b83"></script>
 <!-- /chem:language -->
 <script defer src="/assets/directory-return.js?v=428e5ed4fcbb"></script>
 <link rel="stylesheet" href="/vendor/katex-0.16.22/katex.min.css?v=b075123b50e5">
 <script defer src="/vendor/katex-0.16.22/katex.min.js?v=e8d885505949"></script>
 <script defer src="/physical/quantum/lesson.js?v=7948e8f69de4"></script>
-<script defer src="/analytical/notation.js?v=48e3ac55605c"></script>
+<script defer src="/analytical/notation.js?v=b9b16a4b6145"></script>
 <script defer src="../math.js?v=b27cd5ec8ffa"></script>
-<script defer src="../lab.js?v=25f2ed6885b6"></script>
+<script defer src="../lab.js?v=ddf6fc8912fc"></script>
 </head>
 <body>
 <main class="chapter-view">
@@ -39,7 +39,7 @@
 <h2>酸・塩基と塩のpH</h2>
 <p>酢酸が水に H⁺ を渡すと、酢酸イオンと H₃O⁺ ができる。逆向きには酢酸イオンが H⁺ を受け取る。以下では水中の H₃O⁺ を H⁺ と略す。</p>
 <div class="reaction"><div class="eq" data-no-i18n>\mathrm{CH}_3\mathrm{COOH}+\mathrm{H}_2\mathrm{O} \rightleftharpoons  \mathrm{CH}_3\mathrm{COO}^-+\mathrm{H}_3\mathrm{O}^+</div></div>
-<p>塩酸は水中でほぼ完全に電離するが、酢酸は一部しか電離しない。同じ濃度でも H⁺ の活量が違うため pH が変わる。</p>
+<p>塩酸は水中でほぼ完全に電離するが、酢酸は一部しか電離しない。同じ初濃度でも、塩酸のほうが H⁺ の濃度が高く、pH は低い。</p>
 
 <h3 id="acetic-ka">酢酸の酸解離定数</h3>
 <p>HOAc は酢酸 CH₃COOH、OAc⁻ は酢酸イオン CH₃COO⁻ を表す。</p>
@@ -55,9 +55,10 @@
 <h3 id="water-product">水のイオン積と pH</h3>
 <div class="eq" data-no-i18n>2\mathrm{H}_2\mathrm{O} \rightleftharpoons  \mathrm{H}_3\mathrm{O}^++\mathrm{OH}^-</div>
 <div class="eq" data-no-i18n>K_w\approx[\mathrm{H}^+][\mathrm{OH}^-]</div>
-<p>希薄溶液で H⁺ と OH⁻ の濃度をそれぞれ負の常用対数で表す。</p>
-<div class="eq" data-no-i18n>\mathrm{pH}=-\log_{10}a_{\mathrm H^+}\approx-\log_{10}[\mathrm H^+]</div>
-<div class="eq" data-no-i18n>\mathrm{pOH}\approx-\log_{10}[\mathrm{OH}^-]</div>
+<p>希薄水溶液では、H⁺ と OH⁻ の濃度を mol/L で表し、その数値の負の常用対数をとる。</p>
+<div class="eq" data-no-i18n>\mathrm{pH}=-\log_{10}[\mathrm H^+]</div>
+<div class="eq" data-no-i18n>\mathrm{pOH}=-\log_{10}[\mathrm{OH}^-]</div>
+<p>濃度を使うこの式では、H⁺ の濃度に 1 mol/L より大きい値を入れると pH は負になる。</p>
 <p>水のイオン積の両辺に −log₁₀ をとる。積が和に変わり、pH と pOH が結びつく。</p>
 <div class="eq" data-no-i18n>\begin{aligned}\mathrm pK_w&amp;=-\log_{10}K_w\\{}&amp;\approx-\log_{10}\!\left([\mathrm H^+][\mathrm{OH}^-]\right)\\{}&amp;=-\log_{10}[\mathrm H^+]-\log_{10}[\mathrm{OH}^-]\\{}&amp;\approx\mathrm{pH}+\mathrm{pOH}\end{aligned}</div>
 <div class="key-formula">
@@ -88,7 +89,7 @@
 <div class="key-formula">
 <div class="eq" data-no-i18n>x=[\mathrm{H}^+]\approx\sqrt{K_a C}</div>
 <div class="eq" data-no-i18n>\mathrm{pH}\approx\frac12(\mathrm pK_a-\log_{10} C)</div>
-</div><p>水からの H⁺ が十分少なく、x が C に比べて小さい場合。計算後に x/C を確認する。5% 以下はよく使う目安で、必要な精度に応じて判断する。</p></div></details>
+</div><p>水の電離を無視でき、電離した濃度 x が初濃度 C より十分小さいとき、分母の C − x を C と近似できる。</p></div></details>
 <h3 id="weak-base">弱塩基の濃度から pH を求める</h3>
 <p>25 °C で弱塩基の初濃度を C_B とする。ここで使う pKₐ は共役酸の値で、NH₃ なら NH₄⁺ の値を使う。水の電離を無視でき、塩基の電離の割合が小さい場合の近似。</p>
 <div class="eq" data-no-i18n>\begin{aligned}\mathrm{pOH}&amp;\approx\tfrac12(\mathrm pK_b-\log_{10}C_B)\\{}\mathrm{pH}&amp;\approx14-\mathrm{pOH}\\{}&amp;\approx14-\tfrac12(14-\mathrm pK_a-\log_{10}C_B)\end{aligned}</div>
@@ -111,7 +112,7 @@
 <div class="eq" data-no-i18n>\mathrm pK_a+\mathrm pK_b=\mathrm pK_w</div>
 <div class="eq" data-no-i18n>\mathrm pK=-\log_{10} K</div>
 </div>
-<p>共役酸塩基対の二式を掛けると HA と A⁻ が消える。中性では水素イオンと水酸化物イオンの濃度が等しい。H⁺ の活量が 1 を超えると pH は負になる。</p>
+<p>共役酸塩基対の二式を掛けると HA と A⁻ が消える。中性では H⁺ と OH⁻ の濃度が等しい。</p>
 <div class="eq" data-no-i18n>\mathrm{pH}=\frac{\mathrm pK_w}{2}</div>
 <div class="eq" data-no-i18n>25{}^\circ\mathrm C:\quad\mathrm{pH}=\frac{14.00}{2}=7.00</div>
 <div class="eq" data-no-i18n>37{}^\circ\mathrm C:\quad K_w\approx2.5\times 10^{-14}</div>
@@ -132,7 +133,7 @@
 <div class="eq" data-no-i18n>\begin{aligned}\mathrm{pH}&amp;\approx\frac12(\mathrm pK_a-\log_{10} C)\\{}&amp;\approx3.88\end{aligned}</div>
 <div class="eq" data-no-i18n>\begin{aligned}\mathrm{pOH}&amp;\approx\frac12(\mathrm pK_b-\log_{10} C)\\{}&amp;\approx3.88\end{aligned}</div>
 <div class="eq" data-no-i18n>\begin{aligned}\mathrm pK_a(\mathrm{NH}_4^+)&amp;\approx14-4.76=9.24\\{}\mathrm{pH}&amp;\approx7+\tfrac12(9.24)+\tfrac12(-3)\\{}&amp;=10.12\end{aligned}</div>
-<p>近似で x/C ≈ 13% となり、5% の目安を超える。分母の x を残すと次の値になる。</p>
+<p>この例では、近似計算で求めた x は初濃度 C の約 13% になる。分母の C − x をそのまま使って計算し直す。</p>
 <div class="eq" data-no-i18n>K=\frac{x^2}{C-x}</div>
 <div class="eq" data-no-i18n>\begin{aligned}x&amp;=\frac{\sqrt{K^2+4KC}-K}{2}\\{}&amp;\approx1.24\times 10^{-4}\,\mathrm{mol/L}\end{aligned}</div>
 <div class="eq" data-no-i18n>\begin{aligned}\mathrm{CH}_3\mathrm{COOH}:\quad&amp;\mathrm{pH}\approx3.91\\{}\mathrm{NH}_3:\quad&amp;\mathrm{pH}\approx10.09\end{aligned}</div>
@@ -286,13 +287,8 @@
 <p class="hint">25 °C の理想希薄溶液モデル。酢酸の Kₐ = 1.75 × 10⁻⁵。体積の和を用い、水の自己解離と電荷均衡を含めて計算する。</p>
 <dl class="pairs"><div><dt>半当量点</dt><dd>酢酸と酢酸イオンの量がほぼ等しくなり、pH ≈ pKₐ。強酸にはこの関係を使わない。</dd></div><div><dt>当量点</dt><dd>酸と塩基が化学量論比で反応した点。酢酸イオンの加水分解で、酢酸の滴定では当量点が塩基性になる。</dd></div><div><dt>終点と指示薬</dt><dd>色の変化で判断する終点と当量点は区別する。変色域が急変部に入る指示薬を選ぶ。例はフェノールフタレイン（約 pH 8.2～10）。</dd></div></dl>
 <p>両液が 0.001 mol/L なら、10 mL で pH 4.798、20 mL で 7.735。希薄なため半当量点でも再電離の影響が残り、当量点はフェノールフタレインの変色域より低い。色で判断すると当量体積を過ぎる。</p>
-<details class="practice"><summary><span>酢酸の曲線をどう計算する？</span></summary><div><p>混合後の酢酸の全濃度を C、ナトリウムイオン濃度を B、[H⁺] を h とおく。左辺と右辺が一致する h を二分法で求める。</p><div class="eq" data-no-i18n>[\mathrm{OAc}^-]=\frac{CK_a}{K_a+h},\qquad [\mathrm{OH}^-]=\frac{K_w}h</div>
-<p>この二つを電荷均衡 [H⁺] + [Na⁺] = [OH⁻] + [OAc⁻] に代入する。</p>
-<div class="key-formula">
-<div class="eq" data-no-i18n>h+B=\frac{K_w}h+\frac{CK_a}{K_a+h}</div>
-</div></div></details>
 </section>
-<nav class="chapter-navigation"><a href="../equilibrium/">← <span>化学平衡の基礎</span></a> <a href="../equilibria/"><span>溶液内の化学平衡</span> ↑</a></nav><p class="refs"><span>参考資料</span> · <cite>Christian’s Analytical Chemistry</cite>, Ch. 7 · <a href="https://goldbook.iupac.org/terms/view/P04524">IUPAC · pH</a> · <a href="https://chem.libretexts.org/Bookshelves/Analytical_Chemistry/Analytical_Chemistry_2.1_by_David_Harvey/Analytical_Chemistry_Volume_μ_(Harvey)/09%3A_Titrimetric_Methods/9.02%3A_AcidBase_Titrations">Harvey · 9.2</a></p>
+<nav class="chapter-navigation"><a href="../equilibrium/">← <span>化学平衡の基礎</span></a> <a href="../equilibria/"><span>溶液内の化学平衡</span> ↑</a></nav><p class="refs"><span>参考資料</span> · <cite>Christian’s Analytical Chemistry</cite>, Ch. 7</p>
 </main>
 </body>
 </html>

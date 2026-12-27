@@ -184,10 +184,8 @@
     },
     ionic({salt,c}){
       const z=salt+1,mu=c/2000*(z*z+z);
-      const f=10**(-.509*z*z*Math.sqrt(mu));
-      const ion=[tex`\mathrm{Na}^+`,tex`\mathrm{Ca}^{2+}`,tex`\mathrm{La}^{3+}`][salt];
-      return result([typeset(tex`\mu`),fmt(mu)+' mol/L'],[typeset('f_{'+ion+'}'),fmt(f)],[typeset('a_{'+ion+'}'),fmt(f*c/1000)]) +
-        equation(tex`\mu=\frac12\big(${z}^2+${z}\big)\times ${num(c,8)}\,\mathrm{mmol/L}`);
+      return result([typeset(tex`\mu`),fmt(mu)+' mol/L']) +
+        equation(tex`\begin{aligned}\mu&=\frac12\big(${z}^2+${z}\big)\times ${num(c,8)}\,\mathrm{mmol/L}\\&=${num(mu*1000,8)}\,\mathrm{mmol/L}\end{aligned}`);
     },
     titrate({vol,level,acid}){
       const c=[.1,.01,.001][level],ph=v=>M.titration(v,c,acid),y=ph(vol);

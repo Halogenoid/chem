@@ -6,16 +6,15 @@
   const tex=String.raw;
   const terms={
     'C_B':'C_B','x₀':'x_0','v₊':'v_+','v₋':'v_-',
-    's/√n':tex`s/\sqrt n`,'x/C':tex`x/C`,'a(X)':tex`a(\mathrm X)`,
-    '√(μ/C°)':tex`\sqrt{\mu/C^\circ}`,'log₁₀fᵢ':tex`\log_{10} f_i`,
-    'log₁₀':tex`\log_{10}`,'C°':tex`C^\circ`,'R²':'R^2','s²':'s^2',
+    's/√n':tex`s/\sqrt n`,'x/C':tex`x/C`,
+    'log₁₀':tex`\log_{10}`,'R²':'R^2','s²':'s^2',
     'zᵢ²':'z_i^2','Sₚ':'S_p','S₀':'S_0','S₁':'S_1','V₁':'V_1','V₂':'V_2',
     'Vₓ':'V_x','Vₛ':'V_s','cₛ':'c_s','c₁':'c_1','ΔV':tex`\Delta V`,
-    'αᵢ':tex`\alpha_i`,'γᵢ':tex`\gamma_i`,'MₘNₙ':tex`\mathrm{M}_m\mathrm{N}_n`,
+    'αᵢ':tex`\alpha_i`,'MₘNₙ':tex`\mathrm{M}_m\mathrm{N}_n`,
     'μ':tex`\mu`,'α':tex`\alpha`,'ρ':tex`\rho`,'Δ':tex`\Delta`,
-    'μ/C°':tex`\mu/C^\circ`,'μg':tex`\mu\mathrm{g}`,
+    'μg':tex`\mu\mathrm{g}`,
     'pH':tex`\mathrm{pH}`,'pOH':tex`\mathrm{pOH}`,'pK':tex`\mathrm pK`,
-    'Q < K':'Q<K','Q = K':'Q=K','Q > K':'Q>K','t*':'t^*',
+    't*':'t^*',
     '[HPO₄²⁻]/[H₂PO₄⁻]':tex`\frac{[\mathrm{HPO}_4^{2-}]}{[\mathrm H_2\mathrm{PO}_4^-]}`
   };
   for(const letter of 'axdfCz')terms[letter+'ᵢ']=letter+'_i';
