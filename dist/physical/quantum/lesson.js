@@ -7,3 +7,11 @@ if (window.katex) {
     });
   }
 }
+
+// A formula-sheet link should expose its table even on a fresh page load.
+function revealQuantumTable() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target?.matches('.quantum details[id]')) target.open = true;
+}
+revealQuantumTable();
+window.addEventListener('hashchange', revealQuantumTable);

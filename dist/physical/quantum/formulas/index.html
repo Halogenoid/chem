@@ -19,13 +19,13 @@
   <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
-<script defer src="/assets/language.js?v=2db8ebd5179f"></script>
+<script defer src="/assets/language.js?v=2598e84586be"></script>
 <!-- /chem:language -->
 
 <link rel="stylesheet" href="/vendor/katex-0.16.22/katex.min.css?v=b075123b50e5">
 <script defer src="/vendor/katex-0.16.22/katex.min.js?v=e8d885505949"></script>
-<script defer src="/physical/quantum/lesson.js?v=7948e8f69de4"></script>
-<link rel="stylesheet" href="/physical/quantum/lesson.css?v=d2e65e9e7f00">
+<script defer src="/physical/quantum/lesson.js?v=0651d31ce87a"></script>
+<link rel="stylesheet" href="/physical/quantum/lesson.css?v=efe904f8a44b">
 </head>
 <body>
 <main class="chapter-view quantum" id="top">
@@ -43,6 +43,7 @@
 <section><h2><a href="/physical/quantum/fundamentals/#duality">波動性と粒子性</a></h2><div class="eq" data-no-i18n>\lambda=h/p,\quad \Delta x\,\Delta p_x\ge\hbar/2</div>
 <div class="eq" data-no-i18n>\Delta p_x=m\Delta v,\qquad \Delta x_{\min}=\frac{h}{4\pi\Delta p_x}</div>
 <div class="eq" data-no-i18n>\hbar=\frac{h}{2\pi},\quad k=\frac{2\pi}\lambda,\quad p=\hbar k</div>
+<div class="qlinks"><a href="/physical/quantum/fundamentals/#wavelength">野球ボールと電子の波長</a></div>
 <div class="examples"><a href="/physical/quantum/fundamentals/#bullet">応用｜弾丸の位置の不確かさ</a></div></section>
 <section><h2><a href="/physical/quantum/fundamentals/#probability">波動関数と確率</a></h2><div class="eq" data-no-i18n>\rho=|\psi|^2,\quad\int\rho\,dx=1</div>
 <div class="eq" data-no-i18n>\langle f\rangle=\sum_i f_i p_i,\qquad\bar f=\frac1N\sum_{j=1}^N f_j</div>
@@ -53,9 +54,11 @@
 <div class="eq" data-no-i18n>p=\frac{nRT}V,\quad\left(\frac{\partial p}{\partial V}\right)_{n,T}=-\frac{nRT}{V^2}=-\frac pV</div>
 <div class="examples"><a href="/physical/quantum/fundamentals/#gas">応用｜理想気体の圧力と体積</a></div></section>
 <section><h2><a href="/physical/quantum/fundamentals/#operators">演算子と固有値</a></h2><div class="eq" data-no-i18n>\hat p_x=-i\hbar\partial_x,\quad\hat A\psi=\alpha\psi</div>
+<div class="eq" data-no-i18n>\frac{d^n}{dx^n}e^{ax}=a^ne^{ax}</div>
 <div class="eq" data-no-i18n>\langle A\rangle=\int\psi^*(x)\hat A\psi(x)\,dx</div>
 <p>演算子を作用させて元の波が残れば、その係数が固有値。平面波では運動量の固有値が ℏk になる。</p>
 <div class="eq" data-no-i18n>\psi=e^{ikx},\qquad\hat p_x\psi=\hbar k\,\psi</div>
+<div class="qlinks"><a href="/physical/quantum/fundamentals/#exponential">微分しても形の変わらない関数</a></div>
 <div class="examples"><a href="/physical/quantum/fundamentals/#plane">応用｜平面波の運動量</a></div></section>
 <section><h2><a href="/physical/quantum/fundamentals/#schrodinger">シュレディンガー方程式</a></h2><div class="eq" data-no-i18n>\hat H\psi=E\psi</div>
 <div class="eq" data-no-i18n>\hat H=-\frac{\hbar^2}{2m}\frac{d^2}{dx^2}+U(x)</div>
@@ -97,6 +100,7 @@
 <div class="eq" data-no-i18n>\Delta v=\pm1,\qquad E_1-E_0=\hbar\omega=hc\tilde\nu</div>
 <div class="eq" data-no-i18n>\tilde\nu=\frac{1}{2\pi c}\sqrt{\frac k\mu},\quad k=\mu(2\pi c\tilde\nu)^2</div>
 <p>赤外吸収には双極子モーメントの変化が必要。v は振動量子数、ν は振動数、ν̃ = 1/λ は光の波数。</p>
+<div class="qlinks"><a href="/physical/quantum/models/#hermite">エルミート多項式と規格化</a><a href="/physical/quantum/models/#diatomics">二原子分子の振動波数・力の定数・結合長</a></div>
 <div class="examples"><a href="/physical/quantum/models/#mass">応用｜¹H³⁵Cl の換算質量</a><a href="/physical/quantum/models/#force">応用｜¹H³⁵Cl の力の定数</a></div></section>
 <section><h2><a href="/physical/quantum/models/#rotation">剛体回転子</a></h2>
 <div class="eq" data-no-i18n>I=\mu r^2,\qquad E_J=\frac{\hbar^2}{2I}J(J+1)</div>
@@ -106,6 +110,7 @@
 <div class="eq" data-no-i18n>\nu_J=\frac{E_{J+1}-E_J}{h}=2B(J+1)</div>
 <div class="eq" data-no-i18n>\Delta\nu=\nu_{J+1}-\nu_J=2B=\frac h{4\pi^2I}</div>
 <div class="eq" data-no-i18n>I=\frac h{4\pi^2\Delta\nu},\quad r=\sqrt{\frac I\mu}</div>
+<div class="qlinks"><a href="/physical/quantum/models/#harmonics">球面調和関数の一覧（ℓ = 0～3）</a></div>
 <div class="examples"><a href="/physical/quantum/models/#bond">応用｜¹H³⁵Cl の結合長</a></div></section>
 </article><h2 id="group3">原子の構造</h2>
 <p>水素原子では n₁ が下の準位、n₂ が上の準位。</p>
@@ -114,6 +119,7 @@
 <div class="examples"><a href="/physical/quantum/atomic-structure/#radius">応用｜水素原子の半径とエネルギー</a></div></section>
 <section><h2><a href="/physical/quantum/atomic-structure/#spectrum">水素原子スペクトル</a></h2><div class="eq" data-no-i18n>\tilde\nu=\tilde R_{\rm H}\left(\frac1{n_1^2}-\frac1{n_2^2}\right)</div>
 <p>下の準位 n₁ は系列ごとに固定する。最小波数は n₂ = n₁ + 1、系列極限は n₂ → ∞ で求める。</p>
+<div class="qlinks"><a href="/physical/quantum/atomic-structure/#lyman-long">ライマン系列の長波長端</a></div>
 <div class="examples"><a href="/physical/quantum/atomic-structure/#lyman">応用｜ライマン系列の短波長端</a><a href="/physical/quantum/atomic-structure/#balmer">応用｜バルマー系列の最小波数と最大波数</a></div></section>
 </article><nav class="topic-navigation"><a href="/physical/quantum/">量子化学</a><a href="#top">ページの先頭へ</a></nav>
 </main>

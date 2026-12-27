@@ -89,3 +89,27 @@
   .quantum details[open] {padding-inline:.4rem 0}
   .quantum .eq {font-size:.95rem}
 }
+
+.quantum .qdata {max-width:36rem;font-variant-numeric:tabular-nums}
+.quantum .qdata tbody th {background:transparent;font-weight:550}
+.quantum .qdata tbody tr+tr > * {border-top:1px solid var(--line)}
+.quantum .numbers :is(td,th):not(:first-child) {text-align:right}
+.quantum .qdata.harmonics {table-layout:fixed}
+.quantum .harmonics thead th:first-child {width:2rem}
+.quantum .harmonics thead th:nth-child(2) {width:2.8rem}
+.quantum .harmonics .eq {margin:0;text-align:left}
+.quantum .harmonics .katex-display {margin:.12rem 0}
+.quantum .qlinks {display:flex;gap:.1rem 1rem;flex-wrap:wrap}
+.quantum .qlinks a {padding-block:.3rem}
+.quantum :is(details,h3)[id] {scroll-margin-top:1rem}
+@media(max-width:540px){
+  .quantum .harmonics .eq {font-size:clamp(.67rem,3.1vw,.9rem)}
+  .quantum .qdata.harmonics :is(th,td) {padding:.28rem .1rem}
+  .quantum .qdata.harmonics th:first-child {width:1.3rem}
+  .quantum .qdata.harmonics th:nth-child(2) {width:1.8rem}
+  .quantum .qdata.numbers {font-size:clamp(.74rem,3.35vw,.9rem)}
+}
+/* Keep the box icon and the disclosure arrow in their own columns. */
+.quantum a.direct-card > svg {grid-column:1;grid-row:1;width:100%;max-width:4.35rem}
+.quantum a.direct-card > strong {grid-column:2;grid-row:1;min-width:0;overflow-wrap:anywhere}
+.quantum a.direct-card::after {grid-column:3;grid-row:1}
