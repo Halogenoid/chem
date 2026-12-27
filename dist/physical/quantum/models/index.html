@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
-<script defer src="/assets/language.js?v=490b705947a6"></script>
+<script defer src="/assets/language.js?v=2a8cf89047c4"></script>
 <!-- /chem:language -->
 
 <link rel="stylesheet" href="/vendor/katex-0.16.22/katex.min.css?v=b075123b50e5">
@@ -83,10 +83,11 @@
 <div class="eq" data-no-i18n>\omega=\sqrt{k/\mu}=2\pi\nu</div>
 </div>
 <p>片方の原子が非常に重いとき、換算質量は軽い原子の質量に近づく。HCl では Cl が H よりずっと重いので、計算値が H の質量に近いかを確認できる。</p>
-<h3 class="application" id="mass">応用｜¹H³⁵Cl の換算質量</h3><p>次の同位体の質量と存在率を使い、¹H³⁵Cl の換算質量を kg で有効数字 3 桁まで求める。1 u = 1.66054 × 10⁻²⁷ kg とする。</p>
-<table><thead><tr><th>核種</th><th>m / u</th><th>存在率 / %</th></tr></thead><tbody><tr><td>¹H</td><td>1.0078</td><td>99.9885</td></tr><tr><td>²H</td><td>2.0140</td><td>0.0115</td></tr><tr><td>³⁵Cl</td><td>34.9688</td><td>75.76</td></tr><tr><td>³⁷Cl</td><td>36.9651</td><td>24.24</td></tr></tbody></table><p>核種が指定されているため、¹H と ³⁵Cl の質量をそのまま選ぶ。</p>
-<div class="eq" data-no-i18n>\mu=\frac{1.0078\times34.9688}{1.0078+34.9688}\,\mathrm u</div>
-<div class="eq" data-no-i18n>=0.97957\ldots\,\mathrm u\approx1.63\times10^{-27}\,\mathrm{kg}</div>
+<h3 class="application" id="mass">応用｜¹H³⁵Cl の換算質量</h3><p>表から ¹H³⁵Cl の換算質量を kg で有効数字 3 桁まで求める。1 u = 1.66054 × 10⁻²⁷ kg とする。</p>
+<table><thead><tr><th>核種</th><th>m / u</th><th>存在率 / %</th></tr></thead><tbody><tr><td>¹H</td><td>1.0078</td><td>99.9885</td></tr><tr><td>²H</td><td>2.0140</td><td>0.0115</td></tr><tr><td>³⁵Cl</td><td>34.9688</td><td>75.76</td></tr><tr><td>³⁷Cl</td><td>36.9651</td><td>24.24</td></tr></tbody></table><p>結合の伸び縮みに使う質量は、二つの原子の換算質量 μ だ。核種が決まっているので、存在率で平均せず、¹H と ³⁵Cl の行の質量を使う。</p>
+<div class="eq" data-no-i18n>\begin{aligned}\mu&amp;=\frac{m_1m_2}{m_1+m_2}\\&amp;=\frac{1.0078\times34.9688}{1.0078+34.9688}\,\mathrm u\\&amp;=0.979568\ldots\,\mathrm u\end{aligned}</div>
+<div class="eq" data-no-i18n>\begin{aligned}\mu&amp;\approx0.97957\times1.66054\times10^{-27}\,\mathrm{kg}\\&amp;\approx1.63\times10^{-27}\,\mathrm{kg}\end{aligned}</div>
+<p class="takeaway">予想どおり、μ は軽い ¹H の質量より少し小さい。この μ を使えば、振動の速さから結合の硬さを求められる。</p>
 <details><summary>古典的な振動とエネルギー保存</summary>
 <p>最大変位を A とし、伸び切った位置から時間を測る。変位を微分して速度を求めると、位置エネルギーと運動エネルギーの和は一定になる。</p>
 <div class="eq" data-no-i18n>x=A\cos\omega t,\quad\dot x=-A\omega\sin\omega t</div>
@@ -254,11 +255,15 @@
 <div class="eq" data-no-i18n>\tilde\nu=\frac{1}{2\pi c}\sqrt{\frac k\mu}</div>
 <div class="eq" data-no-i18n>k=\mu(2\pi c\tilde\nu)^2</div>
 </div>
-<p>先に求めた換算質量は 1.6266… × 10⁻²⁷ kg。ここからの二問では指定の 1.627 × 10⁻²⁷ kg を使い、赤外光から結合の硬さを、マイクロ波から結合長を求める。</p>
+
 <h3 class="application" id="force">応用｜¹H³⁵Cl の力の定数</h3><p>基本振動の波数 2.886 × 10³ cm⁻¹ から、力の定数を N/m で有効数字 3 桁まで求める。指定値は c = 2.998 × 10⁸ m/s、μ = 1.627 × 10⁻²⁷ kg。</p>
-<div class="eq" data-no-i18n>\tilde\nu=2.886\times10^5\ \mathrm{m^{-1}}</div>
-<div class="eq" data-no-i18n>\omega=2\pi c\tilde\nu\approx5.436\times10^{14}\ \mathrm{s^{-1}}</div>
-<div class="eq" data-no-i18n>k=\mu\omega^2\approx4.81\times10^2\ \mathrm{N/m}</div>
+<p>先ほどの μ は丸める前で 1.6266… × 10⁻²⁷ kg。ここでは指定値を使う。光速 c が m/s なので、波数も 1 cm⁻¹ = 100 m⁻¹ で換算する。</p>
+<div class="eq" data-no-i18n>\tilde\nu=2.886\times10^5\,\mathrm{m^{-1}}</div>
+<p>波数に光速を掛けると振動数 ν、さらに 2π を掛けると角振動数 ω になる。</p>
+<div class="eq" data-no-i18n>\begin{aligned}\omega&amp;=2\pi\nu=2\pi c\tilde\nu\\&amp;=2\pi(2.998\times10^8)(2.886\times10^5)\,\mathrm{s^{-1}}\\&amp;\approx5.436\times10^{14}\,\mathrm{s^{-1}}\end{aligned}</div>
+<p>調和振動子の式を二乗し、両辺に μ を掛ければ k が求まる。</p>
+<div class="eq" data-no-i18n>\omega=\sqrt{\frac k\mu}\quad\Rightarrow\quad k=\mu\omega^2</div>
+<div class="eq" data-no-i18n>\begin{aligned}k&amp;\approx (1.627\times10^{-27})(5.436\times10^{14})^2\,\mathrm{N/m}\\&amp;\approx4.81\times10^2\,\mathrm{N/m}\end{aligned}</div>
 <p class="takeaway">換算質量が同じなら、吸収波数が高いほど結合を伸ばすのに大きな力が必要になる。</p>
 </section>
 <section id="rotation">
@@ -372,9 +377,11 @@
 <path class="green" stroke-width="2" d="M32 185L178 185M178 185l-6.14 3.36M178 185l-6.14 -3.36"/><path class="green" stroke-width="2" d="M32 185L32 12M32 12l3.36 6.14M32 12l-3.36 6.14"/><text x="16" y="17" class="green" font-size="15">E</text><text x="303" y="18" class="green" font-size="15">ν</text><path class="red" stroke-width="2" d="M42 176H155"/><text x="179" y="180" class="red" font-size="13">J=0</text><path class="purple" stroke-width="2" d="M58 174L58 154M58 154l3.36 6.14M58 154l-3.36 6.14"/><path class="purple" stroke-width="2.6" d="M243 107V163"/><text x="243" y="184" class="purple" font-size="15">2B</text><path class="red" stroke-width="2" d="M42 152H155"/><text x="179" y="156" class="red" font-size="13">J=1</text><path class="purple" stroke-width="2" d="M96 150L96 106M96 106l3.36 6.14M96 106l-3.36 6.14"/><path class="purple" stroke-width="2.6" d="M300 107V163"/><text x="300" y="184" class="purple" font-size="15">4B</text><path class="red" stroke-width="2" d="M42 104H155"/><text x="179" y="108" class="red" font-size="13">J=2</text><path class="purple" stroke-width="2" d="M134 102L134 34M134 34l3.36 6.14M134 34l-3.36 6.14"/><path class="purple" stroke-width="2.6" d="M357 107V163"/><text x="357" y="184" class="purple" font-size="15">6B</text><path class="red" stroke-width="2" d="M42 32H155"/><text x="179" y="36" class="red" font-size="13">J=3</text><path class="green" stroke-width="2" d="M221 163L383 163M383 163l-6.14 3.36M383 163l-6.14 -3.36"/><path class="purple" stroke-width="2" d="M243 79L300 79M300 79l-6.14 3.36M300 79l-6.14 -3.36"/><path class="purple" stroke-width="2" d="M300 79L357 79M357 79l-6.14 3.36M357 79l-6.14 -3.36"/><text x="271" y="67" class="purple" font-size="15">2B</text><text x="329" y="67" class="purple" font-size="15">2B</text>
 </svg><figcaption>左は回転準位と吸収遷移、右は対応する吸収線。測定するのは右図の線間隔である。</figcaption></figure>
 <h3 class="application" id="bond">応用｜¹H³⁵Cl の結合長</h3><p>マイクロ波スペクトルの等間隔の線の間隔は 6.26 × 10¹¹ Hz である。h = 6.626 × 10⁻³⁴ J s、μ = 1.627 × 10⁻²⁷ kg を用い、結合長を pm で有効数字 3 桁まで求める。</p>
-<div class="eq" data-no-i18n>I=\frac h{4\pi^2\Delta\nu}=2.681\ldots\times10^{-47}\ \mathrm{kg\,m^2}</div>
-<div class="eq" data-no-i18n>r=\sqrt{\frac I\mu}=1.2837\ldots\times10^{-10}\ \mathrm m</div>
-<div class="eq" data-no-i18n>r\approx128\ \mathrm{pm}</div>
+<p>同じ ¹H³⁵Cl の μ を使う。今度の測定値は隣り合う回転吸収線の間隔 Δν だ。まず線間隔の式を慣性モーメント I について解く。</p>
+<div class="eq" data-no-i18n>\Delta\nu=\frac h{4\pi^2 I}\quad\Rightarrow\quad I=\frac h{4\pi^2\Delta\nu}</div>
+<div class="eq" data-no-i18n>\begin{aligned}I&amp;=\frac{6.626\times10^{-34}}{4\pi^2(6.26\times10^{11})}\,\mathrm{kg\,m^2}\\&amp;=2.681\ldots\times10^{-47}\,\mathrm{kg\,m^2}\end{aligned}</div>
+<p>剛体回転子では I = μr²。μ で割り、長さなので正の平方根をとる。最後に 1 m = 10¹² pm を使う。</p>
+<div class="eq" data-no-i18n>\begin{aligned}r&amp;=\sqrt{\frac I\mu}\approx\sqrt{\frac{2.681\times10^{-47}}{1.627\times10^{-27}}}\,\mathrm m\\&amp;\approx1.284\times10^{-10}\,\mathrm m\approx128\,\mathrm{pm}\end{aligned}</div>
 <p class="takeaway">同じ分子でも、赤外吸収の波数からは結合の硬さが、回転スペクトルの線間隔からは結合長がわかる。</p>
 </section>
 </article>
