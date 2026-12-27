@@ -23,6 +23,7 @@ Judge each detail by what the reader learns. Would removing it hide a new featur
 
 - For a new section, use its name. For a rename, include the new title. For a move, removal or feature change, state the effect readers will notice. For quotations, use wording such as 「物理化学の引用を変更・追加しました。」.
 - Group related edits. For example, changes to equations in lessons, reference lists and calculators can share the single sentence in the routine example. Omit incidental styling. Keep the distinguishing notation, model, corrected result or broken action when its omission could mislead. Preserve scientific accuracy even when the note runs longer.
+- For wording-only edits, follow V187, V197 and V202 and use 「表現を調整しました。」 even when several pages, captions or models are involved. List the affected areas only if the underlying content changed. Use 「表示を調整しました。」 for visual changes.
 - Reserve general phrases for small changes. Use 「レイアウトを調整しました。」 for spacing or line breaks, 「レイアウトと図を調整しました。」 for both, 「表示を調整しました。」 for visual styling, 「表現を調整しました。」 for wording and 「翻訳を修正しました。」 for translation fixes. Use 「英語表記を追加しました。」 when English labels first appear.
 - If two consecutive notes sound identical, add the topic when it helps readers tell them apart. Never pad, truncate or split a release to make entries look uniform.
 - Refer to the hidden interface only as 隠し画面 and never publish access details.
