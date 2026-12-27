@@ -59,23 +59,7 @@
       return txt(72,y+13,name,'end')+`<rect x="83" y="${y}" width="212" height="15" rx="4" fill="${pale}"/><rect x="83" y="${y}" width="${212*v}" height="15" rx="4" fill="${color}"/>`+txt(365,y+13,percent(v),'end');
     }).join(''));
   }
-  function scale(value,x){
-    const v=Math.round(value*100), low=Math.max(0,Math.min(4940,Math.floor(v/10)*10-30)), y=37+(v-low)*2;
-    let s=txt(x,18,value.toFixed(2)+' mL');
-    s+=`<path d="M${x-30} ${y-12} Q${x} ${y+12} ${x+30} ${y-12} V174 H${x-30}Z" fill="#ad8bd5" opacity=".32"/>`;
-    s+=`<path d="M${x-30} ${y-12} Q${x} ${y+12} ${x+30} ${y-12}" stroke="${purple}" stroke-width="2" fill="none"/>`;
-    for(let i=0;i<=6;i++){
-      const v=low+10*i,ty=37+20*i;
-      s+=line(x-30,ty,x-(v%50===0?7:15),ty)+txt(x-37,ty+4,(v/100).toFixed(1),'end');
-    }
-    return s+line(x-30,25,x-30,174)+line(x+30,25,x+30,174)+line(x-24,y,x+51,y,red,'4 2')+dot(x,y,red,3);
-  }
   const widgets={
-    burette({start,end}){
-      if(end<start)fail('終わりの目盛りを初めの目盛り以上にしてください。');
-      return svg(182,scale(start,99)+scale(end,282)+line(162,101,192,101)+line(192,101,185,94)+line(192,101,185,108))+
-        result(['滴下量',(end-start).toFixed(2)+' mL'],[typeset(tex`\Delta V`),typeset(end.toFixed(2)+'-'+start.toFixed(2))]);
-    },
     density({w,rho,M}){
       const mass=1000*rho, solute=mass*w/100;
       return result(['c',fmt(solute/M)+' mol/L'],['溶液 1 L の質量',fmt(mass,6)+' g'],['溶質の質量',fmt(solute,6)+' g'])+

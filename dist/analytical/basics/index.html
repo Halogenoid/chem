@@ -20,34 +20,19 @@
 <link rel="stylesheet" href="/analytical/analysis.css?v=4dcdd011732c">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
-<script defer src="/assets/language.js?v=44cf2a420b83"></script>
+<script defer src="/assets/language.js?v=490b705947a6"></script>
 <!-- /chem:language -->
 <script defer src="/assets/directory-return.js?v=428e5ed4fcbb"></script>
 <link rel="stylesheet" href="/vendor/katex-0.16.22/katex.min.css?v=b075123b50e5">
 <script defer src="/vendor/katex-0.16.22/katex.min.js?v=e8d885505949"></script>
 <script defer src="/physical/quantum/lesson.js?v=7948e8f69de4"></script>
 <script defer src="/analytical/notation.js?v=b9b16a4b6145"></script>
-<script defer src="../math.js?v=b27cd5ec8ffa"></script>
-<script defer src="../lab.js?v=ddf6fc8912fc"></script>
 </head>
 <body>
 <main class="chapter-view">
   <nav aria-label="上位ページ"><a href="/">化学ツール一覧</a> / <a href="../">分析化学</a></nav>
 <div class="chapter-title"><h1>分析化学の基礎 <small lang="en">Fundamentals of Analytical Chemistry</small></h1><svg viewBox="0 0 80 52" aria-hidden="true" class="sketch" stroke-width="2.2" fill="none" stroke="var(--directory-green,#286b5e)" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6H34 M15 6V23L4 43Q2 48 8 48H41Q46 48 43 43L31 23V6 M50 7H73 M53 7V39Q53 48 62 48T71 39V7 M17 15H23 M55 14H60"/><path stroke="var(--directory-purple,#ad8bd5)" stroke-width="2.6" d="M11 33Q18 30 25 33T38 33 M54 26Q62 30 70 26"/></svg></div>
-<nav class="jump"><a href="#reading">ビュレットの読み取り</a> <a href="#question">何を測るか</a> <a href="#sample">試料採取と前処理</a> <a href="#glass">体積を量る器具</a> <a href="../formulas/#amount">公式と記号一覧</a></nav>
-<section class="panel" id="reading">
-<h2>ビュレットの読み取り</h2>
-<p>目盛りは下に向かって増える。透明な水溶液では液面の最も低い部分に目を合わせ、開始時と終了時の差を取る。</p>
-<div class="key-formula">
-<div class="eq" data-no-i18n>\Delta V=V_{\rm end}-V_{\rm start}</div>
-</div>
-<form class="lab" data-lab="burette" novalidate>
-<div class="inputs"><label class="wide slider"><span>初めの目盛り（mL）</span><output>0.32</output><input type="range" name="start" value="0.32" min="0" max="10" step="0.01"></label>
-<label class="wide slider"><span>終わりの目盛り（mL）</span><output>18.02</output><input type="range" name="end" value="18.02" min="0" max="50" step="0.01"></label></div>
-<div class="answer" aria-live="polite"></div><button type="reset">初期値に戻す</button></form>
-<p class="hint">最小目盛りが 0.1 mL なら、通常は 0.01 mL の位まで目測する。初めの値はゼロでなくてもよい。</p>
-<details class="practice"><summary><span>先端に気泡が残ると滴定量はどうなる？</span></summary><div><p>滴定中に気泡が抜けると、液の一部は先端を満たす。目盛りの差はフラスコに届いた体積より大きくなる。</p></div></details>
-</section>
+<nav class="jump"><a href="#question">何を測るか</a> <a href="#sample">試料採取と前処理</a> <a href="#glass">体積を量る器具</a> <a href="../formulas/#amount">公式と記号一覧</a></nav>
 <section class="panel" id="question">
 <h2>何を測るか</h2>
 <p>川の水を例に、分析の目的を二つに分けてみよう。「鉄があるか」と「鉄が何 mg/L あるか」では、必要な証拠が異なる。</p>
@@ -63,7 +48,7 @@
 </section>
 <section class="panel" id="glass">
 <h2>体積を量る器具</h2>
-<dl class="pairs"><div><dt>ホールピペット</dt><dd>一定体積を移す。内壁に水が残ると試料が薄まるため、通常は移す液で共洗いする。</dd></div><div><dt>メスフラスコ</dt><dd>標線まで溶媒を加えて全体積を定め、栓をして転倒混和する。</dd></div><div><dt>ビュレット</dt><dd>滴下した体積を二つの目盛りから求める。注いだ量を変えられる。</dd></div></dl>
+<dl class="pairs"><div><dt>ホールピペット</dt><dd>一定体積を移す。内壁に水が残ると試料が薄まるため、通常は移す液で共洗いする。</dd></div><div><dt>メスフラスコ</dt><dd>標線まで溶媒を加えて全体積を定め、栓をして転倒混和する。</dd></div><div id="reading"><dt>ビュレット</dt><dd><span>目盛りは下ほど大きい。無色透明な液は、液面の最下部に目の高さを合わせて読む。</span> <span>滴下量は終了時の読みから開始時の読みを引いて求める。</span><br><span data-no-i18n>18.02 − 0.32 = 17.70 mL</span></dd></div></dl>
 <details class="practice"><summary><span>メスフラスコに少量の純水が残っていたら？</span></summary><div><p>水溶液を調製する場合、溶質の量と標線までの最終体積が同じなら濃度は変わらない。</p></div></details>
 </section>
 <nav class="chapter-navigation"><a href="../concentration/"><span>化学量論と濃度</span> →</a></nav><p class="refs"><span>参考資料</span> · <cite>Christian’s Analytical Chemistry</cite>, Ch. 1–2</p>
