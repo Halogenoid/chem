@@ -76,3 +76,11 @@ input:focus-visible,select:focus-visible,summary:focus-visible {outline:2px soli
 @media(max-width:420px){.reaction-pair{gap:.35rem;padding:.75rem .25rem;font-size:.94rem}}
 .shifts dt {color:#744497}
 .shifts dd {font-weight:550}
+
+.analytical-sheet .eq {overflow-x:auto;overflow-y:hidden;background:#edf5ee;padding:.65rem .4rem;border-radius:8px;margin:.55rem 0}
+.analytical-sheet .eq + .eq {margin-top:-.7rem}
+.analytical-sheet .katex-display {margin:0}
+.analytical-sheet .katex-display>.katex {width:max-content;min-width:100%;font-size:1.12em}
+.analytical-sheet .panel p + .eq {margin-top:1.1rem}
+.analytical-sheet .panel h2 a {color:inherit}
+@media(max-width:520px){.analytical-sheet .katex-display>.katex {font-size:1em}}

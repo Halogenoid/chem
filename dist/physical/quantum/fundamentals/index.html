@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
-<script defer src="/assets/language.js?v=10b42db390ff"></script>
+<script defer src="/assets/language.js?v=ee54815c05ca"></script>
 <!-- /chem:language -->
 
 <link rel="stylesheet" href="/vendor/katex-0.16.22/katex.min.css?v=b075123b50e5">
@@ -60,7 +60,7 @@
 </section>
 <section id="duality">
 <h2>波動性と粒子性</h2>
-<h3>光電効果</h3>
+<h3 id="photo">光電効果</h3>
 <p>金属から電子を取り出すには仕事関数 Φ 以上のエネルギーが必要になる。光子 1 個から受け取ったエネルギーの残りが、放出電子の最大運動エネルギーになる。</p>
 <div class="result"><strong>光電子の最大運動エネルギー</strong>
 <div class="eq" data-no-i18n>K_{\max}=h\nu-\Phi,\qquad \nu\ge\frac\Phi h</div>
@@ -88,6 +88,7 @@
 <div class="result"><strong>ド・ブロイ波長と不確定性原理</strong>
 <div class="eq" data-no-i18n>\lambda=\frac hp,\qquad \Delta x\,\Delta p_x\ge\frac h{4\pi}</div>
 </div>
+<p>ここで ℏ = h/(2π) を使うと、下限 h/(4π) は ℏ/2 と書ける。後の運動量演算子にも同じ ℏ が現れる。</p>
 <p>Δ は同じ状態を繰り返し測ったときの標準偏差を表す。位置を狭い範囲に限るには、異なる運動量の波を重ねる必要がある。</p>
 <h3 class="application" id="bullet">応用｜弾丸の位置の不確かさ</h3><p>質量 1.0 g の弾丸の速さの不確かさを 1 μm/s とする。h = 6.626 × 10⁻³⁴ J s を用い、位置の不確かさの下限を m で有効数字 1 桁まで求める。</p>
 <div class="eq" data-no-i18n>\Delta p_x=m\Delta v=10^{-9}\ \mathrm{kg\,m/s}</div>
@@ -130,6 +131,7 @@
 <div class="eq" data-no-i18n>p=nRTV^{-1}</div>
 <div class="eq" data-no-i18n>\left(\frac{\partial p}{\partial V}\right)_{n,T}=-\frac{nRT}{V^2}=-\frac pV</div>
 <p class="takeaway">負の符号は等温膨張で圧力が下がることを示す。運動量演算子でも、どの変数だけを動かすかが重要になる。</p>
+<p>波が 1 波長 λ だけ進むと位相は 2π 変わる。単位長さあたりの位相の変化が角波数 k = 2π/λ である。</p>
 <h3 class="application" id="plane">応用｜平面波の運動量</h3><p>平面波が x 方向の運動量演算子の固有関数であることを示し、固有値を求める。</p>
 <div class="eq" data-no-i18n>\begin{aligned}\hat p_x e^{ikx}&amp;=-i\hbar\frac{\partial}{\partial x}e^{ikx}\\&amp;=-i\hbar(ik)e^{ikx}\\&amp;=\hbar k e^{ikx}\end{aligned}</div>
 <p class="takeaway">固有値は ℏk。電子の波長 λ がわかれば、k = 2π/λ から運動量の大きさ h/λ が得られる。</p>

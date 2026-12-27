@@ -17,20 +17,20 @@
 <title>分析の品質保証 | Chem</title>
 <link rel="stylesheet" href="/organic/style.css?v=c747aaccfd39">
 <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
-<link rel="stylesheet" href="/analytical/analysis.css?v=5772a1ff72fa">
+<link rel="stylesheet" href="/analytical/analysis.css?v=2aea60dc4dd9">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
-<script defer src="/assets/language.js?v=10b42db390ff"></script>
+<script defer src="/assets/language.js?v=ee54815c05ca"></script>
 <!-- /chem:language -->
 <script defer src="/assets/directory-return.js?v=428e5ed4fcbb"></script>
-<script defer src="../math.js?v=2bb259b8a8bb"></script>
-<script defer src="../lab.js?v=14471d84e62d"></script>
+<script defer src="../math.js?v=b27cd5ec8ffa"></script>
+<script defer src="../lab.js?v=7ca19b4ee157"></script>
 </head>
 <body>
 <main class="chapter-view">
   <nav aria-label="上位ページ"><a href="/">化学ツール一覧</a> / <a href="../">分析化学</a></nav>
 <div class="chapter-title"><h1>分析の品質保証 <small lang="en">Quality Assurance</small></h1><svg viewBox="0 0 80 52" aria-hidden="true" class="sketch" stroke-width="2.2" fill="none" stroke="var(--directory-green,#286b5e)" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5V45H74 M12 41L69 6"/><path stroke="var(--directory-purple,#ad8bd5)" stroke-width="5" d="M18 35h.1 M29 33h.1 M41 21h.1 M52 20h.1 M65 8h.1"/></svg></div>
-<nav class="jump"><a href="#calibration">検量線と最小二乗法</a> <a href="#limits">検出限界と定量限界</a> <a href="#methods">校正法の選び方</a> <a href="#validation">分析法の妥当性確認</a></nav>
+<nav class="jump"><a href="#calibration">検量線と最小二乗法</a> <a href="#limits">検出限界と定量限界</a> <a href="#methods">校正法の選び方</a> <a href="#validation">分析法の妥当性確認</a> <a href="../formulas/#quality">公式と記号一覧</a></nav>
 <section class="panel" id="calibration">
 <h2>検量線と最小二乗法</h2>
 <p>標準液の濃度 x と信号 y を同じ順で入力する。縦方向の残差の二乗和が最小になる直線を求め、未知試料の信号から濃度を逆算する。</p>
@@ -41,17 +41,18 @@
 <label><span>試料の信号</span><input type="number" name="signal" step="any" min="-1000000.0" max="1000000.0" value="0.263" required></label>
 <label><span>ブランクの標準偏差</span><input type="number" name="noise" step="any" min="1e-09" max="1000000.0" value="0.003" required></label></div>
 <div class="answer" aria-live="polite"></div><button type="reset">初期値に戻す</button></form>
+<p>傾き m が 0 なら信号から濃度を決められない。逆算できても、検量範囲内で LOQ 以上のときだけ数値を定量結果にする。LOD 以上 LOQ 未満は検出のみ。</p>
 <p class="hint">無重みの直線回帰。x の誤差が十分小さく、信号の分散がほぼ一定の場合を想定する。R² が大きくても残差が曲線状なら直線性を再検討する。</p>
 </section>
 <section class="panel" id="limits">
 <h2>検出限界と定量限界</h2>
 <dl class="pairs"><div><dt>LOD</dt><dd>ブランクと区別できる濃度の目安。検出できても、十分な精度で定量できるとは限らない。</dd></div><div><dt>LOQ</dt><dd>定めた精度と正確さで定量できる最低濃度。低濃度試料で実際の性能を確かめる。</dd></div></dl>
-<p class="equation">LOD ≈ 3sᵦ / ‖m‖　·　LOQ ≈ 10sᵦ / ‖m‖</p>
-<p>上の計算はブランクの平均信号が切片に等しい場合の概算。sᵦ は繰り返し測定したブランク信号の標準偏差。ND はゼロを意味しない。</p>
+<p class="equation">LOD ≈ 3s<sub>b</sub> / |m|　·　LOQ ≈ 10s<sub>b</sub> / |m|</p>
+<p>分子にはブランク信号の標準偏差を使い、平均信号が切片に等しいと仮定する。ND はゼロを意味しない。</p>
 <details class="practice"><summary>傾きが2倍になると LOD は？</summary><div><p>ブランクのばらつきが同じなら半分になる。検量線の傾きは感度を表す。</p></div></details>
 
 <details class="practice"><summary>小テスト · 検出限界と定量限界をどう区別する？</summary><div>
-<p>検出限界は存在を判別できる最低濃度、定量限界は必要な精度と正確さで値を報告できる最低濃度。信号が濃度とともに増す場合、目安はそれぞれブランク平均に 3sᵦ、10sᵦ を加えた信号に対応する濃度。</p>
+<p>検出限界は存在を判別できる最低濃度、定量限界は必要な精度と正確さで値を報告できる最低濃度。信号が濃度とともに増す場合、ブランク平均に標準偏差の 3 倍、10 倍を加えた信号をそれぞれの目安とする。</p>
 </div></details>
 </section>
 <section class="panel" id="methods">
@@ -85,8 +86,8 @@
 <p>堅牢性は日・担当者・装置・試薬の違い、頑健性は温度・pH・反応時間などの小さな変動に対する安定性を調べる。報告の桁数は実際に識別できる差に合わせる。</p>
 </div></details>
 <details class="practice"><summary>研究室間のばらつきは濃度でどう変わる？</summary><div>
-<p>質量分率 C に対する経験式。標準偏差 s_R を C で割ると相対標準偏差になる。濃度が 1/100 になると相対標準偏差は約 2 倍。研究室内より研究室間の変動が大きくなることがある。</p>
-<p class="equation">s_R ≈ 0.02 C^(0.85)　→　RSD ≈ 2 C^(−0.15) %　→　1 ppm (C = 10⁻⁶) ≈ 16%</p>
+<p>質量分率 C に対する経験式。研究室間の標準偏差を C で割ると相対標準偏差になる。濃度が 1/100 になると相対標準偏差は約 2 倍。研究室内より研究室間の変動が大きくなることがある。</p>
+<p class="equation">s<sub>R</sub> ≈ 0.02 C<sup>0.85</sup>　→　RSD ≈ 2 C<sup>−0.15</sup> %　→　1 ppm (C = 10⁻⁶) ≈ 16%</p>
 </div></details>
 </section>
 <nav class="chapter-navigation"><a href="../statistics/">← <span>データ処理と統計</span></a> <a href="../equilibria/"><span>溶液内の化学平衡</span> →</a></nav><p class="refs"><span>参考資料</span> · <cite>Christian’s Analytical Chemistry</cite>, Ch. 4</p>

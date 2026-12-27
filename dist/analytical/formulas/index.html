@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- chem:app -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Chem">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico?v=147" type="image/x-icon" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=147">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png?v=147">
+<!-- /chem:app -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3f7f4">
+<title>分析化学の公式と記号一覧 | Chem</title>
+<link rel="stylesheet" href="/organic/style.css?v=c747aaccfd39">
+<link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
+<link rel="stylesheet" href="/analytical/analysis.css?v=2aea60dc4dd9">
+<!-- chem:language -->
+<link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
+<script defer src="/assets/language.js?v=ee54815c05ca"></script>
+<!-- /chem:language -->
+<script defer src="/assets/directory-return.js?v=428e5ed4fcbb"></script>
+<link rel="stylesheet" href="/vendor/katex-0.16.22/katex.min.css?v=b075123b50e5">
+<script defer src="/vendor/katex-0.16.22/katex.min.js?v=e8d885505949"></script>
+<script defer src="/physical/quantum/lesson.js?v=7948e8f69de4"></script>
+</head>
+<body>
+<main class="chapter-view analytical-sheet">
+
+  <nav aria-label="上位ページ"><a href="/">化学ツール一覧</a> / <a href="../">分析化学</a></nav>
+<h1>公式と記号一覧 <small lang="en">Formulas and Symbols</small></h1>
+<p>求めたい量から式を選ぶ。各見出しから、導出や計算例に戻れる。</p>
+<nav class="jump"><a href="#amount">物質量と濃度</a> <a href="#stats">測定値と信頼区間</a> <a href="#tests">分散と平均値の比較</a> <a href="#uncertainty">不確かさの伝播</a> <a href="#quality">検量線と定量限界</a> <a href="#spike">標準添加と回収率</a> <a href="#constants">平衡定数の使い分け</a> <a href="#ice">平衡濃度と共通イオン</a> <a href="#activity">イオン強度と活量</a> <a href="#acid">酸・塩基と水のイオン積</a> <a href="#buffer">緩衝液と滴定</a> <a href="#phosphate">リン酸の段階解離と調製</a></nav>
+<section class="panel" id="amount">
+<h2><a href="../concentration/#density">物質量と濃度</a></h2>
+<div class="eq" data-no-i18n>n=\frac{m}{M},\quad c=\frac nV=\frac{1000\rho}{M}\frac{w}{100}</div>
+<p>n は物質量（mol）、m は溶質の質量（g）、M はモル質量（g/mol）、V は溶液の体積（L）。密度 ρ は g/mL、w には質量百分率の数値を入れる。</p>
+<div class="eq" data-no-i18n>c_1V_1=c_2V_2,\quad \Delta V=V_{\rm end}-V_{\rm start}</div>
+<p>希釈前後で溶質の量が同じときに使う。滴定ではビュレットの読みの差が滴下量。mol/L と mL の積は mmol。</p>
+<div class="eq" data-no-i18n>1\,\mathrm{ppm}=1\,\mathrm{mg/kg},\quad 1\,\mathrm{ppb}=1\,\mathrm{\mu g/kg}</div>
+<p>質量比での表示。mg/kg に溶液の密度（kg/L）を掛ければ mg/L になる。</p>
+</section>
+<section class="panel" id="stats">
+<h2><a href="../statistics/#sample">測定値と信頼区間</a></h2>
+<div class="eq" data-no-i18n>\bar x=\frac{\sum x_i}{n},\quad s^2=\frac{\sum(x_i-\bar x)^2}{n-1}</div>
+<div class="eq" data-no-i18n>\mathrm{RSD}=\frac{s}{|\bar x|}\times100\%</div>
+<p>測定値 xᵢ が n 個。s² は不偏分散、s は標準偏差。平均が 0 なら相対標準偏差は定義できない。</p>
+<div class="eq" data-no-i18n>\bar x\pm t_{0.975,\,n-1}\frac{s}{\sqrt n},\qquad Q=\frac{\Delta}{x_{\max}-x_{\min}}</div>
+<p>左は独立な正規標本の母平均の 95% 信頼区間。右は Dixon の Q。Δ は端の値と隣の値の差の絶対値。</p>
+</section>
+<section class="panel" id="tests">
+<h2><a href="../statistics/#tests">分散と平均値の比較</a></h2>
+<div class="eq" data-no-i18n>F=\frac{s_B^2}{s_A^2},\qquad \mathrm{df}=(n_B-1,n_A-1)</div>
+<p>独立な正規二群で分散を比べる。添字 A、B は群、n は各群の測定数、df は自由度。</p>
+<div class="eq" data-no-i18n>S_p^2=\frac{(n_A-1)s_A^2+(n_B-1)s_B^2}{n_A+n_B-2}</div>
+<div class="eq" data-no-i18n>t=\frac{\bar x_B-\bar x_A}{S_p\sqrt{1/n_A+1/n_B}}</div>
+<p>等分散を仮定するときの合併分散と t。自由度は 二群の総測定数から 2 を引く。</p>
+<div class="eq" data-no-i18n>u=\frac{s_A^2}{n_A},\quad v=\frac{s_B^2}{n_B},\quad t=\frac{\bar x_B-\bar x_A}{\sqrt{u+v}}</div>
+<div class="eq" data-no-i18n>\mathrm{df}=\frac{(u+v)^2}{u^2/(n_A-1)+v^2/(n_B-1)}</div>
+<p>Welch 法では各群の平均の分散を別々に見積もる。</p>
+<div class="eq" data-no-i18n>d_i=B_i-A_i,\qquad t=\frac{\bar d}{s_d/\sqrt n}</div>
+<p>対応のある n 組の差の平均と標準偏差を使う。自由度は n − 1。</p>
+</section>
+<section class="panel" id="uncertainty">
+<h2><a href="../statistics/#uncertainty">不確かさの伝播</a></h2>
+<div class="eq" data-no-i18n>u(a\pm b)=\sqrt{u(a)^2+u(b)^2}</div>
+<div class="eq" data-no-i18n>u(ab)\approx\sqrt{b^2u(a)^2+a^2u(b)^2}</div>
+<div class="eq" data-no-i18n>u(a/b)\approx\sqrt{(u(a)/b)^2+(a\,u(b)/b^2)^2}</div>
+<p>u は標準不確かさ。a と b は独立とする。積と商は一次近似で、商では b ≠ 0。</p>
+</section>
+<section class="panel" id="quality">
+<h2><a href="../quality/#calibration">検量線と定量限界</a></h2>
+<div class="eq" data-no-i18n>y=mx+b,\qquad x=\frac{y-b}{m}</div>
+<div class="eq" data-no-i18n>m=\frac{\sum(x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^2},\quad b=\bar y-m\bar x</div>
+<p>x は濃度、y は信号。無重みの直線回帰で傾き m と切片 b を求める。m = 0 では逆算できない。</p>
+<div class="eq" data-no-i18n>\mathrm{LOD}\approx\frac{3s_b}{|m|},\qquad\mathrm{LOQ}\approx\frac{10s_b}{|m|}</div>
+<p>ブランクの平均信号が切片に等しいと仮定。標準偏差を信号から濃度に換算し、検出限界と定量限界を見積もる。</p>
+</section>
+<section class="panel" id="spike">
+<h2><a href="../quality/#methods">標準添加と回収率</a></h2>
+<div class="eq" data-no-i18n>c_x=c_s\frac{V_s}{V_x}\frac{S_0}{S_1-S_0}</div>
+<p>同じ試料体積 Vₓ と同じ最終体積で比較。濃度 cₛ の標準液を Vₛ 加える前後の補正信号が S₀、S₁。</p>
+<div class="eq" data-no-i18n>R=\frac{c_{\rm after}-c_{\rm before}}{c_{\rm added}}\times100\%</div>
+<p>添加回収率は、体積補正後の濃度の増加分を既知の添加濃度で割る。</p>
+</section>
+<section class="panel" id="constants">
+<h2><a href="../equilibrium/#direction">平衡定数の使い分け</a></h2>
+<div class="eq" data-no-i18n>a\mathrm A+b\mathrm B\rightleftharpoons c\mathrm C+d\mathrm D</div>
+<div class="eq" data-no-i18n>Q=\frac{a(\mathrm C)^c\,a(\mathrm D)^d}{a(\mathrm A)^a\,a(\mathrm B)^b},\quad Q_{\rm eq}=K</div>
+<p>a(X) は X の活量。反応商 Q は今の組成、K は平衡での値。Q が K より小さければ右へ、大きければ左へ進む。以下の濃度式では [X] は平衡濃度の mol/L での数値。</p>
+<h3>酸解離定数</h3>
+<div class="eq" data-no-i18n>\mathrm{HA}\rightleftharpoons\mathrm H^++\mathrm A^-,\quad K_a=\frac{[\mathrm H^+][\mathrm A^-]}{[\mathrm{HA}]}</div>
+<p>酸解離定数。HA が H⁺ を放して共役塩基 A⁻ になる。</p>
+<h3>溶解度積</h3>
+<div class="eq" data-no-i18n>\mathrm{MA}(s)\rightleftharpoons\mathrm M^{n+}+\mathrm A^{n-}</div>
+<div class="eq" data-no-i18n>K_{\rm sp}=[\mathrm M^{n+}][\mathrm A^{n-}]</div>
+<p>溶解度積。純固体を除き、飽和溶液のイオンを使う。CaF₂ では F⁻ が 2 個なのでフッ化物イオン濃度を二乗する。</p>
+<h3>生成定数</h3>
+<div class="eq" data-no-i18n>\mathrm M^{n+}+a\mathrm L^{b-}\rightleftharpoons\mathrm{ML}_a^{(n-ab)+}</div>
+<div class="eq" data-no-i18n>K_f=\frac{[\mathrm{ML}_a^{(n-ab)+}]}{[\mathrm M^{n+}][\mathrm L^{b-}]^a}</div>
+<p>錯体の生成定数。M は金属、L は配位子。この反応では a 個の配位子が一つの金属に結合する。</p>
+<h3>反応平衡定数（酸化還元）</h3>
+<div class="eq" data-no-i18n>\mathrm A_{red}+\mathrm B_{ox}\rightleftharpoons\mathrm A_{ox}+\mathrm B_{red}</div>
+<div class="eq" data-no-i18n>K_{\rm eq}=\frac{[\mathrm A_{ox}][\mathrm B_{red}]}{[\mathrm A_{red}][\mathrm B_{ox}]}</div>
+<p>反応平衡定数。red は還元形、ox は酸化形。eq は平衡を表し、弱電解質の解離や固体の溶解にも使う。</p>
+<h3>分配係数</h3>
+<div class="eq" data-no-i18n>\mathrm A_{aq}\rightleftharpoons\mathrm A_{org},\qquad K_D=\frac{[\mathrm A]_{org}}{[\mathrm A]_{aq}}</div>
+<p>分配係数。同じ化学種の有機相（org）での濃度を水相（aq）での濃度で割る。</p>
+</section>
+<section class="panel" id="ice">
+<h2><a href="../equilibrium/#ice">平衡濃度と共通イオン</a></h2>
+<div class="eq" data-no-i18n>\mathrm A+\mathrm B\rightleftharpoons\mathrm C+\mathrm D,\quad K=\frac{x^2}{(0.20-x)(0.50-x)}</div>
+<p>最初の例で x は消費された A の濃度。K が非常に大きい次の例では、残った A の濃度を x とおき直す。</p>
+<div class="eq" data-no-i18n>K_{\rm eq}=\frac{[\mathrm A^+][\mathrm B^-]}{[\mathrm{AB}]},\qquad K_{\rm sp}=s(s+c)</div>
+<p>左は溶存 AB の解離。右は固体 AB が残る場合で、s はモル溶解度、c は添加した B⁻ の濃度。</p>
+</section>
+<section class="panel" id="activity">
+<h2><a href="../equilibrium/#activity">イオン強度と活量</a></h2><p>この節の μ はイオン強度。統計の母平均や量子化学の換算質量とは意味が異なる。</p>
+
+<div class="eq" data-no-i18n>\mu=\frac12\sum_i C_i z_i^2,\quad a_i=f_i\frac{C_i}{C^\circ}</div>
+<p>Cᵢ はイオン濃度、zᵢ は電荷数、fᵢ は活量係数。C° = 1 mol/L。講義では数値を使い aᵢ = fᵢ Cᵢ と書く。</p>
+<div class="eq" data-no-i18n>K_{\rm eq}^{0}=\frac{a_{\mathrm A}a_{\mathrm B}}{a_{\mathrm{AB}}}=\frac{f_{\mathrm A}f_{\mathrm B}}{f_{\mathrm{AB}}}K_{\rm eq}</div>
+<p>AB の解離で上付きの 0 は活量を使う熱力学的定数。温度一定でも濃度での定数はイオン強度の影響を受ける。</p>
+<div class="eq" data-no-i18n>-\log_{10} f_i\approx\frac{0.51 z_i^2\sqrt\mu}{1+0.33\alpha_i\sqrt\mu}</div>
+<div class="eq" data-no-i18n>f_\pm^{m+n}=f_{\mathrm M}^{m}f_{\mathrm N}^{n}</div>
+<p>25 °C の希薄水溶液で μ は mol/L、イオンサイズ αᵢ は Å での数値。m、n は塩 MₘNₙ のイオン数。</p>
+</section>
+<section class="panel" id="acid">
+<h2><a href="../acid-base/#ph">酸・塩基と水のイオン積</a></h2>
+<div class="eq" data-no-i18n>K_a^\circ\approx\frac{a_{\mathrm H^+}a_{\mathrm{OAc}^-}}{a_{\mathrm{HOAc}}},\quad K_b=\frac{[\mathrm{HA}][\mathrm{OH}^-]}{[\mathrm A^-]}</div>
+<p>水の活量を 1 とした酢酸 HOAc の熱力学的酸解離定数と、共役塩基 A⁻ の塩基解離定数の濃度式。</p>
+<div class="eq" data-no-i18n>K_a K_b=K_w\approx[\mathrm H^+][\mathrm{OH}^-]</div>
+<div class="eq" data-no-i18n>\mathrm{pH}=-\log_{10}a_{\mathrm H^+},\quad \mathrm{pH}+\mathrm{pOH}=\mathrm pK_w</div>
+<p>同じ共役対を使う。pK は −log₁₀ K。25 °C での水のイオン積は約 10⁻¹⁴。</p>
+<div class="eq" data-no-i18n>K_a=\frac{x^2}{C-x},\quad x\approx\sqrt{K_a C}</div>
+<p>一価の弱酸の初濃度 C、電離した濃度 x。水の電離を無視し、さらに x が C より十分小さいときに平方根を使う。</p>
+</section>
+<section class="panel" id="buffer">
+<h2><a href="../acid-base/#buffer">緩衝液と滴定</a></h2>
+<div class="eq" data-no-i18n>\mathrm{pH}\approx\mathrm pK_a+\log_{10}\frac{n(\mathrm A^-)}{n(\mathrm{HA})}</div>
+<p>中和を先に計算し、酸と共役塩基が十分に残るときに限り物質量の比を使う。</p>
+<h3><a href="../acid-base/#titration">滴定曲線の計算</a></h3>
+<div class="eq" data-no-i18n>h+B=\frac{K_w}{h}+\frac{C K_a}{K_a+h}</div>
+<p>酢酸を NaOH で滴定したときの電荷均衡。h は [H⁺]、B は [Na⁺]、C は混合後の酢酸と酢酸イオンの濃度の和。</p>
+</section>
+<section class="panel" id="phosphate">
+<h2><a href="../acid-base/#phosphate">リン酸の段階解離と調製</a></h2>
+<div class="eq" data-no-i18n>K_1=\frac{[\mathrm H^+][\mathrm H_2\mathrm{PO}_4^-]}{[\mathrm H_3\mathrm{PO}_4]}</div>
+<div class="eq" data-no-i18n>K_2=\frac{[\mathrm H^+][\mathrm{HPO}_4^{2-}]}{[\mathrm H_2\mathrm{PO}_4^-]}</div>
+<div class="eq" data-no-i18n>K_3=\frac{[\mathrm H^+][\mathrm{PO}_4^{3-}]}{[\mathrm{HPO}_4^{2-}]}</div>
+<p>H⁺ が一つ外れるごとに定数が変わる。この例の pK₁、pK₂、pK₃ は順に 1.96、7.12、12.32。</p>
+<div class="eq" data-no-i18n>\mathrm{pH}\approx\tfrac12(\mathrm pK_j+\mathrm pK_{j+1})</div>
+<p>両性イオンの両隣の化学種がほぼ等量のとき。H₂PO₄⁻ なら j = 1、HPO₄²⁻ なら j = 2。</p>
+<h3><a href="../acid-base/#prepare">リン酸緩衝液の調製</a></h3>
+<div class="eq" data-no-i18n>r=\frac xy=10^{\mathrm{pH}-\mathrm pK_2},\quad\mu=3x+y</div>
+<div class="eq" data-no-i18n>y=\frac{\mu}{3r+1},\quad x=ry,\quad m=cVM</div>
+<p>調製例で x は Na₂HPO₄、y は NaH₂PO₄ の濃度。pH で比、μ で量が決まる。各塩の濃度 c と体積 V から質量 m に戻す。</p>
+</section>
+<nav class="chapter-navigation"><a href="../">← <span>分析化学</span></a><a href="../equilibria/">溶液内の化学平衡</a></nav>
+</main>
+</body>
+</html>

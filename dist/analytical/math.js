@@ -34,6 +34,13 @@ const AnalysisMath = (() => {
     return parts.map(x=>x/sum);
   }
   const solubility=(k,c)=>2*k/(Math.sqrt(c*c+4*k)+c);
+  // A + B ⇌ C + D. Rationalize the physical root, then recover
+  // the residual A from mass action instead of subtracting nearly equal values.
+  function ice(k){
+    const x=.2/(.7+Math.sqrt(.09+.4/k));
+    const a=x*x/(k*(.5-x));
+    return {x,a,b:.3+a};
+  }
   const mean=x=>x.reduce((a,b)=>a+b,0)/x.length;
   function stats(x){
     const n=x.length, m=mean(x),sorted=x.slice().sort((a,b)=>a-b);
@@ -49,6 +56,9 @@ const AnalysisMath = (() => {
       xx+=dx*dx; xy+=dx*dy; yy+=dy*dy;
     }
     if(!xx || !yy || !xy || x.every(v=>v===x[0]) || y.every(v=>v===y[0]))return null;
+    // A symmetric data set may leave roundoff in the centered cross product.
+    // Compare at the scale of the data so small, well-resolved slopes survive.
+    if(Math.abs(xy)<=8*Number.EPSILON*x.length*Math.sqrt(xx*yy))return null;
     const slope=xy/xx;
     return {slope, intercept:b-slope*a, r2:Math.min(1,xy*xy/(xx*yy))};
   }
@@ -92,22 +102,25 @@ const AnalysisMath = (() => {
     return (lo+hi)/2;
   }
   function compare(x,y,mode){
+    // The handout compares B with A, in both the variance ratio and mean difference.
     if(mode===2){
       if(x.length!==y.length)return null;
-      const a=stats(x.map((v,i)=>v-y[i]));
-      if(!a.sd)return null;
+      const diffs=y.map((v,i)=>v-x[i]);
+      const a=stats(diffs);
+      // Subtracting decimal readings can make a constant difference look variable.
+      if(diffs.every((d,i)=>Math.abs(d-a.m)<=4*Number.EPSILON*Math.max(Math.abs(x[i]),Math.abs(y[i]),Math.abs(a.m))))return null;
       const t=a.m/(a.sd/Math.sqrt(a.n)),df=a.n-1;
-      return {t,df,p:tP(t,df)};
+      return {t,df,p:tP(t,df),sd:a.sd,d:a.m};
     }
     const a=stats(x),b=stats(y),u=a.variance/a.n,v=b.variance/b.n;
     if(!u||!v)return null;
-    const f=a.variance/b.variance;
+    const f=b.variance/a.variance;
     let df=a.n+b.n-2;
     const pooled=((a.n-1)*a.variance+(b.n-1)*b.variance)/df;
     if(mode===1)df=(u+v)**2/(u*u/(a.n-1)+v*v/(b.n-1));
-    const t=(a.m-b.m)/Math.sqrt(mode===1?u+v:pooled*(1/a.n+1/b.n));
-    return {t,df,p:tP(t,df),f,pF:fP(f,a.n-1,b.n-1)};
+    const t=(b.m-a.m)/Math.sqrt(mode===1?u+v:pooled*(1/a.n+1/b.n));
+    return {t,df,p:tP(t,df),f,sp:Math.sqrt(pooled),pF:fP(f,b.n-1,a.n-1)};
   }
-  return {acidPH,solute,titration,buffer,phosphate,solubility,stats,regression,compare,critical,tP,fP};
+  return {ice,acidPH,solute,titration,buffer,phosphate,solubility,stats,regression,compare,critical,tP,fP};
 })();
 if(typeof module!=='undefined')module.exports=AnalysisMath;

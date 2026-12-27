@@ -17,20 +17,20 @@
 <title>データ処理と統計 | Chem</title>
 <link rel="stylesheet" href="/organic/style.css?v=c747aaccfd39">
 <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
-<link rel="stylesheet" href="/analytical/analysis.css?v=5772a1ff72fa">
+<link rel="stylesheet" href="/analytical/analysis.css?v=2aea60dc4dd9">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
-<script defer src="/assets/language.js?v=10b42db390ff"></script>
+<script defer src="/assets/language.js?v=ee54815c05ca"></script>
 <!-- /chem:language -->
 <script defer src="/assets/directory-return.js?v=428e5ed4fcbb"></script>
-<script defer src="../math.js?v=2bb259b8a8bb"></script>
-<script defer src="../lab.js?v=14471d84e62d"></script>
+<script defer src="../math.js?v=b27cd5ec8ffa"></script>
+<script defer src="../lab.js?v=7ca19b4ee157"></script>
 </head>
 <body>
 <main class="chapter-view">
   <nav aria-label="上位ページ"><a href="/">化学ツール一覧</a> / <a href="../">分析化学</a></nav>
 <div class="chapter-title"><h1>データ処理と統計 <small lang="en">Data Analysis and Statistics</small></h1><svg viewBox="0 0 80 52" aria-hidden="true" class="sketch" stroke-width="2.2" fill="none" stroke="var(--directory-green,#286b5e)" stroke-linecap="round" stroke-linejoin="round"><path d="M4 45H76 M5 42C27 42 26 6 40 6S53 42 75 42"/><path stroke="var(--directory-purple,#ad8bd5)" stroke-width="2.6" d="M40 6V45 M25 27V45 M55 27V45"/></svg></div>
-<nav class="jump"><a href="#sample">平均値と信頼区間</a> <a href="#tests">F検定とt検定</a> <a href="#uncertainty">誤差と有効数字</a></nav>
+<nav class="jump"><a href="#sample">平均値と信頼区間</a> <a href="#tests">F検定とt検定</a> <a href="#uncertainty">誤差と有効数字</a> <a href="../formulas/#stats">公式と記号一覧</a></nav>
 <section class="panel" id="sample">
 <h2>平均値と信頼区間</h2>
 <p>独立に繰り返した測定値を空白またはコンマで区切って入力する。標準偏差 s は個々の値の散らばり、標準誤差 s/√n は平均値のばらつきの目安になる。</p>
@@ -39,6 +39,8 @@
 <label><span>Q検定の対象</span><select name="end"><option value="0">最大値</option><option value="1">最小値</option></select></label></div>
 <div class="answer" aria-live="polite"></div><button type="reset">初期値に戻す</button></form>
 <p class="equation">s² = Σ(xᵢ − x̄)² / (n − 1)　·　95% CI = x̄ ± t* s / √n</p>
+<p class="equation">RSD = s / |x̄| × 100%　　(x̄ ≠ 0)</p>
+<p>相対標準偏差 RSD は平均値の大きさに対するばらつき。平均が 0 に近いと不安定になり、0 では定義できない。</p>
 <p class="hint">t* は自由度 n − 1 の t 分布の 97.5 パーセンタイル。</p>
 <p class="hint">正規母集団を仮定し、母分散が未知の場合の区間。同じ手順を何度も繰り返すと、作った区間の約95%が母平均を含む。</p>
 <h3>外れ値と Dixon の Q 検定</h3><p class="equation">Q = Δ / (xₘₐₓ − xₘᵢₙ)</p>
@@ -48,13 +50,21 @@
 <section class="panel" id="tests">
 <h2>F検定とt検定</h2>
 <p>独立な二群の分散を F 検定で、平均を t 検定で比較する。どちらも正規性を仮定した両側検定で、有意水準は 5%。</p>
+<p>同じ試料を二つの方法で測った場合は各組の差を使う。別々の試料なら独立二群として扱い、等分散を仮定できるかで標準誤差の式を選ぶ。</p>
 <form class="lab" data-lab="compare" novalidate>
 <div class="inputs"><label class="wide"><span>A</span><input type="text" name="a" value="50 47 42 45 41 52" autocomplete="off" maxlength="1200" required></label>
 <label class="wide"><span>B</span><input type="text" name="b" value="55 53 40 42 48 45" autocomplete="off" maxlength="1200" required></label>
 <label><span>平均値の比較</span><select name="kind"><option value="0">等分散を仮定</option><option value="1">等分散を仮定しない</option><option value="2">対応あり</option></select></label></div>
 <div class="answer" aria-live="polite"></div><button type="reset">初期値に戻す</button></form>
-<dl class="pairs"><div><dt>F</dt><dd>F = sₐ² / sᵦ²。分散比が 1 からどれだけ離れたかを見る。</dd></div><div><dt>Welch</dt><dd>分散が等しいと仮定できないときに使う。F 検定で有意差がなくても等分散の証明にはならない。</dd></div><div><dt>対応あり</dt><dd>同じ試料を二つの方法で測った場合など、組ごとの差を検定する。入力順をそろえる。</dd></div></dl>
-<details class="practice"><summary>等分散を仮定したときの計算式</summary><div><p class="equation">sₚ² = [(nₐ−1)sₐ² + (nᵦ−1)sᵦ²] / (nₐ+nᵦ−2)</p><p class="equation">t = (x̄ₐ − x̄ᵦ) / [sₚ √(1/nₐ + 1/nᵦ)]</p></div></details>
+<dl class="pairs"><div><dt>F</dt><dd>B の分散を A の分散で割る。自由度も分子、分母の順に並べる。</dd></div><div><dt>Welch</dt><dd>分散が等しいと仮定できないときに使う。F 検定で有意差がなくても等分散の証明にはならない。</dd></div><div><dt>対応あり</dt><dd>同じ試料を二つの方法で測った場合など、組ごとの差を検定する。入力順をそろえる。</dd></div></dl>
+<p class="equation">F = s<sub>B</sub>² / s<sub>A</sub>²　　df = (n<sub>B</sub> − 1, n<sub>A</sub> − 1)</p>
+<p>初期値では F ≈ 1.886。講義では 35.8 / 19.0 ≈ 1.88。自由度 (5, 5) で上側 5% 点は 5.05、両側 5% 検定の上限は上側 2.5% 点の約 7.15。ここでは両側の p 値で判定する。</p>
+<h3>平均値の差を標準誤差で割る</h3>
+<p>等分散なら二群の分散を自由度で重み付けしてまとめる。初期値では Sₚ ≈ 5.23、t ≈ 0.331、自由度 10。</p>
+<p class="equation">Sₚ² = [(n<sub>A</sub>−1)s<sub>A</sub>² + (n<sub>B</sub>−1)s<sub>B</sub>²] / (n<sub>A</sub>+n<sub>B</sub>−2)<br>t = (x̄<sub>B</sub> − x̄<sub>A</sub>) / [Sₚ √(1/n<sub>A</sub> + 1/n<sub>B</sub>)]</p>
+<p class="equation">Welch　t = (x̄<sub>B</sub> − x̄<sub>A</sub>) / √(s<sub>A</sub>²/n<sub>A</sub> + s<sub>B</sub>²/n<sub>B</sub>)</p>
+<p>対応がある場合は n 組の差 dᵢ だけを使う。差がすべて同じなら標準偏差が 0 になり、t を計算できない。</p>
+<p class="equation">dᵢ = Bᵢ − Aᵢ　　t = d̄ / (s<sub>d</sub> / √n)　　df = n − 1</p>
 </section>
 <section class="panel" id="uncertainty">
 <h2>誤差と有効数字</h2>

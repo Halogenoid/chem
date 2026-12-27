@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
-<script defer src="/assets/language.js?v=10b42db390ff"></script>
+<script defer src="/assets/language.js?v=ee54815c05ca"></script>
 <!-- /chem:language -->
 
 <link rel="stylesheet" href="/vendor/katex-0.16.22/katex.min.css?v=b075123b50e5">
@@ -37,13 +37,19 @@
 <article class="sheet panel"><section><h2><a href="/physical/quantum/fundamentals/#quanta">エネルギーの量子化</a></h2><div class="eq" data-no-i18n>E_n=nh\nu,\quad n=0,1,2,\dots</div>
 <div class="eq" data-no-i18n>E=h\nu=hc/\lambda</div>
 </section>
+<section><h2><a href="/physical/quantum/fundamentals/#photo">光電効果</a></h2><div class="eq" data-no-i18n>\nu_0=\frac{\Phi}{h},\qquad K_{\max}=h\nu-\Phi\quad(\nu\ge\nu_0)</div>
+<p>Φ は仕事関数。ν₀ より低い振動数では光子 1 個で電子を取り出せない。</p>
+</section>
 <section><h2><a href="/physical/quantum/fundamentals/#duality">波動性と粒子性</a></h2><div class="eq" data-no-i18n>\lambda=h/p,\quad \Delta x\,\Delta p_x\ge\hbar/2</div>
+<div class="eq" data-no-i18n>\hbar=\frac{h}{2\pi},\quad k=\frac{2\pi}\lambda,\quad p=\hbar k</div>
 <div class="examples"><a href="/physical/quantum/fundamentals/#bullet">応用｜弾丸の位置の不確かさ</a></div></section>
 <section><h2><a href="/physical/quantum/fundamentals/#probability">波動関数と確率</a></h2><div class="eq" data-no-i18n>\rho=|\psi|^2,\quad\int\rho\,dx=1</div>
 <div class="examples"><a href="/physical/quantum/fundamentals/#dice">応用｜N 個のサイコロの平均</a></div></section>
 <section><h2><a href="/physical/quantum/fundamentals/#operators">演算子と固有値</a></h2><div class="eq" data-no-i18n>\hat p_x=-i\hbar\partial_x,\quad\hat A\psi=\alpha\psi</div>
+<div class="eq" data-no-i18n>\langle A\rangle=\int\psi^*(x)\hat A\psi(x)\,dx</div>
 <div class="examples"><a href="/physical/quantum/fundamentals/#gas">応用｜理想気体の圧力と体積</a><a href="/physical/quantum/fundamentals/#plane">応用｜平面波の運動量</a></div></section>
 <section><h2><a href="/physical/quantum/fundamentals/#schrodinger">シュレディンガー方程式</a></h2><div class="eq" data-no-i18n>\hat H\psi=E\psi</div>
+<div class="eq" data-no-i18n>\hat H=-\frac{\hbar^2}{2m}\frac{d^2}{dx^2}+U(x)</div>
 </section>
 </article><h2 id="group1">一次元の箱の中の粒子</h2>
 <p>無限に高い壁の間で 0 ≤ x ≤ a。m は粒子の質量、a は箱の長さ、n は 1 以上の整数。</p>
@@ -53,6 +59,7 @@
 <section><h2><a href="/physical/quantum/models/box/#wave">規格化と波動関数</a></h2><div class="eq" data-no-i18n>\psi_n(x)=\sqrt{\frac{2}{a}}\sin\frac{n\pi x}{a}</div>
 </section>
 <section><h2><a href="/physical/quantum/models/box/#probability">区間内の存在確率</a></h2><div class="eq" data-no-i18n>P(u\le x\le v)=\int_u^v|\psi_n(x)|^2\,dx</div>
+<div class="eq" data-no-i18n>=\left[\frac{x}{a}-\frac{\sin(2n\pi x/a)}{2n\pi}\right]_u^v</div>
 <div class="examples"><a href="/physical/quantum/models/box/#half">応用｜箱の左半分</a></div></section>
 <section><h2><a href="/physical/quantum/models/box/#moments">位置と運動量</a></h2><div class="eq" data-no-i18n>\langle x\rangle=\frac a2,\quad\langle p_x\rangle=0</div>
 <div class="eq" data-no-i18n>\langle x^2\rangle=a^2\left(\frac13-\frac{1}{2n^2\pi^2}\right)</div>
@@ -60,6 +67,7 @@
 </section>
 <section><h2><a href="/physical/quantum/models/box/#moments">不確定性関係</a></h2><div class="eq" data-no-i18n>\sigma_x=a\sqrt{\frac1{12}-\frac1{2n^2\pi^2}}</div>
 <div class="eq" data-no-i18n>\sigma_{p_x}=\frac{n\pi\hbar}{a}</div>
+<div class="eq" data-no-i18n>\sigma_x\sigma_{p_x}=\hbar\sqrt{\frac{n^2\pi^2}{12}-\frac12}&gt;\frac{\hbar}2</div>
 </section>
 <section><h2><a href="/physical/quantum/models/box/#orthogonality">波動関数の直交性</a></h2><div class="eq" data-no-i18n>\int_0^a\psi_j^*(x)\psi_n(x)\,dx=\delta_{jn}</div>
 <div class="examples"><a href="/physical/quantum/models/box/#overlap">応用｜二つの状態の内積</a></div></section>
@@ -69,11 +77,12 @@
 <p>長方形の辺は a、b。二原子分子では μ は換算質量、k は力の定数、I は慣性モーメント、r は結合長。</p>
 <article class="sheet panel"><section><h2><a href="/physical/quantum/models/#multi">多次元の箱の中の粒子</a></h2><div class="eq" data-no-i18n>E=\frac{h^2}{8m}\left(\frac{n_x^2}{a^2}+\frac{n_y^2}{b^2}\right)</div>
 </section>
-<section><h2><a href="/physical/quantum/models/#vibration">調和振動子</a></h2><div class="eq" data-no-i18n>k=\mu(2\pi c\tilde\nu)^2</div>
-<div class="eq" data-no-i18n>\langle x^2\rangle=\left(v+\tfrac12\right)\frac{\hbar}{\mu\omega}</div>
-<div class="eq" data-no-i18n>\mu=\frac{m_1m_2}{m_1+m_2}</div>
-<div class="eq" data-no-i18n>E_v=\left(v+\frac12\right)\hbar\omega</div>
-<div class="eq" data-no-i18n>\tilde\nu=\frac1{2\pi c}\sqrt{\frac k\mu}</div>
+<section><h2><a href="/physical/quantum/models/#vibration">調和振動子</a></h2><div class="eq" data-no-i18n>\mu=\frac{m_1m_2}{m_1+m_2},\quad\omega=\sqrt{k/\mu}=2\pi\nu</div>
+<div class="eq" data-no-i18n>E_v=(v+\tfrac12)\hbar\omega,\quad v=0,1,2,\ldots</div>
+<div class="eq" data-no-i18n>\langle x^2\rangle=(v+\tfrac12)\frac{\hbar}{\mu\omega}=(v+\tfrac12)\frac{\hbar}{\sqrt{\mu k}}</div>
+<div class="eq" data-no-i18n>\Delta v=\pm1,\qquad E_1-E_0=\hbar\omega=hc\tilde\nu</div>
+<div class="eq" data-no-i18n>\tilde\nu=\frac{1}{2\pi c}\sqrt{\frac k\mu},\quad k=\mu(2\pi c\tilde\nu)^2</div>
+<p>赤外吸収には双極子モーメントの変化が必要。v は振動量子数、ν は振動数、ν̃ = 1/λ は光の波数。</p>
 <div class="examples"><a href="/physical/quantum/models/#mass">応用｜¹H³⁵Cl の換算質量</a><a href="/physical/quantum/models/#force">応用｜¹H³⁵Cl の力の定数</a></div></section>
 <section><h2><a href="/physical/quantum/models/#rotation">剛体回転子</a></h2><div class="eq" data-no-i18n>B=\frac{h}{8\pi^2I},\quad\tilde B=\frac{B}{c}</div>
 <div class="eq" data-no-i18n>\nu_J=2B(J+1),\quad r=\sqrt{\frac{I}{\mu}}</div>

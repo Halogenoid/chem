@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
-<script defer src="/assets/language.js?v=10b42db390ff"></script>
+<script defer src="/assets/language.js?v=ee54815c05ca"></script>
 <!-- /chem:language -->
 
 <link rel="stylesheet" href="/vendor/katex-0.16.22/katex.min.css?v=b075123b50e5">
@@ -32,7 +32,7 @@
 <nav aria-label="上位ページ"><a href="/">化学ツール一覧</a> / <a href="/physical/">物理化学</a> / <a href="/physical/quantum/">量子化学</a></nav>
 <h1>量子力学モデル <small lang="en">Quantum Mechanical Models</small></h1>
 <p>同じシュレディンガー方程式でも、粒子が動ける範囲とポテンシャルを変えると、許されるエネルギーが変わる。まず箱で並進運動を調べ、次に分子の振動と回転を比べる。</p>
-<table class="model-map"><thead><tr><th>運動</th><th>変わる量</th><th>準位の間隔</th></tr></thead><tbody><tr><td>並進（箱）</td><td>位置 x</td><td>広がる</td></tr><tr><td>調和振動</td><td>結合の伸び</td><td>等間隔</td></tr><tr><td>剛体回転</td><td>向き</td><td>広がる</td></tr></tbody></table><a class="direct-card panel" href="box/"><svg viewBox="0 0 410 279" aria-hidden="true" fill="none" stroke-linecap="round" stroke-width="11">
+<table class="model-map"><thead><tr><th>運動</th><th>変わる量</th><th>準位の間隔</th></tr></thead><tbody><tr><td>並進（一次元の箱）</td><td>位置 x</td><td>広がる</td></tr><tr><td>調和振動</td><td>結合の伸び</td><td>等間隔</td></tr><tr><td>剛体回転</td><td>向き</td><td>広がる</td></tr></tbody></table><a class="direct-card panel" href="box/"><svg viewBox="0 0 410 279" aria-hidden="true" fill="none" stroke-linecap="round" stroke-width="11">
 <path stroke="var(--directory-green)" d="M48 32V245H362V32M48 139H362" />
 <path stroke="var(--directory-purple)" d="M48 139C100 6 153 6 205 139S310 272 362 139"/>
 </svg><strong>一次元の箱の中の粒子 <small lang="en">Particle in a One-Dimensional Box</small></strong></a><nav class="jump"><a href="#multi">多次元の箱の中の粒子</a><a href="#tunnel">トンネル効果</a><a href="#vibration">調和振動子</a><a href="#ir">赤外スペクトル</a><a href="#rotation">剛体回転子</a><a href="#sphere">球面極座標</a><a class="reference" href="/physical/quantum/formulas/">公式一覧</a></nav>
@@ -53,6 +53,7 @@
 <div class="eq" data-no-i18n>a=b:\quad 1^2+2^2=2^2+1^2=5</div>
 <p class="takeaway">正方形の箱で (1, 2) と (2, 1) のように、節線の向きが異なる二つの状態が同じエネルギーをもつのは、縮退の一例である。</p>
 <p>三次元では、さらに z 方向の波動関数を掛け、z 方向のエネルギーを加える。</p>
+<p>各方向の量子数は独立に 1、2、3、… をとる。どれか一つを 0 にすると、その方向の正弦が常に 0 になり、波動関数全体が消えてしまう。</p>
 <details><summary>三次元の箱への拡張</summary>
 <div class="eq" data-no-i18n>\psi=\sqrt{\frac8{abc}}\sin\frac{n_x\pi x}a\sin\frac{n_y\pi y}b\sin\frac{n_z\pi z}c</div>
 <div class="eq" data-no-i18n>E=\frac{h^2}{8m}\left(\frac{n_x^2}{a^2}+\frac{n_y^2}{b^2}+\frac{n_z^2}{c^2}\right)</div>
@@ -64,13 +65,14 @@
 <figure class="science"><svg viewBox="0 0 400 265" aria-hidden="true">
 <rect x="149" y="23" width="103" height="112" fill="#eee6f9"/><path class="green" stroke-width="2" d="M23 135L381 135M381 135l-6.14 3.36M381 135l-6.14 -3.36"/><path class="green" stroke-width="2" d="M23 135L23 12M23 12l3.36 6.14M23 12l-3.36 6.14"/><text x="12" y="15" class="green" font-size="15">U</text><text x="388" y="145" class="green" font-size="15">x</text><path class="green" stroke-width="2.5" d="M24 135H149V23H252V135H372"/><path class="red" stroke-width="1.6" d="M24 77H372" stroke-dasharray="6 5"/><text x="35" y="65" class="red" font-size="15">E</text><text x="201" y="15" class="green" font-size="15">U₀</text><text x="149" y="154" class="green" font-size="15">0</text><text x="252" y="154" class="green" font-size="15">d</text><text x="201" y="53" class="purple" font-size="15">E &lt; U₀</text><rect x="149" y="169" width="103" height="93" fill="#eee6f9"/><path class="muted" stroke-width="1.4" d="M24 216H380"/><text x="14" y="195" class="green" font-size="15">ψ</text><path class="purple" stroke-width="2" d="M25,252.00 27,251.57 29,250.23 31,248.02 33,244.99 35,241.22 37,236.80 39,231.85 41,226.50 43,220.88 45,215.14 47,209.41 49,203.86 51,198.62 53,193.81 55,189.58 57,186.02 59,183.23 61,181.27 63,180.21 65,180.05 67,180.81 69,182.48 71,185.00 73,188.31 75,192.33 77,196.95 79,202.06 81,207.53 83,213.21 85,218.96 87,224.64 89,230.10 91,235.20 93,239.80 95,243.80 97,247.09 99,249.58 101,251.22 103,251.96 105,251.78 107,250.68 109,248.70 111,245.88 113,242.30 115,238.05 117,233.23 119,227.98 121,222.42 123,216.69 125,210.95 127,205.33 129,199.99 131,195.06 133,190.66 135,186.91 137,183.90 139,181.72 141,180.40 143,180.00 145,180.52 147,181.94 149,184.24"/><path class="purple" stroke-width="2" d="M149,184.24 151,185.54 153,186.80 155,188.00 157,189.15 159,190.25 161,191.31 163,192.33 165,193.30 167,194.23 169,195.13 171,195.99 173,196.81 175,197.60 177,198.36 179,199.08 181,199.78 183,200.45 185,201.09 187,201.70 189,202.29 191,202.85 193,203.39 195,203.91 197,204.41 199,204.88 201,205.34 203,205.78 205,206.20 207,206.60 209,206.99 211,207.36 213,207.72 215,208.06 217,208.38 219,208.70 221,209.00 223,209.29 225,209.56 227,209.83 229,210.08 231,210.32 233,210.56 235,210.78 237,211.00 239,211.20 241,211.40 243,211.59 245,211.77 247,211.94 249,212.11 251,212.27"/><path class="purple" stroke-width="2" d="M251,212.27 253,212.32 255,212.46 257,212.69 259,213.01 261,213.40 263,213.86 265,214.38 267,214.93 269,215.51 271,216.11 273,216.70 275,217.28 277,217.82 279,218.31 281,218.75 283,219.12 285,219.40 287,219.60 289,219.71 291,219.72 293,219.64 295,219.47 297,219.20 299,218.86 301,218.44 303,217.96 305,217.43 307,216.86 309,216.27 311,215.67 313,215.09 315,214.52 317,213.99 319,213.52 321,213.11 323,212.77 325,212.51 327,212.35 329,212.27 331,212.30 333,212.41 335,212.62 337,212.92 339,213.29 341,213.73 343,214.23 345,214.78 347,215.35 349,215.95 351,216.54 353,217.12 355,217.68 357,218.19 359,218.64 361,219.03 363,219.33 365,219.56 367,219.69 369,219.73 371,219.67 373,219.52 375,219.28 377,218.96 379,218.56"/>
 </svg><figcaption>上は障壁とエネルギー、下は波動関数の模式図。紫色の領域で波は急に途切れずに減衰し、右側に小さな透過波が続く。</figcaption></figure>
-<p class="takeaway">壁の中でも波動関数はすぐにはゼロにならず、壁の向こうで再び振動する。E &lt; U でも反対側に粒子が見つかる現象をトンネル効果という。粒子のエネルギーと壁の高さが同じなら、薄い壁ほど通り抜けやすい。</p>
+<p class="takeaway">粒子のエネルギー E が壁の高さ U より低くても、壁の中で波動関数は急には消えず、反対側に粒子が見つかることがある。これがトンネル効果である。E と U をそれぞれ一定に保つと、壁が薄いほど透過確率は大きい。</p>
 </section>
 <section id="vibration">
 <h2>調和振動子</h2>
 <p>次は、粒子を閉じ込める仕組みを変える。二原子分子では両端に壁があるわけではない。結合を伸ばしても縮めても、元の長さに戻ろうとする力が働く。</p>
 
 <p>二原子分子の結合長が平衡値から x だけずれると、復元力は小さな変位で F = −kx と近似できる。k は力の定数で、ポテンシャルは U = kx²/2 となる。</p>
+<p>ここでの k は結合の硬さを表し、単位は N/m。箱で使った角波数とは単位が違う。</p>
 <p>ここで知りたいのは分子全体の移動ではなく、原子間距離の変化だ。二つの運動方程式を引くと、分子全体の移動が消える。</p>
 <div class="eq" data-no-i18n>x=(x_2-x_1)-r_e,\qquad\ddot x=\ddot x_2-\ddot x_1</div>
 <div class="eq" data-no-i18n>m_1\ddot x_1=kx,\quad m_2\ddot x_2=-kx</div>
@@ -78,7 +80,7 @@
 <div class="eq" data-no-i18n>\ddot x=-kx\left(\frac1{m_1}+\frac1{m_2}\right)=-\frac k\mu x</div>
 <div class="result"><strong>換算質量と角振動数</strong>
 <div class="eq" data-no-i18n>\mu=\frac{m_1m_2}{m_1+m_2}</div>
-<div class="eq" data-no-i18n>\omega=\sqrt{k/\mu}</div>
+<div class="eq" data-no-i18n>\omega=\sqrt{k/\mu}=2\pi\nu</div>
 </div>
 <p>片方の原子が非常に重いとき、換算質量は軽い原子の質量に近づく。HCl では Cl が H よりずっと重いので、計算値が H の質量に近いかを確認できる。</p>
 <h3 class="application" id="mass">応用｜¹H³⁵Cl の換算質量</h3><p>次の同位体の質量と存在率を使い、¹H³⁵Cl の換算質量を kg で有効数字 3 桁まで求める。1 u = 1.66054 × 10⁻²⁷ kg とする。</p>
@@ -93,6 +95,7 @@
 <div class="eq" data-no-i18n>\mu\omega^2=k\quad\Rightarrow\quad K+U=\frac12kA^2</div>
 </details>
 <h3>振動準位と零点エネルギー</h3>
+<p>ν は 1 秒あたりの振動回数、ω は角振動数、v は振動準位の番号。ℏω = hν なので、プランクの仮説で見たエネルギーの単位が隣り合う準位の差になる。</p>
 <p>調和ポテンシャルをシュレディンガー方程式に代入する。両端の無限遠で波動関数がゼロになる解だけを選ぶと、振動準位は等間隔に並ぶ。</p>
 <div class="eq" data-no-i18n>-\frac{\hbar^2}{2\mu}\psi^{\prime\prime}+\frac12kx^2\psi=E\psi</div>
 <div class="result"><strong>振動のエネルギー固有値</strong>
@@ -105,9 +108,14 @@
 <p>基底状態でも原子間距離には広がりがある。平均変位は左右の対称性からゼロだが、変位の二乗を平均すると、その広がりを測れる。</p>
 <div class="result"><strong>変位の平均と二乗平均</strong>
 <div class="eq" data-no-i18n>\langle x\rangle=0,\qquad\langle x^2\rangle=\left(v+\frac12\right)\frac{\hbar}{\mu\omega}</div>
+<div class="eq" data-no-i18n>\mu\omega=\sqrt{\mu k}\quad\Rightarrow\quad\langle x^2\rangle=\left(v+\tfrac12\right)\frac{\hbar}{\sqrt{\mu k}}</div>
+</div>
+<p>同じ v で比べると、換算質量 μ が大きいほど、また結合が硬いほど分布は狭い。次に、変位 x を分子ごとの長さの尺度で割って無次元の ξ に直す。</p>
+<div class="result"><strong>基底状態の無次元座標</strong>
 <div class="eq" data-no-i18n>\xi=\sqrt{\frac{\mu\omega}{\hbar}}x</div>
 <div class="eq" data-no-i18n>\langle\xi^2\rangle_0=\frac{\mu\omega}{\hbar}\langle x^2\rangle_0=\frac{\mu\omega}{\hbar}\frac{\hbar}{2\mu\omega}=\frac12</div>
 </div>
+<p>1/2 は基底状態の ξ の二乗平均。実際の長さの二乗平均には上式の μ と k が残る。</p>
 <details><summary>波動関数とエルミート多項式</summary>
 <div class="eq" data-no-i18n>\alpha=\sqrt{\mu\omega/\hbar},\quad \xi=\alpha x</div>
 <div class="eq" data-no-i18n>\psi_v(x)=\sqrt{\frac{\alpha}{2^v v!\sqrt\pi}}H_v(\xi)e^{-\xi^2/2}</div>
@@ -183,7 +191,7 @@
 <path class="green" stroke-width="1.2" d="M38 184v112h340"/>
 <path class="green" stroke-width="1.7" d="M40.7,200.3 52.7,199.3 77.4,199.3 97,197.2 99.5,197.2 102.1,198.3 112.3,197.2 114.9,197.6 118.3,199.3 119.1,200.3 119.1,201.7 120,201.7 120,205.2 120.8,205.2 120.8,208.3 121.7,208.7 121.7,217 122.5,216.7 122.5,249.7 123.4,249 123.4,275.1 124.2,272.7 124.2,290.8 126,291.1 126,271.7 126.8,271.7 126.8,260.9 127.7,261.6 127.7,246.6 128.5,247.7 128.5,234.1 129.4,235.1 129.4,221.6 131.1,221.2 131.1,253.2 131.9,251.1 131.9,279.7 132.8,279.7 132.8,231.3 133.6,232.3 133.6,216.7 134.5,217.7 134.5,205.9 135.3,205.9 135.3,202.8 136.2,202.4 136.2,200.7 137.9,200 137.9,203.1 139.6,203.1 139.6,200.3 140.4,200.3 140.4,198.6 143,196.9 146.4,196.5 149.8,198.3 150.7,197.6 151.5,197.9 151.5,205.2 152.4,205.2 152.4,199.3 153.2,199.3 153.2,196.9 155.8,196.2 156.6,197.2 158.3,197.2 163.5,195.1 179.6,195.5 184.8,194.4 198.4,195.1 200.1,194.1 208.6,194.1 214.6,194.4 218.9,195.5 220.6,195.1 235.9,195.5 247,194.8 252.1,196.2 267.4,196.5 270,197.9 270,199.3 270.8,199.7 270.8,202.4 271.7,202.4 271.7,235.8 272.5,243.5 272.5,222.3 273.4,225.7 273.4,203.8 274.2,203.8 274.2,200.3 275.1,200 275.1,198.6 280.2,196.5 284.5,197.6 288.7,196.9 290.4,197.2 291.3,198.3 291.3,200.7 292.1,201 293,201 293,198.6 293.9,198.6 293.9,196.9 296.4,195.8 305.8,196.5 312.6,196.2 313.5,196.9 313.5,199.3 314.3,199.3 315.2,197.9 317.7,197.9 319.4,196.9 325.4,196.5 327.1,198.3 327.1,208.7 327.9,208.7 327.9,197.9 330.5,197.9 330.5,199.3 331.4,199.7 331.4,207.3 332.2,205.6 332.2,199.3 333.1,199 333.1,197.6 339.9,196.9 343.3,197.9 349.2,201 359.5,201 362.9,202.8 364.6,204.5 365.4,204.5 367.1,202.8 368.9,202.8 370.6,203.8 374.8,209.7 376.5,210.8"/>
 <text x="208" y="340" class="green" font-size="16">ṽ / cm⁻¹</text></svg><figcaption>上は水、下はシクロヘキサン。第10回の赤外透過スペクトルから曲線を読み取って描き直した。波数と透過率は概略値。</figcaption></figure>
-<p>水には 3300 cm⁻¹ 付近に幅広い谷があり、約 1640 cm⁻¹ にも谷がある。前者では O–H 結合が伸び縮みし、後者では H–O–H の角度が変わる。同じ分子でも、振動の仕方が変われば準位差も変わる。</p>
+<p>水の振動は三つある。二つの O–H 結合が同時に伸び縮みする対称伸縮と、一方が伸びると他方が縮む逆対称伸縮は、この図では 3300 cm⁻¹ 付近の幅広い吸収に重なる。約 1640 cm⁻¹ の谷は H–O–H 角が変わる変角振動に対応する。</p>
 <p>上下の曲線を同じ波数で比べてみよう。シクロヘキサンには O–H 結合がなく、幅広い谷もない。3000 cm⁻¹ より少し低い波数にある鋭い谷は C–H 伸縮による。</p>
 <details>
 <summary>フェノールとシクロヘキサノンで O–H と C=O を見分ける</summary>
@@ -246,6 +254,7 @@
 <div class="eq" data-no-i18n>\tilde\nu=\frac{1}{2\pi c}\sqrt{\frac k\mu}</div>
 <div class="eq" data-no-i18n>k=\mu(2\pi c\tilde\nu)^2</div>
 </div>
+<p>先に求めた換算質量は 1.6266… × 10⁻²⁷ kg。ここからの二問では指定の 1.627 × 10⁻²⁷ kg を使い、赤外光から結合の硬さを、マイクロ波から結合長を求める。</p>
 <h3 class="application" id="force">応用｜¹H³⁵Cl の力の定数</h3><p>基本振動の波数 2.886 × 10³ cm⁻¹ から、力の定数を N/m で有効数字 3 桁まで求める。指定値は c = 2.998 × 10⁸ m/s、μ = 1.627 × 10⁻²⁷ kg。</p>
 <div class="eq" data-no-i18n>\tilde\nu=2.886\times10^5\ \mathrm{m^{-1}}</div>
 <div class="eq" data-no-i18n>\omega=2\pi c\tilde\nu\approx5.436\times10^{14}\ \mathrm{s^{-1}}</div>

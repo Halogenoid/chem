@@ -17,34 +17,40 @@
 <title>化学量論と濃度 | Chem</title>
 <link rel="stylesheet" href="/organic/style.css?v=c747aaccfd39">
 <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
-<link rel="stylesheet" href="/analytical/analysis.css?v=5772a1ff72fa">
+<link rel="stylesheet" href="/analytical/analysis.css?v=2aea60dc4dd9">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
-<script defer src="/assets/language.js?v=10b42db390ff"></script>
+<script defer src="/assets/language.js?v=ee54815c05ca"></script>
 <!-- /chem:language -->
 <script defer src="/assets/directory-return.js?v=428e5ed4fcbb"></script>
-<script defer src="../math.js?v=2bb259b8a8bb"></script>
-<script defer src="../lab.js?v=14471d84e62d"></script>
+<script defer src="../math.js?v=b27cd5ec8ffa"></script>
+<script defer src="../lab.js?v=7ca19b4ee157"></script>
 </head>
 <body>
 <main class="chapter-view">
   <nav aria-label="上位ページ"><a href="/">化学ツール一覧</a> / <a href="../">分析化学</a></nav>
 <div class="chapter-title"><h1>化学量論と濃度 <small lang="en">Stoichiometry and Concentration</small></h1><svg viewBox="0 0 80 52" aria-hidden="true" class="sketch" stroke-width="2.2" fill="none" stroke="var(--directory-green,#286b5e)" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H23 M11 4V21C-1 29 1 45 12 48H20C32 45 33 29 21 21V4 M53 4H67 M55 4V21C43 29 45 45 56 48H64C76 45 77 29 65 21V4 M32 25H46L41 20M46 25L41 30"/><path stroke="var(--directory-purple,#ad8bd5)" stroke-width="2.6" d="M10 14H22M54 14H66 M6 31H26M50 31H70"/></svg></div>
-<nav class="jump"><a href="#density">質量分率とモル濃度</a> <a href="#dilute">希釈と混合</a> <a href="#trace">微量成分の単位</a> <a href="#ratio">反応式と定量</a></nav>
+<nav class="jump"><a href="#density">質量分率とモル濃度</a> <a href="#dilute">希釈と混合</a> <a href="#trace">微量成分の単位</a> <a href="#ratio">反応式と定量</a> <a href="../formulas/#amount">公式と記号一覧</a></nav>
 <section class="panel" id="density">
 <h2>質量分率とモル濃度</h2>
 <p>溶液 1 L を基準に考える。密度から溶液の質量を求め、質量分率を掛けて溶質だけの質量に直し、モル質量で割る。</p>
+<p class="equation">n = m / M　　c = n / V　　m = 1000 ρ (w / 100)　(V = 1 L)</p>
 <p class="equation">c = 1000 ρ (w / 100) / M</p>
 <form class="lab" data-lab="density" novalidate>
-<div class="inputs"><label><span>質量百分率 w（%）</span><input type="number" name="w" step="any" min="0" max="100" value="38" required></label>
+<div class="inputs"><label><span>質量百分率 w（%）</span><input type="number" name="w" step="any" min="0" max="100" value="38.00" required></label>
 <label><span>密度 ρ（g/mL）</span><input type="number" name="rho" step="any" min="1e-09" max="30" value="1.188" required></label>
 <label><span>モル質量 M（g/mol）</span><input type="number" name="M" step="any" min="1e-09" max="1000000.0" value="36.46" required></label></div>
 <div class="answer" aria-live="polite"></div><button type="reset">初期値に戻す</button></form>
+<p class="equation">HCl　1188 g × 0.3800 = 451.44 g<br>451.44 g / (36.46 g/mol) ≈ 12.38 mol　→　12.38 mol/L</p>
+<p class="hint">講義の 12.37 mol/L は、途中で 451 g に丸めた値から求めている。</p>
+<p class="equation">NaOH　1.2 g/mL × 1000 mL × 0.20 = 240 g<br>240 g / (40 g/mol) = 6 mol　→　6 mol/L</p>
 <p class="hint">初期値は塩酸の計算例。質量モル濃度の分母は溶媒の質量（kg）で、溶液の体積ではない。</p>
 </section>
 <section class="panel" id="dilute">
 <h2>希釈と混合</h2>
 <p>溶媒を加えても溶質の物質量 n は変わらない。原液の体積 V₁ と希釈後の全体積 V₂ を区別する。</p>
+<p class="equation">AgNO₃　n = cV = 0.010 mol/L × 0.100 L = 1.0 × 10⁻³ mol</p>
+
 <p class="equation">n = c₁V₁ = c₂V₂</p>
 <form class="lab" data-lab="dilute" novalidate>
 <div class="inputs"><label><span>c₁ (mol/L)</span><input type="number" name="c" step="any" min="1e-09" max="1000000.0" value="0.1" required></label>

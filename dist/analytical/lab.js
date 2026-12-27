@@ -3,6 +3,7 @@
   const M=AnalysisMath;
   const green='#286b5e', purple='#744497', orange='#dc8b30', red='#c33838', pale='#d7e5dd';
   const fmt=(x,n=4)=>Number(x.toPrecision(n)).toString().replace('e-','e−');
+  const scientific=(x,n)=>fmt(x,n).replace(/e\+?([−\d]+)/,' × 10<sup>$1</sup>');
   const percent=x=>fmt(x*100,3)+'%';
   const P=x=>x<.0001?'&lt; 0.0001':x.toFixed(4);
   const result=(...pairs)=>'<div class="result">'+pairs.map(([k,v])=>'<div><span>'+k+'</span><b>'+v+'</b></div>').join('')+'</div>';
@@ -84,14 +85,14 @@
         const left=Math.min(min,m-width),right=Math.max(max,m+width);
         const X=x=>37+298*(x-left)/(right-left);
         const counts=new Map();
-        const pts=sorted.map(v=>{
-          const count=counts.get(v)||0;counts.set(v,count+1);
-          return dot(X(v),37-7*(count%5),green,3.5);
-        }).join('');
+        for(const v of sorted)counts.set(v,(counts.get(v)||0)+1);
+        const pts=Array.from(counts,([v,n])=>n>5
+          ?dot(X(v),37,green,3.5)+txt(X(v),25,'×'+n)
+          :Array.from({length:n},(_,i)=>dot(X(v),37-7*i,green,3.5)).join('')).join('');
         chart=svg(108,pts+line(37,46,335,46)+line(X(m-width),72,X(m+width),72,purple,'',3)+line(X(m-width),66,X(m-width),78,purple)+line(X(m+width),66,X(m+width),78,purple)+dot(X(m),72,purple,5)+txt(37,99,fmt(left))+txt(335,99,fmt(right)))+
           legend([['測定値',green],['平均と95%信頼区間',purple]]);
       }
-      let out=chart+result(['x̄',fmt(m,6)],['n',n],['中央値',fmt(median,6)],['s²',fmt(variance)],['s',fmt(sd)],['s/√n',fmt(se)],['t*',fmt(crit)],['95% CI',fmt(m-width,6)+' – '+fmt(m+width,6)]);
+      let out=chart+result(['x̄',fmt(m,6)],['n',n],['中央値',fmt(median,6)],['s²',fmt(variance)],['s',fmt(sd)],['RSD',m?percent(sd/Math.abs(m)):'—'],['s/√n',fmt(se)],['t*',fmt(crit)],['95% CI',fmt(m-width,6)+' – '+fmt(m+width,6)]);
       if(max===min)return out+hint('全測定値が同じため、Q は定義できない。');
       if(n<3||n>10)return out+hint('Q検定は3～10個の値で表示します。');
       const gap=end===0?max-sorted[n-2]:sorted[1]-min,q=gap/(max-min);
@@ -104,8 +105,12 @@
       if(kind===2&&x.length!==y.length)fail('対応のある二群は同じ個数にしてください。');
       const r=M.compare(x,y,kind);
       if(!r)fail('分散がゼロです。値またはペアの差を確認してください。');
-      let out=result(['x̄ₐ',fmt(M.stats(x).m,6)],['x̄ᵦ',fmt(M.stats(y).m,6)],['x̄ₐ − x̄ᵦ',fmt(M.stats(x).m-M.stats(y).m)]);
-      if(kind!==2)out+=hint('F = '+fmt(r.f)+'　 p '+(r.pF<.0001?'':'= ')+P(r.pF))+
+      const A=M.stats(x),B=M.stats(y);
+      let out=result(['x̄<sub>A</sub>',fmt(A.m,6)],['x̄<sub>B</sub>',fmt(B.m,6)],[kind===2?'d̄':'x̄<sub>B</sub> − x̄<sub>A</sub>',fmt(kind===2?r.d:B.m-A.m)],
+        ['s<sub>A</sub>²',fmt(A.variance)],['s<sub>B</sub>²',fmt(B.variance)],
+        ...(kind===2?[['s<sub>d</sub>',fmt(r.sd)]]:kind===0?[['S<sub>p</sub>',fmt(r.sp)]]:[]));
+      if(kind===2)out+=hint('dᵢ = '+y.map((v,i)=>fmt(v-x[i],6)).join(', '));
+      if(kind!==2)out+=hint('F = '+fmt(r.f)+'　 df = ('+(B.n-1)+', '+(A.n-1)+')　 p '+(r.pF<.0001?'':'= ')+P(r.pF))+
         hint(r.pF<.05?'分散に有意差あり。':'分散に有意差は認められない。');
       return out+hint('t = '+fmt(r.t)+'　 df = '+fmt(r.df,5)+'　 p '+(r.p<.0001?'':'= ')+P(r.p))+
         hint(r.p<.05?'平均値に有意差あり。':'平均値に有意差は認められない。');
@@ -130,7 +135,7 @@
       const chart=plot({x0:lo,x1:hi,y0:low-pad,y1:high+pad,ny:3,xlabel:'x (mg/L)',ylabel:'y',
         lines:[[[[lo,s0],[hi,s1]],green]],points:xs.map((v,i)=>[v,ys[i],green]),at:inside?[c,signal]:null});
       const lod=3*noise/Math.abs(m),loq=10*noise/Math.abs(m);
-      return chart+result(['試料濃度',inside?fmt(c)+' mg/L':'—'],['m',fmt(m)],['b',fmt(b)],['R²',fmt(r2,5)],['LOD',fmt(lod)+' mg/L'],['LOQ',fmt(loq)+' mg/L'])+
+      return chart+result(['試料濃度',!inside?'—':c<lod?'&lt; LOD':c<loq?'&lt; LOQ':fmt(c)+' mg/L'],['m',fmt(m)],['b',fmt(b)],['R²',fmt(r2,5)],['LOD',fmt(lod)+' mg/L'],['LOQ',fmt(loq)+' mg/L'])+
         hint('x = ('+signal+' − ('+fmt(b)+')) / '+fmt(m)+' ≈ '+fmt(c)+' mg/L')+
         (!inside?hint('検量範囲外。外挿値を定量結果として使わず、希釈や標準液の範囲を見直す。'):
         c<lod?hint('推定検出限界未満。'):
@@ -141,32 +146,29 @@
       return result(['cₓ',fmt(cs*vs/vx*s0/(s1-s0))+' mg/L'],['S₁ − S₀',fmt(s1-s0)])+hint(cs+' × ('+vs+' / '+vx+') × '+s0+' / '+fmt(s1-s0));
     },
     ice({k}){
-      let lo=0,hi=.2;
-      for(let i=0;i<55;i++){
-        const x=(lo+hi)/2;
-        if(x*x<k*(.2-x)*(.5-x))lo=x;else hi=x;
-      }
-      return result(['K',fmt(k)],['x (mol/L)',fmt(lo,6)])+
+      const {a,b,x}=M.ice(k);
+      return result(['K',scientific(k,4)],['x (mol/L)',fmt(x,6)],['[A] (mol/L)',scientific(a,4)])+
         '<table><thead><tr><th>mol/L</th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead><tbody>'+
         '<tr><th>'+'初期'+'</th><td>0.20</td><td>0.50</td><td>0</td><td>0</td></tr>'+
         '<tr><th>'+'変化'+'</th><td>−x</td><td>−x</td><td>+x</td><td>+x</td></tr>'+
-        '<tr><th>'+'平衡'+'</th>'+[.2-lo,.5-lo,lo,lo].map(v=>'<td>'+fmt(v,3)+'</td>').join('')+'</tr></tbody></table>';
+        '<tr><th>'+'平衡'+'</th>'+[a,b,x,x].map(v=>'<td>'+fmt(v,3)+'</td>').join('')+'</tr></tbody></table>';
     },
     prepare({target,strength,volume}){
       const r=10**(target-7.12),y=strength/(3*r+1),x=r*y;
-      return result(['無水 NaH₂PO₄',fmt(y*volume*.120)+' g'],['無水 Na₂HPO₄',fmt(x*volume*.142)+' g'],['x / y',fmt(r)])+
+      return result(['無水 NaH₂PO₄',(y*volume*.120).toPrecision(3)+' g'],['無水 Na₂HPO₄',(x*volume*.142).toPrecision(3)+' g'],['x / y',fmt(r)],['μ',fmt(3*x+y)+' mol/L'])+
         hint('x ≈ '+fmt(x)+' mol/L, y ≈ '+fmt(y)+' mol/L');
     },
     solid({k,c}){
       const added=c/1000,s=M.solubility(k,added),s0=Math.sqrt(k);
       return plot({x1:5,y1:1000*s0,nx:5,ylabel:'s (mmol/L)',xlabel:'c (mmol/L)',at:[c,1000*s],
         lines:[[grid(0,1,180).map(t=>[5*t*t,1000*M.solubility(k,.005*t*t)]),green]]})+
-        result(['s',fmt(s)+' mol/L'],['s (c = 0)',fmt(s0)+' mol/L'],['s / s₀',percent(s/s0)],['[B⁻]',fmt(s+added)+' mol/L'])+hint('Kₛₚ = '+fmt(s)+' × '+fmt(s+added)+' ≈ '+fmt(k));
+        result(['s',fmt(s)+' mol/L'],['s (c = 0)',fmt(s0)+' mol/L'],['s / s₀',percent(s/s0)],['[B⁻]',fmt(s+added)+' mol/L'])+hint('K<sub>eq</sub> = '+fmt(s)+' × '+fmt(s+added)+' ≈ '+fmt(k));
     },
     ionic({salt,c}){
-      const z=salt+1,I=c/2000*(z*z+z);
-      const gamma=10**(-.509*z*z*Math.sqrt(I));
-      return result(['I',fmt(I)+' mol/L'],['γ ('+['Na⁺','Ca²⁺','La³⁺'][salt]+')',fmt(gamma)],['a',fmt(gamma*c/1000)])+hint('I = ½ × ('+z+'² + '+z+') × '+c+' mmol/L');
+      const z=salt+1,mu=c/2000*(z*z+z);
+      const f=10**(-.509*z*z*Math.sqrt(mu));
+      const ion=['Na⁺','Ca²⁺','La³⁺'][salt];
+      return result(['μ',fmt(mu)+' mol/L'],['f ('+ion+')',fmt(f)],['a ('+ion+')',fmt(f*c/1000)])+hint('μ = ½ × ('+z+'² + '+z+') × '+c+' mmol/L');
     },
     titrate({vol,level,acid}){
       const c=[.1,.01,.001][level],ph=v=>M.titration(v,c,acid),y=ph(vol);

@@ -39,4 +39,20 @@ for(const c of [0,.00001,.005]) {
   const s=math.solubility(1e-10,c);
   near(s*(s+c)/1e-10,1);
 }
+// Decimal cancellation must not generate spurious test statistics or inverse predictions.
+assert.equal(math.compare([.1,.2,.3],[.2,.3,.4],2),null);
+assert.equal(math.regression([.1,.2,.3],[.1,.2,.1]),null);
+near(math.regression([.1,.2,.3],[3e-12,2e-12,1e-12]).slope,-1e-11,1e-22);
+near(math.compare([1e-12,2e-12,3e-12],[2e-12,4e-12,6e-12],2).t,2*Math.sqrt(3));
+near(pooled.f,math.stats(y).variance/math.stats(x).variance);
+near(pooled.t,.3311,.0001);
+near(math.compare([1,2,3],[2,4,6,8],1).pF,math.fP(20/3,3,2));
+for(const k of [1e-5,.1,1,10,1e5,2e16,1e20]){
+  const {a,b,x}=math.ice(k);
+  near(a+x,.2); near(b+x,.5); near(x*x/(a*b*k),1);
+}
+near(math.ice(2e16).a,6.6666666667e-18,1e-27);
+near(math.buffer(5),2.803,.001);
+near(math.titration(10,.001,0),4.798,.001);
+near(math.titration(20,.001,0),7.735,.001);
 console.log('Analytical chemistry: statistics, calibration, equilibria and titration checks passed.');
