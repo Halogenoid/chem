@@ -44,15 +44,18 @@ for (const { version, date, text } of entries) {
     }
   }
   // Give writing advice on the latest note, or on a requested range of past notes.
-  // Major releases and precise scientific terms may legitimately need more space.
   if (version < from) continue;
-  const length = [...key].length;
   if (review !== undefined) {
-    console.log(`V${version} ${date} (${length}字)\n  ja  ${key}\n  zh  ${zh[key]}\n  en  ${en[key]}`);
+    console.log(`V${version} ${date} (${[...key].length}字)\n  ja  ${key}\n  zh  ${zh[key]}\n  en  ${en[key]}`);
   }
   const advice = [];
-  if (length > 25) advice.push(`${length} characters, aim for 15–25 for routine changes`);
-  if (!/^[^。！？]+。$/u.test(key)) advice.push('use one sentence ending in 。');
+  // Lists of formatting details can often share one outcome. Length and lists
+  // of scientific terms alone say nothing about the usefulness of a note.
+  const formatting = /表示|レイアウト|余白|行間|文字サイズ|配色|フォント|書式/u;
+  if (formatting.test(key) && /[・、][^。]+[・、]/u.test(key)) {
+    advice.push('consider grouping related formatting edits by their visible effect');
+  }
+  if (!key.endsWith('。')) advice.push('end the note with 。');
   if (entries[version - 2]?.text === text) advice.push('consider naming the section to distinguish consecutive notes');
   if (advice.length) console.warn(`V${version} editorial review: ${advice.join(' / ')}`);
 }

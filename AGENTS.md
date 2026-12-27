@@ -4,24 +4,26 @@ Keep one chronological list in `CHANGELOG.md`. Each public release gets one Japa
 
 ### Writing a note
 
-Write for a student scanning the list. Start with the main change they can find or use. Check comparable entries and the preceding note for terminology and context. Use one natural Japanese sentence ending in 「。」. Keep implementation details, reasons, step-by-step work and exhaustive lists in the commit message.
+Write for a student scanning the list. Start with the main change they can find or use. Check comparable entries and the preceding note for terminology and context. Prefer one natural Japanese sentence ending in 「。」. Keep implementation details, step-by-step work and exhaustive lists in the commit message.
+
+Judge each detail by what the reader learns. Would removing it hide a new feature, obscure a correction or make this release indistinguishable from the previous one? If so, keep it. When several edits have the same effect, describe that effect once. Complex releases can take as much space as needed. There is no character target or limit.
 
 | Change | What to keep | Example |
 | --- | --- | --- |
-| Minor | Aim for about 10–15 Japanese characters. A shorter standard phrase is fine. | 図を調整しました。 |
-| Routine | Aim for 15–25 characters. Name the affected topic and action. | 分析化学の数式表示を改善しました。 |
-| Major | Keep a second change if it matters independently. Allow extra space for precise names. | 赤外スペクトルの比較図と回転準位の導出を追加しました。 |
+| Minor | A standard phrase is enough for an incidental adjustment. | 図を調整しました。 |
+| Routine | Name the affected topic and the result. | 分析化学の数式表示を改善しました。 |
+| Complex | Retain distinct changes, even across sections. | 分析化学に「公式と記号一覧」を追加し、量子化学の解説を改訂しました。 |
 
 - For a new section, use its name. For a rename, include the new title. For a move, removal or feature change, state the effect readers will notice. For quotations, use wording such as 「物理化学の引用を変更・追加しました。」.
 - Group related edits. For example, changes to equations in lessons, reference lists and calculators can share the single sentence in the routine example. Omit incidental styling. Keep the distinguishing notation, model, corrected result or broken action when its omission could mislead. Preserve scientific accuracy even when the note runs longer.
 - Reserve general phrases for small changes. Use 「レイアウトを調整しました。」 for spacing or line breaks, 「レイアウトと図を調整しました。」 for both, 「表示を調整しました。」 for visual styling, 「表現を調整しました。」 for wording and 「翻訳を修正しました。」 for translation fixes. Use 「英語表記を追加しました。」 when English labels first appear.
-- If two consecutive notes sound identical, add the topic when it helps readers tell them apart. Never pad, truncate or split a release to meet a length target.
+- If two consecutive notes sound identical, add the topic when it helps readers tell them apart. Never pad, truncate or split a release to make entries look uniform.
 - Refer to the hidden interface only as 隠し画面 and never publish access details.
 
 ### Translation and checks
 
 1. Use the full Japanese sentence as the key in `dist/assets/locale-zh.json` and `dist/assets/locale-en.json`. Match the meaning, section names and level of detail in natural Chinese and English. When rewording an entry, check other uses before removing the old key. Identical Japanese notes share one translation.
-2. Run `node scripts/history.cjs --review 206` with the first version being edited in place of 206. This read-only view shows all three languages from that version onward. Compare the text and confirm version numbers and dates against the original. The Japanese length, sentence and consecutive-repeat reminders are advisory. Review them on their merits. Missing, blank or verbatim Japanese translations fail validation for any version.
+2. Run `node scripts/history.cjs --review 206` with the first version being edited in place of 206. This read-only view shows all three languages from that version onward. Compare the text and confirm version numbers and dates against the original. Character counts are informational only. Review prompts about lists of formatting edits, punctuation and consecutive repeats are advisory. Missing, blank or verbatim Japanese translations fail validation for any version.
 3. Run `node scripts/history.cjs` to regenerate the history and homepage version, then `node scripts/assets.cjs --write` to refresh language and page asset references. Keep the generated HTML in sync with the sources.
 4. Run `node scripts/history.cjs --check` and `python3 scripts/check-site.py`. Generation and checks review the latest note by default. Verify the homepage version, latest link, dates and rendered entries in Japanese, Chinese and English before deployment.
 
