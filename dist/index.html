@@ -20,6 +20,7 @@
     :root { color-scheme: light; }
     * { box-sizing: border-box; }
     body {
+      --home-width: 1220px;
       margin: 0;
       background: #f3f7f4;
       color: #193e37;
@@ -27,9 +28,9 @@
     }
     .tools {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: 1rem;
-      width: min(820px, 100%);
+      width: min(var(--home-width), 100%);
       margin-inline: auto;
       padding: 18px;
     }
@@ -47,6 +48,15 @@
     .tool:focus-visible { outline: 2px solid #19775f; outline-offset: 3px; }
     .preview { position: relative; border-bottom: 1px solid #bfd5c9; }
     .preview img { display: block; width: 100%; height: auto; }
+    .preview-status {
+      display: grid;
+      place-items: center;
+      aspect-ratio: 410 / 279;
+      background: #edf5ee;
+      color: #286b5e;
+      font-weight: 600;
+      text-align: center;
+    }
     .element {
       position: absolute;
       top: .45rem;
@@ -61,10 +71,15 @@
       font: 600 1rem/1.2 ui-monospace, monospace;
     }
     .element small { font-size: .65em; }
-    .name { display: block; padding: .55rem .75rem .65rem; font-weight: 600; }
-    .credit { width: min(820px, 100%); margin: 0 auto; padding: 0 18px 18px; font-size: .78rem; }
+    .name { display: block; overflow-wrap: anywhere; padding: .55rem .75rem .65rem; font-weight: 600; }
+    .credit { width: min(var(--home-width), 100%); margin: 0 auto; padding: 0 18px 18px; font-size: .78rem; }
+    body > .site-toolbar:has(+ main.tools) { max-width: var(--home-width); }
+    @media (width < 64rem) {
+      body { --home-width: 820px; }
+      .tools { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
     @media (max-width: 45rem) {
-      .tools, .credit { max-width: 27rem; }
+      body { --home-width: 27rem; }
       .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
     }
     .feedback {
@@ -144,18 +159,10 @@
       .credit-label { grid-template-columns: 1fr; row-gap: 0; }
       .credit-label dt:not(:first-child) { margin-top: .45rem; }
     }
-    @media (min-width:45.01rem) {
-      .tools,.credit {width:min(1020px,100%)}
-      .site-toolbar:has(+ main.tools) {max-width:1020px}
-      .name {overflow-wrap:anywhere}
-    }
-    @media (max-width:45rem) {
-      .tool:last-child:nth-child(odd) {grid-column:1/-1;width:calc(50% - .375rem);justify-self:center}
-    }
   </style>
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
-<script defer src="/assets/language.js?v=ee54815c05ca"></script>
+<script defer src="/assets/language.js?v=cd1713ff7ce6"></script>
 <!-- /chem:language -->
 <script defer src="/assets/directory-return.js?v=428e5ed4fcbb"></script>
 </head>
@@ -181,6 +188,10 @@
       <div class="preview"><img src="/assets/analytical.svg?v=209" width="410" height="279" alt=""></div>
       <span class="name">分析化学 <small class="card-english" lang="en">Analytical Chemistry</small></span>
     </a>
+    <a class="tool" href="/biochemistry/">
+      <div class="preview"><span class="preview-status">準備中</span></div>
+      <span class="name">生物化学 <small class="card-english" lang="en">Biochemistry</small></span>
+    </a>
   </main>
   <footer class="credit" aria-label="Credits">
     <div class="credit-box" lang="en">
@@ -193,7 +204,7 @@
       <small class="credit-meta">
         <span>Launched <time datetime="2026-07-17">2026-07-17</time></span>
         <a class="credit-history" href="/history/" title="Version History">
-          <span class="credit-version">Version 216</span>
+          <span class="credit-version">Version 217</span>
           <span class="credit-arrow" aria-hidden="true"></span>
         </a>
       </small>

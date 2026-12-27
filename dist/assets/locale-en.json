@@ -7175,5 +7175,7 @@
  "リン酸緩衝液の調製": "Preparing phosphate buffer",
  "講義では平衡定数を一般に K と書き、個々の反応では添字を付ける。下の濃度式は活量係数を 1 とした近似で、各濃度は mol/L での数値を使う。": "The notes use K for a general equilibrium constant and subscripts for specific reactions. The concentration formulas below assume unit activity coefficients and use numerical concentrations in mol/L.",
  "この節の μ はイオン強度。統計の母平均や量子化学の換算質量とは意味が異なる。": "Here μ denotes ionic strength. In statistics it commonly denotes the population mean and in molecular vibrations it denotes reduced mass.",
- "質量分率 C に対する経験式。研究室間の標準偏差を C で割ると相対標準偏差になる。濃度が 1/100 になると相対標準偏差は約 2 倍。研究室内より研究室間の変動が大きくなることがある。": "This empirical relation uses mass fraction C. Dividing the between-laboratory standard deviation by C gives the relative standard deviation. A hundredfold drop in concentration roughly doubles the RSD. Variation between laboratories can exceed variation within one laboratory."
+ "質量分率 C に対する経験式。研究室間の標準偏差を C で割ると相対標準偏差になる。濃度が 1/100 になると相対標準偏差は約 2 倍。研究室内より研究室間の変動が大きくなることがある。": "This empirical relation uses mass fraction C. Dividing the between-laboratory standard deviation by C gives the relative standard deviation. A hundredfold drop in concentration roughly doubles the RSD. Variation between laboratories can exceed variation within one laboratory.",
+ "生物化学": "Biochemistry",
+ "「生物化学」の項目を追加しました。": "Added the Biochemistry section."
 }
