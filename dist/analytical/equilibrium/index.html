@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="/analytical/analysis.css?v=4dcdd011732c">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
-<script defer src="/assets/language.js?v=9451d1480733"></script>
+<script defer src="/assets/language.js?v=8ef6f44bde93"></script>
 <!-- /chem:language -->
 <script defer src="/assets/directory-return.js?v=428e5ed4fcbb"></script>
 <link rel="stylesheet" href="/vendor/katex-0.16.22/katex.min.css?v=b075123b50e5">
@@ -72,7 +72,7 @@
 </div></details>
 <h3>反応式から平衡定数を選ぶ</h3>
 <p>純固体と希薄水溶液中の水は、活量を 1 として平衡定数の式から省く。</p>
-<p>講義では平衡定数を一般に K と書き、個々の反応では添字を付ける。下の濃度式は活量係数を 1 とした近似で、各濃度は mol/L での数値を使う。</p>
+<p>平衡定数は一般に K と表し、反応の種類を添字で区別する。下の式では活量係数を 1 と近似し、各濃度には mol/L で表した数値を代入する。</p>
 <div class="constant"><strong>酸解離定数</strong>
 <div class="eq" data-no-i18n>\mathrm{HA} \rightleftharpoons  \mathrm{H}^++\mathrm{A}^-</div>
 <div class="eq" data-no-i18n>K_a=\frac{[\mathrm{H}^+][\mathrm{A}^-]}{[\mathrm{HA}]}</div></div>
@@ -98,7 +98,7 @@
 <div class="key-formula">
 <div class="eq" data-no-i18n>K=\frac{x^2}{(0.20-x)(0.50-x)}</div>
 </div>
-<div class="eq" data-no-i18n>\begin{aligned}K&amp;=0.30\\{}x&amp;\approx0.10565\,\mathrm{mol/L}\\{}&amp;\approx0.11\,\mathrm{mol/L}\end{aligned}</div><p class="hint">下の計算欄は途中の桁も表示する。講義と同じ小数第 2 位にそろえると、A、B、C、D の順に 0.09、0.39、0.11、0.11 mol/L。</p>
+<div class="eq" data-no-i18n>\begin{aligned}K&amp;=0.30\\{}x&amp;\approx0.10565\,\mathrm{mol/L}\\{}&amp;\approx0.11\,\mathrm{mol/L}\end{aligned}</div><p class="hint">平衡濃度を小数第 2 位まで示すと、A、B、C、D の順に 0.09、0.39、0.11、0.11 mol/L となる。下の計算欄では、さらに細かい桁まで確認できる。</p>
 
 <details class="practice"><summary><span>K を変えて平衡濃度を計算する</span></summary>
 <form class="lab" data-lab="ice" novalidate>
@@ -220,7 +220,7 @@
 <div class="eq" data-no-i18n>\mu=0.10\,\mathrm{mol/L},\qquad-\log_{10} f_i\approx0.123</div>
 <p>塩 MₘNₙ ではイオン数 m、n で重みを付けた幾何平均をとる。KCl では m = n = 1 で、両イオンの係数はこの仮定のもとで等しい。</p>
 <div class="eq" data-no-i18n>f_\pm^{m+n}=f_{\rm M}^m f_{\rm N}^n</div>
-<div class="eq" data-no-i18n>f_\pm(\mathrm{KCl})=\sqrt{f_{\mathrm{K}^+}f_{\mathrm{Cl}^-}}\approx0.754</div><p class="hint">対数を先に 0.123 に丸めると講義の 0.753 になる。途中で丸めずに計算すると 0.754。</p>
+<div class="eq" data-no-i18n>f_\pm(\mathrm{KCl})=\sqrt{f_{\mathrm{K}^+}f_{\mathrm{Cl}^-}}\approx0.754</div><p class="hint">−log₁₀ fᵢ を先に 0.123 に丸めると、平均活量係数は 0.753 となる。途中で丸めずに計算すると 0.754 になる。</p>
 
 </div></details>
 <h3 id="thermo">濃度平衡定数と熱力学的平衡定数</h3>

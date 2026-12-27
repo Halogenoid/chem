@@ -50,7 +50,7 @@ function hiddenSolvent(x, y, z) {
 // geometry are guides, so the transition state is never a stable frame.
 function lithiumReduction(name, formula, primary) {
   const model = reaction(name,
-    '教科書の模式図に沿って、Li⁺ への配位と四中心の配置を示す。橙は Al から C に移る H、青は水から O に移る H。AlH₃ は残りの H 三つをまとめた表記。' + abbreviation,
+    '模型では Li⁺ への配位と四中心の配置を示す。橙は Al から C に移る H、青は水から O に移る H。AlH₃ は残りの H 三つをまとめた表記。' + abbreviation,
     { c:atom('C',0,0), o:atom('O',0,1.96), me:atom(methyl,-1.78,-.81),
       side:atom(primary?'H':ethyl,1.11,-1.57), li:atom('Li⁺',-3.43,3.64,.31,'base'),
       al:atom('AlH₃⁻',4.72,2.34,.73,'base'), h:atom('H',4.26,.53,1.15,'hydride'),

@@ -1,3 +1,10 @@
+## Self-contained explanations
+
+- Readers should be able to understand any page without access to a particular class, handout, PDF or textbook. Apply this to lessons, captions, interactive models, examples, calculator hints and release notes in Japanese, Chinese and English.
+- State what a figure shows, what a symbol means or why a calculation changes. Replace class numbers, textbook page references in prose and accounts of how the material was adapted with the relevant chemical observation. Keep conditions, assumptions, uncertainty, units and any limits on interpreting a result.
+- In the history, describe the change on Chem itself, for example 「平衡定数と pH の式を整理しました。」. Keep source comparisons and preparation details in maintenance notes when needed.
+- Preserve citations, attribution, quotation credits and useful links in the appropriate reference or credit area. Keep them separate from the explanation. The reference should be optional for understanding the page.
+
 ## Release history
 
 Keep one chronological list in `CHANGELOG.md`. Each public release gets one Japanese line in the form `- <version> YYYY-MM-DD <note>`. Use the next number after the last entry and the actual release date in Japan (Asia/Tokyo). Use the same zero-padded date immediately after the version in all languages. Omit times, update counts and stage headings. Corrections to historical notes, their translations and the history tooling alone do not create a release. Preserve every version and date, including the homepage version.

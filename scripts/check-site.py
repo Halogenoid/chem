@@ -70,6 +70,15 @@ for icon in manifest['icons']:
     if not (dist / icon['src'].lstrip('/')).is_file():
         issues.append('Missing icon ' + icon['src'])
 
+# Lesson text, model captions and release notes share these dictionaries.
+# Flag wording that may assume a particular class or book. A source title
+# or a genuine citation may be appropriate, so this is an editorial prompt.
+source_context = re.compile(
+    r'第\s*[0-9０-９]+\s*回の|講義(?:資料|では|の|と同じ)|(?:教科書|教材|参考書)(?:の|に|で|\s*p\.)'
+    r'|第\s*\d+\s*(?:回|讲|课)的|讲义(?:中|的|上)|(?:教材|课本)(?:中|的|第)'
+    r'|\b(?:lecture\s*\d+|lecture notes|in the (?:textbook|handout)|the textbook (?:shows|uses|reports))\b',
+    re.IGNORECASE,
+)
 locales = {}
 for lang in ('en', 'zh'):
     data = json.loads((dist / 'assets' / f'locale-{lang}.json').read_text(encoding='utf-8'))
@@ -77,6 +86,12 @@ for lang in ('en', 'zh'):
     for key, value in data.items():
         if not isinstance(value, str) or not value.strip():
             issues.append(f'{lang}: empty translation for {key}')
+            continue
+        if source_context.search(value):
+            print(f'Editorial review ({lang}): check that this stands alone: {value[:110]}')
+for key in sorted(locales['zh'] | locales['en']):
+    if source_context.search(key):
+        print(f'Editorial review (ja): check that this stands alone: {key[:110]}')
 for key in sorted(locales['zh'] ^ locales['en']):
     issues.append('Translation key mismatch: ' + key)
 # Check the shared token and its use in the actual card illustrations.
