@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
-<script defer src="/assets/language.js?v=8ef6f44bde93"></script>
+<script defer src="/assets/language.js?v=92868ae0b43a"></script>
 <!-- /chem:language -->
 
 <link rel="stylesheet" href="/vendor/katex-0.16.22/katex.min.css?v=b075123b50e5">
@@ -48,14 +48,18 @@
 <div class="eq" data-no-i18n>-\frac{\hbar^2}{2m}\psi^{\prime\prime}+U(x)\psi=E\psi</div>
 <p>箱の中では、時間に依存しないシュレディンガー方程式に運動エネルギーの項だけが残る。</p>
 <div class="eq" data-no-i18n>-\frac{\hbar^2}{2m}\frac{d^2\psi}{dx^2}=E\psi</div>
+<p>両辺に −2m/ℏ² を掛けると、ψ″ は ψ の負の定数倍になる。その定数の大きさを k² と書く。</p>
 <div class="eq" data-no-i18n>\psi^{\prime\prime}+k^2\psi=0,\quad k^2=\frac{2mE}{\hbar^2}</div>
-<p>一般解に左端の条件を代入すると、余弦の係数 A がゼロになる。</p>
+<p>どんな関数なら 2 回微分して −k² 倍になるだろう。正弦も余弦もこの条件を満たすので、二つを足し合わせて一般解を作る。</p>
+<div class="eq" data-no-i18n>(\sin kx)^{\prime\prime}=-k^2\sin kx,\quad(\cos kx)^{\prime\prime}=-k^2\cos kx</div>
 <div class="eq" data-no-i18n>\psi(x)=A\cos kx+B\sin kx</div>
+<p>まず左端では cos 0 = 1、sin 0 = 0 なので A が消える。残った正弦に右端の条件を使う。</p>
 <div class="eq" data-no-i18n>\psi(0)=A=0,\quad \psi(a)=B\sin ka=0</div>
 <figure class="science"><svg viewBox="0 0 400 158" aria-hidden="true">
 <path class="muted" stroke-width="1.8" d="M28 25V117M172 25V117M28 71h144"/><path class="green" stroke-width="2.3" d="M28,71.00 30,67.95 32,64.92 34,61.94 36,59.03 38,56.21 40,53.50 42,50.92 44,48.50 46,46.25 48,44.19 50,42.33 52,40.69 54,39.28 56,38.11 58,37.19 60,36.53 62,36.13 64,36.00 66,36.13 68,36.53 70,37.19 72,38.11 74,39.28 76,40.69 78,42.33 80,44.19 82,46.25 84,48.50 86,50.92 88,53.50 90,56.21 92,59.03 94,61.94 96,64.92 98,67.95 100,71.00 102,74.05 104,77.08 106,80.06 108,82.97 110,85.79 112,88.50 114,91.08 116,93.50 118,95.75 120,97.81 122,99.67 124,101.31 126,102.72 128,103.89 130,104.81 132,105.47 134,105.87 136,106.00 138,105.87 140,105.47 142,104.81 144,103.89 146,102.72 148,101.31 150,99.67 152,97.81 154,95.75 156,93.50 158,91.08 160,88.50 162,85.79 164,82.97 166,80.06 168,77.08 170,74.05 172,71.00"/><circle cx="28" cy="71" r="4" class="green" fill="currentColor"/><circle cx="172" cy="71" r="4" class="green" fill="currentColor"/><text x="28" y="135" class="green" font-size="15">0</text><text x="172" y="135" class="green" font-size="15">a</text><text x="100" y="18" class="green" font-size="15">ψ(a) = 0</text><path class="green" stroke-width="3" d="M90 142l7 7 13 -14"/><path class="muted" stroke-width="1.8" d="M228 25V117M372 25V117M228 71h144"/><path class="green" stroke-width="2.3" d="M228,71.00 230,68.71 232,66.43 234,64.17 236,61.94 238,59.75 240,57.61 242,55.52 244,53.50 246,51.56 248,49.69 250,47.92 252,46.25 254,44.69 256,43.23 258,41.90 260,40.69 262,39.61 264,38.66 266,37.86 268,37.19 270,36.67 272,36.30 274,36.07 276,36.00 278,36.07 280,36.30 282,36.67 284,37.19 286,37.86 288,38.66 290,39.61 292,40.69 294,41.90 296,43.23 298,44.69 300,46.25 302,47.92 304,49.69 306,51.56 308,53.50 310,55.52 312,57.61 314,59.75 316,61.94 318,64.17 320,66.43 322,68.71 324,71.00 326,73.29 328,75.57 330,77.83 332,80.06 334,82.25 336,84.39 338,86.48 340,88.50 342,90.44 344,92.31 346,94.08 348,95.75 350,97.31 352,98.77 354,100.10 356,101.31 358,102.39 360,103.34 362,104.14 364,104.81 366,105.33 368,105.70 370,105.93 372,106.00"/><circle cx="228" cy="71" r="4" class="green" fill="currentColor"/><circle cx="372" cy="106" r="4" class="red" fill="currentColor"/><text x="228" y="135" class="green" font-size="15">0</text><text x="372" y="135" class="green" font-size="15">a</text><text x="300" y="18" class="red" font-size="15">ψ(a) ≠ 0</text><path class="red" stroke-width="3" d="M292 135l15 15m-15 0l15 -15"/>
 </svg><figcaption>左の波は両端でゼロ。右の波は右端の赤い点でゼロにならず、箱の中の状態として使えない。</figcaption></figure>
 <p>B までゼロにすると全域で波動関数が消え、規格化できない。したがって右端で sin ka = 0 が必要になる。</p>
+<p>正弦がゼロになる角は π の整数倍だ。平面波で使った k と波長の関係に戻れば、箱に入る波長も求まる。</p>
 <div class="eq" data-no-i18n>ka=n\pi,\qquad k=\frac{2\pi}{\lambda}</div>
 <div class="result"><strong>許される角波数と波長</strong>
 <div class="eq" data-no-i18n>k_n=\frac{n\pi}{a},\quad\lambda_n=\frac{2a}{n}</div>
@@ -82,7 +86,7 @@
 <path d="M53 92h159" stroke="#c33838" stroke-width="2"/><text x="222" y="96">n = 3</text><text x="277" y="96">9E₁</text>
 <path d="M53 29h159" stroke="#c33838" stroke-width="2"/><text x="222" y="33">n = 4</text><text x="277" y="33">16E₁</text>
 </svg><figcaption>下から順にエネルギーは基底状態の 1、4、9、16 倍。赤い線の間隔は上ほど広い。</figcaption></figure><p>光を吸収して一つ上の準位に移るときに必要なのは、二本の赤い線の間のエネルギー差である。式（1）を隣り合う二つの準位に使って引き算する。</p>
-<div class="eq" data-no-i18n>(n+1)^2-n^2=2n+1</div>
+<div class="eq" data-no-i18n>\begin{aligned}E_{n+1}-E_n&amp;=\frac{h^2}{8ma^2}\big[(n+1)^2-n^2\big]\\(n+1)^2-n^2&amp;=n^2+2n+1-n^2=2n+1\end{aligned}</div>
 <div class="result"><strong>隣り合う準位の間隔</strong>
 <div class="eq" data-no-i18n>E_{n+1}-E_n=(2n+1)\frac{h^2}{8ma^2}</div>
 </div>
@@ -94,11 +98,11 @@
 <div class="eq" data-no-i18n>\psi_n=B\sin\frac{n\pi x}{a},\qquad \rho_n=|\psi_n|^2</div>
 
 <p>粒子は必ず箱の中にあるので、確率密度を箱全体で積分すると 1 になる。これを使って係数 B を決める。</p>
-<div class="eq" data-no-i18n>1=|B|^2\int_0^a\sin^2\frac{n\pi x}{a}\,dx=|B|^2\frac a2</div>
-<details><summary>積分が a/2 になるまで</summary>
+<div class="eq" data-no-i18n>1=|B|^2 I,\qquad I=\int_0^a\sin^2\frac{n\pi x}{a}\,dx</div>
+<p>正弦の中を z とおけば、積分区間は 0 から nπ までになる。半角公式で二乗を外す。</p>
 <div class="eq" data-no-i18n>z=\frac{n\pi x}{a},\qquad dx=\frac{a}{n\pi}\,dz</div>
 <div class="eq" data-no-i18n>\begin{aligned}I&amp;=\frac a{n\pi}\int_0^{n\pi}\frac{1-\cos 2z}{2}\,dz\\&amp;=\frac a{2n\pi}\left[z-\frac{\sin 2z}2\right]_0^{n\pi}=\frac a2\end{aligned}</div>
-</details>
+<p>両端で sin 2z がゼロになるので、どの n でも積分は a/2 だ。これを規格化の条件に戻す。</p>
 <div class="eq" data-no-i18n>|B|^2\frac a2=1\quad\Rightarrow\quad |B|=\sqrt{\frac2a}</div>
 <p>B を正の実数に選ぶ。箱の外では ψₙ = 0 である。</p>
 <div class="result"><strong>規格化した波動関数（2）</strong>
@@ -135,14 +139,17 @@
 <section id="probability">
 <h2>区間内の存在確率</h2>
 <p>確率密度は曲線の高さ、確率は指定した区間の面積である。式（2）から、箱内の任意の区間について次の式を得る。</p>
+<p>規格化と同じ半角公式を使い、今度は箱全体の代わりに u から v まで積分する。</p>
+<div class="eq" data-no-i18n>|\psi_n|^2=\frac1a\left(1-\cos\frac{2n\pi x}a\right)</div>
+<div class="eq" data-no-i18n>\int_u^v|\psi_n|^2dx=\frac1a\int_u^v(1-\cos bx)\,dx,\quad b=\frac{2n\pi}{a}</div>
 <div class="result"><strong>区間内の存在確率</strong>
 <div class="eq" data-no-i18n>P(u\le x\le v)=\int_u^v|\psi_n(x)|^2\,dx</div>
 <div class="eq" data-no-i18n>=\left[\frac{x}{a}-\frac{\sin(2n\pi x/a)}{2n\pi}\right]_u^v</div>
 </div>
 <details><summary>区間の公式を導く</summary>
-<div class="eq" data-no-i18n>|\psi_n|^2=\frac1a\left(1-\cos\frac{2n\pi x}a\right)</div>
-<div class="eq" data-no-i18n>\int\cos(bx)\,dx=\frac{\sin(bx)}b+C</div>
 <div class="eq" data-no-i18n>b=\frac{2n\pi}a</div>
+<div class="eq" data-no-i18n>\int\cos(bx)\,dx=\frac{\sin(bx)}b+C</div>
+<div class="eq" data-no-i18n>\frac1a\left[x-\frac{\sin bx}{b}\right]_u^v=\left[\frac xa-\frac{\sin(2n\pi x/a)}{2n\pi}\right]_u^v</div>
 </details>
 <h3 class="application" id="half">応用｜箱の左半分</h3><p>長さ a の一次元の箱で、量子数 n の定常状態にある粒子を 0 から a/2 の間に見いだす確率を求める。</p>
 <p>求めるのは確率密度のグラフの左半分の面積だ。式（2）の波動関数を二乗すると、係数 √(2/a) は 2/a になる。</p>
@@ -166,18 +173,21 @@
 
 <p>左右対称性から位置の平均は箱の中央になる。n = 2 では中央が節になるため、平均位置と最も見つかりやすい位置が異なることがわかる。</p>
 <div class="eq" data-no-i18n>\langle x\rangle=\int_0^a x|\psi_n|^2\,dx=\frac a2</div>
-<p>平均位置だけでは広がりがわからない。後で分散を求めるために位置の二乗も平均しておく。同じ手順を運動量にも使う。</p><details><summary>位置の二乗の平均を求める</summary>
+<p>平均位置だけでは広がりがわからない。後で分散を求めるために位置の二乗も平均しておく。同じ手順を運動量にも使う。</p>
 <p>b = 2nπ/a とおき、半角公式を使う。余弦を含む項は 2 回部分積分する。</p>
 <div class="eq" data-no-i18n>\langle x^2\rangle=\frac1a\int_0^a x^2(1-\cos bx)\,dx</div>
 <div class="eq" data-no-i18n>\begin{aligned}I&amp;=\int_0^a x^2\cos bx\,dx\\&amp;=-\frac2b\int_0^a x\sin bx\,dx\\&amp;=-\frac2b\left[-\frac{x\cos bx}b+\frac{\sin bx}{b^2}\right]_0^a\\&amp;=\frac{2a}{b^2}\end{aligned}</div>
 <div class="eq" data-no-i18n>\langle x^2\rangle=\frac{a^2}3-\frac{I}a=\frac{a^2}3-\frac2{b^2}</div>
-</details>
+<div class="eq" data-no-i18n>\frac2{b^2}=\frac{2a^2}{(2n\pi)^2}=\frac{a^2}{2n^2\pi^2}</div>
 
-<p>運動量演算子は右側の波動関数に作用する。式（2）の ψₙ は実関数なので、積分は両端での値の差に帰着する。</p>
+<p>次は運動量だ。基礎で使った期待値の式で、右側の ψₙ だけを微分する。ψₙ は実関数で、ψₙ とその導関数の積は ψₙ² の導関数の半分になる。</p>
 <div class="eq" data-no-i18n>\begin{aligned}\langle p_x\rangle&amp;=-i\hbar\int_0^a\psi_n\frac{d\psi_n}{dx}\,dx\\&amp;=-\frac{i\hbar}2[\psi_n^2]_0^a=0\end{aligned}</div>
+<p>平均運動量がゼロなら、運動エネルギーもゼロだろうか。必要なのは運動量の二乗の平均だ。運動量演算子を 2 回作用させると、箱の方程式と同じ二階微分が現れる。</p>
+<div class="eq" data-no-i18n>\langle p_x^2\rangle=\int_0^a\psi_n^*(-\hbar^2\psi_n^{\prime\prime})\,dx</div>
 <div class="eq" data-no-i18n>-\hbar^2\psi_n^{\prime\prime}=2mE_n\psi_n</div>
 <p>箱内の方程式で二階微分を置き換える。残った確率密度 |ψₙ|² を 0 から a まで積分すると、規格化により 1 になる。したがって積分の外に出した 2mEₙ が答えになる。</p>
 <div class="eq" data-no-i18n>\langle p_x^2\rangle=2mE_n\int_0^a|\psi_n|^2dx=2mE_n</div>
+<div class="eq" data-no-i18n>2mE_n=2m\cdot\frac{n^2\pi^2\hbar^2}{2ma^2}=\frac{n^2\pi^2\hbar^2}{a^2}</div>
 <div class="result"><strong>期待値と二乗の期待値</strong>
 <div class="eq" data-no-i18n>\langle x\rangle=\frac a2,\quad\langle p_x\rangle=0</div>
 <div class="eq" data-no-i18n>\langle x^2\rangle=a^2\left(\frac13-\frac{1}{2n^2\pi^2}\right)</div>
@@ -191,6 +201,8 @@
 <p>分散は二乗の平均から平均の二乗を引いた値で、その平方根が標準偏差 σ である。</p>
 <div class="eq" data-no-i18n>\sigma_x^2=\langle x^2\rangle-\langle x\rangle^2</div>
 <div class="eq" data-no-i18n>=a^2\left(\frac13-\frac1{2n^2\pi^2}-\frac14\right)</div>
+<p>運動量の平均はゼロなので、二乗の平均がそのまま分散になる。二つの標準偏差を掛けて、基礎で見た下限 ℏ/2 と比べる。</p>
+<div class="eq" data-no-i18n>\sigma_{p_x}^2=\langle p_x^2\rangle-\langle p_x\rangle^2=\frac{n^2\pi^2\hbar^2}{a^2}</div>
 <div class="result"><strong>不確定性関係</strong>
 <div class="eq" data-no-i18n>\sigma_x=a\sqrt{\frac1{12}-\frac1{2n^2\pi^2}}</div>
 <div class="eq" data-no-i18n>\sigma_{p_x}=\frac{n\pi\hbar}{a}</div>
@@ -222,17 +234,20 @@
 
 
 <p>共役鎖に広がる π 電子を箱の中の粒子とみなす。各準位に逆向きのスピンの電子が 2 個まで入る。最初の励起では、占有された最も高い準位から一つ上の空いた準位へ電子が移る。</p>
+<p>箱の k = 2π/λ は電子の波に使った。ここからは吸収される光を見る。光の波長の逆数が分光学でいう波数 ν̃ で、準位差は ΔE = hcν̃ となる。</p>
+<div class="eq" data-no-i18n>\tilde\nu=\frac1{\lambda_{\rm light}}=\frac{\nu}{c}</div>
 <div class="result"><strong>吸収する光のエネルギー</strong>
 <div class="eq" data-no-i18n>\Delta E=h\nu=hc\tilde\nu</div>
 </div>
-<p>箱の k = 2π/λ は電子の波に使った。ここからは吸収される光を見る。光の波長の逆数が分光学でいう波数 ν̃ で、準位差は ΔE = hcν̃ となる。</p>
-<p>ブタジエンの π 電子は 4 個なので、遷移は n = 2 から 3 へ起こる。式（1）で a = 578 pm とすると、吸収波数は約 4.54 × 10⁴ cm⁻¹ となり、実測値 4.61 × 10⁴ cm⁻¹ に近い。</p>
-<details><summary>ブタジエンの箱の長さと準位差</summary>
+
+<p>ブタジエンの π 電子は 4 個で、n = 1 と 2 に 2 個ずつ入る。電子の質量を mₑ、箱の長さを a とし、式（1）で n = 3 と 2 の差をとる。</p>
+
 <p>二重結合 2 本と単結合 1 本の長さに、両端の炭素の外側まで電子が広がる分を加える。</p>
 <div class="eq" data-no-i18n>a=(2\times135+154+2\times77)\,\mathrm{pm}</div>
 <div class="eq" data-no-i18n>=578\,\mathrm{pm}</div>
 <div class="eq" data-no-i18n>\Delta E=\frac{(3^2-2^2)h^2}{8m_ea^2}=\frac{5h^2}{8m_ea^2}</div>
-</details>
+<div class="eq" data-no-i18n>\tilde\nu=\frac{\Delta E}{hc}=\frac{5h}{8m_ea^2c}\simeq4.54\times10^4\,\mathrm{cm}^{-1}</div>
+<p>計算値は実測値 4.61 × 10⁴ cm⁻¹ に近い。次は同じ考え方で、共役鎖の長い分子の吸収を調べる。</p>
 <h3 class="application" id="carotene">応用｜β-カロテンの吸収振動数</h3><p>β-カロテンの共役鎖を、22 個の炭素原子が単結合 10 本と二重結合 11 本で交互につながった直線とみなす。各結合長を 140 pm とし、基底状態から最初の励起状態へ移るときの吸収振動数を Hz で有効数字 3 桁まで求める。</p>
 <p>ブタジエンと同じく、箱の長さと π 電子の数から準位差を求める。この問題では結合 10 + 11 本の長さの合計をそのまま箱の長さ a とする。</p>
 <div class="eq" data-no-i18n>a=21\times140\,\mathrm{pm}=2.94\,\mathrm{nm}</div>
@@ -246,9 +261,11 @@
 <div class="result"><strong>吸収振動数の計算値</strong>
 <div class="eq" data-no-i18n>\nu\approx 2.42\times10^{14}\ \mathrm{Hz}</div>
 </div>
+<p>どの波長域に入るかを確かめるため、光速 c をこの振動数で割る。</p>
 <div class="eq" data-no-i18n>\lambda=\frac c\nu\approx 1.24\times10^3\ \mathrm{nm}</div>
 <p class="takeaway">長さ 2.94 nm の箱で n = 11 から 12 へ移る計算では、吸収は赤外域に入る。この模型からは、実際の β-カロテンの可視吸収や色までは予測できない。</p>
 <p>同じ準位間の遷移なら、箱が短いほど準位差が大きい。したがって吸収する光の振動数は高く、波長は短くなる。異なる分子を比べるときは、箱の長さと電子数の両方を確かめよう。</p>
+<p>箱を平面や空間に広げると、波が両端でゼロになる条件を、動ける方向ごとに使うことになる。</p>
 </section>
 </article>
 <nav class="topic-navigation"><a href="/physical/quantum/fundamentals/">前の項目</a><a href="/physical/quantum/">量子化学の目次</a><a href="/physical/quantum/models/#multi">次の項目</a></nav>
