@@ -7293,5 +7293,8 @@
  "π 電子を下から 2 個ずつ入れ、最も高い占有準位と次の空の準位の差をとる。": "Fill the levels from below with two π electrons each. Use the gap between the highest occupied level and the next empty level.",
  "吸収では J が 1 増える。準位差から 1 本の線の位置を、隣り合う線の間隔から結合長を求める。": "Absorption raises J by one. Use the level gap to locate one line and the spacing between adjacent lines to find the bond length.",
  "下の準位 n₁ は系列ごとに固定する。最小波数は n₂ = n₁ + 1、系列極限は n₂ → ∞ で求める。": "Fix the lower level n₁ for each series. Use n₂ = n₁ + 1 for the smallest wavenumber and let n₂ tend to infinity for the series limit.",
- "量子化学の公式の導出と章のつながりを見直しました。": "Revised the derivations and connections between chapters in quantum chemistry."
+ "量子化学の公式の導出と章のつながりを見直しました。": "Revised the derivations and connections between chapters in quantum chemistry.",
+ "本質への理解も、正確な数値も。": "Give us insight and numbers.",
+ "— マックス・プランク石炭研究所": "— Max Planck Institute for Coal Research",
+ "量子化学に引用を追加しました。": "Added a quotation to Quantum Chemistry."
 }
