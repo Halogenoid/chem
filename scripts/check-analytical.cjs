@@ -56,3 +56,25 @@ near(math.buffer(5),2.803,.001);
 near(math.titration(10,.001,0),4.798,.001);
 near(math.titration(20,.001,0),7.735,.001);
 console.log('Analytical chemistry: statistics, calibration, equilibria and titration checks passed.');
+
+// Check the literal TeX that the lesson renderer reads from each HTML page.
+const fs = require('node:fs');
+const path = require('node:path');
+const katex = require('../dist/vendor/katex-0.16.22/katex.min.js');
+const root = path.resolve(__dirname, '../dist/analytical');
+let count = 0;
+for(const dir of fs.readdirSync(root,{withFileTypes:true})){
+  if(!dir.isDirectory())continue;
+  const file = path.join(root,dir.name,'index.html');
+  if(!fs.existsSync(file))continue;
+  const page=fs.readFileSync(file,'utf8');
+  for(const match of page.matchAll(/<(div|span) class="(eq|inline-eq)" data-no-i18n>([^<]*)<\/\1>/g)){
+    const source=match[3].replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&').trim();
+    assert.ok(page.includes('/physical/quantum/lesson.js') && page.includes('/analytical/notation.js'),file);
+    assert.ok(source && (!source.includes('\\begin{aligned}') || source.includes('&')),source);
+    katex.renderToString(source,{displayMode:match[2]==='eq',strict:'error',throwOnError:true});
+    count++;
+  }
+}
+assert.ok(count>0);
+console.log('Verified '+count+' analytical chemistry equations with KaTeX.');

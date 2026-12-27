@@ -15,7 +15,6 @@
 .panel h3 {font-size:1rem;margin:1rem 0 .25rem;color:#195c4e}
 .panel p {margin:.42rem 0}
 .panel a {text-underline-offset:.2em}
-.equation {background:#edf5ee;padding:.52rem .75rem;border-radius:8px;line-height:1.55;font-weight:550;font-variant-numeric:tabular-nums}
 .pairs {margin:.4rem 0}
 .pairs>div {display:grid;grid-template-columns:minmax(7rem,28%) 1fr;gap:1rem;padding:.52rem 0}
 .pairs>div+div {border-top:1px solid #d7e5dd}
@@ -40,7 +39,7 @@ input:focus-visible,select:focus-visible,summary:focus-visible {outline:2px soli
 .answer {font-variant-numeric:tabular-nums;margin:.8rem 0 .35rem}
 .result {display:flex;flex-wrap:wrap;gap:.45rem 1.2rem;align-items:baseline}
 .result>div {display:grid;min-width:0}
-.result span,.legend {font-size:.86rem;color:#415f55}
+.result>div>span,.legend {font-size:.86rem;color:#415f55}
 .result b {font-size:1.15rem;line-height:1.45;font-weight:650;color:#195c4e}
 .result>div:first-child b {color:#744497}
 .answer .hint {margin:.5rem 0}
@@ -63,24 +62,41 @@ input:focus-visible,select:focus-visible,summary:focus-visible {outline:2px soli
 .analysis-index .chapters a[aria-disabled] .sketch {opacity:.68}
 .practice summary::after {margin-left:.75rem}
 
-.reaction-pair {
-  display:grid;grid-template-columns:minmax(0,1fr) clamp(2rem,8vw,4rem) minmax(0,1fr);
-  align-items:center;gap:.65rem;margin:.85rem 0;padding:1rem .5rem;
-  background:#edf5ee;border-radius:10px;font-size:clamp(1rem,2vw,1.25rem);
-  font-weight:600;line-height:1.5;color:#195c4e
-}
-.reaction-pair>span:first-child {text-align:right}
-.reaction-pair>span {overflow-wrap:normal}
-.reversible {font-size:0;line-height:0;color:#286b5e}
-.reversible svg {display:block;width:100%;transform:translateY(-2px)}
-@media(max-width:420px){.reaction-pair{gap:.35rem;padding:.75rem .25rem;font-size:.94rem}}
-.shifts dt {color:#744497}
-.shifts dd {font-weight:550}
 
-.analytical-sheet .eq {overflow-x:auto;overflow-y:hidden;background:#edf5ee;padding:.65rem .4rem;border-radius:8px;margin:.55rem 0}
-.analytical-sheet .eq + .eq {margin-top:-.7rem}
-.analytical-sheet .katex-display {margin:0}
-.analytical-sheet .katex-display>.katex {width:max-content;min-width:100%;font-size:1.12em}
-.analytical-sheet .panel p + .eq {margin-top:1.1rem}
+/* Use the quantum lesson rhythm. Keep ordinary derivations on white. */
+.panel .eq {overflow-x:auto;overflow-y:hidden;padding:.3rem 0;margin:.35rem 0;text-align:center;overflow-wrap:normal}
+.panel .katex-display {width:max-content;margin:.15rem auto}
+.panel .katex {font-size:1.08em}
+.panel .eq .katex {font-size:1.16em}
+.panel .eq+.eq {margin-top:0}
+.panel .key-formula {margin:.9rem 0;padding:.55rem .85rem;background:#edf5ee;border:1px solid #c7dfd3;border-radius:.7rem}
+.key-formula .eq:first-child {margin-top:0}
+.key-formula .eq:last-child {margin-bottom:0}
+.constant {padding:.65rem 0}
+.constant+.constant,.acid-step+.acid-step {border-top:1px solid #d7e5dd}
+.acid-step {padding:.25rem 0}
+.constant strong {font-size:.95rem;color:#195c4e}
+.reaction {color:#195c4e;margin:.85rem 0}
+.rate-keys {display:flex;justify-content:center;gap:.6rem 1.5rem;flex-wrap:wrap;align-items:baseline}
+.shifts dt {color:#744497}
+.shifts dd {min-width:0}
+.shifts dd .eq {margin:0}
+.practice summary>span {min-width:0}
+.practice>div,.panel .answer {min-width:0}
+.panel .answer .eq {font-size:.92rem;margin:.5rem 0 0}
+.panel .result>div>span .katex {font-size:1.13em}
 .analytical-sheet .panel h2 a {color:inherit}
-@media(max-width:520px){.analytical-sheet .katex-display>.katex {font-size:1em}}
+.analytical-sheet .panel p+.eq {margin-top:1rem;padding-top:1rem;border-top:1px solid #d7e5dd}
+.analytical-sheet .panel h3 {padding-top:.8rem;border-top:1px solid #d7e5dd}
+.analytical-sheet .panel .eq+p {margin:.4rem 0 .85rem}
+.analytical-sheet .panel p:last-child {margin-bottom:0}
+@media(max-width:540px){
+  .chapter-view {padding-inline:.75rem}
+  .panel .eq .katex {font-size:1.04em}
+  .panel .key-formula {padding:.45rem .55rem}
+  .panel .eq {scrollbar-width:thin}
+}
+@media print {
+  .panel .eq,.panel .key-formula,.constant {break-inside:avoid}
+  .panel .eq {overflow:visible}
+}

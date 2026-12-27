@@ -17,14 +17,18 @@
 <title>分析化学の基礎 | Chem</title>
 <link rel="stylesheet" href="/organic/style.css?v=c747aaccfd39">
 <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
-<link rel="stylesheet" href="/analytical/analysis.css?v=2aea60dc4dd9">
+<link rel="stylesheet" href="/analytical/analysis.css?v=4dcdd011732c">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
-<script defer src="/assets/language.js?v=cd1713ff7ce6"></script>
+<script defer src="/assets/language.js?v=58ed37f089a6"></script>
 <!-- /chem:language -->
 <script defer src="/assets/directory-return.js?v=428e5ed4fcbb"></script>
+<link rel="stylesheet" href="/vendor/katex-0.16.22/katex.min.css?v=b075123b50e5">
+<script defer src="/vendor/katex-0.16.22/katex.min.js?v=e8d885505949"></script>
+<script defer src="/physical/quantum/lesson.js?v=7948e8f69de4"></script>
+<script defer src="/analytical/notation.js?v=72729242d9b7"></script>
 <script defer src="../math.js?v=b27cd5ec8ffa"></script>
-<script defer src="../lab.js?v=7ca19b4ee157"></script>
+<script defer src="../lab.js?v=25f2ed6885b6"></script>
 </head>
 <body>
 <main class="chapter-view">
@@ -34,12 +38,15 @@
 <section class="panel" id="reading">
 <h2>ビュレットの読み取り</h2>
 <p>目盛りは下に向かって増える。透明な水溶液では液面の最も低い部分に目を合わせ、開始時と終了時の差を取る。</p>
+<div class="key-formula">
+<div class="eq" data-no-i18n>\Delta V=V_{\rm end}-V_{\rm start}</div>
+</div>
 <form class="lab" data-lab="burette" novalidate>
 <div class="inputs"><label class="wide slider"><span>初めの目盛り（mL）</span><output>0.32</output><input type="range" name="start" value="0.32" min="0" max="10" step="0.01"></label>
 <label class="wide slider"><span>終わりの目盛り（mL）</span><output>18.02</output><input type="range" name="end" value="18.02" min="0" max="50" step="0.01"></label></div>
 <div class="answer" aria-live="polite"></div><button type="reset">初期値に戻す</button></form>
 <p class="hint">最小目盛りが 0.1 mL なら、通常は 0.01 mL の位まで目測する。初めの値はゼロでなくてもよい。</p>
-<details class="practice"><summary>先端に気泡が残ると滴定量はどうなる？</summary><div><p>滴定中に気泡が抜けると、液の一部は先端を満たす。目盛りの差はフラスコに届いた体積より大きくなる。</p></div></details>
+<details class="practice"><summary><span>先端に気泡が残ると滴定量はどうなる？</span></summary><div><p>滴定中に気泡が抜けると、液の一部は先端を満たす。目盛りの差はフラスコに届いた体積より大きくなる。</p></div></details>
 </section>
 <section class="panel" id="question">
 <h2>何を測るか</h2>
@@ -57,7 +64,7 @@
 <section class="panel" id="glass">
 <h2>体積を量る器具</h2>
 <dl class="pairs"><div><dt>ホールピペット</dt><dd>一定体積を移す。内壁に水が残ると試料が薄まるため、通常は移す液で共洗いする。</dd></div><div><dt>メスフラスコ</dt><dd>標線まで溶媒を加えて全体積を定め、栓をして転倒混和する。</dd></div><div><dt>ビュレット</dt><dd>滴下した体積を二つの目盛りから求める。注いだ量を変えられる。</dd></div></dl>
-<details class="practice"><summary>メスフラスコに少量の純水が残っていたら？</summary><div><p>水溶液を調製する場合、溶質の量と標線までの最終体積が同じなら濃度は変わらない。</p></div></details>
+<details class="practice"><summary><span>メスフラスコに少量の純水が残っていたら？</span></summary><div><p>水溶液を調製する場合、溶質の量と標線までの最終体積が同じなら濃度は変わらない。</p></div></details>
 </section>
 <nav class="chapter-navigation"><a href="../concentration/"><span>化学量論と濃度</span> →</a></nav><p class="refs"><span>参考資料</span> · <cite>Christian’s Analytical Chemistry</cite>, Ch. 1–2</p>
 </main>

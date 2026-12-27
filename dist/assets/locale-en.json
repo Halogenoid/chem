@@ -7177,5 +7177,6 @@
  "この節の μ はイオン強度。統計の母平均や量子化学の換算質量とは意味が異なる。": "Here μ denotes ionic strength. In statistics it commonly denotes the population mean and in molecular vibrations it denotes reduced mass.",
  "質量分率 C に対する経験式。研究室間の標準偏差を C で割ると相対標準偏差になる。濃度が 1/100 になると相対標準偏差は約 2 倍。研究室内より研究室間の変動が大きくなることがある。": "This empirical relation uses mass fraction C. Dividing the between-laboratory standard deviation by C gives the relative standard deviation. A hundredfold drop in concentration roughly doubles the RSD. Variation between laboratories can exceed variation within one laboratory.",
  "生物化学": "Biochemistry",
- "「生物化学」の項目を追加しました。": "Added the Biochemistry section."
+ "「生物化学」の項目を追加しました。": "Added the Biochemistry section.",
+ "分析化学の本文・公式一覧・計算欄の数式表示を整え、重要な式を強調しました。": "Improved equation formatting in analytical chemistry lessons, the formula sheet and calculators, and highlighted key formulas."
 }

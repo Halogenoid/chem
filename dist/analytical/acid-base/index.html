@@ -17,14 +17,18 @@
 <title>酸塩基平衡 | Chem</title>
 <link rel="stylesheet" href="/organic/style.css?v=c747aaccfd39">
 <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
-<link rel="stylesheet" href="/analytical/analysis.css?v=2aea60dc4dd9">
+<link rel="stylesheet" href="/analytical/analysis.css?v=4dcdd011732c">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
-<script defer src="/assets/language.js?v=cd1713ff7ce6"></script>
+<script defer src="/assets/language.js?v=58ed37f089a6"></script>
 <!-- /chem:language -->
 <script defer src="/assets/directory-return.js?v=428e5ed4fcbb"></script>
+<link rel="stylesheet" href="/vendor/katex-0.16.22/katex.min.css?v=b075123b50e5">
+<script defer src="/vendor/katex-0.16.22/katex.min.js?v=e8d885505949"></script>
+<script defer src="/physical/quantum/lesson.js?v=7948e8f69de4"></script>
+<script defer src="/analytical/notation.js?v=72729242d9b7"></script>
 <script defer src="../math.js?v=b27cd5ec8ffa"></script>
-<script defer src="../lab.js?v=7ca19b4ee157"></script>
+<script defer src="../lab.js?v=25f2ed6885b6"></script>
 </head>
 <body>
 <main class="chapter-view">
@@ -34,105 +38,129 @@
 <section class="panel" id="ph">
 <h2>酸・塩基と塩のpH</h2>
 <p>酢酸が水に H⁺ を渡すと、酢酸イオンと H₃O⁺ ができる。逆向きには酢酸イオンが H⁺ を受け取る。以下では水中の H₃O⁺ を H⁺ と略す。</p>
-<div class="reaction-pair">
-  <span>CH₃COOH + H₂O</span>
-  <span class="reversible"><svg role="img" aria-label="⇌" viewBox="0 0 64 26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9H61L52 2M61 17H3L12 24"/></svg></span>
-  <span>CH₃COO⁻ + H₃O⁺</span>
-</div>
+<div class="reaction"><div class="eq" data-no-i18n>\mathrm{CH}_3\mathrm{COOH}+\mathrm{H}_2\mathrm{O} \rightleftharpoons  \mathrm{CH}_3\mathrm{COO}^-+\mathrm{H}_3\mathrm{O}^+</div></div>
 <p>塩酸は水中でほぼ完全に電離するが、酢酸は一部しか電離しない。同じ濃度でも H⁺ の活量が違うため pH が変わる。</p>
 
 <p>講義の HOAc は酢酸 CH₃COOH、OAc⁻ は酢酸イオン CH₃COO⁻。希薄溶液では水の活量を 1 とし、さらに溶質の活量係数を 1 と近似すると濃度の式になる。</p>
-<p class="equation">K<sub>a</sub><sup>°</sup> ≈ a(H⁺) a(OAc⁻) / a(HOAc)<br>K<sub>a</sub> = [H⁺][OAc⁻] / [HOAc]</p>
-<p class="equation">2H₂O ⇌ H₃O⁺ + OH⁻　　K<sub>w</sub> ≈ [H⁺][OH⁻]</p>
+<div class="eq" data-no-i18n>\begin{aligned}K_a^\circ&amp;\approx\frac{a(\mathrm{H}^+)\,a(\mathrm{OAc}^-)}{a(\mathrm{HOAc})}\\{}K_a&amp;=\frac{[\mathrm{H}^+][\mathrm{OAc}^-]}{[\mathrm{HOAc}]}\end{aligned}</div>
+<div class="eq" data-no-i18n>2\mathrm{H}_2\mathrm{O} \rightleftharpoons  \mathrm{H}_3\mathrm{O}^++\mathrm{OH}^-</div>
+<div class="eq" data-no-i18n>K_w\approx[\mathrm{H}^+][\mathrm{OH}^-]</div>
 <p>水のイオン積の両辺に −log₁₀ をとる。積が和に変わり、pH と pOH が結びつく。</p>
-<p class="equation">pH = −log₁₀ a(H⁺)<br>pH + pOH = pK<sub>w</sub> ≈ 14.00 (25 °C)</p>
+<div class="key-formula">
+<div class="eq" data-no-i18n>\mathrm{pH}=-\log_{10} a(\mathrm{H}^+)</div>
+<div class="eq" data-no-i18n>\mathrm{pH}+\mathrm{pOH}=\mathrm pK_w\approx14.00\quad(25{}^\circ\mathrm C)</div>
+</div>
 <p>以下は活量係数を 1 とした 25 °C の計算。弱酸と弱塩基では電離の割合が濃度で変わる。強酸でも極めて薄い場合には水の自己解離を無視できない。</p>
-<details class="practice"><summary>溶質と濃度を指定して pH を計算する</summary>
+<details class="practice"><summary><span>溶質と濃度を指定して pH を計算する</span></summary>
 <form class="lab" data-lab="ph" novalidate>
 <div class="inputs"><label><span>溶質</span><select name="kind"><option value="0">HCl</option><option value="1">NaOH</option><option value="2">CH₃COOH</option><option value="3">NH₃</option><option value="4">CH₃COONa</option><option value="5">NH₄Cl</option></select></label>
 <label><span>c (mol/L)</span><input type="number" name="c" value="0.001" min="1e-10" max="0.1" step="any" required></label></div>
 <div class="answer" aria-live="polite"></div><button type="reset">初期値に戻す</button></form>
 </details>
-<p class="equation">K<sub>a</sub>(HOAc) = 1.75 × 10⁻⁵　　K<sub>b</sub>(NH₃) = 1.75 × 10⁻⁵</p>
+<div class="eq" data-no-i18n>\begin{aligned}K_a(\mathrm{HOAc})&amp;=1.75\times 10^{-5}\\{}K_b(\mathrm{NH}_3)&amp;=1.75\times 10^{-5}\end{aligned}</div>
 <p class="hint">ここでの二つの定数は別々の酸と塩基の値。水のイオン積との関係には、同じ共役酸塩基対を使う。</p>
 <h3>塩を溶かしたときの pH</h3>
 <p>前節の NH₄Cl の二つの収支式から [Cl⁻] と [NH₄⁺] を消すと、[H⁺] = [NH₃] + [OH⁻]。NH₄⁺ が H⁺ を放す分だけ酸性になる。酢酸ナトリウムでは逆に OAc⁻ が水から H⁺ を受け取る。</p>
-<p class="equation">NH₄⁺ ⇌ NH₃ + H⁺　　K<sub>a</sub>(NH₄⁺) = K<sub>w</sub> / K<sub>b</sub>(NH₃)<br>OAc⁻ + H₂O ⇌ HOAc + OH⁻　　K<sub>b</sub>(OAc⁻) = K<sub>w</sub> / K<sub>a</sub>(HOAc)</p>
+<div class="eq" data-no-i18n>\mathrm{NH}_4^+ \rightleftharpoons  \mathrm{NH}_3+\mathrm{H}^+</div>
+<div class="eq" data-no-i18n>K_a(\mathrm{NH}_4^+)=\frac{K_w}{K_b(\mathrm{NH}_3)}</div>
+<div class="eq" data-no-i18n>\mathrm{OAc}^-+\mathrm{H}_2\mathrm{O} \rightleftharpoons  \mathrm{HOAc}+\mathrm{OH}^-</div>
+<div class="eq" data-no-i18n>K_b(\mathrm{OAc}^-)=\frac{K_w}{K_a(\mathrm{HOAc})}</div>
 <p><a href="../equilibrium/#balance">物質収支と電荷均衡を見直す</a></p>
-<details class="practice"><summary>弱酸の近似式をいつ使えるか？</summary><div><p class="equation">K<sub>a</sub> = x² / (C − x)　→　x ≈ √(K<sub>a</sub>C)</p><p>水からの H⁺ が十分少なく、x が C に比べて小さい場合。計算後に x/C を確認する。5% 以下はよく使う目安で、必要な精度に応じて判断する。</p></div></details>
+<details class="practice"><summary><span>弱酸の近似式をいつ使えるか？</span></summary><div><div class="eq" data-no-i18n>\begin{aligned}K_a&amp;=\frac{x^2}{C-x}\\{}&amp;\approx\frac{x^2}{C}\qquad(x\ll C)\end{aligned}</div>
+<div class="key-formula">
+<div class="eq" data-no-i18n>x=[\mathrm{H}^+]\approx\sqrt{K_a C}</div>
+<div class="eq" data-no-i18n>\mathrm{pH}\approx\frac12(\mathrm pK_a-\log_{10} C)</div>
+</div><p>水からの H⁺ が十分少なく、x が C に比べて小さい場合。計算後に x/C を確認する。5% 以下はよく使う目安で、必要な精度に応じて判断する。</p></div></details>
 <p><a href="/organic/acid-base/">有機分子の構造から酸性・塩基性を比べる</a></p>
 
-<details class="practice"><summary>酸と塩基の定義はどう広がった？</summary><div>
+<details class="practice"><summary><span>酸と塩基の定義はどう広がった？</span></summary><div>
 <p>ボイルは色素の変色などで酸を見分け、ラボアジエは酸素に注目した。アレニウスは水中で H⁺ を増やすものを酸、OH⁻ を増やすものを塩基とした。</p>
 <p>1923 年、ブレンステッドとローリーは H⁺ を渡す酸と受け取る塩基、ルイスは電子対を受け取る酸と渡す塩基を定義した。錯形成にもルイスの考え方が使える。</p>
 </div></details>
-<details class="practice"><summary>共役酸塩基対と中性の pH</summary><div>
-<p class="equation">HA + H₂O ⇌ H₃O⁺ + A⁻　　K<sub>a</sub> ≈ [H⁺][A⁻] / [HA]</p>
-<p class="equation">A⁻ + H₂O ⇌ HA + OH⁻　　K<sub>b</sub> ≈ [HA][OH⁻] / [A⁻]</p>
-<p class="equation">K<sub>a</sub>K<sub>b</sub> = K<sub>w</sub>　→　pK<sub>a</sub> + pK<sub>b</sub> = pK<sub>w</sub>　　pK = −log₁₀ K</p>
+<details class="practice"><summary><span>共役酸塩基対と中性の pH</span></summary><div>
+<div class="eq" data-no-i18n>\mathrm{HA}+\mathrm{H}_2\mathrm{O} \rightleftharpoons  \mathrm{H}_3\mathrm{O}^++\mathrm{A}^-</div>
+<div class="eq" data-no-i18n>K_a\approx\frac{[\mathrm{H}^+][\mathrm{A}^-]}{[\mathrm{HA}]}</div>
+<div class="eq" data-no-i18n>\mathrm{A}^-+\mathrm{H}_2\mathrm{O} \rightleftharpoons  \mathrm{HA}+\mathrm{OH}^-</div>
+<div class="eq" data-no-i18n>K_b\approx\frac{[\mathrm{HA}][\mathrm{OH}^-]}{[\mathrm{A}^-]}</div>
+<div class="key-formula">
+<div class="eq" data-no-i18n>K_aK_b=K_w</div>
+<div class="eq" data-no-i18n>\mathrm pK_a+\mathrm pK_b=\mathrm pK_w</div>
+<div class="eq" data-no-i18n>\mathrm pK=-\log_{10} K</div>
+</div>
 <p>共役酸塩基対の二式を掛けると HA と A⁻ が消える。中性では水素イオンと水酸化物イオンの濃度が等しい。H⁺ の活量が 1 を超えると pH は負になる。</p>
-<p class="equation">pH = pK<sub>w</sub> / 2<br>25 °C　14.00 / 2 = 7.00<br>37 °C　K<sub>w</sub> ≈ 2.5 × 10⁻¹⁴　→　13.60 / 2 = 6.80</p>
+<div class="eq" data-no-i18n>\mathrm{pH}=\frac{\mathrm pK_w}{2}</div>
+<div class="eq" data-no-i18n>25{}^\circ\mathrm C:\quad\mathrm{pH}=\frac{14.00}{2}=7.00</div>
+<div class="eq" data-no-i18n>37{}^\circ\mathrm C:\quad K_w\approx2.5\times 10^{-14}</div>
+<div class="eq" data-no-i18n>\mathrm{pH}\approx\frac{13.60}{2}=6.80</div>
 </div></details>
-<details class="practice"><summary>HCl が 10⁻³ と 10⁻⁷ mol/L のとき、水の電離は無視できる？</summary><div>
-<p class="equation">10⁻³ mol/L　→　[OH⁻] ≈ 10⁻¹⁴ / 10⁻³ = 10⁻¹¹ mol/L</p>
+<details class="practice"><summary><span>HCl が 10⁻³ と 10⁻⁷ mol/L のとき、水の電離は無視できる？</span></summary><div>
+<div class="eq" data-no-i18n>10^{-3}\,\mathrm{mol/L}:\quad[\mathrm{OH}^-]\approx\frac{10^{-14}}{10^{-3}}=10^{-11}\,\mathrm{mol/L}</div>
 <p>10⁻⁷ mol/L では水の寄与を含める。h を H⁺ の全濃度とし、電荷均衡から OH⁻ の濃度を求める。</p>
-<p class="equation">x = [OH⁻]　　h = 10⁻⁷ + x　　K<sub>w</sub> = (10⁻⁷ + x)x</p>
+<div class="eq" data-no-i18n>x=[\mathrm{OH}^-],\quad h=10^{-7}+x</div>
+<div class="eq" data-no-i18n>K_w=(10^{-7}+x)x</div>
 <p class="hint">講義の x は水の電離で増えた分。全濃度 h には HCl からの寄与も含む。</p>
-<p class="equation">[OH⁻] = h − 10⁻⁷　→　h(h − 10⁻⁷) = 10⁻¹⁴</p>
-<p class="equation">h ≈ 1.62 × 10⁻⁷ mol/L　→　pH ≈ 6.79　　pOH ≈ 7.21</p>
+<div class="eq" data-no-i18n>\begin{aligned}[\mathrm{OH}^-]&amp;=h-10^{-7}\\{}h(h-10^{-7})&amp;=10^{-14}\end{aligned}</div>
+<div class="eq" data-no-i18n>h\approx1.62\times 10^{-7}\,\mathrm{mol/L}</div>
+<div class="eq" data-no-i18n>\mathrm{pH}\approx6.79,\qquad\mathrm{pOH}\approx7.21</div>
 </div></details>
-<details class="practice"><summary>酢酸とアンモニアが各 1.0 × 10⁻³ mol/L のときの pH</summary><div>
+<details class="practice"><summary><span>酢酸とアンモニアが各 1.0 × 10⁻³ mol/L のときの pH</span></summary><div>
 <p>酢酸とアンモニアには上の各定数を使う。弱酸では x = [H⁺]、弱塩基では x = [OH⁻] とおく。</p>
-<p class="equation">pH ≈ ½(pK<sub>a</sub> − log₁₀ C) ≈ 3.88</p>
-<p class="equation">pOH ≈ ½(pK<sub>b</sub> − log₁₀ C) ≈ 3.88　→　pH ≈ 10.12</p>
+<div class="eq" data-no-i18n>\begin{aligned}\mathrm{pH}&amp;\approx\frac12(\mathrm pK_a-\log_{10} C)\\{}&amp;\approx3.88\end{aligned}</div>
+<div class="eq" data-no-i18n>\begin{aligned}\mathrm{pOH}&amp;\approx\frac12(\mathrm pK_b-\log_{10} C)\\{}&amp;\approx3.88\end{aligned}</div>
+<div class="eq" data-no-i18n>\mathrm{pH}\approx10.12</div>
 <p>近似で x/C ≈ 13% となり、5% の目安を超える。分母の x を残すと次の値になる。</p>
-<p class="equation">x² / (C − x) = K　→　x = (√(K² + 4KC) − K) / 2 ≈ 1.24 × 10⁻⁴ mol/L</p>
-<p class="equation">CH₃COOH　pH ≈ 3.91　　NH₃　pH ≈ 10.09</p>
+<div class="eq" data-no-i18n>K=\frac{x^2}{C-x}</div>
+<div class="eq" data-no-i18n>\begin{aligned}x&amp;=\frac{\sqrt{K^2+4KC}-K}{2}\\{}&amp;\approx1.24\times 10^{-4}\,\mathrm{mol/L}\end{aligned}</div>
+<div class="eq" data-no-i18n>\begin{aligned}\mathrm{CH}_3\mathrm{COOH}:\quad&amp;\mathrm{pH}\approx3.91\\{}\mathrm{NH}_3:\quad&amp;\mathrm{pH}\approx10.09\end{aligned}</div>
 </div></details>
 </section>
 <section class="panel" id="buffer">
 <h2>緩衝溶液</h2>
 <p>酢酸イオンは加えた H⁺ を受け取り、酢酸は加えた OH⁻ を中和する。両方が十分に残る間は、少量の酸や塩基を加えても比があまり変わらず、pH が保たれる。</p>
-<div class="reaction-pair">
-  <span>CH₃COOH</span>
-  <span class="reversible"><svg role="img" aria-label="⇌" viewBox="0 0 64 26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9H61L52 2M61 17H3L12 24"/></svg></span>
-  <span>H⁺ + CH₃COO⁻</span>
-</div><dl class="pairs shifts">
-<div><dt>酸を加えると左へ</dt><dd>CH₃COO⁻ + H⁺ → CH₃COOH</dd></div>
-<div><dt>塩基を加えると右へ</dt><dd>CH₃COOH + OH⁻ → CH₃COO⁻ + H₂O</dd></div>
+<div class="reaction"><div class="eq" data-no-i18n>\mathrm{CH}_3\mathrm{COOH} \rightleftharpoons  \mathrm{H}^++\mathrm{CH}_3\mathrm{COO}^-</div></div><dl class="pairs shifts">
+<div><dt>酸を加えると左へ</dt><dd><div class="eq" data-no-i18n>\mathrm{CH}_3\mathrm{COO}^-+\mathrm{H}^+ \rightarrow  \mathrm{CH}_3\mathrm{COOH}</div></dd></div>
+<div><dt>塩基を加えると右へ</dt><dd><div class="eq" data-no-i18n>\mathrm{CH}_3\mathrm{COOH}+\mathrm{OH}^- \rightarrow  \mathrm{CH}_3\mathrm{COO}^-+\mathrm{H}_2\mathrm{O}</div></dd></div>
 </dl>
 
-<p class="equation">[H⁺] ≈ K<sub>a</sub> [HA] / [A⁻]　→　pH ≈ pK<sub>a</sub> + log₁₀([A⁻] / [HA])</p>
+<div class="eq" data-no-i18n>[\mathrm{H}^+]\approx K_a\frac{[\mathrm{HA}]}{[\mathrm{A}^-]}</div>
+<div class="key-formula">
+<div class="eq" data-no-i18n>\mathrm{pH}\approx\mathrm pK_a+\log_{10}\frac{[\mathrm{A}^-]}{[\mathrm{HA}]}</div>
+</div>
 
 <p>0.10 mol/L の酢酸と 0.050 mol/L の酢酸ナトリウムを含む溶液 100 mL に 1.0 mol/L HCl を加える。まず中和後の物質量を求める。</p>
-<details class="practice"><summary>加える塩酸の量を変えて pH を確かめる</summary>
+<details class="practice"><summary><span>加える塩酸の量を変えて pH を確かめる</span></summary>
 <form class="lab" data-lab="buffer" novalidate>
 <div class="inputs"><label><span>HCl (mL)</span><input type="number" name="v" value="3" min="0" max="8" step="any" required></label></div>
 <div class="answer" aria-live="polite"></div><button type="reset">初期値に戻す</button></form>
 </details>
-<h3>Henderson–Hasselbalch</h3><p class="equation">pH ≈ pK<sub>a</sub> + log₁₀[n(A⁻) / n(HA)]</p><p>HCl を 5.00 mL 加えると、初めの OAc⁻ 5 mmol をちょうど使い切る。比の式に 0 を入れず、105 mL 中の HOAc 15 mmol が再び電離すると考えると pH ≈ 2.803。さらに加えると HCl が余る。</p>
+<h3>Henderson–Hasselbalch</h3><div class="key-formula">
+<div class="eq" data-no-i18n>\mathrm{pH}\approx\mathrm pK_a+\log_{10}\frac{n(\mathrm{A}^-)}{n(\mathrm{HA})}</div>
+</div><p>HCl を 5.00 mL 加えると、初めの OAc⁻ 5 mmol をちょうど使い切る。比の式に 0 を入れず、105 mL 中の HOAc 15 mmol が再び電離すると考えると pH ≈ 2.803。さらに加えると HCl が余る。</p>
 
 <p>両成分が十分に残るときは中和後の物質量で近似できる。5 mL 付近では近似が崩れるため、上の pH は全域で電荷均衡から求めている。</p>
-<details class="practice"><summary>同じ比率のまま薄めるとどうなる？</summary><div><p>適度な希釈なら pH はあまり変わらないが、単位体積あたりに受け止められる酸や塩基の量は減る。これが緩衝能の違い。</p></div></details>
+<details class="practice"><summary><span>同じ比率のまま薄めるとどうなる？</span></summary><div><p>適度な希釈なら pH はあまり変わらないが、単位体積あたりに受け止められる酸や塩基の量は減る。これが緩衝能の違い。</p></div></details>
 
-<details class="practice"><summary>酢酸ナトリウム 20 mL と酢酸 10 mL を混ぜると？</summary><div>
+<details class="practice"><summary><span>酢酸ナトリウム 20 mL と酢酸 10 mL を混ぜると？</span></summary><div>
 <p>どちらも 0.10 mol/L。混合後の体積は共通なので物質量の比を使える。</p>
-<p class="equation">pH ≈ −log₁₀(1.75 × 10⁻⁵) + log₁₀(2.0 / 1.0) ≈ 5.06</p>
+<div class="eq" data-no-i18n>\begin{aligned}\mathrm{pH}&amp;\approx-\log_{10}(1.75\times 10^{-5})\\{}&amp;\quad+\log_{10}\frac{2.0}{1.0}\\{}&amp;\approx5.06\end{aligned}</div>
 </div></details>
-<details class="practice"><summary>100 mL の緩衝液に 1.0 mol/L HCl を 3.0 mL 加える前と後</summary><div>
+<details class="practice"><summary><span>100 mL の緩衝液に 1.0 mol/L HCl を 3.0 mL 加える前と後</span></summary><div>
 <p>初めは酢酸 10 mmol、酢酸イオン 5 mmol。H⁺ が 3 mmol 加わると酢酸イオンが 3 mmol 減り、酢酸が同じ量だけ増える。</p>
-<p class="equation">pH ≈ 4.76 + log₁₀(5 / 10) ≈ 4.46</p>
-<p class="equation">pH ≈ 4.76 + log₁₀[(5 − 3) / (10 + 3)] ≈ 3.95</p>
+<div class="eq" data-no-i18n>\mathrm{pH}\approx4.76+\log_{10}\frac5{10}\approx4.46</div>
+<div class="eq" data-no-i18n>\begin{aligned}\mathrm{pH}&amp;\approx4.76+\log_{10}\frac{5-3}{10+3}\\{}&amp;\approx3.95\end{aligned}</div>
 </div></details>
-<details class="practice"><summary>小テスト · 緩衝溶液とは何か？</summary><div>
+<details class="practice"><summary><span>小テスト · 緩衝溶液とは何か？</span></summary><div>
 <p>弱酸と共役塩基、または弱塩基と共役酸を含み、少量の酸・塩基の添加や適度な希釈による pH の変化を抑える溶液。</p>
 </div></details>
 </section>
 <section class="panel" id="phosphate">
 <h2>多価酸と両性塩</h2>
-<p class="equation">H₃PO₄ ⇌ H⁺ + H₂PO₄⁻　　K₁ = 1.1 × 10⁻²</p>
-<p class="equation">H₂PO₄⁻ ⇌ H⁺ + HPO₄²⁻　　K₂ = 7.5 × 10⁻⁸</p>
-<p class="equation">HPO₄²⁻ ⇌ H⁺ + PO₄³⁻　　K₃ = 4.8 × 10⁻¹³</p>
+<div class="acid-step"><div class="eq" data-no-i18n>\mathrm{H}_3\mathrm{PO}_4 \rightleftharpoons  \mathrm{H}^++\mathrm{H}_2\mathrm{PO}_4^-</div>
+<div class="eq" data-no-i18n>K_1=1.1\times 10^{-2}</div></div>
+<div class="acid-step"><div class="eq" data-no-i18n>\mathrm{H}_2\mathrm{PO}_4^- \rightleftharpoons  \mathrm{H}^++\mathrm{HPO}_4^{2-}</div>
+<div class="eq" data-no-i18n>K_2=7.5\times 10^{-8}</div></div>
+<div class="acid-step"><div class="eq" data-no-i18n>\mathrm{HPO}_4^{2-} \rightleftharpoons  \mathrm{H}^++\mathrm{PO}_4^{3-}</div>
+<div class="eq" data-no-i18n>K_3=4.8\times 10^{-13}</div></div>
 
 <p>リン酸は H⁺ を一つずつ放す。隣り合う二つの化学種が等濃度の点では濃度比が 1 になり、pH が順に pK₁、pK₂、pK₃ と一致する。</p>
 <form class="lab" data-lab="phosphate" novalidate>
@@ -141,50 +169,63 @@
 <p class="hint">分布図では pK₁ = 1.96、pK₂ = 7.12、pK₃ = 12.32。α は全リン酸に占める各化学種の割合。温度やイオン強度に応じて定数を選ぶ。</p>
 <h3>塩の濃度が式から消える理由</h3><p>両性の化学種 HA⁻ は H⁺ を受け取ることも、放すこともできる。濃度が十分に高く、電荷均衡で遊離の H⁺ と OH⁻ の寄与が小さければ、生成する酸と塩基がほぼ等量になる。</p>
 <p>二価酸の塩 NaHA を単独で溶かす。物質収支と電荷均衡を引き算すると、共通の C と [HA⁻] が消える。</p>
-<p class="equation">C = [Na⁺] = [H₂A] + [HA⁻] + [A²⁻]<br>C + [H⁺] = [HA⁻] + 2[A²⁻] + [OH⁻]<br>→　[H₂A] + [H⁺] = [A²⁻] + [OH⁻]</p>
+<div class="eq" data-no-i18n>\begin{aligned}C&amp;=[\mathrm{Na}^+]\\{}&amp;=[\mathrm{H}_2\mathrm{A}]+[\mathrm{HA}^-]+[\mathrm{A}^{2-}]\\{}C+[\mathrm{H}^+]&amp;=[\mathrm{HA}^-]+2[\mathrm{A}^{2-}]+[\mathrm{OH}^-]\end{aligned}</div>
+<div class="eq" data-no-i18n>[\mathrm{H}_2\mathrm{A}]+[\mathrm{H}^+]=[\mathrm{A}^{2-}]+[\mathrm{OH}^-]</div>
 <p>遊離の H⁺ と OH⁻ の寄与が十分小さければ、HA⁻ が H⁺ を受け取った量と放した量はほぼ等しくなる。</p>
-<p class="equation">2HA⁻ ⇌ H₂A + A²⁻　　[H₂A] ≈ [A²⁻]</p>
-<p class="equation">K₁K₂ = ([H⁺][HA⁻] / [H₂A]) × ([H⁺][A²⁻] / [HA⁻]) ≈ [H⁺]²</p>
-<p class="equation">[H⁺] ≈ √(K₁K₂)　→　pH ≈ ½(pK₁ + pK₂)</p>
-<p class="equation">NaH₂PO₄ → pH ≈ (pK₁ + pK₂) / 2 = 4.54</p>
-<p class="equation">Na₂HPO₄ → pH ≈ (pK₂ + pK₃) / 2 = 9.72</p>
+<div class="eq" data-no-i18n>2\mathrm{HA}^- \rightleftharpoons  \mathrm{H}_2\mathrm{A}+\mathrm{A}^{2-}</div>
+<div class="eq" data-no-i18n>[\mathrm{H}_2\mathrm{A}]\approx[\mathrm{A}^{2-}]</div>
+<div class="eq" data-no-i18n>\begin{aligned}K_1K_2&amp;=\frac{[\mathrm{H}^+][\mathrm{HA}^-]}{[\mathrm{H}_2\mathrm{A}]}\cdot\frac{[\mathrm{H}^+][\mathrm{A}^{2-}]}{[\mathrm{HA}^-]}\\{}&amp;=[\mathrm{H}^+]^2\frac{[\mathrm{A}^{2-}]}{[\mathrm{H}_2\mathrm{A}]}\\{}&amp;\approx[\mathrm{H}^+]^2\end{aligned}</div>
+<div class="key-formula">
+<div class="eq" data-no-i18n>[\mathrm{H}^+]\approx\sqrt{K_1K_2}</div>
+<div class="eq" data-no-i18n>\mathrm{pH}\approx\frac12(\mathrm pK_1+\mathrm pK_2)</div>
+</div>
+<div class="eq" data-no-i18n>\mathrm{NaH}_2\mathrm{PO}_4:\quad \mathrm{pH}\approx\frac{\mathrm pK_1+\mathrm pK_2}{2}=4.54</div>
+<div class="eq" data-no-i18n>\mathrm{Na}_2\mathrm{HPO}_4:\quad \mathrm{pH}\approx\frac{\mathrm pK_2+\mathrm pK_3}{2}=9.72</div>
 <p>H₂PO₄⁻ が H⁺ を受け取ってできる H₃PO₄ と、放出してできる HPO₄²⁻ がほぼ等量なら、隣り合う二つの Kₐ を掛けた式で両者が消える。極端な希釈や活量の影響が大きい条件ではこの近似を見直す。</p>
-<details class="practice"><summary>pH 7.40 での [HPO₄²⁻]/[H₂PO₄⁻] は？</summary><div><p>血液を 25 °C、pK₂ = 7.12 として扱う計算例。</p><p class="equation">10<sup>7.40 − 7.12</sup> ≈ 1.91</p><p>第2段階の酸と共役塩基を比べるので pK₂ を選ぶ。</p></div></details>
+<details class="practice"><summary><span>pH 7.40 での [HPO₄²⁻]/[H₂PO₄⁻] は？</span></summary><div><p>血液を 25 °C、pK₂ = 7.12 として扱う計算例。</p><div class="eq" data-no-i18n>10^{7.40-7.12}\approx1.91</div><p>第2段階の酸と共役塩基を比べるので pK₂ を選ぶ。</p></div></details>
 
-<details class="practice"><summary>0.50 mol/L NaH₂PO₄ と 0.10 mol/L Na₂HPO₄ の違い</summary><div>
+<details class="practice"><summary><span>0.50 mol/L NaH₂PO₄ と 0.10 mol/L Na₂HPO₄ の違い</span></summary><div>
 <p>注目するイオンを作る段階と、そのイオンが次の H⁺ を失う段階を選ぶ。</p>
-<p class="equation">H₂PO₄⁻　→　½(1.96 + 7.12) = 4.54</p>
-<p class="equation">HPO₄²⁻　→　½(7.12 + 12.32) = 9.72</p>
+<div class="eq" data-no-i18n>\mathrm{H}_2\mathrm{PO}_4^-:\quad \mathrm{pH}\approx\frac{1.96+7.12}2=4.54</div>
+<div class="eq" data-no-i18n>\mathrm{HPO}_4^{2-}:\quad \mathrm{pH}\approx\frac{7.12+12.32}2=9.72</div>
 </div></details>
-<details class="practice"><summary>0.10 mol/L H₃PO₄ と Na₃PO₄ ではどの式を使う？</summary><div>
+<details class="practice"><summary><span>0.10 mol/L H₃PO₄ と Na₃PO₄ ではどの式を使う？</span></summary><div>
 <p>両端の化学種では、主に起こる解離または加水分解の二次方程式を解く。</p>
-<p class="equation">H₃PO₄ ⇌ H⁺ + H₂PO₄⁻</p>
-<p class="equation">K₁ = x² / (0.10 − x) = 0.011　→　[H⁺] ≈ 0.0281 mol/L　→　pH ≈ 1.55</p>
-<p class="equation">PO₄³⁻ + H₂O ⇌ HPO₄²⁻ + OH⁻</p>
-<p class="equation">K<sub>b</sub> = K<sub>w</sub> / K₃ ≈ 0.0208 = x² / (0.10 − x)</p>
-<p class="equation">[OH⁻] ≈ 0.0364 mol/L　→　pOH ≈ 1.44　→　pH ≈ 12.56</p>
+<div class="eq" data-no-i18n>\mathrm{H}_3\mathrm{PO}_4 \rightleftharpoons  \mathrm{H}^++\mathrm{H}_2\mathrm{PO}_4^-</div>
+<div class="eq" data-no-i18n>\begin{aligned}K_1&amp;=\frac{x^2}{0.10-x}=0.011\\{}[\mathrm{H}^+]&amp;\approx0.0281\,\mathrm{mol/L}\\{}\mathrm{pH}&amp;\approx1.55\end{aligned}</div>
+<div class="eq" data-no-i18n>\mathrm{PO}_4^{3-}+\mathrm{H}_2\mathrm{O} \rightleftharpoons  \mathrm{HPO}_4^{2-}+\mathrm{OH}^-</div>
+<div class="eq" data-no-i18n>K_b=\frac{K_w}{K_3}\approx0.0208</div>
+<div class="eq" data-no-i18n>\frac{x^2}{0.10-x}=K_b</div>
+<div class="eq" data-no-i18n>\begin{aligned}[\mathrm{OH}^-]&amp;\approx0.0364\,\mathrm{mol/L}\\{}\mathrm{pOH}&amp;\approx1.44\\{}\mathrm{pH}&amp;\approx12.56\end{aligned}</div>
 </div></details>
-<details class="practice"><summary>0.010 mol/L NaHCO₃ と 0.10 mol/L Na₂H₂Y（EDTA）への応用</summary><div>
-<p class="equation">HCO₃⁻　→　pH ≈ −½ log₁₀(4.3 × 10⁻⁷ × 4.8 × 10⁻¹¹) ≈ 8.34</p>
+<details class="practice"><summary><span>0.010 mol/L NaHCO₃ と 0.10 mol/L Na₂H₂Y（EDTA）への応用</span></summary><div>
+<div class="eq" data-no-i18n>\mathrm{HCO}_3^-:\quad \mathrm{pH}\approx-\frac12\log_{10}(K_1K_2)</div>
+<div class="eq" data-no-i18n>K_1K_2=(4.3\times 10^{-7})(4.8\times 10^{-11})</div>
+<div class="eq" data-no-i18n>\mathrm{pH}\approx8.34</div>
 <p>H₄Y の K₁～K₄ は順に 1.0 × 10⁻²、2.2 × 10⁻³、6.9 × 10⁻⁷、5.5 × 10⁻¹¹。H₂Y²⁻ の両側にある K₂ と K₃ を使う。</p>
-<p class="equation">H₂Y²⁻　→　pH ≈ −½ log₁₀(2.2 × 10⁻³ × 6.9 × 10⁻⁷) ≈ 4.41</p>
+<div class="eq" data-no-i18n>\mathrm{H}_2\mathrm{Y}^{2-}:\quad \mathrm{pH}\approx-\frac12\log_{10}(K_2K_3)</div>
+<div class="eq" data-no-i18n>K_2K_3=(2.2\times 10^{-3})(6.9\times 10^{-7})</div>
+<div class="eq" data-no-i18n>\mathrm{pH}\approx4.41</div>
 </div></details>
-<details class="practice"><summary>血液中の全 CO₂ が 28.5 mmol/L、pH 7.48 のときの内訳</summary><div>
+<details class="practice"><summary><span>血液中の全 CO₂ が 28.5 mmol/L、pH 7.48 のときの内訳</span></summary><div>
 <p>37 °C、見かけの pK₁ = 6.10 とし、溶存 CO₂ と H₂CO₃ を合わせて CO₂* と書く。比を求めてから全濃度を分ける。</p>
-<p class="equation">[HCO₃⁻] / [CO₂*] = 10<sup>7.48 − 6.10</sup> ≈ 24</p>
-<p class="equation">[CO₂*] ≈ 28.5 / 25 ≈ 1.1 mmol/L　　[HCO₃⁻] ≈ 27.4 mmol/L</p>
+<div class="eq" data-no-i18n>\frac{[\mathrm{HCO}_3^-]}{[\mathrm{CO}_2^*]}=10^{7.48-6.10}\approx24</div>
+<div class="eq" data-no-i18n>\begin{aligned}[\mathrm{CO}_2^*]&amp;\approx\frac{28.5}{25}\,\mathrm{mmol}/\mathrm{L}\\{}&amp;\approx1.1\,\mathrm{mmol}/\mathrm{L}\\{}[\mathrm{HCO}_3^-]&amp;\approx27.4\,\mathrm{mmol}/\mathrm{L}\end{aligned}</div>
 </div></details>
-<details class="practice"><summary>小テスト · 0.50 mol/L Na₂HPO₄ の pH は？</summary><div>
+<details class="practice"><summary><span>小テスト · 0.50 mol/L Na₂HPO₄ の pH は？</span></summary><div>
 <p>HPO₄²⁻ を生じる第 2 段階と、HPO₄²⁻ が H⁺ を放す第 3 段階を選ぶ。高濃度では活量の影響に注意する。</p>
-<p class="equation">pH ≈ ½(pK₂ + pK₃) = ½(7.12 + 12.32) = 9.72</p>
+<div class="eq" data-no-i18n>\begin{aligned}\mathrm{pH}&amp;\approx\frac12(\mathrm pK_2+\mathrm pK_3)\\{}&amp;=\frac12(7.12+12.32)=9.72\end{aligned}</div>
 </div></details>
 </section>
 <section class="panel" id="prepare">
 <h2>リン酸緩衝液の計算</h2>
 <p>pH とイオン強度 μ から、必要な二つの塩の量を逆算する。x = [HPO₄²⁻]、y = [H₂PO₄⁻] とし、Na⁺ もイオン強度に含める。</p>
-<p class="equation">μ = ½ [(2x + y) + 4x + y] = 3x + y</p>
-<p class="equation">r = x/y = 10<sup>pH − pK₂</sup>　→　y = μ / (3r + 1)</p>
-<details class="practice"><summary>pH・イオン強度・体積から塩の質量を計算する</summary>
+<div class="eq" data-no-i18n>\begin{aligned}\mu&amp;=\frac12[(2x+y)+4x+y]\\{}&amp;=\frac12(6x+2y)\\{}&amp;=3x+y\end{aligned}</div>
+<div class="key-formula">
+<div class="eq" data-no-i18n>r=\frac xy=10^{\mathrm{pH}-\mathrm pK_2}</div>
+<div class="eq" data-no-i18n>y=\frac{\mu}{3r+1},\qquad x=ry</div>
+</div>
+<details class="practice"><summary><span>pH・イオン強度・体積から塩の質量を計算する</span></summary>
 <form class="lab" data-lab="prepare" novalidate>
 <div class="inputs"><label><span>pH</span><input type="number" name="target" value="7.45" min="6.2" max="8.1" step="any" required></label>
 <label><span>μ (mol/L)</span><input type="number" name="strength" step="any" min="0.001" max="0.2" value="0.100" required></label>
@@ -194,21 +235,19 @@
 <p class="hint">演習用の近似。条件付き pK₂ を 7.12 に固定し、他のイオンを無視する。無水塩のモル質量は 120.0 と 142.0 g/mol。実際には水和数・温度・活量を確認し、調製後に pH を測る。</p>
 <p><a href="../equilibrium/#activity">イオン強度の式に戻る</a></p>
 
-<details class="practice"><summary>pH 7.45、μ = 0.100 mol/L、1 L での計算と丸め方</summary><div>
-<p class="equation">r = 10<sup>0.33</sup> ≈ 2.138　　y = 0.100 / (3r + 1)　　x = ry</p>
-<p class="equation">y ≈ 0.0134882 mol/L　　x ≈ 0.0288373 mol/L<br>120y ≈ 1.61858 g　　142x ≈ 4.09489 g</p>
-<p class="equation">NaH₂PO₄　120y ≈ 1.62 g　　Na₂HPO₄　142x ≈ 4.09 g</p>
+<details class="practice"><summary><span>pH 7.45、μ = 0.100 mol/L、1 L での計算と丸め方</span></summary><div>
+<div class="eq" data-no-i18n>r=10^{0.33}\approx2.138</div>
+<div class="eq" data-no-i18n>y=\frac{0.100}{3r+1},\qquad x=ry</div>
+<div class="eq" data-no-i18n>\begin{aligned}y&amp;\approx0.0134882\,\mathrm{mol/L}\\{}x&amp;\approx0.0288373\,\mathrm{mol/L}\end{aligned}</div>
+<div class="eq" data-no-i18n>\begin{aligned}120y&amp;\approx1.61858\,\mathrm{g}\\{}142x&amp;\approx4.09489\,\mathrm{g}\end{aligned}</div>
+<div class="eq" data-no-i18n>\begin{aligned}\mathrm{NaH}_2\mathrm{PO}_4:\quad120y&amp;\approx1.62\,\mathrm{g}\\{}\mathrm{Na}_2\mathrm{HPO}_4:\quad142x&amp;\approx4.09\,\mathrm{g}\end{aligned}</div>
 <p>計算欄は途中で丸めず、質量を有効数字 3 桁で示す。講義では r ≈ 2.1、次に y ≈ 0.0137、x ≈ 0.0288 mol/L と丸めるため、順に 1.64 g、4.09 g となる。</p>
 </div></details>
 </section>
 <section class="panel" id="titration">
 <h2>酸塩基滴定</h2><p>酢酸に NaOH を加えると酢酸イオンが増え、当量点までは緩衝液と同じ組合せができる。当量点では生成した酢酸イオンの加水分解に注目する。</p>
-<p class="equation">CH₃COOH + OH⁻ → CH₃COO⁻ + H₂O</p>
-<div class="reaction-pair">
-  <span>CH₃COO⁻ + H₂O</span>
-  <span class="reversible"><svg role="img" aria-label="⇌" viewBox="0 0 64 26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9H61L52 2M61 17H3L12 24"/></svg></span>
-  <span>CH₃COOH + OH⁻</span>
-</div>
+<div class="eq" data-no-i18n>\mathrm{CH}_3\mathrm{COOH}+\mathrm{OH}^- \rightarrow  \mathrm{CH}_3\mathrm{COO}^-+\mathrm{H}_2\mathrm{O}</div>
+<div class="reaction"><div class="eq" data-no-i18n>\mathrm{CH}_3\mathrm{COO}^-+\mathrm{H}_2\mathrm{O} \rightleftharpoons  \mathrm{CH}_3\mathrm{COOH}+\mathrm{OH}^-</div></div>
 <p>酸 20.00 mL を同じモル濃度の NaOH で滴定する。酸を切り替えて、半当量点と当量点の pH を比べよう。</p>
 <form class="lab" data-lab="titrate" novalidate>
 <div class="inputs"><label><span>酸の種類</span><select name="acid"><option value="0">CH₃COOH</option><option value="1">HCl</option></select></label>
@@ -219,9 +258,11 @@
 <p class="hint">25 °C の理想希薄溶液モデル。酢酸の Kₐ = 1.75 × 10⁻⁵。体積の和を用い、水の自己解離と電荷均衡を含めて計算する。</p>
 <dl class="pairs"><div><dt>半当量点</dt><dd>酢酸と酢酸イオンの量がほぼ等しくなり、pH ≈ pKₐ。強酸にはこの関係を使わない。</dd></div><div><dt>当量点</dt><dd>酸と塩基が化学量論比で反応した点。酢酸イオンの加水分解で、酢酸の滴定では当量点が塩基性になる。</dd></div><div><dt>終点と指示薬</dt><dd>色の変化で判断する終点と当量点は区別する。変色域が急変部に入る指示薬を選ぶ。例はフェノールフタレイン（約 pH 8.2～10）。</dd></div></dl>
 <p>両液が 0.001 mol/L なら、10 mL で pH 4.798、20 mL で 7.735。希薄なため半当量点でも再電離の影響が残り、当量点はフェノールフタレインの変色域より低い。色で判断すると当量体積を過ぎる。</p>
-<details class="practice"><summary>酢酸の曲線をどう計算する？</summary><div><p>混合後の酢酸の全濃度を C、ナトリウムイオン濃度を B、[H⁺] を h とおく。左辺と右辺が一致する h を二分法で求める。</p><p class="equation">[OAc⁻] = CK<sub>a</sub> / (K<sub>a</sub> + h)　　[OH⁻] = K<sub>w</sub> / h</p>
+<details class="practice"><summary><span>酢酸の曲線をどう計算する？</span></summary><div><p>混合後の酢酸の全濃度を C、ナトリウムイオン濃度を B、[H⁺] を h とおく。左辺と右辺が一致する h を二分法で求める。</p><div class="eq" data-no-i18n>[\mathrm{OAc}^-]=\frac{CK_a}{K_a+h},\qquad [\mathrm{OH}^-]=\frac{K_w}h</div>
 <p>この二つを電荷均衡 [H⁺] + [Na⁺] = [OH⁻] + [OAc⁻] に代入する。</p>
-<p class="equation">h + B = K<sub>w</sub>/h + CK<sub>a</sub>/(K<sub>a</sub> + h)</p></div></details>
+<div class="key-formula">
+<div class="eq" data-no-i18n>h+B=\frac{K_w}h+\frac{CK_a}{K_a+h}</div>
+</div></div></details>
 </section>
 <nav class="chapter-navigation"><a href="../equilibrium/">← <span>化学平衡の基礎</span></a> <a href="../equilibria/"><span>溶液内の化学平衡</span> ↑</a></nav><p class="refs"><span>参考資料</span> · <cite>Christian’s Analytical Chemistry</cite>, Ch. 7 · <a href="https://goldbook.iupac.org/terms/view/P04524">IUPAC · pH</a> · <a href="https://chem.libretexts.org/Bookshelves/Analytical_Chemistry/Analytical_Chemistry_2.1_by_David_Harvey/Analytical_Chemistry_Volume_μ_(Harvey)/09%3A_Titrimetric_Methods/9.02%3A_AcidBase_Titrations">Harvey · 9.2</a></p>
 </main>

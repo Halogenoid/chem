@@ -3,10 +3,22 @@
   const M=AnalysisMath;
   const green='#286b5e', purple='#744497', orange='#dc8b30', red='#c33838', pale='#d7e5dd';
   const fmt=(x,n=4)=>Number(x.toPrecision(n)).toString().replace('e-','e−');
-  const scientific=(x,n)=>fmt(x,n).replace(/e\+?([−\d]+)/,' × 10<sup>$1</sup>');
   const percent=x=>fmt(x*100,3)+'%';
-  const P=x=>x<.0001?'&lt; 0.0001':x.toFixed(4);
-  const result=(...pairs)=>'<div class="result">'+pairs.map(([k,v])=>'<div><span>'+k+'</span><b>'+v+'</b></div>').join('')+'</div>';
+  const tex=String.raw;
+  // Only format finite numbers from the calculation. Keep the chart labels as SVG text.
+  const num=(x,n=4)=>fmt(x,n).replace('−','-').replace(/e\+?(-?\d+)/,'\\times 10^{$1}');
+  const P=x=>x<.0001?'p<0.0001':'p='+x.toFixed(4);
+  const typeset=(expression,displayMode=false)=>{
+    const tag=displayMode?'div':'span';
+    const body=window.katex?window.katex.renderToString(expression,{displayMode,throwOnError:false}):
+      expression.replaceAll('&','&amp;').replaceAll('<','&lt;');
+    return '<'+tag+(displayMode?' class="eq"':'')+' data-no-i18n>'+body+'</'+tag+'>';
+  };
+  const equation=expression=>typeset(expression,true);
+  const symbols={c:'c',n:'n',m:'m',b:'b',s:'s',z:'z','u(z)':'u(z)',K:'K','s (c = 0)':'s\\;(c=0)',
+    'CH₃COO⁻':tex`\mathrm{CH}_3\mathrm{COO}^-`,'CH₃COOH':tex`\mathrm{CH}_3\mathrm{COOH}`};
+  const label=k=>Object.hasOwn(symbols,k)?typeset(symbols[k]):k;
+  const result=(...pairs)=>'<div class="result">'+pairs.map(([k,v])=>'<div><span>'+label(k)+'</span><b>'+v+'</b></div>').join('')+'</div>';
   const hint=s=>'<p class="hint">'+s+'</p>';
   const fail=msg=>{throw new RangeError(msg)};
   const many=s=>{
@@ -62,16 +74,17 @@
     burette({start,end}){
       if(end<start)fail('終わりの目盛りを初めの目盛り以上にしてください。');
       return svg(182,scale(start,99)+scale(end,282)+line(162,101,192,101)+line(192,101,185,94)+line(192,101,185,108))+
-        result(['滴下量',(end-start).toFixed(2)+' mL'],['ΔV',end.toFixed(2)+' − '+start.toFixed(2)]);
+        result(['滴下量',(end-start).toFixed(2)+' mL'],[typeset(tex`\Delta V`),typeset(end.toFixed(2)+'-'+start.toFixed(2))]);
     },
     density({w,rho,M}){
       const mass=1000*rho, solute=mass*w/100;
       return result(['c',fmt(solute/M)+' mol/L'],['溶液 1 L の質量',fmt(mass,6)+' g'],['溶質の質量',fmt(solute,6)+' g'])+
-      hint(fmt(mass,6)+' × '+fmt(w/100,6)+' ÷ '+M+' ≈ '+fmt(solute/M)+' mol/L');
+        equation(tex`c=\frac{${num(mass,6)}\times ${num(w/100,6)}}{${num(M,8)}}\approx ${num(solute/M)}\,\mathrm{mol/L}`);
     },
     dilute({c,a,b}){
       if(a>b)fail('希釈後の体積は原液の体積以上にしてください。');
-      return result(['c₂',fmt(c*a/b)+' mol/L'],['n',fmt(c*a)+' mmol'],['V₂ / V₁',fmt(b/a)])+hint(c+' × '+a+' ÷ '+b+' ≈ '+fmt(c*a/b)+' mol/L');
+      return result([typeset('c_2'),fmt(c*a/b)+' mol/L'],['n',fmt(c*a)+' mmol'],[typeset('V_2/V_1'),fmt(b/a)])+
+        equation(tex`c_2=\frac{${num(c,8)}\times ${num(a,8)}}{${num(b,8)}}\approx ${num(c*a/b)}\,\mathrm{mol/L}`);
     },
     trace({v,rho}){
       return result(['μg/L',fmt(v*rho)],['mg/L',fmt(v*rho/1000)],['ppm',fmt(v/1000)],['ppt',fmt(v*1000)]);
@@ -92,12 +105,12 @@
         chart=svg(108,pts+line(37,46,335,46)+line(X(m-width),72,X(m+width),72,purple,'',3)+line(X(m-width),66,X(m-width),78,purple)+line(X(m+width),66,X(m+width),78,purple)+dot(X(m),72,purple,5)+txt(37,99,fmt(left))+txt(335,99,fmt(right)))+
           legend([['測定値',green],['平均と95%信頼区間',purple]]);
       }
-      let out=chart+result(['x̄',fmt(m,6)],['n',n],['中央値',fmt(median,6)],['s²',fmt(variance)],['s',fmt(sd)],['RSD',m?percent(sd/Math.abs(m)):'—'],['s/√n',fmt(se)],['t*',fmt(crit)],['95% CI',fmt(m-width,6)+' – '+fmt(m+width,6)]);
+      let out=chart+result([typeset(tex`\bar x`),fmt(m,6)],['n',n],['中央値',fmt(median,6)],[typeset(tex`s^2`),fmt(variance)],['s',fmt(sd)],['RSD',m?percent(sd/Math.abs(m)):'—'],[typeset(tex`s/\sqrt n`),fmt(se)],[typeset(tex`t^*`),fmt(crit)],['95% CI',fmt(m-width,6)+' – '+fmt(m+width,6)]);
       if(max===min)return out+hint('全測定値が同じため、Q は定義できない。');
       if(n<3||n>10)return out+hint('Q検定は3～10個の値で表示します。');
       const gap=end===0?max-sorted[n-2]:sorted[1]-min,q=gap/(max-min);
       const qc=[.970,.829,.710,.625,.568,.526,.493,.466][n-3];
-      return out+hint('Q = '+fmt(gap)+' / '+fmt(max-min)+' ≈ '+q.toFixed(4)+'　 Q₀.₀₅ = '+qc.toFixed(3))+
+      return out+equation(tex`Q=\frac{${num(gap)}}{${num(max-min)}}\approx ${q.toFixed(4)},\quad Q_{0.05}=${qc.toFixed(3)}`)+
         hint(q>qc?'Q が臨界値を超える。棄却を検討できる。':'棄却する十分な根拠がない。');
     },
     compare({a,b,kind}){
@@ -106,13 +119,13 @@
       const r=M.compare(x,y,kind);
       if(!r)fail('分散がゼロです。値またはペアの差を確認してください。');
       const A=M.stats(x),B=M.stats(y);
-      let out=result(['x̄<sub>A</sub>',fmt(A.m,6)],['x̄<sub>B</sub>',fmt(B.m,6)],[kind===2?'d̄':'x̄<sub>B</sub> − x̄<sub>A</sub>',fmt(kind===2?r.d:B.m-A.m)],
-        ['s<sub>A</sub>²',fmt(A.variance)],['s<sub>B</sub>²',fmt(B.variance)],
-        ...(kind===2?[['s<sub>d</sub>',fmt(r.sd)]]:kind===0?[['S<sub>p</sub>',fmt(r.sp)]]:[]));
-      if(kind===2)out+=hint('dᵢ = '+y.map((v,i)=>fmt(v-x[i],6)).join(', '));
-      if(kind!==2)out+=hint('F = '+fmt(r.f)+'　 df = ('+(B.n-1)+', '+(A.n-1)+')　 p '+(r.pF<.0001?'':'= ')+P(r.pF))+
+      let out=result([typeset(tex`\bar x_A`),fmt(A.m,6)],[typeset(tex`\bar x_B`),fmt(B.m,6)],[kind===2?typeset(tex`\bar d`):typeset(tex`\bar x_B-\bar x_A`),fmt(kind===2?r.d:B.m-A.m)],
+        [typeset(tex`s_A^2`),fmt(A.variance)],[typeset(tex`s_B^2`),fmt(B.variance)],
+        ...(kind===2?[[typeset(tex`s_d`),fmt(r.sd)]]:kind===0?[[typeset(tex`S_p`),fmt(r.sp)]]:[]));
+      if(kind===2)out+=hint(typeset('d_i')+' = '+y.map((v,i)=>fmt(v-x[i],6)).join(', '));
+      if(kind!==2)out+=equation(tex`F=${num(r.f)},\quad\mathrm{df}=(${B.n-1},${A.n-1}),\quad ${P(r.pF)}`)+
         hint(r.pF<.05?'分散に有意差あり。':'分散に有意差は認められない。');
-      return out+hint('t = '+fmt(r.t)+'　 df = '+fmt(r.df,5)+'　 p '+(r.p<.0001?'':'= ')+P(r.p))+
+      return out+equation(tex`t=${num(r.t)},\quad\mathrm{df}=${num(r.df,5)},\quad ${P(r.p)}`)+
         hint(r.p<.05?'平均値に有意差あり。':'平均値に有意差は認められない。');
     },
     propagate({op,a,b,u,v}){
@@ -120,7 +133,10 @@
       const z=[a+b,a-b,a*b,a/b][op];
       const err=op<2?Math.hypot(u,v):op===2?Math.hypot(b*u,a*v):Math.hypot(u/b,a*v/b/b);
       if(!Number.isFinite(z+err))fail('値の範囲を確認してください。');
-      return result(['z',fmt(z,6)],['u(z)',fmt(err)])+hint(op===3?'u(z) ≈ √[(u(a)/b)² + (a u(b)/b²)²]':op<2?'u(z) = √('+u+'² + '+v+'²)':'u(z) ≈ √[('+b+' × '+u+')² + ('+a+' × '+v+')²]');
+      const expression=op===3?tex`u(z)\approx\sqrt{\left(\frac{u(a)}b\right)^2+\left(\frac{a\,u(b)}{b^2}\right)^2}`:
+        op<2?tex`u(z)=\sqrt{(${num(u,8)})^2+(${num(v,8)})^2}`:
+        tex`u(z)\approx\sqrt{(${num(b,8)}\times ${num(u,8)})^2+(${num(a,8)}\times ${num(v,8)})^2}`;
+      return result(['z',fmt(z,6)],['u(z)',fmt(err)])+equation(expression);
     },
     calibrate({x,y,signal,noise}){
       const xs=many(x),ys=many(y);
@@ -135,19 +151,20 @@
       const chart=plot({x0:lo,x1:hi,y0:low-pad,y1:high+pad,ny:3,xlabel:'x (mg/L)',ylabel:'y',
         lines:[[[[lo,s0],[hi,s1]],green]],points:xs.map((v,i)=>[v,ys[i],green]),at:inside?[c,signal]:null});
       const lod=3*noise/Math.abs(m),loq=10*noise/Math.abs(m);
-      return chart+result(['試料濃度',!inside?'—':c<lod?'&lt; LOD':c<loq?'&lt; LOQ':fmt(c)+' mg/L'],['m',fmt(m)],['b',fmt(b)],['R²',fmt(r2,5)],['LOD',fmt(lod)+' mg/L'],['LOQ',fmt(loq)+' mg/L'])+
-        hint('x = ('+signal+' − ('+fmt(b)+')) / '+fmt(m)+' ≈ '+fmt(c)+' mg/L')+
+      return chart+result(['試料濃度',!inside?'—':c<lod?'&lt; LOD':c<loq?'&lt; LOQ':fmt(c)+' mg/L'],['m',fmt(m)],['b',fmt(b)],[typeset(tex`R^2`),fmt(r2,5)],['LOD',fmt(lod)+' mg/L'],['LOQ',fmt(loq)+' mg/L'])+
+        equation(tex`x=\frac{${num(signal,8)}-(${num(b)})}{${num(m)}}\approx ${num(c)}\,\mathrm{mg/L}`)+
         (!inside?hint('検量範囲外。外挿値を定量結果として使わず、希釈や標準液の範囲を見直す。'):
         c<lod?hint('推定検出限界未満。'):
         c<loq?hint('検出範囲内だが、推定定量限界未満。'):'');
     },
     spike({cs,vs,vx,s0,s1}){
       if(s1<=s0)fail('このモデルでは添加後の信号が添加前より大きい必要があります。');
-      return result(['cₓ',fmt(cs*vs/vx*s0/(s1-s0))+' mg/L'],['S₁ − S₀',fmt(s1-s0)])+hint(cs+' × ('+vs+' / '+vx+') × '+s0+' / '+fmt(s1-s0));
+      return result([typeset(tex`c_x`),fmt(cs*vs/vx*s0/(s1-s0))+' mg/L'],[typeset(tex`S_1-S_0`),fmt(s1-s0)]) +
+        equation(tex`c_x=${num(cs,8)}\times\frac{${num(vs,8)}}{${num(vx,8)}}\times\frac{${num(s0,8)}}{${num(s1-s0)}}`);
     },
     ice({k}){
       const {a,b,x}=M.ice(k);
-      return result(['K',scientific(k,4)],['x (mol/L)',fmt(x,6)],['[A] (mol/L)',scientific(a,4)])+
+      return result(['K',typeset(num(k))],['x (mol/L)',fmt(x,6)],['[A] (mol/L)',typeset(num(a))])+
         '<table><thead><tr><th>mol/L</th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead><tbody>'+
         '<tr><th>'+'初期'+'</th><td>0.20</td><td>0.50</td><td>0</td><td>0</td></tr>'+
         '<tr><th>'+'変化'+'</th><td>−x</td><td>−x</td><td>+x</td><td>+x</td></tr>'+
@@ -155,20 +172,22 @@
     },
     prepare({target,strength,volume}){
       const r=10**(target-7.12),y=strength/(3*r+1),x=r*y;
-      return result(['無水 NaH₂PO₄',(y*volume*.120).toPrecision(3)+' g'],['無水 Na₂HPO₄',(x*volume*.142).toPrecision(3)+' g'],['x / y',fmt(r)],['μ',fmt(3*x+y)+' mol/L'])+
-        hint('x ≈ '+fmt(x)+' mol/L, y ≈ '+fmt(y)+' mol/L');
+      return result(['無水 NaH₂PO₄',(y*volume*.120).toPrecision(3)+' g'],['無水 Na₂HPO₄',(x*volume*.142).toPrecision(3)+' g'],[typeset(tex`x/y`),fmt(r)],[typeset(tex`\mu`),fmt(3*x+y)+' mol/L'])+
+        equation(tex`\begin{aligned}x&\approx ${num(x)}\,\mathrm{mol/L}\\y&\approx ${num(y)}\,\mathrm{mol/L}\end{aligned}`);
     },
     solid({k,c}){
       const added=c/1000,s=M.solubility(k,added),s0=Math.sqrt(k);
       return plot({x1:5,y1:1000*s0,nx:5,ylabel:'s (mmol/L)',xlabel:'c (mmol/L)',at:[c,1000*s],
         lines:[[grid(0,1,180).map(t=>[5*t*t,1000*M.solubility(k,.005*t*t)]),green]]})+
-        result(['s',fmt(s)+' mol/L'],['s (c = 0)',fmt(s0)+' mol/L'],['s / s₀',percent(s/s0)],['[B⁻]',fmt(s+added)+' mol/L'])+hint('K<sub>eq</sub> = '+fmt(s)+' × '+fmt(s+added)+' ≈ '+fmt(k));
+        result(['s',fmt(s)+' mol/L'],['s (c = 0)',fmt(s0)+' mol/L'],[typeset(tex`s/s_0`),percent(s/s0)],[typeset(tex`[\mathrm B^-]`),fmt(s+added)+' mol/L']) +
+        equation(tex`K_{\rm eq}=${num(s)}\times ${num(s+added)}\approx ${num(k)}`);
     },
     ionic({salt,c}){
       const z=salt+1,mu=c/2000*(z*z+z);
       const f=10**(-.509*z*z*Math.sqrt(mu));
-      const ion=['Na⁺','Ca²⁺','La³⁺'][salt];
-      return result(['μ',fmt(mu)+' mol/L'],['f ('+ion+')',fmt(f)],['a ('+ion+')',fmt(f*c/1000)])+hint('μ = ½ × ('+z+'² + '+z+') × '+c+' mmol/L');
+      const ion=[tex`\mathrm{Na}^+`,tex`\mathrm{Ca}^{2+}`,tex`\mathrm{La}^{3+}`][salt];
+      return result([typeset(tex`\mu`),fmt(mu)+' mol/L'],[typeset('f_{'+ion+'}'),fmt(f)],[typeset('a_{'+ion+'}'),fmt(f*c/1000)]) +
+        equation(tex`\mu=\frac12\big(${z}^2+${z}\big)\times ${num(c,8)}\,\mathrm{mmol/L}`);
     },
     titrate({vol,level,acid}){
       const c=[.1,.01,.001][level],ph=v=>M.titration(v,c,acid),y=ph(vol);
@@ -182,8 +201,15 @@
     },
     ph({kind,c}){
       const ph=M.solute(kind,c);
-      return result(['pH',ph.toFixed(4)],['pOH',(14-ph).toFixed(4)],['c',fmt(c)+' mol/L'],['[H⁺]',fmt(10**(-ph))+' mol/L'],['[OH⁻]',fmt(10**(ph-14))+' mol/L'])+
-        hint(['HCl → H⁺ + Cl⁻','NaOH → Na⁺ + OH⁻','CH₃COOH ⇌ CH₃COO⁻ + H⁺','NH₃ + H₂O ⇌ NH₄⁺ + OH⁻','CH₃COO⁻ + H₂O ⇌ CH₃COOH + OH⁻','NH₄⁺ ⇌ NH₃ + H⁺'][kind]);
+      return result(['pH',ph.toFixed(4)],['pOH',(14-ph).toFixed(4)],['c',fmt(c)+' mol/L'],[typeset(tex`[\mathrm H^+]`),fmt(10**(-ph))+' mol/L'],[typeset(tex`[\mathrm{OH}^-]`),fmt(10**(ph-14))+' mol/L'])+
+        equation([
+          tex`\mathrm{HCl}\rightarrow\mathrm H^++\mathrm{Cl}^-`,
+          tex`\mathrm{NaOH}\rightarrow\mathrm{Na}^++\mathrm{OH}^-`,
+          tex`\mathrm{CH}_3\mathrm{COOH}\rightleftharpoons\mathrm{CH}_3\mathrm{COO}^-+\mathrm H^+`,
+          tex`\mathrm{NH}_3+\mathrm H_2\mathrm O\rightleftharpoons\mathrm{NH}_4^++\mathrm{OH}^-`,
+          tex`\mathrm{CH}_3\mathrm{COO}^-+\mathrm H_2\mathrm O\rightleftharpoons\mathrm{CH}_3\mathrm{COOH}+\mathrm{OH}^-`,
+          tex`\mathrm{NH}_4^+\rightleftharpoons\mathrm{NH}_3+\mathrm H^+`
+        ][kind]);
     },
     buffer({v}){
       const acetate=Math.max(0,5-v),ha=15-acetate;
@@ -197,7 +223,7 @@
       const lines=names.map((_,j)=>[values.map(([x,parts])=>[x,100*parts[j]]),colors[j],['','6 2','','3 2'][j]]);
       return plot({x1:14,y1:100,nx:7,xlabel:'pH',ylabel:'α (%)',lines,at:[ph,null]})+
         legend(names.map((n,i)=>[n+' '+percent(a[i]),colors[i]]))+
-        hint('[HPO₄²⁻] / [H₂PO₄⁻] ≈ '+fmt(a[2]/a[1]));
+        equation(tex`\frac{[\mathrm{HPO}_4^{2-}]}{[\mathrm H_2\mathrm{PO}_4^-]}\approx ${num(a[2]/a[1])}`);
     }
   };
   function render(form){

@@ -100,5 +100,5 @@ if issues:
 print(f'{len(pages)} pages, {count} local references, {len(data)} matching locale keys', flush=True)
 
 for script in ('assets', 'history', 'carbonyl-index', 'reaction-trails',
-               'check-organic-links', 'check-acids', 'check-pathways'):
+               'check-organic-links', 'check-acids', 'check-pathways', 'check-analytical'):
     subprocess.run(['node', f'scripts/{script}.cjs', '--check'], cwd=root, check=True)

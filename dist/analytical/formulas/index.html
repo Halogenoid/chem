@@ -17,15 +17,16 @@
 <title>分析化学の公式と記号一覧 | Chem</title>
 <link rel="stylesheet" href="/organic/style.css?v=c747aaccfd39">
 <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
-<link rel="stylesheet" href="/analytical/analysis.css?v=2aea60dc4dd9">
+<link rel="stylesheet" href="/analytical/analysis.css?v=4dcdd011732c">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
-<script defer src="/assets/language.js?v=cd1713ff7ce6"></script>
+<script defer src="/assets/language.js?v=58ed37f089a6"></script>
 <!-- /chem:language -->
 <script defer src="/assets/directory-return.js?v=428e5ed4fcbb"></script>
 <link rel="stylesheet" href="/vendor/katex-0.16.22/katex.min.css?v=b075123b50e5">
 <script defer src="/vendor/katex-0.16.22/katex.min.js?v=e8d885505949"></script>
 <script defer src="/physical/quantum/lesson.js?v=7948e8f69de4"></script>
+<script defer src="/analytical/notation.js?v=72729242d9b7"></script>
 </head>
 <body>
 <main class="chapter-view analytical-sheet">
@@ -40,7 +41,7 @@
 <p>n は物質量（mol）、m は溶質の質量（g）、M はモル質量（g/mol）、V は溶液の体積（L）。密度 ρ は g/mL、w には質量百分率の数値を入れる。</p>
 <div class="eq" data-no-i18n>c_1V_1=c_2V_2,\quad \Delta V=V_{\rm end}-V_{\rm start}</div>
 <p>希釈前後で溶質の量が同じときに使う。滴定ではビュレットの読みの差が滴下量。mol/L と mL の積は mmol。</p>
-<div class="eq" data-no-i18n>1\,\mathrm{ppm}=1\,\mathrm{mg/kg},\quad 1\,\mathrm{ppb}=1\,\mathrm{\mu g/kg}</div>
+<div class="eq" data-no-i18n>\begin{aligned}1\,\mathrm{ppm}&amp;=1\,\mathrm{mg}/\mathrm{kg}\\{}1\,\mathrm{ppb}&amp;=1\,\mu\mathrm{g}/\mathrm{kg}\\{}1\,\mathrm{ppt}&amp;=1\,\mathrm{ng}/\mathrm{kg}\end{aligned}</div>
 <p>質量比での表示。mg/kg に溶液の密度（kg/L）を掛ければ mg/L になる。</p>
 </section>
 <section class="panel" id="stats">
@@ -56,10 +57,10 @@
 <div class="eq" data-no-i18n>F=\frac{s_B^2}{s_A^2},\qquad \mathrm{df}=(n_B-1,n_A-1)</div>
 <p>独立な正規二群で分散を比べる。添字 A、B は群、n は各群の測定数、df は自由度。</p>
 <div class="eq" data-no-i18n>S_p^2=\frac{(n_A-1)s_A^2+(n_B-1)s_B^2}{n_A+n_B-2}</div>
-<div class="eq" data-no-i18n>t=\frac{\bar x_B-\bar x_A}{S_p\sqrt{1/n_A+1/n_B}}</div>
+<div class="eq" data-no-i18n>t=\frac{\bar x_B-\bar x_A}{S_p\sqrt{\frac1{n_A}+\frac1{n_B}}}</div>
 <p>等分散を仮定するときの合併分散と t。自由度は 二群の総測定数から 2 を引く。</p>
 <div class="eq" data-no-i18n>u=\frac{s_A^2}{n_A},\quad v=\frac{s_B^2}{n_B},\quad t=\frac{\bar x_B-\bar x_A}{\sqrt{u+v}}</div>
-<div class="eq" data-no-i18n>\mathrm{df}=\frac{(u+v)^2}{u^2/(n_A-1)+v^2/(n_B-1)}</div>
+<div class="eq" data-no-i18n>\mathrm{df}=\frac{(u+v)^2}{\frac{u^2}{n_A-1}+\frac{v^2}{n_B-1}}</div>
 <p>Welch 法では各群の平均の分散を別々に見積もる。</p>
 <div class="eq" data-no-i18n>d_i=B_i-A_i,\qquad t=\frac{\bar d}{s_d/\sqrt n}</div>
 <p>対応のある n 組の差の平均と標準偏差を使う。自由度は n − 1。</p>
@@ -68,13 +69,14 @@
 <h2><a href="../statistics/#uncertainty">不確かさの伝播</a></h2>
 <div class="eq" data-no-i18n>u(a\pm b)=\sqrt{u(a)^2+u(b)^2}</div>
 <div class="eq" data-no-i18n>u(ab)\approx\sqrt{b^2u(a)^2+a^2u(b)^2}</div>
-<div class="eq" data-no-i18n>u(a/b)\approx\sqrt{(u(a)/b)^2+(a\,u(b)/b^2)^2}</div>
+<div class="eq" data-no-i18n>u(a/b)\approx\sqrt{\left(\frac{u(a)}{b}\right)^2+\left(\frac{a\,u(b)}{b^2}\right)^2}</div>
 <p>u は標準不確かさ。a と b は独立とする。積と商は一次近似で、商では b ≠ 0。</p>
 </section>
 <section class="panel" id="quality">
 <h2><a href="../quality/#calibration">検量線と定量限界</a></h2>
 <div class="eq" data-no-i18n>y=mx+b,\qquad x=\frac{y-b}{m}</div>
-<div class="eq" data-no-i18n>m=\frac{\sum(x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^2},\quad b=\bar y-m\bar x</div>
+<div class="eq" data-no-i18n>m=\frac{\sum(x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^2}</div>
+<div class="eq" data-no-i18n>b=\bar y-m\bar x</div>
 <p>x は濃度、y は信号。無重みの直線回帰で傾き m と切片 b を求める。m = 0 では逆算できない。</p>
 <div class="eq" data-no-i18n>\mathrm{LOD}\approx\frac{3s_b}{|m|},\qquad\mathrm{LOQ}\approx\frac{10s_b}{|m|}</div>
 <p>ブランクの平均信号が切片に等しいと仮定。標準偏差を信号から濃度に換算し、検出限界と定量限界を見積もる。</p>
@@ -92,7 +94,8 @@
 <div class="eq" data-no-i18n>Q=\frac{a(\mathrm C)^c\,a(\mathrm D)^d}{a(\mathrm A)^a\,a(\mathrm B)^b},\quad Q_{\rm eq}=K</div>
 <p>a(X) は X の活量。反応商 Q は今の組成、K は平衡での値。Q が K より小さければ右へ、大きければ左へ進む。以下の濃度式では [X] は平衡濃度の mol/L での数値。</p>
 <h3>酸解離定数</h3>
-<div class="eq" data-no-i18n>\mathrm{HA}\rightleftharpoons\mathrm H^++\mathrm A^-,\quad K_a=\frac{[\mathrm H^+][\mathrm A^-]}{[\mathrm{HA}]}</div>
+<div class="eq" data-no-i18n>\mathrm{HA}\rightleftharpoons\mathrm H^++\mathrm A^-</div>
+<div class="eq" data-no-i18n>K_a=\frac{[\mathrm H^+][\mathrm A^-]}{[\mathrm{HA}]}</div>
 <p>酸解離定数。HA が H⁺ を放して共役塩基 A⁻ になる。</p>
 <h3>溶解度積</h3>
 <div class="eq" data-no-i18n>\mathrm{MA}(s)\rightleftharpoons\mathrm M^{n+}+\mathrm A^{n-}</div>
@@ -103,16 +106,18 @@
 <div class="eq" data-no-i18n>K_f=\frac{[\mathrm{ML}_a^{(n-ab)+}]}{[\mathrm M^{n+}][\mathrm L^{b-}]^a}</div>
 <p>錯体の生成定数。M は金属、L は配位子。この反応では a 個の配位子が一つの金属に結合する。</p>
 <h3>反応平衡定数（酸化還元）</h3>
-<div class="eq" data-no-i18n>\mathrm A_{red}+\mathrm B_{ox}\rightleftharpoons\mathrm A_{ox}+\mathrm B_{red}</div>
-<div class="eq" data-no-i18n>K_{\rm eq}=\frac{[\mathrm A_{ox}][\mathrm B_{red}]}{[\mathrm A_{red}][\mathrm B_{ox}]}</div>
+<div class="eq" data-no-i18n>\mathrm A_{\rm red}+\mathrm B_{\rm ox}\rightleftharpoons\mathrm A_{\rm ox}+\mathrm B_{\rm red}</div>
+<div class="eq" data-no-i18n>K_{\rm eq}=\frac{[\mathrm A_{\rm ox}][\mathrm B_{\rm red}]}{[\mathrm A_{\rm red}][\mathrm B_{\rm ox}]}</div>
 <p>反応平衡定数。red は還元形、ox は酸化形。eq は平衡を表し、弱電解質の解離や固体の溶解にも使う。</p>
 <h3>分配係数</h3>
-<div class="eq" data-no-i18n>\mathrm A_{aq}\rightleftharpoons\mathrm A_{org},\qquad K_D=\frac{[\mathrm A]_{org}}{[\mathrm A]_{aq}}</div>
+<div class="eq" data-no-i18n>\mathrm A_{\rm aq}\rightleftharpoons\mathrm A_{\rm org}</div>
+<div class="eq" data-no-i18n>K_D=\frac{[\mathrm A]_{\rm org}}{[\mathrm A]_{\rm aq}}</div>
 <p>分配係数。同じ化学種の有機相（org）での濃度を水相（aq）での濃度で割る。</p>
 </section>
 <section class="panel" id="ice">
 <h2><a href="../equilibrium/#ice">平衡濃度と共通イオン</a></h2>
-<div class="eq" data-no-i18n>\mathrm A+\mathrm B\rightleftharpoons\mathrm C+\mathrm D,\quad K=\frac{x^2}{(0.20-x)(0.50-x)}</div>
+<div class="eq" data-no-i18n>\mathrm A+\mathrm B\rightleftharpoons\mathrm C+\mathrm D</div>
+<div class="eq" data-no-i18n>K=\frac{x^2}{(0.20-x)(0.50-x)}</div>
 <p>最初の例で x は消費された A の濃度。K が非常に大きい次の例では、残った A の濃度を x とおき直す。</p>
 <div class="eq" data-no-i18n>K_{\rm eq}=\frac{[\mathrm A^+][\mathrm B^-]}{[\mathrm{AB}]},\qquad K_{\rm sp}=s(s+c)</div>
 <p>左は溶存 AB の解離。右は固体 AB が残る場合で、s はモル溶解度、c は添加した B⁻ の濃度。</p>
@@ -130,10 +135,12 @@
 </section>
 <section class="panel" id="acid">
 <h2><a href="../acid-base/#ph">酸・塩基と水のイオン積</a></h2>
-<div class="eq" data-no-i18n>K_a^\circ\approx\frac{a_{\mathrm H^+}a_{\mathrm{OAc}^-}}{a_{\mathrm{HOAc}}},\quad K_b=\frac{[\mathrm{HA}][\mathrm{OH}^-]}{[\mathrm A^-]}</div>
+<div class="eq" data-no-i18n>K_a^\circ\approx\frac{a_{\mathrm H^+}a_{\mathrm{OAc}^-}}{a_{\mathrm{HOAc}}}</div>
+<div class="eq" data-no-i18n>K_b=\frac{[\mathrm{HA}][\mathrm{OH}^-]}{[\mathrm A^-]}</div>
 <p>水の活量を 1 とした酢酸 HOAc の熱力学的酸解離定数と、共役塩基 A⁻ の塩基解離定数の濃度式。</p>
 <div class="eq" data-no-i18n>K_a K_b=K_w\approx[\mathrm H^+][\mathrm{OH}^-]</div>
-<div class="eq" data-no-i18n>\mathrm{pH}=-\log_{10}a_{\mathrm H^+},\quad \mathrm{pH}+\mathrm{pOH}=\mathrm pK_w</div>
+<div class="eq" data-no-i18n>\mathrm{pH}=-\log_{10}a_{\mathrm H^+}</div>
+<div class="eq" data-no-i18n>\mathrm{pH}+\mathrm{pOH}=\mathrm pK_w</div>
 <p>同じ共役対を使う。pK は −log₁₀ K。25 °C での水のイオン積は約 10⁻¹⁴。</p>
 <div class="eq" data-no-i18n>K_a=\frac{x^2}{C-x},\quad x\approx\sqrt{K_a C}</div>
 <p>一価の弱酸の初濃度 C、電離した濃度 x。水の電離を無視し、さらに x が C より十分小さいときに平方根を使う。</p>

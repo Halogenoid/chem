@@ -17,14 +17,18 @@
 <title>分析の品質保証 | Chem</title>
 <link rel="stylesheet" href="/organic/style.css?v=c747aaccfd39">
 <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
-<link rel="stylesheet" href="/analytical/analysis.css?v=2aea60dc4dd9">
+<link rel="stylesheet" href="/analytical/analysis.css?v=4dcdd011732c">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
-<script defer src="/assets/language.js?v=cd1713ff7ce6"></script>
+<script defer src="/assets/language.js?v=58ed37f089a6"></script>
 <!-- /chem:language -->
 <script defer src="/assets/directory-return.js?v=428e5ed4fcbb"></script>
+<link rel="stylesheet" href="/vendor/katex-0.16.22/katex.min.css?v=b075123b50e5">
+<script defer src="/vendor/katex-0.16.22/katex.min.js?v=e8d885505949"></script>
+<script defer src="/physical/quantum/lesson.js?v=7948e8f69de4"></script>
+<script defer src="/analytical/notation.js?v=72729242d9b7"></script>
 <script defer src="../math.js?v=b27cd5ec8ffa"></script>
-<script defer src="../lab.js?v=7ca19b4ee157"></script>
+<script defer src="../lab.js?v=25f2ed6885b6"></script>
 </head>
 <body>
 <main class="chapter-view">
@@ -34,7 +38,10 @@
 <section class="panel" id="calibration">
 <h2>検量線と最小二乗法</h2>
 <p>標準液の濃度 x と信号 y を同じ順で入力する。縦方向の残差の二乗和が最小になる直線を求め、未知試料の信号から濃度を逆算する。</p>
-<p class="equation">y = mx + b　→　x = (y − b) / m</p>
+<div class="eq" data-no-i18n>y=mx+b</div>
+<div class="key-formula">
+<div class="eq" data-no-i18n>x=\frac{y-b}{m}</div>
+</div>
 <form class="lab" data-lab="calibrate" novalidate>
 <div class="inputs"><label class="wide"><span>標準液 x（mg/L）</span><input type="text" name="x" value="0 1 2 3 4 5" autocomplete="off" maxlength="1200" required></label>
 <label class="wide"><span>信号 y</span><input type="text" name="y" value="0.010 0.111 0.207 0.314 0.408 0.510" autocomplete="off" maxlength="1200" required></label>
@@ -47,11 +54,13 @@
 <section class="panel" id="limits">
 <h2>検出限界と定量限界</h2>
 <dl class="pairs"><div><dt>LOD</dt><dd>ブランクと区別できる濃度の目安。検出できても、十分な精度で定量できるとは限らない。</dd></div><div><dt>LOQ</dt><dd>定めた精度と正確さで定量できる最低濃度。低濃度試料で実際の性能を確かめる。</dd></div></dl>
-<p class="equation">LOD ≈ 3s<sub>b</sub> / |m|　·　LOQ ≈ 10s<sub>b</sub> / |m|</p>
+<div class="key-formula">
+<div class="eq" data-no-i18n>\mathrm{LOD}\approx\frac{3s_b}{\lvert m\rvert},\qquad \mathrm{LOQ}\approx\frac{10s_b}{\lvert m\rvert}</div>
+</div>
 <p>分子にはブランク信号の標準偏差を使い、平均信号が切片に等しいと仮定する。ND はゼロを意味しない。</p>
-<details class="practice"><summary>傾きが2倍になると LOD は？</summary><div><p>ブランクのばらつきが同じなら半分になる。検量線の傾きは感度を表す。</p></div></details>
+<details class="practice"><summary><span>傾きが2倍になると LOD は？</span></summary><div><p>ブランクのばらつきが同じなら半分になる。検量線の傾きは感度を表す。</p></div></details>
 
-<details class="practice"><summary>小テスト · 検出限界と定量限界をどう区別する？</summary><div>
+<details class="practice"><summary><span>小テスト · 検出限界と定量限界をどう区別する？</span></summary><div>
 <p>検出限界は存在を判別できる最低濃度、定量限界は必要な精度と正確さで値を報告できる最低濃度。信号が濃度とともに増す場合、ブランク平均に標準偏差の 3 倍、10 倍を加えた信号をそれぞれの目安とする。</p>
 </div></details>
 </section>
@@ -59,7 +68,9 @@
 <h2>校正法の選び方</h2>
 <dl class="pairs"><div><dt>外部標準法</dt><dd>別に用意した標準液の検量線を使う。試料と標準液で感度が一致することを確かめる。</dd></div><div><dt>標準添加法</dt><dd>試料自身に既知量を加える。共存成分が感度を変えるときに有効。</dd></div><div><dt>内標準法</dt><dd>全試料に同じ濃度の内標準を加え、信号比を使う。注入量など両信号に共通する変動を補う。</dd></div></dl>
 <h3>1点標準添加法</h3><p>試料を同量ずつ取り、一方だけに標準液を加え、両方を同じ体積にする。ブランク補正後の信号が濃度に比例すると仮定する。</p>
-<p class="equation">cₓ = cₛ (Vₛ / Vₓ) · S₀ / (S₁ − S₀)</p>
+<div class="key-formula">
+<div class="eq" data-no-i18n>c_x=c_s\frac{V_s}{V_x}\frac{S_0}{S_1-S_0}</div>
+</div>
 <form class="lab" data-lab="spike" novalidate>
 <div class="inputs"><label><span>cₛ (mg/L)</span><input type="number" name="cs" step="any" min="1e-09" max="1000000.0" value="10" required></label>
 <label><span>Vₛ (mL)</span><input type="number" name="vs" step="any" min="1e-09" max="1000000.0" value="1" required></label>
@@ -72,22 +83,23 @@
 <h2>分析法の妥当性確認</h2>
 <p>使用目的を先に決める。妨害成分があっても測れるか、必要な濃度範囲で正確さと精度が保たれるか、温度や pH の小さな変化に耐えられるかを評価する。</p>
 <dl class="pairs"><div><dt>GLP</dt><dd>試験の計画、実施、記録、報告と保存を管理するための原則。</dd></div><div><dt>SOP</dt><dd>操作手順、使用器具、判定基準を文書にしてそろえる。</dd></div><div><dt>添加回収率</dt><dd>同じ体積基準で、添加後と添加前の濃度差を添加濃度で割り、100 を掛ける。</dd></div></dl>
-<details class="practice"><summary>2.00 mg/L に 1.00 mg/L を添加し、2.94 mg/L を得た。回収率は？</summary><div><p class="equation">(2.94 − 2.00) / 1.00 × 100% = 94%</p></div></details>
+<details class="practice"><summary><span>2.00 mg/L に 1.00 mg/L を添加し、2.94 mg/L を得た。回収率は？</span></summary><div><div class="eq" data-no-i18n>\frac{2.94-2.00}{1.00}\times100\%=94\%</div></div></details>
 
-<details class="practice"><summary>GLP・SOP・QAU と品質保証の関係</summary><div>
+<details class="practice"><summary><span>GLP・SOP・QAU と品質保証の関係</span></summary><div>
 <p>GLP の下で試料の受け渡しから報告までを記録する。試験計画と SOP に沿って作業し、独立した品質保証ユニット（QAU）が記録と実施状況を点検する。妥当性確認後も性能を継続的に確認し、記録するのが品質保証（QA）である。</p>
 </div></details>
-<details class="practice"><summary>選択性・直線性・感度・範囲の調べ方</summary><div>
+<details class="practice"><summary><span>選択性・直線性・感度・範囲の調べ方</span></summary><div>
 <p>共存成分の有無で応答を比べ、試料マトリックスによる増感・減感を調べる。標準液の直線の傾きが感度。正確さと精度を満たす濃度域が使用範囲になる。</p>
 <p>設計例では目標濃度の 50～150% に 5 水準を設け、各 3 回以上測る。R² &gt; 0.998、切片の大きさが目標応答の 2% 以下などは判定例であり、基準は目的に応じて決める。</p>
 </div></details>
-<details class="practice"><summary>正確さ・精度・堅牢性・頑健性の違い</summary><div>
+<details class="practice"><summary><span>正確さ・精度・堅牢性・頑健性の違い</span></summary><div>
 <p>正確さは組成の近い標準物質（SRM）、独立した方法との比較、添加回収で確かめる。精度は反復測定のばらつき。注入だけを繰り返す場合と前処理から繰り返す場合を分ける。段階ごとに 7 回以上測る設計例がある。</p>
 <p>堅牢性は日・担当者・装置・試薬の違い、頑健性は温度・pH・反応時間などの小さな変動に対する安定性を調べる。報告の桁数は実際に識別できる差に合わせる。</p>
 </div></details>
-<details class="practice"><summary>研究室間のばらつきは濃度でどう変わる？</summary><div>
+<details class="practice"><summary><span>研究室間のばらつきは濃度でどう変わる？</span></summary><div>
 <p>質量分率 C に対する経験式。研究室間の標準偏差を C で割ると相対標準偏差になる。濃度が 1/100 になると相対標準偏差は約 2 倍。研究室内より研究室間の変動が大きくなることがある。</p>
-<p class="equation">s<sub>R</sub> ≈ 0.02 C<sup>0.85</sup>　→　RSD ≈ 2 C<sup>−0.15</sup> %　→　1 ppm (C = 10⁻⁶) ≈ 16%</p>
+<div class="eq" data-no-i18n>\begin{aligned}s_R&amp;\approx0.02C^{0.85}\\{}\mathrm{RSD}&amp;\approx2C^{-0.15}\%\end{aligned}</div>
+<div class="eq" data-no-i18n>C=10^{-6}\ (1\,\mathrm{ppm})\quad\Rightarrow \quad\mathrm{RSD}\approx16\%</div>
 </div></details>
 </section>
 <nav class="chapter-navigation"><a href="../statistics/">← <span>データ処理と統計</span></a> <a href="../equilibria/"><span>溶液内の化学平衡</span> →</a></nav><p class="refs"><span>参考資料</span> · <cite>Christian’s Analytical Chemistry</cite>, Ch. 4</p>
