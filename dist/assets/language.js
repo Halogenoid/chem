@@ -117,7 +117,7 @@
   }
   function load(code){
     if(locales[code])return Promise.resolve();
-    return pending[code]??=fetch('/assets/locale-'+code+'.json?v=a36f2d59766c')
+    return pending[code]??=fetch('/assets/locale-'+code+'.json?v=15a5e6b8e520')
       .then(r=>{if(!r.ok)throw Error();return r.json()})
       .then(d=>{locales[code]=d}).finally(()=>delete pending[code]);
   }

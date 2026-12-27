@@ -1,12 +1,29 @@
 ## Release history
 
-Append one short Japanese entry to CHANGELOG.md per new website release in the form `- <version> YYYY-MM-DD <Japanese note>`. Record the actual release date in Japan Standard Time (Asia/Tokyo), including zero-padded month and day; never add a time or update count. Use the same date format in all three languages, immediately to the right of each version number. The history generator validates dates and chronological order; preserve confirmed historical dates. Use the next public Version number. Use the latest entry in CHANGELOG.md to determine the next number. Refer to the hidden interface only as 隠し画面 and do not publish access details. Run `node scripts/history.cjs` to update dist/history/index.html and the homepage version. Run `node scripts/history.cjs --check` before packaging and verify the latest changelog version matches the homepage before deployment.
-Keep a single chronological list without stage headings. Correcting past entries alone does not create a release or change their version numbers or dates.
+Keep one chronological list in `CHANGELOG.md`. Each public release gets one Japanese line in the form `- <version> YYYY-MM-DD <note>`. Use the next number after the last entry and the actual release date in Japan (Asia/Tokyo). Use the same zero-padded date immediately after the version in all languages. Omit times, update counts and stage headings. Corrections to historical notes, their translations and the history tooling alone do not create a release. Preserve every version and date, including the homepage version.
 
-- Before writing a note, search CHANGELOG.md for similar changes and follow their terminology, tone and level of detail. Prefer one short natural Japanese sentence about the main user-visible change. Omit incidental spacing, punctuation and styling.
-- For additions, moves, removals or revisions to content, quotations or features, name the affected section and the action. Preserve specifics for scientific notation, models and functional fixes. For example, use 「物理化学の引用を変更・追加しました。」 for a quotation update.
-- Reserve generic wording for minor edits only. Use 「図を調整しました。」 for illustrations, 「レイアウトを調整しました。」 for layout, spacing or line breaks, 「レイアウトと図を調整しました。」 for both, 「表示を調整しました。」 for visual styling, 「表現を調整しました。」 for wording refinements, and 「翻訳を修正しました。」 for translation corrections. Use 「英語表記を追加しました。」 when English labels are first added.
-- Match the meaning and level of detail in Japanese, Chinese and English. Verify both locale dictionaries and the rendered history after generation.
+### Writing a note
+
+Write for a student scanning the list. Start with the main change they can find or use. Check comparable entries and the preceding note for terminology and context. Use one natural Japanese sentence ending in 「。」. Keep implementation details, reasons, step-by-step work and exhaustive lists in the commit message.
+
+| Change | What to keep | Example |
+| --- | --- | --- |
+| Minor | Aim for about 10–15 Japanese characters. A shorter standard phrase is fine. | 図を調整しました。 |
+| Routine | Aim for 15–25 characters. Name the affected topic and action. | 分析化学の数式表示を改善しました。 |
+| Major | Keep a second change if it matters independently. Allow extra space for precise names. | 赤外スペクトルの比較図と回転準位の導出を追加しました。 |
+
+- For a new section, use its name. For a rename, include the new title. For a move, removal or feature change, state the effect readers will notice. For quotations, use wording such as 「物理化学の引用を変更・追加しました。」.
+- Group related edits. For example, changes to equations in lessons, reference lists and calculators can share the single sentence in the routine example. Omit incidental styling. Keep the distinguishing notation, model, corrected result or broken action when its omission could mislead. Preserve scientific accuracy even when the note runs longer.
+- Reserve general phrases for small changes. Use 「レイアウトを調整しました。」 for spacing or line breaks, 「レイアウトと図を調整しました。」 for both, 「表示を調整しました。」 for visual styling, 「表現を調整しました。」 for wording and 「翻訳を修正しました。」 for translation fixes. Use 「英語表記を追加しました。」 when English labels first appear.
+- If two consecutive notes sound identical, add the topic when it helps readers tell them apart. Never pad, truncate or split a release to meet a length target.
+- Refer to the hidden interface only as 隠し画面 and never publish access details.
+
+### Translation and checks
+
+1. Use the full Japanese sentence as the key in `dist/assets/locale-zh.json` and `dist/assets/locale-en.json`. Match the meaning, section names and level of detail in natural Chinese and English. When rewording an entry, check other uses before removing the old key. Identical Japanese notes share one translation.
+2. Run `node scripts/history.cjs --review 206` with the first version being edited in place of 206. This read-only view shows all three languages from that version onward. Compare the text and confirm version numbers and dates against the original. The Japanese length, sentence and consecutive-repeat reminders are advisory. Review them on their merits. Missing, blank or verbatim Japanese translations fail validation for any version.
+3. Run `node scripts/history.cjs` to regenerate the history and homepage version, then `node scripts/assets.cjs --write` to refresh language and page asset references. Keep the generated HTML in sync with the sources.
+4. Run `node scripts/history.cjs --check` and `python3 scripts/check-site.py`. Generation and checks review the latest note by default. Verify the homepage version, latest link, dates and rendered entries in Japanese, Chinese and English before deployment.
 
 ## Shared assets and release checks
 

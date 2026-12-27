@@ -2,6 +2,10 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
+const {parseArgs} = require('node:util');
+const {values: {check, review}} = parseArgs({
+  options: {check: {type: 'boolean'}, review: {type: 'string'}}
+});
 const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const changeLog = read('CHANGELOG.md');
@@ -19,13 +23,47 @@ for (const line of changeLog.trim().split(/\r?\n/)) {
   assert(!Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === date, 'Invalid date for Version ' + version);
   assert(date >= previousDate, 'Release dates must not go backwards at Version ' + version);
   previousDate = date;
-  const text = match[3].replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-  entries.push({ version, date, text });
+  entries.push({ version, date, text: match[3] });
 }
-assert(latest >= 112);
+assert(latest >= 221, 'Release history is incomplete');
+
+// Matching locale key sets alone cannot detect a note omitted in both languages.
+// Match the browser's lookup in dist/assets/language.js before HTML escaping.
+const zh = JSON.parse(read('dist/assets/locale-zh.json'));
+const en = JSON.parse(read('dist/assets/locale-en.json'));
+const problems = [];
+const from = review === undefined ? latest : Number(review);
+assert(Number.isInteger(from) && from >= 1 && from <= latest, 'Use --review <first version>');
+for (const { version, date, text } of entries) {
+  const key = text.trim().replace(/\s+/g, ' ');
+  if (!key) problems.push(`V${version}: empty Japanese note`);
+  for (const [lang, table] of [['zh', zh], ['en', en]]) {
+    const value = table[key];
+    if (!Object.hasOwn(table, key) || typeof value !== 'string' || !value.trim() || value.trim() === key) {
+      problems.push(`V${version}: missing or untranslated ${lang} note for "${key}"`);
+    }
+  }
+  // Give writing advice on the latest note, or on a requested range of past notes.
+  // Major releases and precise scientific terms may legitimately need more space.
+  if (version < from) continue;
+  const length = [...key].length;
+  if (review !== undefined) {
+    console.log(`V${version} ${date} (${length}字)\n  ja  ${key}\n  zh  ${zh[key]}\n  en  ${en[key]}`);
+  }
+  const advice = [];
+  if (length > 25) advice.push(`${length} characters, aim for 15–25 for routine changes`);
+  if (!/^[^。！？]+。$/u.test(key)) advice.push('use one sentence ending in 。');
+  if (entries[version - 2]?.text === text) advice.push('consider naming the section to distinguish consecutive notes');
+  if (advice.length) console.warn(`V${version} editorial review: ${advice.join(' / ')}`);
+}
+assert(!problems.length, problems.join('\n'));
+// Review is read-only and works on the sources before the page is regenerated.
+if (review !== undefined && !check) return;
+
+const escapeHTML = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const rows = entries.map(({ version, date, text }) => `        <div id="v${version}">
           <dt><span lang="en">Version ${version}</span> <time class="release-date" datetime="${date}" data-no-i18n>${date}</time>${version === latest ? ' <small>最新</small>' : ''}</dt>
-          <dd>${text}</dd>
+          <dd>${escapeHTML(text)}</dd>
         </div>`).join('\n');
 const {render} = require('./assets.cjs');
 const page = render('history/index.html', `<!doctype html>
@@ -62,7 +100,6 @@ const label = /(<span class="credit-version">)Version (\d+)(<\/span>)/;
 assert(label.test(home), 'Homepage version label missing');
 assert(home.includes('href="/history/"'), 'Homepage history link missing');
 const updated = home.replace(label, (_, start, n, end) => start + 'Version ' + latest + end);
-const check = process.argv.includes('--check');
 for (const [file, body] of [['dist/index.html', updated], ['dist/history/index.html', page]]) {
   if (check) assert(read(file) === body, file + ' is out of date. Run node scripts/history.cjs');
   else fs.writeFileSync(path.join(root, file), body);
