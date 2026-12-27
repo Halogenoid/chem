@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- chem:app -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Chem">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico?v=147" type="image/x-icon" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=147">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png?v=147">
+<!-- /chem:app -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f7f4">
+  <title>記号一覧 | Chem</title>
+  <link rel="stylesheet" href="/organic/style.css?v=c747aaccfd39">
+  <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
+<!-- chem:language -->
+<link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
+<script defer src="/assets/language.js?v=26fcd4e20093"></script>
+<!-- /chem:language -->
+
+<link rel="stylesheet" href="/vendor/katex-0.16.22/katex.min.css?v=b075123b50e5">
+<script defer src="/vendor/katex-0.16.22/katex.min.js?v=e8d885505949"></script>
+<script defer src="/physical/quantum/lesson.js?v=0651d31ce87a"></script>
+<link rel="stylesheet" href="/physical/quantum/lesson.css?v=efe904f8a44b">
+<link rel="stylesheet" href="/physical/symbols.css?v=e510c9d15a72">
+<script defer src="/physical/symbols.js?v=1f1fd36f90d7"></script>
+</head>
+<body>
+<main class="chapter-view quantum" id="top">
+<nav aria-label="上位ページ"><a href="/">化学ツール一覧</a> / <a href="/physical/">物理化学</a> / <a href="/physical/quantum/">量子化学</a></nav>
+
+<h1>記号一覧 <small lang="en">Symbols</small></h1>
+<label class="lookup">記号・読み方・意味で検索<input type="search" id="lookup" autocomplete="off"></label>
+<nav class="jump"><a href="#constants">物理定数</a><a href="#waves">光と物質波</a><a href="#state">波動関数と演算子</a><a href="#box">箱の中の粒子</a><a href="#vibration">分子の振動</a><a href="#rotation">分子の回転</a><a href="#atom">水素原子とスペクトル</a><a href="#gas">理想気体の偏微分</a><a href="#math">数学記号と平均</a></nav>
+<p class="hint">単位の 1 は無次元、— は単位が定まらない場合や、単位を付けない記号を示す。</p><p role="status" hidden>該当する記号がありません。</p>
+<section class="symbols panel" id="constants"><h2>物理定数</h2>
+<table aria-label="物理定数"><thead><tr><th scope="col">記号と読み方</th><th scope="col">意味</th><th scope="col">SI 単位</th></tr></thead><tbody>
+<tr data-keys="h"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>h</div><small lang="ja">エイチ</small></th><td>プランク定数</td><td data-no-i18n>J·s</td></tr>
+<tr data-keys="\hbar ℏ ħ"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>\hbar</div><small lang="ja">エイチバー</small></th><td>換算プランク定数。h を 2π で割った値</td><td data-no-i18n>J·s</td></tr>
+<tr data-keys="c"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>c</div><small lang="ja">シー</small></th><td>真空中の光速</td><td data-no-i18n>m·s⁻¹</td></tr>
+<tr data-keys="k_B kB"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>k_B</div><small lang="ja">ケー・ビー</small></th><td>ボルツマン定数</td><td data-no-i18n>J·K⁻¹</td></tr>
+<tr data-keys="R"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>R</div><small lang="ja">アール</small></th><td>気体定数</td><td data-no-i18n>J·mol⁻¹·K⁻¹</td></tr>
+<tr data-keys="m_e"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>m_e</div><small lang="ja">エム・イー</small></th><td>電子の質量</td><td data-no-i18n>kg</td></tr>
+<tr data-keys="e"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>e</div><small lang="ja">イー</small></th><td>電気素量。電子の電荷は −e</td><td data-no-i18n>C</td></tr>
+<tr data-keys="\varepsilon_0 ε₀ ε0"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>\varepsilon_0</div><small lang="ja">イプシロン・ゼロ</small></th><td>真空の誘電率</td><td data-no-i18n>F·m⁻¹</td></tr>
+</tbody></table></section>
+<section class="symbols panel" id="waves"><h2>光と物質波</h2>
+<table aria-label="光と物質波"><thead><tr><th scope="col">記号と読み方</th><th scope="col">意味</th><th scope="col">SI 単位</th></tr></thead><tbody>
+<tr data-keys="E"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>E</div><small lang="ja">イー</small></th><td>エネルギー。光子 1 個では hν</td><td data-no-i18n>J</td></tr>
+<tr data-keys="\lambda λ"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>\lambda</div><small lang="ja">ラムダ</small></th><td>波長。波が 1 周期で進む距離</td><td data-no-i18n>m</td></tr>
+<tr data-keys="\nu ν"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>\nu</div><small lang="ja">ニュー</small></th><td>振動数。1 秒間の振動の回数</td><td data-no-i18n>Hz</td></tr>
+<tr data-keys="\tilde\nu ν ν̃"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>\tilde\nu</div><small lang="ja">ニュー・チルダ</small></th><td>分光学の波数。波長の逆数で、通常は cm⁻¹ で表す</td><td data-no-i18n>m⁻¹</td></tr>
+<tr data-keys="k"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>k</div><small lang="ja">ケー</small></th><td>波の式の角波数。波数の 2π 倍</td><td data-no-i18n>m⁻¹</td></tr>
+<tr data-keys="\omega ω"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>\omega</div><small lang="ja">オメガ</small></th><td>角振動数。振動数 ν の 2π 倍</td><td data-no-i18n>rad·s⁻¹</td></tr>
+<tr data-keys="u_\lambda λ"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>u_\lambda</div><small lang="ja">ユー・ラムダ</small></th><td>黒体放射の単位波長あたりのエネルギー密度</td><td data-no-i18n>J·m⁻⁴</td></tr>
+<tr data-keys="\Phi Φ"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>\Phi</div><small lang="ja">ファイ</small></th><td>仕事関数。金属から電子を取り出すのに必要な最小エネルギー</td><td data-no-i18n>J</td></tr>
+<tr data-keys="\nu_0 ν₀ ν0"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>\nu_0</div><small lang="ja">ニュー・ゼロ</small></th><td>光電効果の限界振動数</td><td data-no-i18n>Hz</td></tr>
+<tr data-keys="K_{\max}"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>K_{\max}</div><small lang="ja">ケー・マックス</small></th><td>光電子の最大運動エネルギー</td><td data-no-i18n>J</td></tr>
+<tr data-keys="m"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>m</div><small lang="ja">エム</small></th><td>粒子の質量</td><td data-no-i18n>kg</td></tr>
+<tr data-keys="v"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>v</div><small lang="ja">ブイ</small></th><td>粒子の速度。振動数 ν とは別の量</td><td data-no-i18n>m·s⁻¹</td></tr>
+<tr data-keys="p,\ p_x"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>p,\ p_x</div><small lang="ja">ピー、ピー・エックス</small></th><td>運動量とその x 成分</td><td data-no-i18n>kg·m·s⁻¹</td></tr>
+<tr data-keys="t"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>t</div><small lang="ja">ティー</small></th><td>時間</td><td data-no-i18n>s</td></tr>
+<tr data-keys="c_s"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>c_s</div><small lang="ja">シー・エス</small></th><td>弦を伝わる波の速さ</td><td data-no-i18n>m·s⁻¹</td></tr>
+<tr data-keys="u_n"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>u_n</div><small lang="ja">ユー・エヌ</small></th><td>弦の第 n モードの変位</td><td data-no-i18n>m</td></tr>
+<tr data-keys="A_n,\ \delta_n δ"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>A_n,\ \delta_n</div><small lang="ja">エー・エヌ、デルタ・エヌ</small></th><td>弦の第 n モードの振幅と初期位相</td><td data-no-i18n>m, rad</td></tr>
+</tbody></table></section>
+<section class="symbols panel" id="state"><h2>波動関数と演算子</h2>
+<table aria-label="波動関数と演算子"><thead><tr><th scope="col">記号と読み方</th><th scope="col">意味</th><th scope="col">SI 単位</th></tr></thead><tbody>
+<tr data-keys="\psi ψ"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>\psi</div><small lang="ja">プサイ</small></th><td>波動関数。単位は一次元で規格化した場合</td><td data-no-i18n>m⁻¹ᐟ²</td></tr>
+<tr data-keys="\psi^* ψ*"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>\psi^*</div><small lang="ja">プサイ・スター</small></th><td>波動関数の複素共役。単位は一次元の場合</td><td data-no-i18n>m⁻¹ᐟ²</td></tr>
+<tr data-keys="\rho=\lvert\psi\rvert^2 ρ ψ |ψ|²"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>\rho=\lvert\psi\rvert^2</div><small lang="ja">ロー、プサイの絶対値の二乗</small></th><td>一次元の確率密度。区間で積分すると確率になる</td><td data-no-i18n>m⁻¹</td></tr>
+<tr data-keys="P"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>P</div><small lang="ja">ピー</small></th><td>指定した区間で粒子を見いだす確率</td><td data-no-i18n>1</td></tr>
+<tr data-keys="\hat A,\ \alpha α Â"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>\hat A,\ \alpha</div><small lang="ja">エー・ハット、アルファ</small></th><td>演算子とその固有値。Âψ = αψ のとき、作用しても ψ の形は変わらない</td><td data-no-i18n>—</td></tr>
+<tr data-keys="\hat p_x"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>\hat p_x</div><small lang="ja">ピー・ハット・エックス</small></th><td>x 方向の運動量演算子</td><td data-no-i18n>kg·m·s⁻¹</td></tr>
+<tr data-keys="\hat H Ĥ"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>\hat H</div><small lang="ja">エイチ・ハット</small></th><td>ハミルトニアン。全エネルギーの演算子</td><td data-no-i18n>J</td></tr>
+<tr data-keys="U(x)"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>U(x)</div><small lang="ja">ユー・エックス</small></th><td>位置 x でのポテンシャルエネルギー</td><td data-no-i18n>J</td></tr>
+<tr data-keys="E_n,\ \psi_n ψ"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>E_n,\ \psi_n</div><small lang="ja">イー・エヌ、プサイ・エヌ</small></th><td>状態 n のエネルギーと波動関数</td><td data-no-i18n>—</td></tr>
+<tr data-keys="\Delta E ΔE"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>\Delta E</div><small lang="ja">デルタ・イー</small></th><td>二つのエネルギー準位の差</td><td data-no-i18n>J</td></tr>
+</tbody></table></section>
+<section class="symbols panel" id="box"><h2>箱の中の粒子</h2>
+<table aria-label="箱の中の粒子"><thead><tr><th scope="col">記号と読み方</th><th scope="col">意味</th><th scope="col">SI 単位</th></tr></thead><tbody>
+<tr data-keys="x,\ y,\ z"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>x,\ y,\ z</div><small lang="ja">エックス、ワイ、ゼット</small></th><td>粒子の位置を表す座標</td><td data-no-i18n>m</td></tr>
+<tr data-keys="a,\ b"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>a,\ b</div><small lang="ja">エー、ビー</small></th><td>箱の辺の長さ。一次元では a が箱の幅</td><td data-no-i18n>m</td></tr>
+<tr data-keys="n,\ n_x,\ n_y"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>n,\ n_x,\ n_y</div><small lang="ja">エヌ、エヌ・エックス、エヌ・ワイ</small></th><td>箱の各方向の量子数。1 から始まる整数</td><td data-no-i18n>1</td></tr>
+<tr data-keys="k_n"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>k_n</div><small lang="ja">ケー・エヌ</small></th><td>箱の中で許される角波数 nπ/a</td><td data-no-i18n>m⁻¹</td></tr>
+<tr data-keys="u,\ v"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>u,\ v</div><small lang="ja">ユー、ブイ</small></th><td>確率を求める区間の左端と右端</td><td data-no-i18n>m</td></tr>
+<tr data-keys="\sigma_x,\ \Delta x σ Δx"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>\sigma_x,\ \Delta x</div><small lang="ja">シグマ・エックス、デルタ・エックス</small></th><td>不確定性関係での位置の標準偏差</td><td data-no-i18n>m</td></tr>
+<tr data-keys="\sigma_{p_x},\ \Delta p_x σ Δp"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>\sigma_{p_x},\ \Delta p_x</div><small lang="ja">シグマ・ピー・エックス、デルタ・ピー・エックス</small></th><td>x 方向の運動量の標準偏差</td><td data-no-i18n>kg·m·s⁻¹</td></tr>
+<tr data-keys="\delta_{jn} δ"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>\delta_{jn}</div><small lang="ja">クロネッカーのデルタ</small></th><td>j と n が等しければ 1、異なれば 0</td><td data-no-i18n>1</td></tr>
+</tbody></table></section>
+<section class="symbols panel" id="vibration"><h2>分子の振動</h2>
+<table aria-label="分子の振動"><thead><tr><th scope="col">記号と読み方</th><th scope="col">意味</th><th scope="col">SI 単位</th></tr></thead><tbody>
+<tr data-keys="m_1,\ m_2"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>m_1,\ m_2</div><small lang="ja">エム・いち、エム・に</small></th><td>二原子分子を構成する原子の質量</td><td data-no-i18n>kg</td></tr>
+<tr data-keys="\mu μ"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>\mu</div><small lang="ja">ミュー</small></th><td>換算質量。二つの原子の相対運動を一粒子の運動として扱うときの質量</td><td data-no-i18n>kg</td></tr>
+<tr data-keys="r_e"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>r_e</div><small lang="ja">アール・イー</small></th><td>平衡核間距離</td><td data-no-i18n>m</td></tr>
+<tr data-keys="x"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>x</div><small lang="ja">エックス</small></th><td>振動では平衡位置からの変位</td><td data-no-i18n>m</td></tr>
+<tr data-keys="F"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>F</div><small lang="ja">エフ</small></th><td>平衡位置に戻そうとする力</td><td data-no-i18n>N</td></tr>
+<tr data-keys="k"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>k</div><small lang="ja">ケー</small></th><td>力の定数。大きいほど結合を伸ばしにくい</td><td data-no-i18n>N·m⁻¹</td></tr>
+<tr data-keys="v"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>v</div><small lang="ja">ブイ</small></th><td>振動量子数。基底状態は 0</td><td data-no-i18n>1</td></tr>
+<tr data-keys="\Delta v Δv"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>\Delta v</div><small lang="ja">デルタ・ブイ</small></th><td>振動量子数の変化。調和振動子の許容遷移では ±1</td><td data-no-i18n>1</td></tr>
+<tr data-keys="E_v"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>E_v</div><small lang="ja">イー・ブイ</small></th><td>振動準位 v のエネルギー</td><td data-no-i18n>J</td></tr>
+<tr data-keys="\ell ℓ"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>\ell</div><small lang="ja">エル</small></th><td>調和振動子の長さの尺度</td><td data-no-i18n>m</td></tr>
+<tr data-keys="\xi ξ"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>\xi</div><small lang="ja">クサイ</small></th><td>変位 x を長さ ℓ で割った無次元座標</td><td data-no-i18n>1</td></tr>
+<tr data-keys="H_v,\ N_v"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>H_v,\ N_v</div><small lang="ja">エイチ・ブイ、エヌ・ブイ</small></th><td>振動波動関数のエルミート多項式と規格化定数</td><td data-no-i18n>—</td></tr>
+</tbody></table></section>
+<section class="symbols panel" id="rotation"><h2>分子の回転</h2>
+<table aria-label="分子の回転"><thead><tr><th scope="col">記号と読み方</th><th scope="col">意味</th><th scope="col">SI 単位</th></tr></thead><tbody>
+<tr data-keys="r"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>r</div><small lang="ja">アール</small></th><td>剛体回転子の核間距離</td><td data-no-i18n>m</td></tr>
+<tr data-keys="I"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>I</div><small lang="ja">アイ</small></th><td>慣性モーメント。二原子分子では μr²</td><td data-no-i18n>kg·m²</td></tr>
+<tr data-keys="\theta,\ \varphi θ φ ϕ"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>\theta,\ \varphi</div><small lang="ja">シータ、ファイ</small></th><td>極角と方位角</td><td data-no-i18n>rad</td></tr>
+<tr data-keys="m"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>m</div><small lang="ja">エム</small></th><td>平面回転の量子数。負の整数もとる</td><td data-no-i18n>1</td></tr>
+<tr data-keys="\hat L_z,\ \hat L^2"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>\hat L_z,\ \hat L^2</div><small lang="ja">エル・ハット・ゼット、エル・ハットの二乗</small></th><td>角運動量の z 成分と大きさの二乗を表す演算子</td><td data-no-i18n>J·s, (J·s)²</td></tr>
+<tr data-keys="J,\ M"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>J,\ M</div><small lang="ja">ジェー、エム</small></th><td>回転量子数と磁気量子数。M は −J から J まで</td><td data-no-i18n>1</td></tr>
+<tr data-keys="Y_{\ell m_\ell} ℓ"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>Y_{\ell m_\ell}</div><small lang="ja">ワイ・エル・エムエル</small></th><td>球面調和関数。表では J と M を ℓ と mℓ で表す</td><td data-no-i18n>1</td></tr>
+<tr data-keys="\Lambda^2,\ \beta Λ β"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>\Lambda^2,\ \beta</div><small lang="ja">ラムダの二乗、ベータ</small></th><td>ラプラシアンの角度部分と、−Λ² の固有値 J(J+1)</td><td data-no-i18n>1</td></tr>
+<tr data-keys="E_J,\ g_J"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>E_J,\ g_J</div><small lang="ja">イー・ジェー、ジー・ジェー</small></th><td>回転準位のエネルギーと縮重度。同じエネルギーの状態は 2J+1 個</td><td data-no-i18n>J, 1</td></tr>
+<tr data-keys="\Delta J ΔJ"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>\Delta J</div><small lang="ja">デルタ・ジェー</small></th><td>回転量子数の変化</td><td data-no-i18n>1</td></tr>
+<tr data-keys="B,\ \tilde B"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>B,\ \tilde B</div><small lang="ja">ビー、ビー・チルダ</small></th><td>振動数と波数で表した回転定数</td><td data-no-i18n>Hz, m⁻¹</td></tr>
+<tr data-keys="\nu_J,\ \Delta\nu ν Δν"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>\nu_J,\ \Delta\nu</div><small lang="ja">ニュー・ジェー、デルタ・ニュー</small></th><td>J から J+1 への遷移振動数と隣り合う回転線の間隔</td><td data-no-i18n>Hz</td></tr>
+</tbody></table></section>
+<section class="symbols panel" id="atom"><h2>水素原子とスペクトル</h2>
+<table aria-label="水素原子とスペクトル"><thead><tr><th scope="col">記号と読み方</th><th scope="col">意味</th><th scope="col">SI 単位</th></tr></thead><tbody>
+<tr data-keys="n"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>n</div><small lang="ja">エヌ</small></th><td>主量子数。水素原子の基底状態は n = 1</td><td data-no-i18n>1</td></tr>
+<tr data-keys="n_1,\ n_2"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>n_1,\ n_2</div><small lang="ja">エヌ・いち、エヌ・に</small></th><td>リュードベリの式で低い準位と高い準位の主量子数</td><td data-no-i18n>1</td></tr>
+<tr data-keys="a_0,\ r_n"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>a_0,\ r_n</div><small lang="ja">エー・ゼロ、アール・エヌ</small></th><td>ボーア半径とボーア模型の第 n 軌道の半径</td><td data-no-i18n>m</td></tr>
+<tr data-keys="\tilde R_{\rm H}"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>\tilde R_{\rm H}</div><small lang="ja">アール・チルダ・エイチ</small></th><td>水素のリュードベリ定数</td><td data-no-i18n>m⁻¹</td></tr>
+</tbody></table></section>
+<section class="symbols panel" id="gas"><h2>理想気体の偏微分</h2>
+<table aria-label="理想気体の偏微分"><thead><tr><th scope="col">記号と読み方</th><th scope="col">意味</th><th scope="col">SI 単位</th></tr></thead><tbody>
+<tr data-keys="p"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>p</div><small lang="ja">ピー</small></th><td>気体の圧力。pV = nRT で使う</td><td data-no-i18n>Pa</td></tr>
+<tr data-keys="V"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>V</div><small lang="ja">ブイ</small></th><td>気体の体積</td><td data-no-i18n>m³</td></tr>
+<tr data-keys="n"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>n</div><small lang="ja">エヌ</small></th><td>気体の物質量</td><td data-no-i18n>mol</td></tr>
+<tr data-keys="T"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>T</div><small lang="ja">ティー</small></th><td>絶対温度</td><td data-no-i18n>K</td></tr>
+</tbody></table></section>
+<section class="symbols panel" id="math"><h2>数学記号と平均</h2>
+<table aria-label="数学記号と平均"><thead><tr><th scope="col">記号と読み方</th><th scope="col">意味</th><th scope="col">SI 単位</th></tr></thead><tbody>
+<tr data-keys="\pi π"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>\pi</div><small lang="ja">パイ</small></th><td>円周率</td><td data-no-i18n>1</td></tr>
+<tr data-keys="i"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>i</div><small lang="ja">アイ</small></th><td>虚数単位。二乗すると −1</td><td data-no-i18n>1</td></tr>
+<tr data-keys="e^{ax}"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>e^{ax}</div><small lang="ja">イーのエーエックス乗</small></th><td>指数関数。ここでの e は自然対数の底</td><td data-no-i18n>—</td></tr>
+<tr data-keys="\frac{d}{dx} d/dx"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>\frac{d}{dx}</div><small lang="ja">ディーエックスぶんのディー</small></th><td>x について微分する</td><td data-no-i18n>—</td></tr>
+<tr data-keys="\partial_x ∂"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>\partial_x</div><small lang="ja">ラウンドディー・エックス</small></th><td>他の変数を固定して x で偏微分する</td><td data-no-i18n>—</td></tr>
+<tr data-keys="\nabla^2 ∇"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>\nabla^2</div><small lang="ja">ナブラの二乗</small></th><td>ラプラシアン。直交座標では各方向の二階偏微分の和</td><td data-no-i18n>—</td></tr>
+<tr data-keys="\int_a^b ∫"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>\int_a^b</div><small lang="ja">エーからビーまでの積分</small></th><td>a から b まで連続的に足し合わせる</td><td data-no-i18n>—</td></tr>
+<tr data-keys="\sum_i Σ ∑"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>\sum_i</div><small lang="ja">シグマ・アイ</small></th><td>添字 i の各値について足し合わせる</td><td data-no-i18n>—</td></tr>
+<tr data-keys="\infty ∞"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>\infty</div><small lang="ja">むげんだい</small></th><td>無限大。例として積分範囲の上限に使う</td><td data-no-i18n>—</td></tr>
+<tr data-keys="\langle A\rangle ⟨A⟩"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>\langle A\rangle</div><small lang="ja">エーの期待値</small></th><td>測定値を確率で重み付けした平均</td><td data-no-i18n>—</td></tr>
+<tr data-keys="f_i,\ p_i"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>f_i,\ p_i</div><small lang="ja">エフ・アイ、ピー・アイ</small></th><td>取りうる値とその値が現れる確率</td><td data-no-i18n>—</td></tr>
+<tr data-keys="\bar f,\ N"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>\bar f,\ N</div><small lang="ja">エフ・バー、エヌ</small></th><td>実測値の算術平均と測定回数</td><td data-no-i18n>—</td></tr>
+<tr data-keys="\Delta Δ"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>\Delta</div><small lang="ja">デルタ</small></th><td>差や変化量。不確定性関係では測定値の広がりを表す</td><td data-no-i18n>—</td></tr>
+<tr data-keys="\approx,\ \simeq ≈ ≃"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>\approx,\ \simeq</div><small lang="ja">ほぼ等しい</small></th><td>近似的に等しい</td><td data-no-i18n>—</td></tr>
+<tr data-keys="\propto ∝"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>\propto</div><small lang="ja">ひれいする</small></th><td>一方が他方の定数倍になる</td><td data-no-i18n>—</td></tr>
+</tbody></table></section>
+<nav class="topic-navigation"><a href="../formulas/">公式一覧</a><a href="/physical/quantum/">量子化学</a><a href="#top">ページの先頭へ</a></nav>
+</main>
+</body>
+</html>

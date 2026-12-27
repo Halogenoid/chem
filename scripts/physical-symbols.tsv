@@ -1,0 +1,101 @@
+# @scope id | Japanese | Chinese | English (tab-separated)
+# TeX, Japanese reading, unit, Japanese, Chinese, English, search aliases
+@shared constants	物理定数	物理常数	Physical constants
+h	エイチ	J·s	プランク定数	普朗克常数	Planck constant
+\hbar	エイチバー	J·s	換算プランク定数。h を 2π で割った値	约化普朗克常数，等于 h 除以 2π	Reduced Planck constant, h divided by 2π	ℏ ħ
+c	シー	m·s⁻¹	真空中の光速	真空光速	Speed of light in vacuum
+k_B	ケー・ビー	J·K⁻¹	ボルツマン定数	玻尔兹曼常数	Boltzmann constant	kB
+R	アール	J·mol⁻¹·K⁻¹	気体定数	气体常数	Gas constant
+m_e	エム・イー	kg	電子の質量	电子质量	Electron mass
+e	イー	C	電気素量。電子の電荷は −e	元电荷，电子的电荷为 −e	Elementary charge. An electron carries −e
+\varepsilon_0	イプシロン・ゼロ	F·m⁻¹	真空の誘電率	真空介电常数	Vacuum permittivity	ε₀ ε0
+@quantum waves	光と物質波	光与物质波	Light and matter waves
+E	イー	J	エネルギー。光子 1 個では hν	能量，单个光子的能量为 hν	Energy, equal to hν for one photon
+\lambda	ラムダ	m	波長。波が 1 周期で進む距離	波长，波在一个周期内传播的距离	Wavelength, the distance a wave travels in one period	λ
+\nu	ニュー	Hz	振動数。1 秒間の振動の回数	频率，每秒振动的次数	Frequency in cycles per second	ν
+\tilde\nu	ニュー・チルダ	m⁻¹	分光学の波数。波長の逆数で、通常は cm⁻¹ で表す	光谱波数，等于波长的倒数，常用 cm⁻¹	Spectroscopic wavenumber, 1/λ, often given in cm⁻¹	ν ν̃
+k	ケー	m⁻¹	波の式の角波数。波数の 2π 倍	波动公式中的角波数，等于光谱波数的 2π 倍	Angular wavenumber, 2π/λ
+\omega	オメガ	rad·s⁻¹	角振動数。振動数 ν の 2π 倍	角频率，等于 2πν	Angular frequency, 2πν	ω
+u_\lambda	ユー・ラムダ	J·m⁻⁴	黒体放射の単位波長あたりのエネルギー密度	黑体辐射单位波长的能量密度	Blackbody energy density per unit wavelength	λ
+\Phi	ファイ	J	仕事関数。金属から電子を取り出すのに必要な最小エネルギー	逸出功，从金属中移出电子所需的最小能量	Work function, the minimum energy needed to remove an electron from a metal	Φ
+\nu_0	ニュー・ゼロ	Hz	光電効果の限界振動数	光电效应的截止频率	Threshold frequency for photoemission	ν₀ ν0
+K_{\max}	ケー・マックス	J	光電子の最大運動エネルギー	光电子的最大动能	Maximum photoelectron kinetic energy
+m	エム	kg	粒子の質量	粒子质量	Particle mass
+v	ブイ	m·s⁻¹	粒子の速度。振動数 ν とは別の量	粒子的速度，注意与频率 ν 区分	Particle velocity, distinct from frequency ν
+p,\ p_x	ピー、ピー・エックス	kg·m·s⁻¹	運動量とその x 成分	动量及其 x 分量	Momentum and its x component
+t	ティー	s	時間	时间	Time
+c_s	シー・エス	m·s⁻¹	弦を伝わる波の速さ	波在弦上传播的速度	Wave speed on a string
+u_n	ユー・エヌ	m	弦の第 n モードの変位	弦的第 n 个振动模式的位移	Displacement of the nth mode of a string
+A_n,\ \delta_n	エー・エヌ、デルタ・エヌ	m, rad	弦の第 n モードの振幅と初期位相	弦的第 n 个模式的振幅与初相位	Amplitude and initial phase of the nth string mode	δ
+@quantum state	波動関数と演算子	波函数与算符	Wavefunctions and operators
+\psi	プサイ	m⁻¹ᐟ²	波動関数。単位は一次元で規格化した場合	波函数，所列单位适用于一维归一化波函数	Wavefunction. The unit shown is for a normalized state in one dimension	ψ
+\psi^*	プサイ・スター	m⁻¹ᐟ²	波動関数の複素共役。単位は一次元の場合	波函数的复共轭，所列单位适用于一维	The complex conjugate of ψ, with units shown for one dimension	ψ*
+\rho=\lvert\psi\rvert^2	ロー、プサイの絶対値の二乗	m⁻¹	一次元の確率密度。区間で積分すると確率になる	一维概率密度，在区间上积分得到概率	Probability density in one dimension. Its integral over an interval gives the probability	ρ ψ |ψ|²
+P	ピー	1	指定した区間で粒子を見いだす確率	在指定区间内找到粒子的概率	Probability of finding the particle in a specified interval
+\hat A,\ \alpha	エー・ハット、アルファ	—	演算子とその固有値。Âψ = αψ のとき、作用しても ψ の形は変わらない	算符及其本征值。若 Âψ = αψ，作用后只多出一个因子 α	Operator and eigenvalue. In Âψ = αψ the operator multiplies the state by α	α Â
+\hat p_x	ピー・ハット・エックス	kg·m·s⁻¹	x 方向の運動量演算子	x 方向的动量算符	Momentum operator along x
+\hat H	エイチ・ハット	J	ハミルトニアン。全エネルギーの演算子	哈密顿算符，代表总能量	Hamiltonian, the total energy operator	Ĥ
+U(x)	ユー・エックス	J	位置 x でのポテンシャルエネルギー	位置 x 处的势能	Potential energy at position x
+E_n,\ \psi_n	イー・エヌ、プサイ・エヌ	—	状態 n のエネルギーと波動関数	状态 n 的能量与波函数	Energy and wavefunction of state n	ψ
+\Delta E	デルタ・イー	J	二つのエネルギー準位の差	两个能级之差	Energy gap between two levels	ΔE
+@quantum box	箱の中の粒子	箱中粒子	Particle in a box
+x,\ y,\ z	エックス、ワイ、ゼット	m	粒子の位置を表す座標	粒子的位置坐标	Position coordinates
+a,\ b	エー、ビー	m	箱の辺の長さ。一次元では a が箱の幅	箱的边长，一维时 a 为箱宽	Box lengths. In one dimension a is the width
+n,\ n_x,\ n_y	エヌ、エヌ・エックス、エヌ・ワイ	1	箱の各方向の量子数。1 から始まる整数	箱中各方向的量子数，从 1 开始取整数	Quantum numbers along the box axes, starting at 1
+k_n	ケー・エヌ	m⁻¹	箱の中で許される角波数 nπ/a	箱中允许的角波数 nπ/a	Allowed angular wavenumber nπ/a
+u,\ v	ユー、ブイ	m	確率を求める区間の左端と右端	计算概率时区间的左右端点	Left and right endpoints of the probability interval
+\sigma_x,\ \Delta x	シグマ・エックス、デルタ・エックス	m	不確定性関係での位置の標準偏差	不确定关系中位置的标准差	Standard deviation of position in the uncertainty relation	σ Δx
+\sigma_{p_x},\ \Delta p_x	シグマ・ピー・エックス、デルタ・ピー・エックス	kg·m·s⁻¹	x 方向の運動量の標準偏差	x 方向动量的标准差	Standard deviation of momentum along x	σ Δp
+\delta_{jn}	クロネッカーのデルタ	1	j と n が等しければ 1、異なれば 0	j 与 n 相等时为 1，否则为 0	Kronecker delta, 1 for j = n and 0 otherwise	δ
+@quantum vibration	分子の振動	分子振动	Molecular vibration
+m_1,\ m_2	エム・いち、エム・に	kg	二原子分子を構成する原子の質量	双原子分子中两个原子的质量	Masses of the two atoms
+\mu	ミュー	kg	換算質量。二つの原子の相対運動を一粒子の運動として扱うときの質量	约化质量，将两原子的相对运动等效为单粒子运动时的质量	Reduced mass used to describe the relative motion of two atoms	μ
+r_e	アール・イー	m	平衡核間距離	平衡核间距	Equilibrium internuclear distance
+x	エックス	m	振動では平衡位置からの変位	振动时相对平衡位置的位移	Displacement from equilibrium in a vibration
+F	エフ	N	平衡位置に戻そうとする力	指向平衡位置的回复力	Restoring force toward equilibrium
+k	ケー	N·m⁻¹	力の定数。大きいほど結合を伸ばしにくい	力常数，越大表示键越难拉伸	Force constant. A larger value means a stiffer bond
+v	ブイ	1	振動量子数。基底状態は 0	振动量子数，基态为 0	Vibrational quantum number, 0 in the ground state
+\Delta v	デルタ・ブイ	1	振動量子数の変化。調和振動子の許容遷移では ±1	振动量子数的变化，谐振子允许跃迁为 ±1	Change in vibrational quantum number, ±1 for allowed harmonic transitions	Δv
+E_v	イー・ブイ	J	振動準位 v のエネルギー	振动能级 v 的能量	Energy of vibrational level v
+\ell	エル	m	調和振動子の長さの尺度	谐振子的特征长度	Characteristic oscillator length	ℓ
+\xi	クサイ	1	変位 x を長さ ℓ で割った無次元座標	位移 x 除以特征长度 ℓ 得到的无量纲坐标	Dimensionless displacement x/ℓ	ξ
+H_v,\ N_v	エイチ・ブイ、エヌ・ブイ	—	振動波動関数のエルミート多項式と規格化定数	振动波函数中的厄米多项式与归一化常数	Hermite polynomial and normalization constant in the oscillator wavefunction
+@quantum rotation	分子の回転	分子转动	Molecular rotation
+r	アール	m	剛体回転子の核間距離	刚性转子的核间距	Internuclear distance of a rigid rotor
+I	アイ	kg·m²	慣性モーメント。二原子分子では μr²	转动惯量，双原子分子中为 μr²	Moment of inertia, μr² for a diatomic molecule
+\theta,\ \varphi	シータ、ファイ	rad	極角と方位角	极角与方位角	Polar and azimuthal angles	θ φ ϕ
+m	エム	1	平面回転の量子数。負の整数もとる	平面转动量子数，也可以取负整数	Planar rotor quantum number, which can be negative
+\hat L_z,\ \hat L^2	エル・ハット・ゼット、エル・ハットの二乗	J·s, (J·s)²	角運動量の z 成分と大きさの二乗を表す演算子	角动量 z 分量与角动量平方的算符	Operators for the z component and squared magnitude of angular momentum
+J,\ M	ジェー、エム	1	回転量子数と磁気量子数。M は −J から J まで	转动量子数与磁量子数，M 从 −J 到 J	Rotational and magnetic quantum numbers. M ranges from −J to J
+Y_{\ell m_\ell}	ワイ・エル・エムエル	1	球面調和関数。表では J と M を ℓ と mℓ で表す	球谐函数，表中用 ℓ 和 mℓ 表示 J 和 M	Spherical harmonic. The table uses ℓ and mℓ for J and M	ℓ
+\Lambda^2,\ \beta	ラムダの二乗、ベータ	1	ラプラシアンの角度部分と、−Λ² の固有値 J(J+1)	拉普拉斯算符的角向部分及 −Λ² 的本征值 J(J+1)	Angular part of the Laplacian and eigenvalue J(J+1) of −Λ²	Λ β
+E_J,\ g_J	イー・ジェー、ジー・ジェー	J, 1	回転準位のエネルギーと縮重度。同じエネルギーの状態は 2J+1 個	转动能级的能量与简并度，同一能量有 2J+1 个状态	Energy and degeneracy of a rotational level, with 2J+1 states
+\Delta J	デルタ・ジェー	1	回転量子数の変化	转动量子数的变化	Change in rotational quantum number	ΔJ
+B,\ \tilde B	ビー、ビー・チルダ	Hz, m⁻¹	振動数と波数で表した回転定数	分别用频率和波数表示的转动常数	Rotational constant in frequency and wavenumber units
+\nu_J,\ \Delta\nu	ニュー・ジェー、デルタ・ニュー	Hz	J から J+1 への遷移振動数と隣り合う回転線の間隔	从 J 到 J+1 的跃迁频率与相邻转动谱线的频率间隔	Frequency of the J to J+1 transition and spacing between adjacent rotational lines	ν Δν
+@quantum atom	水素原子とスペクトル	氢原子与光谱	Hydrogen and its spectrum
+n	エヌ	1	主量子数。水素原子の基底状態は n = 1	主量子数，氢原子基态为 n = 1	Principal quantum number, 1 for ground-state hydrogen
+n_1,\ n_2	エヌ・いち、エヌ・に	1	リュードベリの式で低い準位と高い準位の主量子数	里德伯公式中低能级与高能级的主量子数	Principal quantum numbers of the lower and upper levels in the Rydberg formula
+a_0,\ r_n	エー・ゼロ、アール・エヌ	m	ボーア半径とボーア模型の第 n 軌道の半径	玻尔半径与玻尔模型中第 n 条轨道的半径	Bohr radius and radius of the nth orbit in the Bohr model
+\tilde R_{\rm H}	アール・チルダ・エイチ	m⁻¹	水素のリュードベリ定数	氢原子的里德伯常数	Rydberg constant for hydrogen
+@quantum gas	理想気体の偏微分	理想气体的偏导数	Ideal gas derivatives
+p	ピー	Pa	気体の圧力。pV = nRT で使う	气体压强，用于 pV = nRT	Gas pressure in pV = nRT
+V	ブイ	m³	気体の体積	气体体积	Gas volume
+n	エヌ	mol	気体の物質量	气体的物质的量	Amount of gas
+T	ティー	K	絶対温度	绝对温度	Absolute temperature
+@shared math	数学記号と平均	数学符号与平均值	Mathematical notation and averages
+\pi	パイ	1	円周率	圆周率	Ratio of a circle’s circumference to its diameter	π
+i	アイ	1	虚数単位。二乗すると −1	虚数单位，平方等于 −1	Imaginary unit, whose square is −1
+e^{ax}	イーのエーエックス乗	—	指数関数。ここでの e は自然対数の底	指数函数，此处 e 为自然对数的底	Exponential function. Here e is the base of natural logarithms
+\frac{d}{dx}	ディーエックスぶんのディー	—	x について微分する	对 x 求导	Differentiate with respect to x	d/dx
+\partial_x	ラウンドディー・エックス	—	他の変数を固定して x で偏微分する	固定其他变量，对 x 求偏导	Take the partial derivative with respect to x, holding other variables fixed	∂
+\nabla^2	ナブラの二乗	—	ラプラシアン。直交座標では各方向の二階偏微分の和	拉普拉斯算符，直角坐标下为各方向二阶偏导数之和	Laplacian, the sum of second derivatives along Cartesian axes	∇
+\int_a^b	エーからビーまでの積分	—	a から b まで連続的に足し合わせる	从 a 到 b 积分	Integrate from a to b	∫
+\sum_i	シグマ・アイ	—	添字 i の各値について足し合わせる	对下标 i 的各个取值求和	Sum over the index i	Σ ∑
+\infty	むげんだい	—	無限大。例として積分範囲の上限に使う	无穷大，例如用作积分上限	Infinity, for example as an upper integration limit	∞
+\langle A\rangle	エーの期待値	—	測定値を確率で重み付けした平均	按概率加权的测量平均值	Expectation value, the probability-weighted average of measurement outcomes	⟨A⟩
+f_i,\ p_i	エフ・アイ、ピー・アイ	—	取りうる値とその値が現れる確率	可能的取值及其出现的概率	Possible outcome and its probability
+\bar f,\ N	エフ・バー、エヌ	—	実測値の算術平均と測定回数	测量值的算术平均数与测量次数	Arithmetic mean of measured values and number of measurements
+\Delta	デルタ	—	差や変化量。不確定性関係では測定値の広がりを表す	差或变化量，在不确定关系中表示测量值的分散程度	Difference or change. In uncertainty relations it denotes the spread of measurements	Δ
+\approx,\ \simeq	ほぼ等しい	—	近似的に等しい	近似相等	Approximately equal	≈ ≃
+\propto	ひれいする	—	一方が他方の定数倍になる	成正比	Proportional to	∝
