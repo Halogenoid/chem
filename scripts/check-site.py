@@ -67,7 +67,7 @@ for page in pages:
 
 manifest = json.loads((dist / 'manifest.webmanifest').read_text(encoding='utf-8'))
 for icon in manifest['icons']:
-    if not (dist / icon['src'].lstrip('/')).is_file():
+    if not (dist / urlsplit(icon['src']).path.lstrip('/')).is_file():
         issues.append('Missing icon ' + icon['src'])
 
 # Lesson text, model captions and release notes share these dictionaries.
