@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
-<script defer src="/assets/language.js?v=1c53b5bff51c"></script>
+<script defer src="/assets/language.js?v=fb6f12c90af3"></script>
 <!-- /chem:language -->
 
 <link rel="stylesheet" href="/vendor/katex-0.16.22/katex.min.css?v=b075123b50e5">
@@ -32,7 +32,7 @@
 <nav aria-label="上位ページ"><a href="/">化学ツール一覧</a> / <a href="/physical/">物理化学</a> / <a href="/physical/quantum/">量子化学</a></nav>
 <h1>量子力学の基礎 <small lang="en">Fundamentals of Quantum Mechanics</small></h1>
 <p>同じ族の元素はなぜ性質が似ているのか。水分子の結合角はなぜ 104.5° なのか。原子や分子の性質を決める電子を、まず光を手がかりに調べよう。</p>
-<nav class="jump"><a href="#quanta">エネルギーの量子化</a><a href="#duality">波動性と粒子性</a><a href="#probability">波動関数と確率</a><a href="#operators">演算子と固有値</a><a href="#schrodinger">シュレディンガー方程式</a><a class="reference" href="/physical/quantum/formulas/">公式一覧</a></nav>
+<nav class="jump"><a href="#quanta">エネルギーの量子化</a><a href="#duality">波動性と粒子性</a><a href="#uncertainty">ハイゼンベルグの不確定性原理</a><a href="#probability">波動関数と確率</a><a href="#operators">演算子と固有値</a><a href="#schrodinger">シュレディンガー方程式</a><a class="reference" href="/physical/quantum/formulas/">公式一覧</a></nav>
 <article class="panel">
 <section id="quanta">
 <h2>エネルギーの量子化</h2>
@@ -111,7 +111,14 @@
 <section id="duality">
 <h2>波動性と粒子性</h2>
 <h3 id="photo">光電効果</h3>
+<p>白色光をプリズムに通すと色ごとに分かれ、細いすき間を通すと回折する。光の波としての性質を見てきたが、光が電子にエネルギーを渡すときにも波だけで説明できるだろうか。</p>
+<p>ヘルツは紫外線が放電を促すことを発見した。光を当てた金属の表面から電子が飛び出す現象を光電効果という。光の強さと振動数を別々に変えてみよう。</p>
+<p>古典的な波の強さは振幅 A の二乗に比例する。電子が波から連続的にエネルギーを受け取るなら、強い光ほど短時間で電子を放出できるはずだ。ところが、金属ごとに決まる振動数を下回ると、いくら強くしても電子は出ない。ここでは光子 1 個による放出を考える。</p>
+<p>しきい値を超えても、振動数を固定して光を強くすると増えるのは電子の数で、最大運動エネルギーは変わらない。アインシュタインは光子 1 個が電子 1 個に hν を渡すと考えた。</p>
+
 <p>金属から電子を取り出すには仕事関数 Φ 以上のエネルギーが必要になる。光子 1 個から受け取ったエネルギーの残りが、放出電子の最大運動エネルギーになる。</p>
+<p>最も速い電子の速さを vₘₐₓ、電子の質量を mₑ として、光子のエネルギーを取り出す仕事と運動エネルギーに分ける。</p>
+<div class="eq" data-no-i18n>K_{\max}=\tfrac12m_e v_{\max}^2</div>
 <div class="eq" data-no-i18n>h\nu=\Phi+K_{\max},\qquad K_{\max}\ge 0</div>
 <div class="result"><strong>光電子の最大運動エネルギー</strong>
 <div class="eq" data-no-i18n>K_{\max}=h\nu-\Phi,\qquad \nu\ge\frac\Phi h</div>
@@ -119,6 +126,7 @@
 <figure class="science"><svg viewBox="0 0 400 178" aria-hidden="true">
 <rect x="15" y="103" width="148" height="41" fill="#eee6f9"/><text x="87" y="129" class="purple" font-size="18">Φ</text><path class="green" stroke-width="2.3" d="M25,25.00 27,32.81 29,35.21 31,31.75 33,27.38 35,27.89 37,34.56 39,43.04 41,47.29 43,45.16 45,40.39 47,39.12 49,44.28 51,52.90 53,58.81 55,58.35 57,53.70 59,50.91 61,54.30 63,62.53 65,69.79 67,71.18 69,67.18 71,63.24 73,64.74 75,72.07 77,80.26 79,83.53 81,80.66 83,76.03 85,75.68"/><path class="green" stroke-width="2" d="M86 85L96 101M96 101l-6.10 -3.43M96 101l-0.41 -6.99"/><text x="67" y="25" class="green" font-size="15">hν</text><path class="purple" stroke-width="2" d="M95 101L137 49M137 49l-1.25 6.89M137 49l-6.47 2.67"/><circle cx="142" cy="42" r="5" class="purple" fill="currentColor"/><text x="159" y="40" class="green" font-size="15">e⁻</text><path class="green" stroke-width="2" d="M221 144L382 144M382 144l-6.14 3.36M382 144l-6.14 -3.36"/><path class="green" stroke-width="2" d="M221 144L221 20M221 20l3.36 6.14M221 20l-3.36 6.14"/><text x="204" y="15" class="green" font-size="15">Kₘₐₓ</text><text x="391" y="151" class="green" font-size="15">ν</text><path class="purple" stroke-width="2.2" d="M234 144l79 -99"/><circle cx="234" cy="144" r="3" class="purple" fill="currentColor"/><text x="313" y="35" font-size="14" class="purple">Rb</text><path class="green" stroke-width="2.2" d="M273 144l79 -99"/><circle cx="273" cy="144" r="3" class="green" fill="currentColor"/><text x="352" y="35" font-size="14" class="green">K</text><path class="red" stroke-width="2.2" d="M298 144l79 -99"/><circle cx="298" cy="144" r="3" class="red" fill="currentColor"/><text x="377" y="35" font-size="14" class="red">Na</text><text x="261" y="166" font-size="15" class="green">ν₀ = Φ/h</text>
 </svg><figcaption>金属によって仕事関数 Φ が違う。Rb、K、Na の順に電子が出始める振動数 ν₀ = Φ/h は大きくなるが、直線の傾きはどれも h である。</figcaption></figure>
+<p>電子がちょうど出始めるときは Kₘₐₓ = 0 なので、hν₀ = Φ となる。図の横軸との交点を比べよう。仕事関数は Rb で約 2.09 eV、K で 2.25 eV、Na で 2.30 eV だから、右ほど高い振動数が必要になる。</p>
 <p>しきい値を超えた光を同じ振動数のまま強くすると、光子数が増えて放出電子数が増える。電子 1 個の最大運動エネルギーを上げるには振動数を上げる。</p>
 <h3 id="diffraction">電子の回折と物質波</h3>
 <p>光には粒子としての性質がある。逆に、粒子として扱ってきた電子にも、波が強め合ったり打ち消し合ったりする性質がある。</p>
@@ -150,6 +158,7 @@
 <circle cx="339" cy="76" r="4.4" class="purple" fill="currentColor"/>
 <path class="purple" stroke-width="1" d="M169,98 341,106 336,102.6 341,106 335.7,108.9"/>
 <circle cx="345" cy="106" r="2.2" class="purple" fill="currentColor"/></svg><figcaption>Ni 結晶に電子線を当てると、散乱された電子が多く届く方向と少ない方向がある。結晶の異なる位置から来た波が強め合い、または打ち消し合う回折の模式図。</figcaption></figure>
+<p>デビッソンとガーマーの実験では、散乱の強さが角度によって変わった。結晶で散乱した X 線と同じように、経路の差が波長の整数倍なら山と山が重なり、半波長ずれると山と谷が重なる。電子にも波長があると考える手がかりだ。</p>
 <p>では、電子の波長はどれくらいか。ド・ブロイは運動量の大きさ p に波長 λ を対応させた。速さ v が光速より十分小さければ、質量 m を使って p = mv と書ける。</p>
 <div class="result"><strong>ド・ブロイ波長</strong>
 <div class="eq" data-no-i18n>\lambda=\frac hp=\frac{h}{mv}</div>
@@ -159,6 +168,8 @@
 <div class="eq" data-no-i18n>\lambda=\frac{6.626\times10^{-34}}{5.6}\simeq1.2\times10^{-34}\,\mathrm m</div>
 <p>電子の質量は 9.109 × 10⁻³¹ kg、光速は 2.998 × 10⁸ m/s。光速の 1.00% なら v = 0.0100c = 2.998 × 10⁶ m/s になる。</p>
 <div class="eq" data-no-i18n>\begin{aligned}\lambda&amp;=\frac{6.626\times10^{-34}}{(9.109\times10^{-31})(2.998\times10^6)}\\&amp;\simeq 2.43\times10^{-10}\,\mathrm m=243\,\mathrm{pm}\end{aligned}</div>
+<p>電子の分母は運動量 2.73 × 10⁻²⁴ kg m/s である。h を運動量で割ると、単位も長さになる。</p>
+<div class="eq" data-no-i18n>\frac{\mathrm{J\,s}}{\mathrm{kg\,m/s}}=\frac{\mathrm{kg\,m^2/s}}{\mathrm{kg\,m/s}}=\mathrm m</div>
 <p>ボールの波長は極めて短い。電子の波長は結晶中の原子間距離と同程度で、回折を観測できる。次に、電子を狭い空間に閉じ込める準備として、波の重なり方を見よう。</p>
 <h3 id="waves">進行波と定在波</h3>
 <p>同じ振幅と振動数の波が逆向きに進むと、変位がいつもゼロになる点ができる。この点を節といい、節の位置が動かない波を定在波という。</p>
@@ -196,6 +207,9 @@
 <text x="38" y="161" font-size="15" class="green">u₁ + u₂</text>
 <path class="muted" stroke-width="1" d="M82 156H380"/>
 <path class="purple" stroke-width="2.2" d="M82,156 84.5,154.8 87,153.6 89.5,152.3 91.9,151.1 94.4,149.9 96.9,148.7 99.4,147.6 101.9,146.4 104.3,145.3 106.8,144.1 109.3,143 111.8,142 114.3,140.9 116.8,139.9 119.2,138.9 121.7,138 124.2,137.1 126.7,136.2 129.2,135.3 131.7,134.5 134.2,133.8 136.6,133 139.1,132.4 141.6,131.7 144.1,131.1 146.6,130.6 149.1,130.1 151.5,129.6 154,129.2 156.5,128.9 159,128.6 161.5,128.3 163.9,128.1 166.4,127.9 168.9,127.8 171.4,127.7 173.9,127.7 176.4,127.7 178.8,127.8 181.3,127.9 183.8,128.1 186.3,128.3 188.8,128.6 191.3,128.9 193.8,129.2 196.2,129.6 198.7,130 201.2,130.4 203.7,130.9 206.2,131.4 208.7,132 211.1,132.5 213.6,133.1 216.1,133.8 218.6,134.4 221.1,135.1 223.6,135.8 226,136.5 228.5,137.3 231,138 233.5,138.8 236,139.5 238.4,140.3 240.9,141.1 243.4,141.9 245.9,142.7 248.4,143.5 250.9,144.3 253.3,145 255.8,145.8 258.3,146.6 260.8,147.3 263.3,148.1 265.8,148.8 268.2,149.6 270.7,150.3 273.2,150.9 275.7,151.6 278.2,152.3 280.7,152.9 283.1,153.5 285.6,154.1 288.1,154.6 290.6,155.1 293.1,155.6 295.6,156.1 298.1,156.5 300.5,156.9 303,157.3 305.5,157.7 308,158 310.5,158.3 312.9,158.5 315.4,158.8 317.9,159 320.4,159.1 322.9,159.2 325.4,159.4 327.9,159.4 330.3,159.5 332.8,159.5 335.3,159.5 337.8,159.4 340.3,159.4 342.8,159.3 345.2,159.2 347.7,159.1 350.2,158.9 352.7,158.7 355.2,158.5 357.6,158.3 360.1,158.1 362.6,157.9 365.1,157.6 367.6,157.4 370.1,157.1 372.6,156.8 375,156.6 377.5,156.3 380,156"/></svg><figcaption>弦の両端を固定する。上から順に、弦全体が一つの山を作る波 u₁、中央にも節をもつ波 u₂、各点で二つの変位を足した波。</figcaption></figure>
+<h3 id="uncertainty">ハイゼンベルグの不確定性原理</h3>
+<p>電子の位置を光で見分けるには、見たい範囲 Δx と同程度か、それより短い波長が必要だ。波長を半分にすると、光子の運動量 h/λ は 2 倍になる。散乱の際にその一部が電子に渡り、電子の運動量が変わる。</p>
+<p>この例は測定による影響を示す。では、光を当てる前の電子の状態そのものに、位置と運動量の広がりはどう現れるだろう。</p>
 <p>電子の位置を狭い範囲に絞るには、波長の異なる波を重ね、そこだけで強め合わせる。こうしてできた波のまとまりを波束という。波長に幅があれば、λ = h/p より運動量にも幅が生じる。</p>
 <figure class="science"><svg viewBox="0 0 400 160" aria-hidden="true">
 <text x="24" y="48" font-size="15" class="green">t₁</text>
@@ -211,7 +225,9 @@
 <div class="eq" data-no-i18n>\Delta x\,\Delta p_x\ge\frac h{4\pi}=\frac{\hbar}{2}</div>
 </div>
 <p>ここで ℏ = h/(2π) を使うと、下限 h/(4π) は ℏ/2 と書ける。後の運動量演算子にも同じ ℏ が現れる。</p>
-<p>Δ は同じ状態を繰り返し用意して測った値の標準偏差を表す。短波長の光ほど細かい位置を見分けられるが、光子の運動量 h/λ も大きい。これは測定の難しさを示す例で、上の下限は装置が理想的でも残る。</p>
+<p>Δx と Δpₓ は、同じ状態を何度も用意して位置と運動量を別々に測ったときの標準偏差である。装置が理想的でもこの下限は残る。光子の例だけから係数 1/(4π) が決まるわけではない。</p>
+<a href="/physical/quantum/models/box/#check-uncertainty">一次元の箱で不確定性関係を確かめる</a>
+
 <h3 class="application" id="bullet">応用｜弾丸の位置の不確かさ</h3><p>質量 1.0 g の弾丸の速さの不確かさを 1 μm/s とする。h = 6.626 × 10⁻³⁴ J s を用い、位置の不確かさの下限を m で有効数字 1 桁まで求める。</p>
 <p>不確定性原理で位置と対になるのは運動量だ。まず弾丸の進む向きを x 軸とし、質量が一定なので、速さの不確かさに質量を掛ける。</p>
 <div class="eq" data-no-i18n>m=1.0\times10^{-3}\,\mathrm{kg},\quad\Delta v=10^{-6}\,\mathrm{m/s}</div>
