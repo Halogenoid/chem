@@ -21,19 +21,41 @@
     * { box-sizing: border-box; }
     body {
       --home-width: 1220px;
+      --home-columns: 6;
+      --home-gap: 1rem;
       margin: 0;
       background: #f3f7f4;
       color: #193e37;
       font: 1rem/1.5 system-ui, -apple-system, "Hiragino Sans", "Yu Gothic", sans-serif;
     }
-    .tools {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 1rem;
+    body > .site-toolbar:has(+ main.tools), .tools, .credit {
       width: min(var(--home-width), 100%);
+      max-width: var(--home-width);
       margin-inline: auto;
-      padding: 18px;
+      padding-inline: 18px;
     }
+    body > .site-toolbar, .tools {
+      display: grid;
+      grid-template-columns: repeat(var(--home-columns), minmax(0, 1fr));
+      gap: var(--home-gap);
+    }
+    body > .site-toolbar #site-language {
+      grid-column: -2 / -1;
+      justify-self: end;
+      margin: 0;
+      width: 100%;
+      min-width: max-content;
+    }
+    body > .site-toolbar #site-language button {
+      flex: 1 0 auto;
+      min-width: 0;
+      padding-inline: .2rem;
+    }
+    .site-language-error { grid-column: 1 / -1; }
+    @media (max-width: 22rem), (64rem <= width < 68rem) {
+      body > .site-toolbar #site-language button { font-size: .8125rem; padding-inline: .1rem; }
+    }
+    .tools { padding-block: 18px; }
     .tool {
       display: block;
       overflow: hidden;
@@ -72,30 +94,26 @@
     }
     .element small { font-size: .65em; }
     .name { display: block; overflow-wrap: anywhere; padding: .55rem .75rem .65rem; font-weight: 600; }
-    .credit { width: min(var(--home-width), 100%); margin: 0 auto; padding: 0 18px 18px; font-size: .78rem; }
-    body > .site-toolbar:has(+ main.tools) { max-width: var(--home-width); }
+    .credit { padding-bottom: 18px; font-size: .78rem; }
     @media (width < 64rem) {
-      body { --home-width: 820px; }
-      .tools { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      body { --home-width: 820px; --home-columns: 3; }
     }
     @media (max-width: 45rem) {
-      body { --home-width: 27rem; }
-      .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+      body { --home-width: 27rem; --home-columns: 2; --home-gap: .75rem; }
     }
     .feedback {
       text-decoration: none;
       display: flex;
       align-items: baseline;
-      flex-direction: column;
-      gap: .2rem;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .2rem .65rem;
       margin: .7rem 0 0;
     }
     .feedback:focus-visible { outline: 2px solid #19775f; outline-offset: 3px; }
     .feedback-address { max-width: 100%; font-size: .8125rem; overflow-wrap: anywhere; }
     .credit-box {
-      width: fit-content;
-      min-width: min(100%, 16rem);
-      max-width: 100%;
+      width: 100%;
       padding: .65rem .8rem;
       border: 1px solid #d7e2d9;
       border-radius: .5rem;
@@ -109,7 +127,16 @@
       gap: .28rem clamp(.65rem, 4vw, 1.25rem);
       margin: 0;
     }
-    .credit-label dd { margin: 0; font-weight: 500; color: #496356; }
+    .credit-label dd { margin: 0; text-align: right; font-weight: 500; color: #496356; }
+    @media (width > 45rem) {
+      .credit-label {
+        grid-template-columns: repeat(2, 3fr 2fr);
+        column-gap: 1rem;
+        background: linear-gradient(#d7e2d9, #d7e2d9) center / 1px 100% no-repeat;
+      }
+      .credit-label dd:nth-of-type(odd) { padding-right: .5rem; }
+      .credit-label dt:nth-of-type(even) { padding-left: .5rem; }
+    }
     .credit-meta, .feedback-address { color: #417B71; }
     .credit-meta {
       display: flex;
@@ -155,7 +182,7 @@
       .credit { font-size: .75rem; }
     }
     @media (max-width: 21.5rem) {
-      .credit-box { width: 100%; }
+      .credit-label dd { text-align: left; }
       .credit-label { grid-template-columns: 1fr; row-gap: 0; }
       .credit-label dt:not(:first-child) { margin-top: .45rem; }
     }
@@ -204,7 +231,7 @@
       <small class="credit-meta">
         <span>Launched <time datetime="2026-07-17">2026-07-17</time></span>
         <a class="credit-history" href="/history/" title="Version History">
-          <span class="credit-version">Version 230</span>
+          <span class="credit-version">Version 231</span>
           <span class="credit-arrow" aria-hidden="true"></span>
         </a>
       </small>
