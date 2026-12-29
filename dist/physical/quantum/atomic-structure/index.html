@@ -19,145 +19,18 @@
   <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=d93a4b47717c">
-<script defer src="/assets/language.js?v=1c808e7bb197"></script>
+<script defer src="/assets/language.js?v=8bcc54771950"></script>
 <link rel="stylesheet" href="/assets/layout.css?v=b76a227fbac6">
 <script defer src="/assets/layout.js?v=3190260ac3f5"></script>
 <!-- /chem:language -->
-
-<link rel="stylesheet" href="/vendor/katex-0.16.22/katex.min.css?v=b075123b50e5">
-<script defer src="/vendor/katex-0.16.22/katex.min.js?v=e8d885505949"></script>
-<script defer src="/physical/quantum/lesson.js?v=0651d31ce87a"></script>
-<link rel="stylesheet" href="/physical/quantum/lesson.css?v=efe904f8a44b">
+<script defer src="/physical/quantum/atomic-structure/legacy.js?v=95b753e19f9c"></script>
 </head>
 <body>
-<main class="chapter-view quantum" id="top">
-<nav aria-label="上位ページ"><a href="/">化学ツール一覧</a> / <a href="/physical/">物理化学</a> / <a href="/physical/quantum/">量子化学</a></nav>
-<h1>原子の構造 <small lang="en">Atomic Structure</small></h1>
-<p>水素の発光スペクトルに並ぶ線の位置を、電子のエネルギーから予測したい。まず電子がとれるエネルギーを求め、次にその差を光の波長に換算する。</p>
-<nav class="jump"><a href="#bohr">ボーアの原子モデル</a><a href="#spectrum">水素原子スペクトル</a><a class="reference" href="/physical/quantum/formulas/">公式一覧</a></nav>
-<article class="panel">
-<section id="bohr">
-<h2>ボーアの原子モデル</h2>
-<p>まず、説明したい実験結果を見よう。水素の可視域に並ぶバルマー系列には約 656、486、434 nm の線がある。長波長側から順に n = 3、4、5、… と番号を付け、ν = c/λ で振動数に直す。</p>
-<figure class="science"><svg viewBox="0 0 400 220" aria-hidden="true">
-<path class="green" stroke-width="1.6" d="M43 16V172H376"/>
-<text x="88" y="15" font-size="15" class="green">ν / 10¹⁴ Hz</text>
-<text x="359" y="214" font-size="15" class="green">1/n²</text>
-<text x="26" y="176" font-size="15" class="green">4</text>
-<path class="muted" stroke-width="0.7" d="M43 172H376" stroke-dasharray="3 3"/>
-<text x="26" y="146" font-size="15" class="green">5</text>
-<path class="muted" stroke-width="0.7" d="M43 142H376" stroke-dasharray="3 3"/>
-<text x="26" y="116" font-size="15" class="green">6</text>
-<path class="muted" stroke-width="0.7" d="M43 112H376" stroke-dasharray="3 3"/>
-<text x="26" y="86" font-size="15" class="green">7</text>
-<path class="muted" stroke-width="0.7" d="M43 82H376" stroke-dasharray="3 3"/>
-<text x="26" y="56" font-size="15" class="green">8</text>
-<path class="muted" stroke-width="0.7" d="M43 52H376" stroke-dasharray="3 3"/>
-<path class="green" stroke-width="1.6" d="M43 172v5"/>
-<text x="43" y="194" font-size="15" class="green">0.0</text>
-<path class="green" stroke-width="1.6" d="M154 172v5"/>
-<text x="154" y="194" font-size="15" class="green">0.04</text>
-<path class="green" stroke-width="1.6" d="M265 172v5"/>
-<text x="265" y="194" font-size="15" class="green">0.08</text>
-<path class="green" stroke-width="1.6" d="M376 172v5"/>
-<text x="376" y="194" font-size="15" class="green">0.12</text>
-<path class="green" stroke-width="1.9" d="M43,45.4 351.3,155"/>
-<circle cx="351.333" cy="154.997" r="3.5" class="purple" fill="currentColor"/>
-<text x="353.333" y="140.997" font-size="14" class="purple">n = 3</text>
-<circle cx="216.438" cy="107.045" r="3.5" class="purple" fill="currentColor"/>
-<text x="218.438" y="93.0455" font-size="14" class="purple">n = 4</text>
-<circle cx="154" cy="84.851" r="3.5" class="purple" fill="currentColor"/>
-<text x="156" y="70.851" font-size="14" class="purple">n = 5</text>
-<circle cx="120.083" cy="72.7947" r="3.5" class="purple" fill="currentColor"/>
-<circle cx="99.6327" cy="65.5251" r="3.5" class="purple" fill="currentColor"/>
-<circle cx="86.3594" cy="60.8069" r="3.5" class="purple" fill="currentColor"/></svg><figcaption>振動数を 1/n² に対して描くと点が直線上に並ぶ。右端が n = 3。大きな n ほど左端に近づく。</figcaption></figure>
-<p>この直線を式にすると次のようになる。なぜ分母に n² が現れるのか、電子のエネルギーから考えよう。</p>
-<div class="eq" data-no-i18n>\nu\simeq8.2202\times10^{14}\left(1-\frac{4}{n^2}\right)\mathrm{Hz}</div>
-<p>電子のエネルギーを計算するには、まず何が電子を引きつけているかを知る必要がある。薄い金属箔に入射した α 粒子の大部分は直進し、ごく一部が大きく曲がる。この散乱から、正電荷が小さな原子核に集中しているとわかる。</p>
-
-<p>ラザフォードの原子模型では、正電荷が小さな原子核に集中している。ところが古典電磁気学では、円運動する電子は進む向きが変わり続けるため、光を放ってエネルギーを失う。安定な原子と決まった振動数の輝線をどう説明すればよいだろう。</p>
-<p>ボーアは、電子が特定の軌道にいる間は放射せず、軌道を移るときにだけ光を吸収・放出すると仮定した。そこでまず、どの軌道が許されるかを調べる。</p>
-<p>水素の原子核は電子よりはるかに重い陽子 1 個である。ボーア模型では陽子を固定し、電子がその周りを円運動すると仮定する。半径 rₙ と速さ v を求めるには二つの条件が要る。</p>
-<figure class="science"><svg viewBox="0 0 400 198" aria-hidden="true">
-<circle cx="180" cy="100" r="76" fill="none" stroke="#88b3a5" stroke-width="2"/><circle cx="180" cy="100" r="11" class="gold" fill="currentColor"/><text x="180" y="105" class="green" font-size="15">+</text><path class="purple" stroke-width="2" d="M180 100L256 100" stroke-dasharray="4 4"/><text x="218" y="123" class="purple" font-size="15">rₙ</text><circle cx="256" cy="100" r="7" class="purple" fill="currentColor"/><text x="278" y="105" class="green" font-size="15">e⁻</text><path class="purple" stroke-width="2" d="M256 89L256 32M256 32l3.36 6.14M256 32l-3.36 6.14"/><text x="274" y="56" class="green" font-size="15">v</text><path class="green" stroke-width="2" d="M246 93L193 93M193 93l6.14 -3.36M193 93l6.14 3.36"/><text x="218" y="80" class="green" font-size="15">F</text>
-</svg><figcaption>ボーア模型の円軌道。速度は円の接線方向、クーロン力は中心方向を向く。</figcaption></figure>
-<p>まず、電子と陽子のクーロン引力が円運動に必要な向心力を与える。e は電気素量、ε₀ は真空の誘電率、mₑ は電子の質量だ。</p>
-<div class="eq" data-no-i18n>\frac{e^2}{4\pi\varepsilon_0 r_n^2}=\frac{m_ev^2}{r_n}</div>
-<p>次に、ボーアの量子条件を電子の波で読み直す。箱では両端が節だった。円では一周後に波がつながるので、円周に波長がちょうど n 個入る。ド・ブロイの式に p = mₑv を入れよう。</p>
-<div class="eq" data-no-i18n>2\pi r_n=n\lambda,\qquad\lambda=\frac h{m_ev}</div>
-<div class="eq" data-no-i18n>2\pi r_n=n\frac h{m_ev}\quad\Rightarrow\quad m_evr_n=\frac{nh}{2\pi}=n\hbar</div>
-<h3 class="application" id="radius">応用｜水素原子の半径とエネルギー</h3>
-<p>ボーア模型で水素原子の軌道半径とエネルギーを求める。未知量は半径 rₙ と速さ v だ。まず円周に電子の波が n 波長分入るという条件から v を取り出す。</p>
-<div class="eq" data-no-i18n>m_evr_n=n\hbar\quad\Rightarrow\quad v=\frac{n\hbar}{m_er_n}</div>
-<p>クーロン引力が向心力を与える式にこの v を入れる。両辺に rₙ³ を掛けると、左辺にだけ半径が残る。</p>
-<div class="eq" data-no-i18n>\begin{aligned}\frac{e^2}{4\pi\varepsilon_0r_n^2}&amp;=\frac{m_ev^2}{r_n}=\frac{n^2\hbar^2}{m_er_n^3}\\\frac{e^2r_n}{4\pi\varepsilon_0}&amp;=\frac{n^2\hbar^2}{m_e}\end{aligned}</div>
-<div class="result"><strong>許される軌道半径</strong>
-<div class="eq" data-no-i18n>r_n=\frac{4\pi\varepsilon_0\hbar^2}{m_e e^2}n^2</div>
-</div><p>最小の軌道 n = 1 の半径をボーア半径 a₀ と呼ぶ。ε₀、ℏ、mₑ、e を SI 単位で代入する。</p>
-<div class="eq" data-no-i18n>\begin{aligned}a_0&amp;=\frac{4\pi(8.854\times10^{-12})(1.05457\times10^{-34})^2}{(9.109\times10^{-31})(1.6022\times10^{-19})^2}\\&amp;\simeq5.29\times10^{-11}\,\mathrm m=52.9\,\mathrm{pm}\end{aligned}</div>
-<div class="eq" data-no-i18n>r_n=n^2a_0</div>
-
-<p>先ほどの力の式に rₙ/2 を掛けると、運動エネルギーを半径だけで表せる。</p>
-<div class="eq" data-no-i18n>\frac12m_ev^2=\frac{n^2\hbar^2}{2m_er_n^2}=\frac{e^2}{8\pi\varepsilon_0r_n}</div>
-<p>位置エネルギーのゼロは、電子と陽子が無限に離れたところにとる。引力で近づくとエネルギーが下がるので、クーロンの位置エネルギーには負号がつく。</p>
-<div class="eq" data-no-i18n>U(r_n)=-\frac{e^2}{4\pi\varepsilon_0r_n},\qquad E_n=K+U(r_n)</div>
-<div class="eq" data-no-i18n>\begin{aligned}E_n&amp;=\frac12m_ev^2-\frac{e^2}{4\pi\varepsilon_0 r_n}\\&amp;=\frac{e^2}{8\pi\varepsilon_0 r_n}-\frac{2e^2}{8\pi\varepsilon_0 r_n}\\&amp;=-\frac{e^2}{8\pi\varepsilon_0 r_n}\end{aligned}</div>
-<p>ここに rₙ を代入し、ℏ = h/(2π) を使う。半径が n² に比例するので、エネルギーの大きさは 1/n² に比例する。</p>
-<div class="eq" data-no-i18n>E_n=-\frac{e^2}{8\pi\varepsilon_0}\cdot\frac{m_e e^2}{4\pi\varepsilon_0\hbar^2 n^2}</div>
-<div class="result"><strong>水素原子のエネルギー準位</strong>
-<div class="eq" data-no-i18n>E_n=-\frac{m_e e^4}{8\varepsilon_0^2h^2n^2}</div>
-</div>
-<p class="takeaway">電子と陽子が無限に離れたときをエネルギーの原点とする。束縛状態のエネルギーは負で、n が大きいほど 0 に近づく。</p>
-<p>半径に現れた n² が、エネルギーでは分母に移った。最初の図で見た直線とのつながりを、二つの準位の差から確かめよう。</p>
-</section>
-<section id="spectrum">
-<h2>水素原子スペクトル</h2>
-<p>電子が光を吸収すると上の準位へ、放出すると下の準位へ移る。上の準位 n₂ と下の準位 n₁ の差が光子 1 個のエネルギーだ。これを hc で割ると、波長の逆数である波数になる。</p>
-<div class="eq" data-no-i18n>\tilde\nu=\frac1\lambda=\frac{E_{n_2}-E_{n_1}}{hc}</div>
-<p>先ほどのエネルギーを Eₙ = −C/n² と書き、正の係数を C にまとめる。上の準位から下の準位を引くと、二つの負号によって括弧内の順序が入れ替わる。</p>
-<div class="eq" data-no-i18n>C=\frac{m_e e^4}{8\varepsilon_0^2h^2}</div>
-<div class="eq" data-no-i18n>-\frac{1}{n_2^2}-\left(-\frac{1}{n_1^2}\right)=\frac{1}{n_1^2}-\frac{1}{n_2^2}</div>
-<div class="eq" data-no-i18n>\frac{E_{n_2}-E_{n_1}}{hc}=\frac C{hc}\left(\frac1{n_1^2}-\frac1{n_2^2}\right)</div>
-<p>陽子を固定した模型では、共通の係数は C/(hc) となる。実際の水素では陽子もわずかに動くため、以下の計算にはその効果を含む水素のリュードベリ定数を使う。</p>
-<div class="result"><strong>リュードベリの式</strong>
-<div class="eq" data-no-i18n>\tilde\nu=\tilde R_{\rm H}\left(\frac1{n_1^2}-\frac1{n_2^2}\right)</div>
-<div class="eq" data-no-i18n>n_2=n_1+1,n_1+2,\ldots</div>
-</div>
-<p>最初のバルマー系列では n₁ = 2、n₂ = n だ。両辺に c を掛けて振動数に戻し、1/4 をくくると、実験で見た直線と同じ形になる。</p>
-<div class="eq" data-no-i18n>\nu=c\tilde R_{\rm H}\left(\frac14-\frac1{n^2}\right)=\frac{c\tilde R_{\rm H}}4\left(1-\frac4{n^2}\right)</div>
-<figure class="science"><svg viewBox="0 0 400 270" aria-hidden="true">
-<path class="muted" stroke-width="1.5" d="M42 19H364" stroke-dasharray="5 5"/><text x="22" y="24" class="green" font-size="15">∞</text><path class="red" stroke-width="1.9" d="M42 189H364"/><text x="21" y="193" class="red" font-size="13">n=2</text><path class="red" stroke-width="1.9" d="M42 95H364"/><text x="21" y="99" class="red" font-size="13">n=3</text><path class="purple" stroke-width="2" d="M102 97L102 186M102 186l-3.36 -6.14M102 186l3.36 -6.14"/><text x="83" y="149" class="purple" font-size="14">A</text><path class="red" stroke-width="1.9" d="M42 62H364"/><text x="21" y="66" class="red" font-size="13">n=4</text><path class="purple" stroke-width="2" d="M204 64L204 186M204 186l-3.36 -6.14M204 186l3.36 -6.14"/><text x="185" y="149" class="purple" font-size="14">B</text><path class="red" stroke-width="1.9" d="M42 46H364"/><text x="382" y="50" class="red" font-size="13">n=5</text><path class="purple" stroke-width="2" d="M306 48L306 186M306 186l-3.36 -6.14M306 186l3.36 -6.14"/><text x="287" y="149" class="purple" font-size="14">C</text><path class="green" stroke-width="2" d="M50 257L368 257M368 257l-6.14 3.36M368 257l-6.14 -3.36"/><text x="384" y="262" class="green" font-size="15">ν̃</text><path class="purple" stroke-width="2" d="M100 224V257"/><text x="100" y="217" class="purple" font-size="14">A</text><path class="purple" stroke-width="2" d="M209 224V257"/><text x="209" y="217" class="purple" font-size="14">B</text><path class="purple" stroke-width="2" d="M260 224V257"/><text x="260" y="217" class="purple" font-size="14">C</text><path class="purple" stroke-width="1.4" d="M288 224V257"/><path class="purple" stroke-width="1.4" d="M304 224V257"/><path class="purple" stroke-width="1.4" d="M315 224V257"/><path class="purple" stroke-width="1.4" d="M322 224V257"/><path class="purple" stroke-width="1.4" d="M328 224V257"/><path class="purple" stroke-width="1.4" d="M331 224V257"/><path class="purple" stroke-width="1.4" d="M334 224V257"/><path class="muted" stroke-width="1.6" d="M350 215V263" stroke-dasharray="4 3"/><text x="350" y="207" class="green" font-size="15">∞</text>
-</svg><figcaption>バルマー系列。A、B、C はそれぞれ n = 3、4、5 から 2 への発光。下の横軸は波数で、右へ行くほど線が系列極限に集まる。</figcaption></figure>
-<p class="takeaway">系列は下の準位 n₁ で決まる。最小波数は n₂ = n₁ + 1、最大波数は n₂ → ∞ の系列極限に対応する。</p>
-<h3>下の準位と系列名の対応</h3>
-<table><thead><tr><th>n₁</th><th>系列</th><th>主な領域</th></tr></thead><tbody><tr><td>1</td><td>ライマン</td><td>紫外</td></tr><tr><td>2</td><td>バルマー</td><td>可視・近紫外</td></tr><tr><td>3</td><td>パッシェン</td><td>赤外</td></tr><tr><td>4</td><td>ブラケット</td><td>赤外</td></tr><tr><td>5</td><td>プント</td><td>赤外</td></tr></tbody></table>
-<h3 id="lyman-long">ライマン系列の長波長端</h3>
-<p>下の準位を固定すると、上の準位が高いほど準位差が大きい。波数と波長は逆数なので、同じ系列の最長波長と最短波長では、選ぶ上の準位が逆になる。</p>
-<p>ライマン系列では電子が n₁ = 1 に戻る。エネルギー差が最も小さいのは 2 から 1 への遷移で、波数は最小、波長は最長になる。ここでは水素の定数を 109677.57 cm⁻¹ とする。</p>
-<div class="eq" data-no-i18n>\begin{aligned}\tilde\nu_{\min}&amp;=109677.57\left(1-\frac{1}{2^2}\right)\,\mathrm{cm}^{-1}\\&amp;\simeq82258\,\mathrm{cm}^{-1}\end{aligned}</div>
-<p>波数の逆数は cm で得られる。1 cm = 10⁷ nm を使う。</p>
-<div class="eq" data-no-i18n>\lambda_{\max}=\frac{1}{\tilde\nu_{\min}}\simeq\frac{10^7}{82258}\,\mathrm{nm}\simeq121.57\,\mathrm{nm}</div>
-<h3 class="application" id="lyman">応用｜ライマン系列の短波長端</h3><p>ライマン系列（n₁ = 1）の最大波数を cm⁻¹、最短波長を nm で求める。水素のリュードベリ定数を 1.10 × 10⁵ cm⁻¹ とし、有効数字 3 桁で途中式を示す。</p>
-<p>今度は同じ系列の反対側を調べる。定数にはここで指定された 3 桁の値を使う。n₁ を 1 に固定すると、n₂ が大きいほど引く量が小さくなる。</p>
-<div class="eq" data-no-i18n>\tilde\nu=\tilde R_{\rm H}\left(1-\frac{1}{n_2^2}\right)</div>
-<div class="eq" data-no-i18n>\begin{aligned}\tilde\nu_{\max}&amp;=\lim_{n_2\to\infty}\tilde R_{\rm H}\left(1-\frac1{n_2^2}\right)\\&amp;=\tilde R_{\rm H}(1-0)=1.10\times10^5\,\mathrm{cm^{-1}}\end{aligned}</div>
-<p>波長は波数の逆数なので、波数が最大のときに最短になる。逆数の単位は cm だから、1 cm = 10⁷ nm で換算する。</p>
-<div class="eq" data-no-i18n>\begin{aligned}\lambda_{\min}&amp;=\frac1{\tilde\nu_{\max}}=\frac{1}{1.10\times10^5}\,\mathrm{cm}\\&amp;=\frac{10^7}{1.10\times10^5}\,\mathrm{nm}=90.9\,\mathrm{nm}\end{aligned}</div>
-<h3 class="application" id="balmer">応用｜バルマー系列の最小波数と最大波数</h3><p>バルマー系列（n₁ = 2）の最小波数と最大波数を求める。水素のリュードベリ定数は 1.10 × 10⁵ cm⁻¹ とし、途中式を示して有効数字 3 桁で答える。</p>
-<p>ライマン系列と同じ式で、今度は下の準位を 2 に替える。上の準位は 2 より大きい整数なので、3 から始まる。</p>
-<div class="eq" data-no-i18n>\tilde\nu=\tilde R_{\rm H}\left(\frac1{2^2}-\frac1{n_2^2}\right),\quad n_2=3,4,\ldots</div>
-<p>n₂ = 3 で引く量が最も大きくなり、波数は最小になる。</p>
-<div class="eq" data-no-i18n>\begin{aligned}\tilde\nu_{\min}&amp;=1.10\times10^5\left(\frac1{2^2}-\frac1{3^2}\right)\\&amp;=1.10\times10^5\left(\frac14-\frac19\right)\\&amp;\approx1.53\times10^4\,\mathrm{cm^{-1}}\end{aligned}</div>
-<p>逆に n₂ を限りなく大きくすると、引く量は 0 に近づく。これが最大波数を与える系列極限だ。</p>
-<div class="eq" data-no-i18n>\begin{aligned}\tilde\nu_{\max}&amp;=1.10\times10^5\left(\frac14-0\right)\\&amp;=2.75\times10^4\,\mathrm{cm^{-1}}\end{aligned}</div>
-<p class="takeaway">最初の線は 3 から 2 への遷移に対応する。上の準位の間隔が狭くなるため、スペクトル線も系列極限に近づくほど密になる。</p>
-<h3 id="limits">ボーア模型で説明できる範囲</h3>
-<p>この模型で水素の輝線の位置は求まるが、線の強さや磁場による分裂までは説明できず、ヘリウムのような多電子原子にもそのまま使えない。</p>
-<p>また、電子がいつどこをどの運動量で通るかまで決めた軌道は、不確定性原理と両立しない。箱や振動で使った波動関数なら、位置を確率分布として扱える。</p>
-<p>これで、最初に見た水素の光が決まった色に分かれる理由がわかる。電子がとれるエネルギーが飛び飛びなので、放出する光子のエネルギーも、その波長も決まった値しかとらない。</p>
-</section>
-</article>
-<nav class="study-nav" aria-label="ページ下部"><a rel="prev" href="/physical/quantum/models/rotation/">前の項目</a><a class="contents-link" href="/physical/quantum/">目次</a></nav>
-</main>
+  <main class="chapter-view">
+    <nav aria-label="上位ページ"><a href="/">化学ツール一覧</a> / <a href="/physical/">物理化学</a> / <a href="/physical/quantum/">量子化学</a></nav>
+    <h1>原子の構造 <small lang="en">Atomic Structure</small></h1>
+    <p class="panel">準備中</p>
+    <a href="../fundamentals/#hydrogen">量子力学の基礎で水素原子とボーア模型を読む</a>
+  </main>
 </body>
 </html>

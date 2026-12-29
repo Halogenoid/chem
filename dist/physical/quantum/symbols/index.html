@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=d93a4b47717c">
-<script defer src="/assets/language.js?v=1c808e7bb197"></script>
+<script defer src="/assets/language.js?v=8bcc54771950"></script>
 <link rel="stylesheet" href="/assets/layout.css?v=b76a227fbac6">
 <script defer src="/assets/layout.js?v=3190260ac3f5"></script>
 <!-- /chem:language -->
@@ -37,7 +37,7 @@
 
 <h1>記号一覧 <small lang="en">Symbols</small></h1>
 <label class="lookup">記号・読み方・意味で検索<input type="search" id="lookup" autocomplete="off"></label>
-<nav class="jump"><a href="#constants">物理定数</a><a href="#waves">光と物質波</a><a href="#state">波動関数と演算子</a><a href="#box">箱の中の粒子</a><a href="#vibration">分子の振動</a><a href="#rotation">分子の回転</a><a href="#atom">水素原子とスペクトル</a><a href="#gas">理想気体の偏微分</a><a href="#math">数学記号と平均</a></nav>
+<nav class="jump"><a href="#constants">物理定数</a><a href="#waves">光と物質波</a><a href="#atom">水素原子とスペクトル</a><a href="#state">波動関数と演算子</a><a href="#box">箱の中の粒子</a><a href="#vibration">分子の振動</a><a href="#rotation">分子の回転</a><a href="#gas">理想気体の偏微分</a><a href="#math">数学記号と平均</a></nav>
 <p class="hint">単位の 1 は無次元、— は単位が定まらない場合や、単位を付けない記号を示す。</p><p role="status" hidden>該当する記号がありません。</p>
 <section class="symbols panel" id="constants"><h2>物理定数</h2>
 <table aria-label="物理定数"><thead><tr><th scope="col">記号と読み方</th><th scope="col">意味</th><th scope="col">SI 単位</th></tr></thead><tbody>
@@ -69,6 +69,13 @@
 <tr data-keys="c_s"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>c_s</div><small lang="ja">シー・エス</small></th><td>弦を伝わる波の速さ</td><td data-no-i18n>m·s⁻¹</td></tr>
 <tr data-keys="u_n"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>u_n</div><small lang="ja">ユー・エヌ</small></th><td>弦の第 n モードの変位</td><td data-no-i18n>m</td></tr>
 <tr data-keys="A_n,\ \delta_n δ"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>A_n,\ \delta_n</div><small lang="ja">エー・エヌ、デルタ・エヌ</small></th><td>弦の第 n モードの振幅と初期位相</td><td data-no-i18n>m, rad</td></tr>
+</tbody></table></section>
+<section class="symbols panel" id="atom"><h2>水素原子とスペクトル</h2>
+<table aria-label="水素原子とスペクトル"><thead><tr><th scope="col">記号と読み方</th><th scope="col">意味</th><th scope="col">SI 単位</th></tr></thead><tbody>
+<tr data-keys="n"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>n</div><small lang="ja">エヌ</small></th><td>主量子数。水素原子の基底状態は n = 1</td><td data-no-i18n>1</td></tr>
+<tr data-keys="n_1,\ n_2"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>n_1,\ n_2</div><small lang="ja">エヌ・いち、エヌ・に</small></th><td>リュードベリの式で低い準位と高い準位の主量子数</td><td data-no-i18n>1</td></tr>
+<tr data-keys="a_0,\ r_n"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>a_0,\ r_n</div><small lang="ja">エー・ゼロ、アール・エヌ</small></th><td>ボーア半径とボーア模型の第 n 軌道の半径</td><td data-no-i18n>m</td></tr>
+<tr data-keys="\tilde R_{\rm H}"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>\tilde R_{\rm H}</div><small lang="ja">アール・チルダ・エイチ</small></th><td>水素のリュードベリ定数</td><td data-no-i18n>m⁻¹</td></tr>
 </tbody></table></section>
 <section class="symbols panel" id="state"><h2>波動関数と演算子</h2>
 <table aria-label="波動関数と演算子"><thead><tr><th scope="col">記号と読み方</th><th scope="col">意味</th><th scope="col">SI 単位</th></tr></thead><tbody>
@@ -123,13 +130,6 @@
 <tr data-keys="\Delta J ΔJ"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>\Delta J</div><small lang="ja">デルタ・ジェー</small></th><td>回転量子数の変化</td><td data-no-i18n>1</td></tr>
 <tr data-keys="B,\ \tilde B"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>B,\ \tilde B</div><small lang="ja">ビー、ビー・チルダ</small></th><td>振動数と波数で表した回転定数</td><td data-no-i18n>Hz, m⁻¹</td></tr>
 <tr data-keys="\nu_J,\ \Delta\nu ν Δν"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>\nu_J,\ \Delta\nu</div><small lang="ja">ニュー・ジェー、デルタ・ニュー</small></th><td>J から J+1 への遷移振動数と隣り合う回転線の間隔</td><td data-no-i18n>Hz</td></tr>
-</tbody></table></section>
-<section class="symbols panel" id="atom"><h2>水素原子とスペクトル</h2>
-<table aria-label="水素原子とスペクトル"><thead><tr><th scope="col">記号と読み方</th><th scope="col">意味</th><th scope="col">SI 単位</th></tr></thead><tbody>
-<tr data-keys="n"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>n</div><small lang="ja">エヌ</small></th><td>主量子数。水素原子の基底状態は n = 1</td><td data-no-i18n>1</td></tr>
-<tr data-keys="n_1,\ n_2"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>n_1,\ n_2</div><small lang="ja">エヌ・いち、エヌ・に</small></th><td>リュードベリの式で低い準位と高い準位の主量子数</td><td data-no-i18n>1</td></tr>
-<tr data-keys="a_0,\ r_n"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>a_0,\ r_n</div><small lang="ja">エー・ゼロ、アール・エヌ</small></th><td>ボーア半径とボーア模型の第 n 軌道の半径</td><td data-no-i18n>m</td></tr>
-<tr data-keys="\tilde R_{\rm H}"><th scope="row" data-no-i18n><div class="eq" data-no-i18n>\tilde R_{\rm H}</div><small lang="ja">アール・チルダ・エイチ</small></th><td>水素のリュードベリ定数</td><td data-no-i18n>m⁻¹</td></tr>
 </tbody></table></section>
 <section class="symbols panel" id="gas"><h2>理想気体の偏微分</h2>
 <table aria-label="理想気体の偏微分"><thead><tr><th scope="col">記号と読み方</th><th scope="col">意味</th><th scope="col">SI 単位</th></tr></thead><tbody>

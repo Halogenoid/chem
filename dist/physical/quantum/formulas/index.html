@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=d93a4b47717c">
-<script defer src="/assets/language.js?v=1c808e7bb197"></script>
+<script defer src="/assets/language.js?v=8bcc54771950"></script>
 <link rel="stylesheet" href="/assets/layout.css?v=b76a227fbac6">
 <script defer src="/assets/layout.js?v=3190260ac3f5"></script>
 <!-- /chem:language -->
@@ -34,23 +34,37 @@
 <nav aria-label="上位ページ"><a href="/">化学ツール一覧</a> / <a href="/physical/">物理化学</a> / <a href="/physical/quantum/">量子化学</a></nav>
 <h1>公式一覧 <small lang="en">Formula Sheet</small></h1>
 <p>見出しを選ぶと、式の意味と導出を確認できる。h はプランク定数、ℏ = h/(2π)、c は光速、ν は振動数、ν̃ は波数。</p>
-<nav class="jump"><a href="#group0">量子力学の基礎</a><a href="#group1">箱の中の粒子</a><a href="#group2">調和振動子</a><a href="#rotor">剛体回転子</a><a href="#group3">原子の構造</a></nav><h2 id="group0">量子力学の基礎</h2>
+<nav class="jump"><a href="#group0">量子力学の基礎</a><a href="#group1">箱の中の粒子</a><a href="#group2">調和振動子</a><a href="#rotor">剛体回転子</a></nav><h2 id="group0">量子力学の基礎</h2>
 <p>光子には E = hν、物質波には λ = h/p を使う。p は運動量。</p>
 <article class="sheet panel"><section><h2><a href="/physical/quantum/fundamentals/#quanta">エネルギーの量子化</a></h2><div class="eq" data-no-i18n>E_n=nh\nu,\quad n=0,1,2,\dots</div>
 <div class="eq" data-no-i18n>E=h\nu=hc/\lambda</div>
 </section>
+<section><h2><a href="/physical/quantum/fundamentals/#hydrogen">水素原子スペクトル</a></h2><div class="eq" data-no-i18n>\nu\simeq8.2202\times10^{14}\left(1-\frac{4}{n^2}\right)\mathrm{Hz}</div>
+</section>
 <section><h2><a href="/physical/quantum/fundamentals/#photo">光電効果</a></h2><div class="eq" data-no-i18n>\nu_0=\frac{\Phi}{h},\qquad K_{\max}=h\nu-\Phi\quad(\nu\ge\nu_0)</div>
 <p>Φ は仕事関数。ν₀ より低い振動数では光子 1 個で電子を取り出せない。</p>
 </section>
-<section><h2><a href="/physical/quantum/fundamentals/#duality">波動性と粒子性</a></h2><div class="eq" data-no-i18n>\lambda=h/p,\quad \Delta x\,\Delta p_x\ge\hbar/2</div>
-<div class="eq" data-no-i18n>\Delta p_x=m\Delta v,\qquad \Delta x_{\min}=\frac{h}{4\pi\Delta p_x}</div>
-<div class="eq" data-no-i18n>\hbar=\frac{h}{2\pi},\quad k=\frac{2\pi}\lambda,\quad p=\hbar k</div>
+<section><h2><a href="/physical/quantum/fundamentals/#duality">波動性と粒子性</a></h2><div class="eq" data-no-i18n>\lambda=h/p</div>
 <div class="qlinks"><a href="/physical/quantum/fundamentals/#wavelength">野球ボールと電子の波長</a></div>
+</section>
+<section id="group3"><h2><a href="/physical/quantum/fundamentals/#bohr">ボーアの原子モデル</a></h2><div class="eq" data-no-i18n>m_evr_n=n\hbar,\qquad \hbar=\frac{h}{2\pi}</div><div class="eq" data-no-i18n>r_n=\frac{4\pi\varepsilon_0\hbar^2}{m_e e^2}n^2</div>
+<div class="eq" data-no-i18n>E_n=-\frac{m_e e^4}{8\varepsilon_0^2h^2n^2}</div>
+<div class="examples"><a href="/physical/quantum/fundamentals/#radius">応用｜水素原子の半径とエネルギー</a></div></section>
+<section><h2><a href="/physical/quantum/fundamentals/#spectrum">準位差から水素のスペクトルを求める</a></h2><div class="eq" data-no-i18n>\tilde\nu=\tilde R_{\rm H}\left(\frac1{n_1^2}-\frac1{n_2^2}\right)</div>
+<p>水素原子では n₁ が下の準位、n₂ が上の準位。</p>
+<p>下の準位 n₁ は系列ごとに固定する。最小波数は n₂ = n₁ + 1、系列極限は n₂ → ∞ で求める。</p>
+<div class="qlinks"><a href="/physical/quantum/fundamentals/#lyman-long">ライマン系列の長波長端</a></div>
+<div class="examples"><a href="/physical/quantum/fundamentals/#lyman">応用｜ライマン系列の短波長端</a><a href="/physical/quantum/fundamentals/#balmer">応用｜バルマー系列の最小波数と最大波数</a></div></section>
+<section><h2><a href="/physical/quantum/fundamentals/#uncertainty">ハイゼンベルグの不確定性原理</a></h2><div class="eq" data-no-i18n>\Delta x\,\Delta p_x\ge\frac{h}{4\pi}=\frac{\hbar}{2}</div>
+<div class="eq" data-no-i18n>\Delta p_x=m\Delta v,\qquad \Delta x_{\min}=\frac{h}{4\pi\Delta p_x}</div>
 <div class="examples"><a href="/physical/quantum/fundamentals/#bullet">応用｜弾丸の位置の不確かさ</a></div></section>
 <section><h2><a href="/physical/quantum/fundamentals/#probability">波動関数と確率</a></h2><div class="eq" data-no-i18n>\rho=|\psi|^2,\quad\int\rho\,dx=1</div>
 <div class="eq" data-no-i18n>\langle f\rangle=\sum_i f_i p_i,\qquad\bar f=\frac1N\sum_{j=1}^N f_j</div>
 <p>fᵢ とその確率 pᵢ から求めるのが期待値。実際に得た N 個の値を足して N で割ったものが標本平均だ。</p>
 <div class="examples"><a href="/physical/quantum/fundamentals/#dice">応用｜N 個のサイコロの平均</a></div></section>
+<section><h2><a href="/physical/quantum/fundamentals/#waves">進行波と定在波</a></h2><div class="eq" data-no-i18n>\hbar=\frac{h}{2\pi},\quad k=\frac{2\pi}\lambda,\quad p=\hbar k</div>
+<div class="eq" data-no-i18n>k_n=\frac{n\pi}{a},\qquad\nu_n=\frac{nc_s}{2a}</div>
+</section>
 <section><h2><a href="/physical/quantum/fundamentals/#gas">偏微分で固定する量</a></h2>
 <p>ここでの p は圧力。物質量 n と温度 T を固定し、体積 V だけを変える。</p>
 <div class="eq" data-no-i18n>p=\frac{nRT}V,\quad\left(\frac{\partial p}{\partial V}\right)_{n,T}=-\frac{nRT}{V^2}=-\frac pV</div>
@@ -112,15 +126,6 @@
 <div class="eq" data-no-i18n>I=\frac h{4\pi^2\Delta\nu},\quad r=\sqrt{\frac I\mu}</div>
 <div class="qlinks"><a href="/physical/quantum/models/rotation/#harmonics">球面調和関数の一覧（ℓ = 0～3）</a></div>
 <div class="examples"><a href="/physical/quantum/models/rotation/#bond">応用｜¹H³⁵Cl の結合長</a></div></section>
-</article><h2 id="group3">原子の構造</h2>
-<p>水素原子では n₁ が下の準位、n₂ が上の準位。</p>
-<article class="sheet panel"><section><h2><a href="/physical/quantum/atomic-structure/#bohr">ボーアの原子モデル</a></h2><div class="eq" data-no-i18n>r_n=\frac{4\pi\varepsilon_0\hbar^2}{m_e e^2}n^2</div>
-<div class="eq" data-no-i18n>E_n=-\frac{m_e e^4}{8\varepsilon_0^2h^2n^2}</div>
-<div class="examples"><a href="/physical/quantum/atomic-structure/#radius">応用｜水素原子の半径とエネルギー</a></div></section>
-<section><h2><a href="/physical/quantum/atomic-structure/#spectrum">水素原子スペクトル</a></h2><div class="eq" data-no-i18n>\tilde\nu=\tilde R_{\rm H}\left(\frac1{n_1^2}-\frac1{n_2^2}\right)</div>
-<p>下の準位 n₁ は系列ごとに固定する。最小波数は n₂ = n₁ + 1、系列極限は n₂ → ∞ で求める。</p>
-<div class="qlinks"><a href="/physical/quantum/atomic-structure/#lyman-long">ライマン系列の長波長端</a></div>
-<div class="examples"><a href="/physical/quantum/atomic-structure/#lyman">応用｜ライマン系列の短波長端</a><a href="/physical/quantum/atomic-structure/#balmer">応用｜バルマー系列の最小波数と最大波数</a></div></section>
 </article><nav class="topic-navigation"><a href="/physical/quantum/">量子化学</a><a href="#top">ページの先頭へ</a></nav>
 </main>
 </body>
