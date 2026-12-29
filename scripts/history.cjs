@@ -151,7 +151,7 @@ const page = render('history/index.html', `<!doctype html>
 ${rows}
     </dl>
     <nav class="end" aria-label="ページ下部">
-      <a href="/">化学ツール一覧</a>
+      <a class="home-link" href="/" aria-label="化学ツール一覧" title="化学ツール一覧"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9 10 2l8 7M4 8v9h4v-5h4v5h4V8"/></svg></a>
       <a href="#top">ページの先頭へ</a>
     </nav>
   </main>

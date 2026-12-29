@@ -41,6 +41,8 @@ Judge each detail by what the reader learns. Would removing it hide a new featur
 
 ## Shared assets and release checks
 
+- Use the same house SVG for every home link, including footers and related navigation. Outside the breadcrumb, use the history footer’s `a.home-link` markup with localized title and accessible name.
+
 - Edit manifest and icon tags in `scripts/app-head.html` and language tags in `scripts/language-head.html`. Keep the matching `chem:app` and `chem:language` comment pairs in each HTML page. Redirects use only the app block. Preserve the order of page-specific styles and scripts.
 - After editing assets or running generators, run `node scripts/assets.cjs --write`. This expands the blocks into static HTML and versions local CSS and JS by file content. Keep additional nested asset imports in sync with the dependency list in that script. The history and symbols generators use the same renderer.
 - Run `python3 scripts/check-site.py` before packaging (Python 3 and Node.js 20+). It checks local file targets, home links, locale key parity, shared assets, release history, directories and existing reaction checks. Verify dynamic interactions separately.

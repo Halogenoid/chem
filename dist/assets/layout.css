@@ -201,3 +201,14 @@ main .back-to-top:hover {background:#dbede3}
   main .back-to-top:not([hidden]), main:not(.tools) nav:is(.jump,.study-nav) {display:none}
 }
 main nav a[hidden], main nav[hidden] {display:none!important}
+
+/* Home links outside the breadcrumb use the same house and touch target. */
+main nav a.home-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  min-height: 2rem;
+  vertical-align: middle;
+}
+main nav.end { align-items: center; }
