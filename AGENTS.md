@@ -51,6 +51,7 @@ Judge each detail by what the reader learns. Would removing it hide a new featur
 
 - Use `dist/assets/layout.css` and `layout.js` for page spacing, the home icon and breadcrumb, headings, chapter links and the return-to-top button. Keep the homepage grid and the wider crystal viewer independent. Use `directory-page` on directory main elements. Put English subtitles in a separate `small[lang=en]` inside the heading or card title. Hide duplicates in English.
 - Place compact reference links in `header.reference-heading` alongside the title. Let the links wrap on narrow screens. Keep searchable topics in their ordinary directory too. Use `pending` labels for unfinished topics, chevrons for links and disclosure arrows for expandable rows.
+- In English, label adjacent chapters and steps `Prev` and `Next` without periods. Keep `Back` for returning or dismissing a dialog.
 - Use `nav.study-nav` with `rel=prev`, `contents-link` and `rel=next` for chapters in reading order. Omit links without a relevant destination. Check all three languages on phone, tablet and desktop, including narrow English labels and model controls.
 - Edit the abbreviation table in `scripts/symbols-template.html`. After layout or text changes run `python3 scripts/build-symbols.py --reuse-structures` to refresh the table and search index together. Regenerate with RDKit and no flag for molecule changes. Check exact matches and ordinary reaction searches.
 
