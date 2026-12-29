@@ -119,7 +119,9 @@ function createCarbonylIndex(){
 
     const variantsIndex=Object.entries(variants).map(([id,label])=>{
       const match=examples[slug]?.find(v=>v[0]===id);
-      return {href:hrefFor(slug+'@'+id),title:match?.[1]??label,codes:guideCodes([label,match?.[1],match?.[2]]),index:normalize([label,match?.[1],match?.[2]].join(' '))};
+      const fields=[label,match?.[1],match?.[2]];
+      return {href:hrefFor(slug+'@'+id),title:match?.[1]??label,terms:fields.join(' '),
+        codes:guideCodes(fields),index:normalize(fields.join(' '))};
     });
     const pages=new Set();
     // Printed page ranges for the older lessons predate the shared catalogue.
@@ -136,14 +138,14 @@ function createCarbonylIndex(){
       for(let i=+first;i<=+(last??first);i++)pages.add(String(i));
     }
     entries.push({slug,title,group:category,href:hrefFor(slug),ref,primary:normalize(title),
-      codes:guideCodes(tokens),index:normalize(tokens.join(' ')),pages,variants:variantsIndex});
+      terms:tokens.join(' '),codes:guideCodes(tokens),index:normalize(tokens.join(' ')),pages,variants:variantsIndex});
   }
   const extraWords={positions:'α 位 β 位 α碳 β碳 α氢 α-H β炭素 位置の読み方 alpha carbon beta carbon alpha hydrogen',grignardOverview:'Grignard 格氏',industry:'工業 工业',formaldehyde:'甲醛 formaldehyde',acetaldehyde:'乙醛 Wacker ワッカー acetaldehyde',
     acetone:'クメン 丙酮 acetone 异丙苯',cyclohexanone:'环己酮 cyclohexanone',oppenauer:'Oppenauer',alcoholOx:'アルコールの酸化 醇氧化 第一級 アクロレイン',ethanolOx:'アルコールの酸化 第一級 醇氧化 乙醇',butanolOx:'アルコールの酸化 第二級 ケトン 醇氧化 丁酮'};
   for(const [slug,[title,href]] of Object.entries(shortcuts)){
     const ref=slug==='positions'?'10.7.1':slug==='grignardOverview'?'RMgX':href.startsWith('/organic/alcohol/oxidation/')?'7.9':'10.13';
     entries.push({slug,title,href,ref,textOnly:slug==='positions'||ref==='10.13',group:slug==='positions'?'共通内容':ref==='7.9'?'アルコール':ref==='RMgX'?'有機化学':'工業的製法',primary:normalize(title),
-      codes:guideCodes([title,extraWords[slug]]),index:normalize([title,ref,extraWords[slug]].join(' ')),pages:new Set(({formaldehyde:['509','510'],acetaldehyde:['510'],acetone:['510','511'],cyclohexanone:['511']})[slug]??[]),variants:[]});
+      terms:extraWords[slug],codes:guideCodes([title,extraWords[slug]]),index:normalize([title,ref,extraWords[slug]].join(' ')),pages:new Set(({formaldehyde:['509','510'],acetaldehyde:['510'],acetone:['510','511'],cyclohexanone:['511']})[slug]??[]),variants:[]});
   }
 
   // Do not combine words from different examples. A generic lookup gets one

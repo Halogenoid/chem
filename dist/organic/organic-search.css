@@ -1,0 +1,50 @@
+/* The first result and all subsequent hits use the same keyboard navigation. */
+#organicResults:has(.definition-row) {background:transparent;border:0}
+#organicResults:has(.definition-row) .result-row {
+  border:1px solid #c0d6cb;
+  border-bottom:0;
+  background:white;
+  border-radius:0;
+}
+#organicResults:has(.definition-row) .result-row:not(.definition-row,.after-definition):last-child {
+  border-bottom:1px solid #c0d6cb;
+  border-radius:0 0 12px 12px;
+}
+#organicResults .result-heading {
+  display:flex;align-items:center;gap:.7rem;
+  color:#193e37;font-size:.95rem;margin:0 0 .45rem;
+}
+#organicResults .result-heading::after {content:"";flex:1;height:1px;background:#c9dcd2}
+#organicResults:has(.definition-row) :is(.definition-row,.after-definition) {
+  position:relative;
+  margin-top:2.25rem;
+  border-top:1px solid #c0d6cb;
+  border-radius:12px 12px 0 0;
+}
+#organicResults:has(.definition-row) .definition-row,
+#organicResults:has(.definition-row) .after-definition:last-child {
+  border:1px solid #c0d6cb;
+  border-radius:12px;
+}
+#organicResults .result-heading {position:absolute;inset:auto 0 100%}
+#organicResults .definition-row .result-main {
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:.75rem;
+}
+#organicResults .definition-key {color:#12634f;font-size:1.15rem;overflow-wrap:anywhere;max-width:6.2rem}
+#organicResults .definition-row .result-label strong {display:block}
+#organicResults .definition-row .result-label small:first-of-type {display:inline}
+#organicResults .definition-en {font-size:.85rem;color:#415f55;margin-inline-start:.45rem}
+html:lang(en) #organicResults .definition-en {display:none}
+#organicResults .definition-row .result-main::after {
+  content:"";grid-column:4;width:.45rem;height:.45rem;transform:rotate(45deg);
+  border-top:1.5px solid #4e806e;border-right:1.5px solid #4e806e;
+}
+.definition-structure,.definition-ring svg {display:block;width:clamp(4rem,15vw,6rem);height:auto}
+.definition-ring svg {color:#347266;width:4.25rem}
+@media(max-width:480px) {
+  #organicResults .definition-row .result-main {gap:.35rem .6rem}
+  #organicResults .definition-key {font-size:1.07rem;max-width:5rem}
+  #organicResults .definition-structure {grid-column:1;grid-row:2;width:4rem}
+  #organicResults .definition-row .result-label:has(+img) {grid-area:1/2/3/4}
+  #organicResults .definition-row .result-main:has(img)::after {grid-row:1/3}
+}

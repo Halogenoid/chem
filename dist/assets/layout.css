@@ -1,0 +1,203 @@
+/* Keep each chevron with its destination, including on narrow screens. */
+.site-toolbar nav ol {
+  display:flex;flex-wrap:wrap;align-items:center;
+  margin:0;padding:0;list-style:none;gap:0 .54rem;
+  font-size:.89rem;line-height:1.48;letter-spacing:.01em;
+}
+.site-toolbar nav li {display:flex;align-items:center;min-width:0;max-width:100%}
+.site-toolbar nav li+li::before {
+  content:"";flex:none;width:.37rem;height:.37rem;transform:rotate(-45deg);
+  border:solid #73968a;border-width:0 1.35px 1.35px 0;margin:0 .69rem 0 0;
+}
+.site-toolbar nav li>* {
+  display:inline-flex;align-items:center;min-height:1.95rem;
+  overflow-wrap:anywhere;text-wrap:pretty;
+}
+.site-toolbar nav li:first-child a {padding:.15rem}
+.site-toolbar nav li a {
+  color:#336e60;text-decoration:underline;
+  text-underline-offset:.22em;text-decoration-color:#a3bfb4;
+}
+.site-toolbar nav li a:is(:hover,:focus-visible) {color:#124c3c;text-decoration-color:currentColor}
+.site-toolbar nav [aria-current] {font-weight:600;color:#193e37}
+@media(max-width:560px) {
+  .site-toolbar nav ol {font-size:.875rem;column-gap:.38rem}
+  .site-toolbar nav li+li::before {margin-right:.52rem}
+  .site-toolbar nav li>* {min-height:1.8rem}
+}
+
+/* Shared dimensions for the reading area. Keep the home and model grids. */
+:root {
+  --page-gutter:18px;
+  --directory-size:clamp(1.5rem,5vw,2.125rem);
+  --lesson-size:clamp(1.3125rem,4.75vw,2rem);
+  --section-size:clamp(1.125rem,3vw,1.25rem);
+}
+@media(max-width:700px) {
+  :root { --page-gutter:14px; }
+}
+@media screen {
+  body > main:not(.tools) {
+    padding-inline:var(--page-gutter);
+    padding-top:var(--page-gutter);
+  }
+  main:not(.tools) .site-toolbar {margin:0}
+  .site-toolbar nav {min-width:0;max-width:100%}
+  .site-toolbar nav ol {min-width:0;max-width:100%}
+  .site-toolbar nav li:first-child a {justify-content:center;min-width:2rem}
+  .site-toolbar nav li:first-child a:hover {background:#eaf3ed;border-radius:.5rem}
+  .site-toolbar nav li:first-child svg {width:1.125rem;height:1.125rem}
+  body > main:not(.tools) h1 {
+    font-size:var(--lesson-size);
+    line-height:1.38;
+    margin:.65rem 0 .9rem;
+    min-width:0;
+    text-wrap:pretty;
+    overflow-wrap:anywhere;
+    letter-spacing:normal;
+  }
+  body > main.directory-page h1, body > main .heading h1[lang=en] {font-size:var(--directory-size)}
+  body > main:not(.tools) :is(.heading,.lesson-heading,.reference-heading) h1 {margin:0}
+  body > main:not(.tools) .heading:has(#english) {display:block}
+  main.page .hero {margin:0}
+  main.page .explorer {margin-top:1rem}
+  body > main:not(.tools) h2 {font-size:var(--section-size);line-height:1.45;overflow-wrap:anywhere}
+  body > main:not(.tools) :is(h1, .chapters strong, .direct-card strong) small[lang=en],
+  body > main .heading #english:not(:empty), main .families .card .family-en {
+    display:block;
+    margin:.15rem 0 0;
+    font-size:.875rem;
+    line-height:1.4;
+    font-weight:400;
+    color:#415f55;
+    letter-spacing:normal;
+    overflow-wrap:anywhere;
+  }
+  .site-toolbar nav, .site-toolbar .lesson-head {align-items:center}
+}
+
+/* Reference shortcuts remain together on the right when a translation wraps. */
+.reference-heading {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:.5rem .65rem;
+  margin:.65rem 0 .9rem;
+}
+.reference-heading nav {
+  margin-inline-start:auto;
+  justify-content:flex-end;
+  max-width:100%;
+}
+main .reference-heading nav,
+main:not(.tools) nav:is(.jump,.contents,.acid-jump,.siblings,.study-nav,.related-top) {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:.4rem;
+  font-size:.9rem;
+}
+main .reference-heading nav a,
+main:not(.tools) nav:is(.jump,.contents,.acid-jump,.siblings,.study-nav,.related-top) a {
+  box-sizing:border-box;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  max-width:100%;
+  min-height:2.4rem;
+  padding:.42rem .65rem;
+  border:1px solid #c7dfd3;
+  border-radius:8px;
+  background:#eaf3ed;
+  font-size:inherit;
+  line-height:1.4;
+  color:#195c4e;
+  font-weight:500;
+  text-decoration:none;
+  text-align:center;
+  overflow-wrap:anywhere;
+}
+main .reference-heading nav a:hover,
+main:not(.tools) nav:is(.jump,.contents,.acid-jump,.siblings,.study-nav,.related-top) a:hover {background:#dbede3}
+main .reference-heading nav a {white-space:normal}
+main:not(.tools) nav.siblings a {display:inline-block}
+@media(max-width:540px){
+  main .reference-heading nav,
+  main:not(.tools) nav:is(.jump,.contents,.acid-jump,.siblings,.study-nav,.related-top) {font-size:.875rem}
+  main .reference-heading nav a,
+  main:not(.tools) nav:is(.jump,.contents,.acid-jump,.siblings,.study-nav,.related-top) a {padding-inline:.5rem}
+}
+
+/* The indicator belongs to the row. Disabled chapters keep no chevron. */
+main .chapters > a {position:relative}
+main .chapters > a[href] {padding-right:2rem}
+main .chapters > a[href]::after {
+  position:absolute;right:.9rem;top:50%;content:"";width:.45rem;height:.45rem;
+  border:solid #4e806e;border-width:1.5px 1.5px 0 0;
+  transform:translateY(-50%) rotate(45deg);
+}
+main .chapters .pending, main.tools .pending {
+  display:inline-block;
+  justify-self:start;
+  width:fit-content;
+  padding:.1rem .43rem;
+  font:500 .78rem/1.45 system-ui,sans-serif;
+  border-radius:.42rem;
+  background:#e7f0eb;
+  color:#415f55;
+}
+main.tools .pending {position:absolute;right:.45rem;top:.45rem}
+main.tools .tool:has(.pending) {position:relative}
+main .chapters a[aria-disabled] {cursor:default;background:white}
+main details:not(.guide-topic,.practice,.ether-directory,.acid-data) > summary {
+  display:block;
+  position:relative;
+  padding-right:2rem;
+  list-style:none;
+  cursor:pointer;
+}
+main details > summary::-webkit-details-marker {display:none}
+main details:not(.guide-topic,.practice,.ether-directory,.acid-data) > summary::after {
+  content:"";display:block;position:absolute;right:.75rem;top:50%;margin:0;
+  width:.48rem;height:.48rem;border:solid #4e806e;border-width:0 1.5px 1.5px 0;
+  transform:translateY(-70%) rotate(45deg);
+}
+main details[open]:not(.guide-topic,.practice,.ether-directory,.acid-data) > summary::after {
+  transform:translateY(-25%) rotate(225deg);
+}
+main:not(.tools) nav.study-nav {
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  margin:1.25rem 0 .5rem;
+  padding-top:1rem;
+  border-top:1px solid #c9dcd2;
+}
+.study-nav a[rel=prev] {grid-column:1;justify-self:start}
+.study-nav .contents-link {grid-column:2;justify-self:center}
+.study-nav a[rel=next] {grid-column:3;justify-self:end}
+.study-nav a[rel=prev]::before {content:"←";margin-right:.35em}
+.study-nav a[rel=next]::after {content:"→";margin-left:.35em}
+main .back-to-top:not([hidden]) {
+  position:fixed;
+  z-index:4;
+  bottom:calc(1rem + env(safe-area-inset-bottom,0px));
+  right:max(.6rem, (100vw - 820px) / 2 - 3.25rem);
+  display:grid;
+  place-items:center;
+  width:2.6rem;
+  height:2.6rem;
+  padding:0;
+  border-radius:50%;
+  border:1px solid #89b1a5;
+  color:#195c4e;
+  background:#f3f7f4;
+  box-shadow:0 2px 8px #193e371a;
+  cursor:pointer;
+}
+main.page .back-to-top:not([hidden]) {right:max(.6rem, (100vw - 71rem) / 2 - 3.25rem)}
+main .back-to-top:hover {background:#dbede3}
+@media print {
+  main .back-to-top:not([hidden]), main:not(.tools) nav:is(.jump,.study-nav) {display:none}
+}
+main nav a[hidden], main nav[hidden] {display:none!important}

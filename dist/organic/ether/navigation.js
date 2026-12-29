@@ -175,7 +175,7 @@ const EtherNav = (() => {
         if(Number(heading.slice(0,2))>=5)tags.push('エーテルの合成');
         if(item.url.includes('reaction=intramolecular'))tags.push('環状エーテルの合成');
         entries.push({title:item.title,href:item.url,group:category,ref:'第7章',
-          textOnly:item.textOnly,codes:guideCodes(tags),index:tags.filter(Boolean).map(normalize)});
+          textOnly:item.textOnly,terms:tags.join(' '),codes:guideCodes(tags),index:tags.filter(Boolean).map(normalize)});
       }
     }
     function search(value) {

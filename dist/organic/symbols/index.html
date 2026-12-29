@@ -18,11 +18,13 @@
   <link rel="stylesheet" href="../style.css?v=c747aaccfd39">
   <link rel="stylesheet" href="../notation/notation.css?v=aa481fc82241">
   <link rel="stylesheet" href="../chapter.css?v=a011a8e7faaa">
-  <link rel="stylesheet" href="symbols.css?v=a26a6cb645b4">
-<link rel="stylesheet" href="/organic/trail.css?v=1b70ec2cd2f9">
+  <link rel="stylesheet" href="symbols.css?v=9d940dcf1ccd">
+<link rel="stylesheet" href="/organic/trail.css?v=07803b839b72">
 <!-- chem:language -->
-<link rel="stylesheet" href="/assets/language.css?v=48ae4b6b6c3b">
-<script defer src="/assets/language.js?v=fb6f12c90af3"></script>
+<link rel="stylesheet" href="/assets/language.css?v=d93a4b47717c">
+<script defer src="/assets/language.js?v=88325f9c4388"></script>
+<link rel="stylesheet" href="/assets/layout.css?v=a41d87421186">
+<script defer src="/assets/layout.js?v=3190260ac3f5"></script>
 <!-- /chem:language -->
 </head>
 <body>
@@ -42,32 +44,32 @@
     <table>
       <thead><tr><th scope="col">略号</th><th scope="col">構造式</th><th scope="col">名称 <small lang="en">English</small></th></tr></thead>
       <tbody>
-        <tr><th scope="row">R, R′</th><td>種類を指定しない有機基</td><td>有機基 <small lang="en">Organic group</small></td></tr>
-        <tr><th scope="row">Ar</th><td>芳香族炭化水素の環から H を 1 個除いた基</td><td>アリール基 <small lang="en">Aryl</small></td></tr>
+        <tr id="group-r"><th scope="row">R, R′</th><td>種類を指定しない有機基</td><td>有機基 <small lang="en">Organic group</small></td></tr>
+        <tr id="group-ar"><th scope="row">Ar</th><td>芳香族炭化水素の環から H を 1 個除いた基</td><td>アリール基 <small lang="en">Aryl</small></td></tr>
       </tbody>
       <tbody>
-        <tr><th scope="row">Me</th><td>–CH₃</td><td>メチル基 <small lang="en">Methyl</small></td></tr>
-        <tr><th scope="row">Et</th><td>–CH₂CH₃</td><td>エチル基 <small lang="en">Ethyl</small></td></tr>
-        <tr><th scope="row">n-Pr</th><td>–CH₂CH₂CH₃</td><td>プロピル基 <small lang="en">n-Propyl</small></td></tr>
-        <tr><th scope="row">i-Pr</th><td>–CH(CH₃)₂</td><td>イソプロピル基 <small lang="en">Isopropyl</small></td></tr>
-        <tr><th scope="row">n-Bu</th><td>–CH₂CH₂CH₂CH₃</td><td>ブチル基 <small lang="en">n-Butyl</small></td></tr>
-        <tr><th scope="row">i-Bu</th><td>–CH₂CH(CH₃)₂</td><td>イソブチル基 <small lang="en">Isobutyl</small></td></tr>
-        <tr><th scope="row">s-Bu</th><td>–CH(CH₃)CH₂CH₃</td><td>sec-ブチル基 <small lang="en">sec-Butyl</small></td></tr>
-        <tr><th scope="row">t-Bu</th><td>–C(CH₃)₃</td><td>tert-ブチル基 <small lang="en">tert-Butyl</small></td></tr>
+        <tr id="group-me"><th scope="row">Me</th><td>–CH₃</td><td>メチル基 <small lang="en">Methyl</small></td></tr>
+        <tr id="group-et"><th scope="row">Et</th><td>–CH₂CH₃</td><td>エチル基 <small lang="en">Ethyl</small></td></tr>
+        <tr id="group-n-pr"><th scope="row">n-Pr</th><td>–CH₂CH₂CH₃</td><td>プロピル基 <small lang="en">n-Propyl</small></td></tr>
+        <tr id="group-i-pr"><th scope="row">i-Pr</th><td>–CH(CH₃)₂</td><td>イソプロピル基 <small lang="en">Isopropyl</small></td></tr>
+        <tr id="group-n-bu"><th scope="row">n-Bu</th><td>–CH₂CH₂CH₂CH₃</td><td>ブチル基 <small lang="en">n-Butyl</small></td></tr>
+        <tr id="group-i-bu"><th scope="row">i-Bu</th><td>–CH₂CH(CH₃)₂</td><td>イソブチル基 <small lang="en">Isobutyl</small></td></tr>
+        <tr id="group-s-bu"><th scope="row">s-Bu</th><td>–CH(CH₃)CH₂CH₃</td><td>sec-ブチル基 <small lang="en">sec-Butyl</small></td></tr>
+        <tr id="group-t-bu"><th scope="row">t-Bu</th><td>–C(CH₃)₃</td><td>tert-ブチル基 <small lang="en">tert-Butyl</small></td></tr>
       </tbody>
       <tbody>
-        <tr><th scope="row">Ph</th><td>–C₆H₅</td><td>フェニル基 <small lang="en">Phenyl</small></td></tr>
-        <tr><th scope="row">Bn</th><td>–CH₂C₆H₅</td><td>ベンジル基 <small lang="en">Benzyl</small></td></tr>
-        <tr><th scope="row">Ac</th><td>–C(=O)CH₃</td><td>アセチル基 <small lang="en">Acetyl</small></td></tr>
-        <tr><th scope="row">Bz</th><td>–C(=O)C₆H₅</td><td>ベンゾイル基 <small lang="en">Benzoyl</small></td></tr>
+        <tr id="group-ph"><th scope="row">Ph</th><td>–C₆H₅</td><td>フェニル基 <small lang="en">Phenyl</small></td></tr>
+        <tr id="group-bn"><th scope="row">Bn</th><td>–CH₂C₆H₅</td><td>ベンジル基 <small lang="en">Benzyl</small></td></tr>
+        <tr id="group-ac"><th scope="row">Ac</th><td>–C(=O)CH₃</td><td>アセチル基 <small lang="en">Acetyl</small></td></tr>
+        <tr id="group-bz"><th scope="row">Bz</th><td>–C(=O)C₆H₅</td><td>ベンゾイル基 <small lang="en">Benzoyl</small></td></tr>
       </tbody>
       <tbody>
-        <tr><th scope="row">OMe</th><td>–OCH₃</td><td>メトキシ基 <small lang="en">Methoxy</small></td></tr>
-        <tr><th scope="row">OEt</th><td>–OCH₂CH₃</td><td>エトキシ基 <small lang="en">Ethoxy</small></td></tr>
-        <tr><th scope="row">OAc</th><td>–OC(=O)CH₃</td><td>アセトキシ基 <small lang="en">Acetoxy</small></td></tr>
-        <tr><th scope="row">Ts</th><td>–S(=O)₂C₆H₄CH₃ <small>メチル基はパラ位</small></td><td>トシル基 <small lang="en">Tosyl</small></td></tr>
-        <tr><th scope="row">OTs</th><td>–OS(=O)₂C₆H₄CH₃ <small>メチル基はパラ位</small></td><td>トシルオキシ基 <small lang="en">Tosyloxy</small></td></tr>
-        <tr><th scope="row">TMS</th><td>–Si(CH₃)₃</td><td>トリメチルシリル基 <small lang="en">Trimethylsilyl</small></td></tr>
+        <tr id="group-ome"><th scope="row">OMe</th><td>–OCH₃</td><td>メトキシ基 <small lang="en">Methoxy</small></td></tr>
+        <tr id="group-oet"><th scope="row">OEt</th><td>–OCH₂CH₃</td><td>エトキシ基 <small lang="en">Ethoxy</small></td></tr>
+        <tr id="group-oac"><th scope="row">OAc</th><td>–OC(=O)CH₃</td><td>アセトキシ基 <small lang="en">Acetoxy</small></td></tr>
+        <tr id="group-ts"><th scope="row">Ts</th><td>–S(=O)₂C₆H₄CH₃ <small>メチル基はパラ位</small></td><td>トシル基 <small lang="en">Tosyl</small></td></tr>
+        <tr id="group-ots"><th scope="row">OTs</th><td>–OS(=O)₂C₆H₄CH₃ <small>メチル基はパラ位</small></td><td>トシルオキシ基 <small lang="en">Tosyloxy</small></td></tr>
+        <tr id="group-tms"><th scope="row">TMS</th><td>–Si(CH₃)₃</td><td>トリメチルシリル基 <small lang="en">Trimethylsilyl</small></td></tr>
       </tbody>
     </table>
   </section>
@@ -258,16 +260,15 @@
     </div>
   </section>
   <footer class="refs">
-    <a href="../notation/">有機分子の構造と表記</a>
     <h2>参考文献</h2>
     <p><a href="https://www.chem.tamu.edu/rgroup/begley/Organic%20Chemistry%20Tools/Organic%20Chemistry%20acronyms.pdf" lang="en">H. J. Reich, Organic Chemistry Acronyms</a>（略号）</p>
     <p><a href="https://pubchem.ncbi.nlm.nih.gov/" lang="en">PubChem</a>（化合物の名称・構造）</p>
   </footer>
 </main>
 <script src="/organic/trail-index.js?v=d16a5107c2a8"></script>
-<script src="/organic/trail.js?v=9921311291e4"></script>
-<script src="../guide-search.js?v=c8f6323573ec"></script>
-<script src="catalog.js?v=be54b63a170e"></script>
-<script src="symbols.js?v=b3086c3b13ad"></script>
+<script src="/organic/trail.js?v=d46f63f3aaba"></script>
+<script src="../guide-search.js?v=6370034af586"></script>
+<script src="catalog.js?v=c4aa7133980d"></script>
+<script src="symbols.js?v=9fef1ffd28d3"></script>
 </body>
 </html>

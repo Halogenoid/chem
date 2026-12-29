@@ -74,6 +74,16 @@ function createOrganicIndex(){
     ])],
     ['カルボン酸',createAcidIndex()]
   ];
+  // Promote one definition for a complete abbreviation. Prefixes, names and
+  // multi-word searches still use the ordinary reaction index.
+  const definitions = new Map();
+  for(const entry of [...substituentIndex, ...compoundIndex]){
+    for(const ab of entry.title.split('｜')[0].split(', ')) definitions.set(guideKey(ab), entry);
+  }
+  for(const [alias,ab] of [['tert-Bu','t-Bu'],['sec-Bu','s-Bu'],['LiAlH4','LAH'],
+      ['TEA','Et₃N'],['tert-BuOK','t-BuOK'],['KOtBu','t-BuOK'],['DIBAL','DIBAL-H']]){
+    definitions.set(guideKey(alias),definitions.get(guideKey(ab)));
+  }
   function collect(query){
     const found=new Map();
     for(const [chapter,source] of chapters){
@@ -112,6 +122,23 @@ function createOrganicIndex(){
         return e.textOnly?3:2;
       };
       list.sort((a,b)=>rank(a)-rank(b));
+      const raw=query.trim().normalize('NFKC');
+      const exact=raw==='pH'||/\s/.test(raw)?null:definitions.get(key);
+      if(exact){
+        const isGroup=exact.href.includes('#group-');
+        // For a group symbol, check the original spelling in the chemical
+        // names and formulas. Ph occurs in PhOH and PPh₃, but not in pH or phase.
+        const symbol=exact.title.split('｜')[0].split(', ')[0];
+        const pattern=isGroup && new RegExp(symbol+'(?![a-z])');
+        const rest=list.filter(e=>{
+          if(e.href===exact.href)return false;
+          if(!isGroup)return true;
+          if(e.href.endsWith('#groups'))return false;
+          const source=[e.title,e.terms,e.group,e.equation].join(' ').normalize('NFKC');
+          return pattern.test(source) || (symbol==='Ph' && /phenyl|フェニル|苯基/i.test(source));
+        });
+        return [{...exact,definition:true,chapter:'共通内容'}, ...rest];
+      }
     }
     return list;
   }

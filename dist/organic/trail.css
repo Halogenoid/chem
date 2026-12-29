@@ -1,35 +1,8 @@
-/* Keep each chevron with its destination, including on narrow screens. */
 nav[data-trail] {min-width:0;flex:1;gap:.1rem .75rem;align-items:center}
-nav[data-trail] ol {
-  display:flex;flex-wrap:wrap;align-items:center;
-  margin:0;padding:0;list-style:none;gap:0 .54rem;
-  font-size:.89rem;line-height:1.48;letter-spacing:.01em;
-}
-nav[data-trail] li {display:flex;align-items:center;min-width:0;max-width:100%}
-nav[data-trail] li+li::before {
-  content:"";flex:none;width:.37rem;height:.37rem;transform:rotate(-45deg);
-  border:solid #73968a;border-width:0 1.35px 1.35px 0;margin:0 .69rem 0 0;
-}
-nav[data-trail] li>* {
-  display:inline-flex;align-items:center;min-height:1.95rem;
-  overflow-wrap:anywhere;text-wrap:pretty;
-}
-nav[data-trail] li:first-child a {padding:.15rem}
-nav[data-trail] li a {
-  color:#336e60;text-decoration:underline;
-  text-underline-offset:.22em;text-decoration-color:#a3bfb4;
-}
-nav[data-trail] li a:is(:hover,:focus-visible) {color:#124c3c;text-decoration-color:currentColor}
-nav[data-trail] [aria-current] {font-weight:600;color:#193e37}
 .lesson-head:has(nav[data-trail]) {flex-wrap:nowrap;align-items:flex-start}
 .lesson-head #openGuide {flex-shrink:0}
 main a.trail-target {
   background-color:#d7eee5;color:#123f33;
   box-shadow:0 0 0 2px #498379;border-radius:.35rem;
   text-decoration-color:transparent;scroll-margin:3rem;
-}
-@media(max-width:560px) {
-  nav[data-trail] ol {font-size:.875rem;column-gap:.38rem}
-  nav[data-trail] li+li::before {margin-right:.52rem}
-  nav[data-trail] li>* {min-height:1.8rem}
 }

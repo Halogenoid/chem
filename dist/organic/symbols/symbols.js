@@ -47,6 +47,8 @@ function navigate(){
       lookup.value=''; kind.value=''; filterCompounds();
     }
     target.scrollIntoView({block:'start'});
+  } else if (target?.matches('#groups tr')) {
+    target.scrollIntoView({block:'center'});
   } else if (target) document.querySelector('.symbol-tabs').scrollIntoView({block:'nearest'});
 }
 for(const family of area.querySelectorAll('.family')){

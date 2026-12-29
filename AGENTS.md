@@ -41,6 +41,13 @@ Judge each detail by what the reader learns. Would removing it hide a new featur
 - After editing assets or running generators, run `node scripts/assets.cjs --write`. This expands the blocks into static HTML and versions local CSS and JS by file content. Keep additional nested asset imports in sync with the dependency list in that script. The history and symbols generators use the same renderer.
 - Run `python3 scripts/check-site.py` before packaging (Python 3 and Node.js 20+). It checks local file targets, home links, locale key parity, shared assets, release history, directories and existing reaction checks. Verify dynamic interactions separately.
 
+## Shared page layout
+
+- Use `dist/assets/layout.css` and `layout.js` for page spacing, the home icon and breadcrumb, headings, chapter links and the return-to-top button. Keep the homepage grid and the wider crystal viewer independent. Use `directory-page` on directory main elements. Put English subtitles in a separate `small[lang=en]` inside the heading or card title. Hide duplicates in English.
+- Place compact reference links in `header.reference-heading` alongside the title. Let the links wrap on narrow screens. Keep searchable topics in their ordinary directory too. Use `pending` labels for unfinished topics, chevrons for links and disclosure arrows for expandable rows.
+- Use `nav.study-nav` with `rel=prev`, `contents-link` and `rel=next` for chapters in reading order. Omit links without a relevant destination. Check all three languages on phone, tablet and desktop, including narrow English labels and model controls.
+- Edit the abbreviation table in `scripts/symbols-template.html`. After layout or text changes run `python3 scripts/build-symbols.py --reuse-structures` to refresh the table and search index together. Regenerate with RDKit and no flag for molecule changes. Check exact matches and ordinary reaction searches.
+
 ## Chemistry illustration palette
 
 Green, purple, golden yellow and red are recurring illustration colors. Reuse the closest existing diagram's palette for the same role. A diagram need only use the colors it needs.

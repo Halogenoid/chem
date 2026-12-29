@@ -15,6 +15,38 @@ function mountGuideSearch({input, directory, entries, search, dialog, grouped=fa
   function result(entry, index, matches) {
     const row=element('div','result-row');
     const main=element('a','result-main');
+    if(entry.definition){
+      row.classList.add('definition-row');
+      row.append(element('h3','result-heading','略号・記号'));
+      const [ab,name]=entry.title.split('｜');
+      const label=element('span','result-label');
+      const formula=element('small','',entry.formula);
+      const english=element('span','definition-en',entry.english);
+      english.lang='en';
+      label.append(element('strong','',name),formula,' ',english);
+      if(entry.note) label.append(element('small','',entry.note));
+      main.href=entry.href;
+      main.append(element('b','definition-key',ab),label);
+      if(entry.href.includes('#group-')){
+        if(ab==='Ph'||ab==='Bn'){
+          const ring=element('span','definition-ring');
+          ring.setAttribute('aria-hidden','true');
+          ring.innerHTML='<svg viewBox="0 0 86 50" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M35 25 46 6H68L79 25 68 44H46Z M40 25 48.5 10.4 M65.5 10.4 74 25 M48.5 39.6H65.5"/><path d="'+(ab==='Ph'?'M13 25H35':'M2 25 18.5 14 35 25')+'"/></svg>';
+          main.append(ring);
+        }
+      }else{
+        const image=element('img','definition-structure');
+        image.alt='';
+        image.src=entry.href.split('#')[0]+'structures/'+entry.href.split('#')[1]+'.svg';
+        main.append(image);
+      }
+      row.append(main);
+      return row;
+    }
+    if(matches[index-1]?.definition){
+      row.classList.add('after-definition');
+      row.append(element('h3','result-heading','関連する項目'));
+    }
     if(grouped && matches[index-1]?.group!==entry.group){
       row.append(element('h3','result-heading',entry.group));
     }
@@ -40,7 +72,9 @@ function mountGuideSearch({input, directory, entries, search, dialog, grouped=fa
     if(value)all=false;
     const active=!!value||all;
     const results=value?search(value):all?entries:[];
-    const found=window.ChemLanguage?.search(results,entries,value)??results;
+    // A definition already has its matching formulas. Localized substring
+    // expansion would reintroduce unrelated English words like "phase".
+    const found=results[0]?.definition ? results : window.ChemLanguage?.search(results,entries,value)??results;
     directory.hidden=active;
     list.hidden=!found.length;
     list.replaceChildren(...found.map(result));

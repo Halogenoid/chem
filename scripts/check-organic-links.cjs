@@ -140,6 +140,28 @@ for(const reaction of ['nabh4','lialh4'])for(const substrate of ['aldehyde','ket
 const library=run(files,'compoundIndex');
 assert.equal(library.length,28);
 const symbols=fs.readFileSync('symbols/index.html','utf8');
+const groups=run(files,'substituentIndex');
+assert.equal(groups.length,20);
+for(const entry of [...groups,...library]){
+  check(entry);
+  for(const key of entry.title.split('｜')[0].split(', ')){
+    const hits=global.search(key);
+    assert(hits[0]?.definition && hits[0].formula && hits[0].english,key);
+    assert.equal(hits[0].href,entry.href,key);
+    assert.equal(hits.filter(e=>e.href===entry.href).length,1,key);
+  }
+}
+for(const key of ['pH','PhOH','SN2','Ph CH3','']){
+  assert(!global.search(key).some(e=>e.definition),key);
+}
+for(const [alias,target] of [['Ｐｈ','Ph'],['LiAlH4','LAH'],['Et3N','Et₃N'],['tert-Bu','t-Bu'],['DIBAL','DIBAL-H']]){
+  assert.equal(global.search(alias)[0].href,global.search(target)[0].href,alias);
+}
+const phenyl=global.search('Ph');
+assert(phenyl.some(e=>e.title.includes('PhOH')));
+assert(phenyl.some(e=>e.title.includes('PhMgBr')));
+assert(!phenyl.some(e=>e.title==='相間移動触媒の働き'||e.title==='酸性と電離'));
+assert(!symbols.slice(symbols.indexOf('<section id="greek"')).includes('href="../notation/"'));
 for(const entry of library){
   const id=entry.href.split('#')[1];
   assert(fs.existsSync('symbols/structures/'+id+'.svg'));

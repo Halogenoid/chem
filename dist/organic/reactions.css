@@ -84,8 +84,7 @@ button:disabled { opacity: .45; cursor: default; }
   .choices .reaction-choice select:is(:enabled,:disabled) { color:inherit; appearance:auto; }
 }
 @media(max-width:540px){
-  main:has(#scene) { padding:.65rem .75rem; }
-  main:has(#scene) h1 { font-size:1.31rem; line-height:1.36; margin:.38rem 0; }
+  main:has(#scene) h1 { margin:.38rem 0; }
   .related-top { column-gap:.78rem; margin:.23rem 0 .44rem; font-size:.855rem; }
   .choices:has(.reaction-choice) { gap:.15rem .5rem; }
   .choices:has(.reaction-choice) label { font-size:.875rem; line-height:1.3; }

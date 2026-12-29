@@ -68,7 +68,7 @@ if(typeof document!=='undefined') (()=>{
     const locate=mark?'?locate='+encodeURIComponent(key):'';
     if(anchor)nodes.push(link(panels[panel],(anchor==='common'?'/organic/common/':chapter?base:'/organic/')+locate+'#'+anchor));
     // The page heading itself is the last step for direct links.
-    if(button && document.querySelector('h1')?.textContent.trim()!==button){
+    if(button && document.querySelector('h1')?.firstChild?.textContent.trim()!==button){
       const current=link(button);
       current.setAttribute('aria-current','page');
       nodes.push(current);
