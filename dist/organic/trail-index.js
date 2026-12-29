@@ -335,7 +335,7 @@ const reactionTrailIndex={
   "symbols": ["#common"],
   "notation": ["#common"],
   "reaction-guide": ["#common"],
-  "acid-base": ["#common"],
+  "selectivity": ["#common"],
   "aldehyde": ["carbonyl"],
   "ketone": ["carbonyl"],
   "oxonium": ["ether#oxonium"],

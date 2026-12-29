@@ -64,6 +64,18 @@ for(const idx of [global,alcohol,ether,carbon,acids]){
  assert.equal(idx.entries.length,new Set(idx.entries.map(r=>r.href)).size);
  idx.entries.forEach(check);console.log('Checked:',idx.entries.length)
 }
+const directory=fs.readFileSync('index.html','utf8');
+const common=directory.match(/<details id="common">([\s\S]*?)<\/details>/)[1];
+assert(directory.indexOf('<details id="common">')<directory.indexOf('href="substitution-elimination/"'));
+assert.deepEqual([...common.matchAll(/<a href="([^"]+)"/g)].map(m=>m[1]),
+  ['symbols/','notation/','reaction-guide/','selectivity/']);
+const guide=fs.readFileSync('reaction-guide/index.html','utf8');
+for(const id of ['strength','functional','bases','effects','positions','carbon','equilibrium',
+                 'nucleophile','leaving','solvent','stereochemistry','secondary']){
+  assert.equal(guide.split('id="'+id+'"').length,2,id);
+  assert(global.entries.some(e=>e.href==='/organic/reaction-guide/#'+id),id);
+}
+assert(!global.entries.some(e=>e.href.startsWith('/organic/acid-base/')));
 const acidBase=base+'/organic/carboxylic-acids/';
 const lessons=fs.readFileSync('carboxylic-acids/index.html','utf8');
 const sections=[...lessons.matchAll(/<h2 id="[^"]+">([^<]+)<\/h2>/g)].map(m=>m[1]);
@@ -80,7 +92,7 @@ for(const [query,suffix] of [['格氏试剂','/grignard/'],['RLi','#organolithiu
   assert(e,query);
   if(!suffix.endsWith('elimination/'))assert.equal(e.chapter,'ハロゲン化アルキル',query);
 }
-for(const [q,suffix] of [['酸碱性','/acid-base/'],['共役酸','#bases'],['置換基の効果','#effects'],['邻位效应','#positions'],['α 水素','#carbon']]){
+for(const [q,suffix] of [['酸碱性','/reaction-guide/#strength'],['亲核性','#nucleophile'],['反応の予測','#secondary'],['共役酸','#bases'],['置換基の効果','#effects'],['邻位效应','#positions'],['α 水素','#carbon']]){
   assert(global.search(q).some(e=>e.chapter==='共通内容'&&e.href.endsWith(suffix)),q);
 }
 for(const item of acids.entries){

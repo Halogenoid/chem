@@ -66,7 +66,7 @@ if(typeof document!=='undefined') (()=>{
     if(chapter)nodes.push(link(chapters[chapter],base));
     const mark=button || chapter==='substitution-elimination' || anchor==='common';
     const locate=mark?'?locate='+encodeURIComponent(key):'';
-    if(anchor)nodes.push(link(panels[panel],(anchor==='common'?'/organic/common/':chapter?base:'/organic/')+locate+'#'+anchor));
+    if(anchor)nodes.push(link(panels[panel],(chapter?base:'/organic/')+locate+'#'+anchor));
     // The page heading itself is the last step for direct links.
     if(button && document.querySelector('h1')?.firstChild?.textContent.trim()!==button){
       const current=link(button);

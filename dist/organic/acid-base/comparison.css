@@ -1,6 +1,9 @@
 .rules {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem}
 .rules>div+div {border-left:1px solid var(--line);padding-left:1rem}
-.rules h2 {margin:0 0 .2rem}
+.chapter-view .directory-heading h2 {margin:0;flex:1 1 10rem}
+.chapter-view .directory-heading .text-button {margin-inline-start:auto}
+.rules h3 {margin:0 0 .2rem;font-size:1.06rem}
+#strength, #examples {scroll-margin-top:1rem}
 .rules p {text-wrap:pretty}
 @media(min-width:621px){
   .rules {grid-template-rows:auto auto auto auto;row-gap:0}

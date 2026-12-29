@@ -16,19 +16,18 @@
   <title>有機化学 | Chem</title>
   <link rel="stylesheet" href="/organic/style.css?v=c747aaccfd39">
   <link rel="stylesheet" href="organic-search.css?v=d1bc3fd70909">
-  <link rel="stylesheet" href="directory.css?v=4209314df4c5">
+  <link rel="stylesheet" href="directory.css?v=ddb50ae88e64">
   <link rel="stylesheet" href="guide-search.css?v=e4bcfe3f3b52">
 <link rel="stylesheet" href="/organic/trail.css?v=07803b839b72">
-<script defer src="/organic/trail.js?v=d46f63f3aaba"></script>
+<script defer src="/organic/trail.js?v=cd1a7523f010"></script>
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=d93a4b47717c">
-<script defer src="/assets/language.js?v=88325f9c4388"></script>
+<script defer src="/assets/language.js?v=57c1f05de53a"></script>
 <link rel="stylesheet" href="/assets/layout.css?v=a41d87421186">
 <script defer src="/assets/layout.js?v=3190260ac3f5"></script>
 <!-- /chem:language -->
 <script defer src="/assets/directory-return.js?v=428e5ed4fcbb"></script>
-<style>@media(max-width:760px){.common-space{grid-row:1/3}}
-html:not(:lang(ja)) .quote-text[lang="ja"],html:not(:lang(zh)) .quote-text[lang="zh-Hans"],html:not(:lang(en)) .quote-text[lang="en"]{display:none}</style>
+<style>html:not(:lang(ja)) .quote-text[lang="ja"],html:not(:lang(zh)) .quote-text[lang="zh-Hans"],html:not(:lang(en)) .quote-text[lang="en"]{display:none}</style>
 </head>
 <body>
 <main class="directory-page">
@@ -54,11 +53,52 @@ html:not(:lang(ja)) .quote-text[lang="ja"],html:not(:lang(zh)) .quote-text[lang=
   <section aria-labelledby="chapters">
     <h2 id="chapters">反応・化合物</h2>
     <div class="chapters">
-      <a href="common/">
-        <div aria-hidden="true" class="common-space"></div>
-        <strong>共通内容 <small lang="en">Core Concepts</small></strong>
-        <span>略号・構造表記・酸塩基・反応予測・選択性</span>
-      </a>
+      <details id="common">
+        <summary>
+          <span aria-hidden="true" class="common-space"></span>
+          <strong>共通内容 <small lang="en">Core Concepts</small></strong>
+          <span>略号・構造表記・反応の基礎・選択性</span>
+        </summary>
+        <div class="chapters common-topics">
+          <a href="symbols/">
+            <svg aria-hidden="true" viewBox="0 0 80 52">
+              <path d="M23 25 34 32 M50 32 60 26"/>
+              <text x="42" y="40">O</text><text x="16" y="23">Me</text><text x="67" y="23">Et</text>
+            </svg>
+            <strong>化学の略号・記号 <small lang="en">Chemical Abbreviations &amp; Symbols</small></strong>
+              <span>置換基、試薬・溶媒、ギリシャ文字</span>
+          </a>
+          <a href="notation/">
+            <svg aria-hidden="true" viewBox="0 0 80 52">
+              <path d="M8 21 30 34 52 21 72 33 M49.6 19V12 M54.4 19V12"/>
+              <text x="52" y="10">O</text>
+              <text x="30" y="46">α</text>
+              <text x="8" y="16">β</text>
+            </svg>
+            <strong>有機分子の構造と表記 <small lang="en">Organic Structures &amp; Notation</small></strong>
+              <span>構造式の読み方、α・β 位、炭素の分類</span>
+          </a>
+          <a href="reaction-guide/">
+            <svg aria-hidden="true" viewBox="0 0 80 52">
+              <rect x="13" y="7" width="54" height="38" rx="4"/>
+              <path d="M13 18H67 M31 18V45"/>
+              <path class="marked" d="M20 26H24 M20 36H24"/>
+              <path d="M38 26H59 M38 36H53"/>
+            </svg>
+            <strong>有機反応の基礎因子 <small lang="en">Key Factors in Organic Reactions</small></strong>
+              <span>酸性・塩基性、求核性、脱離基、溶媒、立体障害</span>
+          </a>
+          <a href="selectivity/">
+            <svg aria-hidden="true" viewBox="0 0 80 52">
+              <path d="M5 26H28L46 8H74M66 2L74 8 66 14"/>
+              <path style="stroke:var(--directory-purple);stroke-linecap:round;stroke-linejoin:round" d="M28 26H45M57 26H74M66 20L74 26 66 32M47 22L55 30M55 22L47 30"/>
+              <path class="key-bond" style="stroke:var(--directory-bond)" d="M28 26L46 44H74M66 38L74 44 66 50"/>
+            </svg>
+            <strong>有機反応の選択性 <small lang="en">Selectivity in Organic Reactions</small></strong>
+              <span>官能基・反応位置・立体配置と反応経路</span>
+          </a>
+        </div>
+      </details>
       <a href="substitution-elimination/">
         <svg class="group-sketch" viewBox="0 0 80 48" aria-hidden="true">
           <path class="key-bond" d="M27 24H53"/>
@@ -148,7 +188,7 @@ html:not(:lang(ja)) .quote-text[lang="ja"],html:not(:lang(zh)) .quote-text[lang=
 <script src="alcohol/catalog.js?v=8299027105b6"></script>
 <script src="addition/catalog.js?v=56b2e7988531"></script>
 <script src="symbols/catalog.js?v=c4aa7133980d"></script>
-<script src="carboxylic-acids/catalog.js?v=af41cdfcc8c9"></script>
-<script src="organic-search.js?v=be74f4b03f8c"></script>
+<script src="carboxylic-acids/catalog.js?v=82b715058aeb"></script>
+<script src="organic-search.js?v=766caebbbe31"></script>
 </body>
 </html>

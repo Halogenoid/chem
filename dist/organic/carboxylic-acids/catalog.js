@@ -2,14 +2,14 @@
 
 // Shared subjects are indexed here so both search pages use the same URLs.
 const acidBaseGuides=[
-  ['', '酸性・塩基性の比較', '酸の強さ 塩基の強さ pKa pKaH pH 共役酸 共役塩基 プロトン 酸塩基 酸碱强弱 酸碱性 共同内容 强酸 强碱 acid base strength acidity basicity'],
+  ['strength', '酸性・塩基性の比較', '酸の強さ 塩基の強さ pKa pKaH pH 共役酸 共役塩基 プロトン 酸塩基 酸碱强弱 酸碱性 共同内容 强酸 强碱 acid base strength acidity basicity'],
   ['functional','酸性と共役塩基','フェノール 酢酸 エタノール アルコール カルボン酸 共鳴 負電荷 酸の強さ 苯酚 乙酸 乙醇 酸性比較 pKa phenol ethanol'],
   ['bases','塩基性と共役酸','孤立電子対 メチルアミン アニリン アンモニア アミン 共役酸 碱性 苯胺 甲胺 胺 pKa pKaH amine aniline'],
   ['effects','置換基の効果','pKa 誘起効果 共鳴効果 電子求引基 電子供与基 クロロ酢酸 フェノール アニリン 置換基と酸の強さ カルボン酸 酸性 塩基性 酸碱 取代基 诱导效应 共振效应 吸电子 给电子 氯乙酸 inductive resonance'],
   ['positions','オルト・メタ・パラの比較','置換基の影響 置換基と酸の強さ カルボン酸 電場効果 オルト効果 安息香酸 サリチル酸 ニトロ安息香酸 分子内水素結合 pKa 羧酸 取代基 苯甲酸 诱导效应 共振效应 邻位效应 ortho meta para'],
   ['carbon','C–H 結合の酸性','末端アルキン エノラート α 水素 α-H カルボニル基 共鳴 アセチレン 混成軌道 sp 碳氢键 末端炔烃 α氢'],
   ['equilibrium','酸塩基平衡の向き','プロトン移動 メチルアミン 酢酸 pKa 平衡定数 酸碱平衡 平衡方向 acid base equilibrium']
-].map(([anchor,title,terms])=>({title,href:'/organic/acid-base/'+(anchor?'#'+anchor:''),terms:'酸性 塩基性 酸塩基 酸碱 '+terms,textOnly:true}));
+].map(([anchor,title,terms])=>({title,href:'/organic/reaction-guide/#'+anchor,terms:'酸性 塩基性 酸塩基 酸碱 '+terms,textOnly:true}));
 
 // One catalogue supplies both finders, the lesson links and the model selector.
 const acidCatalog = (() => {

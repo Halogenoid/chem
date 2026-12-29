@@ -81,7 +81,8 @@ for(const section of read(halide+'/index.html').matchAll(/<section id="([^"]+)"[
   for(const [,href] of section[0].matchAll(/<a class="guide-topic direct-card" href="([^"]+)"/g))add(panel,url(href,halide).href);
 }
 panels['#common']='共通内容';
-for(const page of ['symbols','notation','reaction-guide','acid-base'])add('#common','/organic/'+page+'/');
+const common=read('index.html').match(/<details id="common">([\s\S]*?)<\/details>/)[1];
+for(const [,href] of common.matchAll(/<a href="([^"]+)"/g))add('#common','/organic/'+href);
 for(const page of ['aldehyde','ketone'])add('carbonyl','/organic/'+page+'/');
 add('ether#oxonium','/organic/ether/oxonium/');
 add('ether#epoxide-reactions','/organic/ether/epoxide/other/','HCN の例');

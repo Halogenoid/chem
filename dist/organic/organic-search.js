@@ -44,10 +44,10 @@ function createOrganicIndex(){
     ['炭素の分類','notation/#degree','第一級 第二級 第三級 第四級 一級 二級 三級'],
     ['ギリシャ文字一覧','symbols/#greek','Greek 希腊字母'],
     ['脱離基','reaction-guide/#leaving','早見表 I Br Cl F トシラート OTs leaving group 离去基'],
-    ['求核剤と塩基','reaction-guide/#nucleophile','早見表 求核性 塩基性 N3 EtO tBuO tert-BuO H2O 親核 亲核剂'],
+    ['求核性と塩基性の違い','reaction-guide/#nucleophile','早見表 求核剤と塩基 求核性 塩基性 N3 EtO tBuO tert-BuO H2O 親核 亲核剂 亲核性 碱性 nucleophile nucleophilicity basicity'],
     ['溶媒','reaction-guide/#solvent','早見表 極性 非プロトン性 水 アセトン メタノール DMSO DMF solvent'],
     ['立体障害','reaction-guide/#stereochemistry','早見表 立体効果 かさ高い steric 位阻'],
-    ['二級炭素でも SN2 は起こる？','reaction-guide/#secondary','早見表 判断例 2-ブロモブタン NaI アセトン tert-BuOK E2']
+    ['二級炭素でも SN2 は起こる？','reaction-guide/#secondary','早見表 判断例 反応の予測 反应预测 reaction prediction 2-ブロモブタン NaI アセトン tert-BuOK E2']
   ].map(([title,url,terms])=>({title,href:'/organic/'+url,terms,textOnly:true}));
   const families=simpleGuideIndex([
     {title:'アルデヒド',terms:'Aldehydes RCHO 醛',href:'/organic/aldehyde/',textOnly:true},
@@ -146,7 +146,7 @@ function createOrganicIndex(){
 }
 if(typeof document!=='undefined'){
   function followCommonBookmark(){
-    if(location.hash==='#common')location.replace('common/'+location.search+'#common');
+    if(location.hash==='#common')document.getElementById('common').open=true;
   }
   followCommonBookmark();
   window.addEventListener('hashchange',followCommonBookmark);

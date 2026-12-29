@@ -7509,5 +7509,17 @@
  "PhMgBr の付加": "Addition of PhMgBr",
  "カルコンと PhLi": "Chalcone and PhLi",
  "Cram 則｜(S)-3-フェニル-2-ブタノン": "Cram’s rule · (S)-3-Phenylbutan-2-one",
- "向山アルドール｜環の少置換側": "Mukaiyama aldol reaction · Less substituted side of the ring"
+ "向山アルドール｜環の少置換側": "Mukaiyama aldol reaction · Less substituted side of the ring",
+ "略号・構造表記・反応の基礎・選択性": "Abbreviations, notation, reaction basics and selectivity",
+ "酸性・塩基性、求核性、脱離基、溶媒、立体障害": "Acid and base strength, nucleophilicity, leaving groups, solvents and steric hindrance",
+ "酸性・塩基性": "Acidity and basicity",
+ "求核性と塩基性": "Nucleophilicity and basicity",
+ "求核性と反応条件": "Nucleophilicity and reaction conditions",
+ "求核性と塩基性の違い": "How nucleophilicity differs from basicity",
+ "反応の予測": "Predicting reactions",
+ "誘起効果・共鳴効果と酸性・塩基性の関係": "How inductive and resonance effects influence acidity and basicity",
+ "有機化学の「共通内容」を目次で開けるようにし、酸性・塩基性の比較を「有機反応の基礎因子」にまとめました。": "Core Concepts now expands in the Organic Chemistry menu. The comparison of acid and base strength is now part of Key Factors in Organic Reactions.",
+ "置換基、試薬・溶媒、ギリシャ文字": "Substituents, reagents, solvents and Greek letters",
+ "反応前後の酸の pKₐ を比べると、H⁺ の移動を伴う平衡がどちらに偏るかが分かる。炭素を攻撃する速さは、pKₐ だけでは決まらない。": "Comparing the pKₐ values of the acids on both sides tells us which side of a proton transfer equilibrium is favored. The pKₐ alone cannot tell us how fast a reagent attacks carbon.",
+ "求核性の強さは、同じ基質、溶媒、温度で反応の速度定数を比べて判断する。例えば、かさ高い塩基は H⁺ を受け取りやすくても、混み合った炭素には近づきにくい。": "To compare nucleophilicity, compare rate constants for the same substrate in the same solvent at the same temperature. For example, a bulky base may accept H⁺ readily yet struggle to approach a crowded carbon atom."
 }

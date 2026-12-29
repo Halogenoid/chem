@@ -4,7 +4,7 @@ const acidLinks = (() => {
   const carbonyl='/organic/carbonyl/addition/?group=';
   const alcohol='/organic/alcohol/';
   const connections={
-    ionization:['protonation',['カルボン酸の酸性','../#acidity'],['酸性・塩基性の比較','../../acid-base/'],['ギ酸イオンの構造','../#structure']],
+    ionization:['protonation',['カルボン酸の酸性','../#acidity'],['酸性・塩基性の比較','../../reaction-guide/#strength'],['ギ酸イオンの構造','../#structure']],
     hvz:[['酸臭化物の生成','../#bromide'],['α 炭素・α 水素','../../notation/#positions'],['ケトンのエノール化',carbonyl+'alpha&reaction=enol&substrate=acid'],'alkylation'],
     fischer:['tertiary','acylium','lactone','amide',['酢酸とエタノールの平衡','../#ester'],['エステルの還元',alcohol+'reduction/?reaction=lialh4&substrate=ester']],
     lactone:['delta','lactide','fischer',['環の大きさを比較','../#hydroxy']],

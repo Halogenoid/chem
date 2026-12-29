@@ -88,7 +88,7 @@ console.log('Verified isotope labels, charges and product bonds for',Object.keys
 
 // The acidity data are now plain text, available without the former pH controls.
 const readHTML=f=>fs.readFileSync(join(__dirname,'../dist/organic',f,'index.html'),'utf8');
-const acids=readHTML('carboxylic-acids'), common=readHTML('acid-base');
+const acids=readHTML('carboxylic-acids'), common=readHTML('reaction-guide');
 assert(!common.includes('type="range"'));
 assert.deepEqual([...acids.matchAll(/<input id="([^"]+)" type="range"/g)].map(m=>m[1]),['ethanol']);
 const values=common.split('<table class="isomer-values">')[1].split('</table>')[0];

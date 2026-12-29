@@ -273,7 +273,7 @@
     const guide=({
       lithium:['有機リチウム試薬の調製','substitution-elimination/#organolithium'],
       copper:['有機銅試薬の調製','substitution-elimination/#organocopper'],
-      enol:['α 水素の酸性','acid-base/#carbon']
+      enol:['α 水素の酸性','reaction-guide/#carbon']
     })[slug];
     if(guide){
       const anchor=document.createElement('a');

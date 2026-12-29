@@ -18,7 +18,7 @@
   <script>
     function moveAcidComparison() {
       if (['#effects','#isomers','#positions'].includes(location.hash)) {
-        location.replace('../acid-base/' + (location.hash === '#effects' ? '#effects' : '#positions'));
+        location.replace('../reaction-guide/' + (location.hash === '#effects' ? '#effects' : '#positions'));
       }
     }
     moveAcidComparison();
@@ -29,10 +29,10 @@
   <link rel="stylesheet" href="../chapter.css?v=a011a8e7faaa">
   <link rel="stylesheet" href="acid.css?v=d0c95344a71e">
 <link rel="stylesheet" href="/organic/trail.css?v=07803b839b72">
-<script defer src="/organic/trail.js?v=d46f63f3aaba"></script>
+<script defer src="/organic/trail.js?v=cd1a7523f010"></script>
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=d93a4b47717c">
-<script defer src="/assets/language.js?v=88325f9c4388"></script>
+<script defer src="/assets/language.js?v=57c1f05de53a"></script>
 <link rel="stylesheet" href="/assets/layout.css?v=a41d87421186">
 <script defer src="/assets/layout.js?v=3190260ac3f5"></script>
 <!-- /chem:language -->
@@ -114,8 +114,8 @@
         <p>共役塩基 RCOO⁻ が共鳴で安定化されるため、一般にアルコールより酸性が強い。酢酸の pKₐ は約 4.76。希薄な水溶液では pH がこの値に等しいとき、酢酸と酢酸イオンの濃度がほぼ等しくなる。pH が高いほど酢酸イオンの割合が増える。</p>
         <nav class="related-models" aria-label="カルボン酸の酸性">
           <a href="reactions/?reaction=ionization">酢酸の電離を見る</a>
-          <a href="../acid-base/">酸性・塩基性の比較</a>
-          <a href="../acid-base/#effects">置換基の効果</a>
+          <a href="../reaction-guide/#strength">酸性・塩基性の比較</a>
+          <a href="../reaction-guide/#effects">置換基の効果</a>
         </nav>
         <p><b>二段階の電離</b>　ジカルボン酸では、初めの H⁺ が外れると陰イオンになる。次の H⁺ は外れにくく、ふつう pKₐ₁ ＜ pKₐ₂ となる。</p>
         <details class="acid-data">
@@ -511,7 +511,7 @@
 </main>
 <script src="/organic/pathways/catalog.js?v=fd52ee0638b9"></script>
 <script src="../guide-search.js?v=6370034af586"></script>
-<script src="catalog.js?v=af41cdfcc8c9"></script>
+<script src="catalog.js?v=82b715058aeb"></script>
 <script src="directory.js?v=f3d2e87c44ed"></script>
 </body>
 </html>
