@@ -143,9 +143,13 @@
       }
     }
   };
-  top.addEventListener('click', () => {
+  top.addEventListener('click', event => {
     window.scrollTo({top: 0, behavior: 'instant'});
-    main.querySelector('.site-toolbar a')?.focus({preventScroll: true});
+    // The button disappears at the top. Give keyboard and assistive activations
+    // a visible next focus target without moving pointer users onto the home link.
+    if (event.detail === 0 && !event.pointerType) {
+      main.querySelector('.site-toolbar a')?.focus({preventScroll: true});
+    }
     refresh();
   });
   let pending = false;
