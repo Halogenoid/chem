@@ -93,6 +93,12 @@
       font: 600 1rem/1.2 ui-monospace, monospace;
     }
     .element small { font-size: .65em; }
+    .name-row { display: flex; align-items: center; gap: .25rem; }
+    main.tools .name-row .pending { position: static; flex: none; margin-inline-start: auto; white-space: nowrap; }
+    html:lang(en) .name-row { flex-wrap: wrap; }
+    @media (max-width: 22rem) {
+      .name:has(.name-row) { padding-inline: .35rem; }
+    }
     .name { display: block; overflow-wrap: anywhere; padding: .55rem .75rem .65rem; font-weight: 600; }
     .credit { row-gap: 0; padding-bottom: 18px; font-size: .78rem; }
     @media (width < 64rem) {
@@ -211,8 +217,7 @@
     </a>
     <a class="tool" href="/biochemistry/">
       <div class="preview"><img src="/assets/biochemistry.svg?v=226" width="410" height="279" alt=""></div>
-      <span class="pending">準備中</span>
-      <span class="name">生物化学 <small class="card-english" lang="en">Biochemistry</small></span>
+      <span class="name"><span class="name-row">生物化学<span class="pending">準備中</span></span> <small class="card-english" lang="en">Biochemistry</small></span>
     </a>
   </main>
   <footer class="credit" aria-label="Credits">
@@ -226,7 +231,7 @@
       <small class="credit-meta">
         <span>Launched <time datetime="2026-07-17">2026-07-17</time></span>
         <a class="credit-history" href="/history/" title="Version History">
-          <span class="credit-version">Version 241</span>
+          <span class="credit-version">Version 242</span>
           <span class="credit-arrow" aria-hidden="true"></span>
         </a>
       </small>
