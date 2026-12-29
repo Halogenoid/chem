@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- chem:app -->
+  <link rel="manifest" href="/manifest.webmanifest?v=229">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Chem">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=229">
+  <link rel="icon" href="/favicon.ico?v=229" type="image/x-icon" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=229">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png?v=229">
+<!-- /chem:app -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f7f4">
+  <title>剛体回転子 | Chem</title>
+  <link rel="stylesheet" href="/organic/style.css?v=c747aaccfd39">
+  <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
+<!-- chem:language -->
+<link rel="stylesheet" href="/assets/language.css?v=d93a4b47717c">
+<script defer src="/assets/language.js?v=5a12edf8b7c0"></script>
+<link rel="stylesheet" href="/assets/layout.css?v=a41d87421186">
+<script defer src="/assets/layout.js?v=3190260ac3f5"></script>
+<!-- /chem:language -->
+
+<link rel="stylesheet" href="/vendor/katex-0.16.22/katex.min.css?v=b075123b50e5">
+<script defer src="/vendor/katex-0.16.22/katex.min.js?v=e8d885505949"></script>
+<script defer src="/physical/quantum/lesson.js?v=0651d31ce87a"></script>
+<link rel="stylesheet" href="/physical/quantum/lesson.css?v=efe904f8a44b">
+</head>
+<body>
+<main class="chapter-view quantum" id="top">
+<nav aria-label="上位ページ"><a href="/">化学ツール一覧</a> / <a href="/physical/">物理化学</a> / <a href="/physical/quantum/">量子化学</a> / <a href="/physical/quantum/models/">量子力学モデル</a></nav>
+<h1>剛体回転子 <small lang="en">Rigid Rotor</small></h1>
+<nav class="jump"><a href="#circle">円周上の波と角運動量</a><a href="#sphere">球面極座標</a><a href="#harmonics">球面調和関数の一覧（ℓ = 0～3）</a><a href="#rotation-lines">回転準位から吸収線へ</a><a href="#bond">応用｜¹H³⁵Cl の結合長</a><a class="reference" href="/physical/quantum/formulas/">公式一覧</a><a class="reference" href="/physical/quantum/symbols/">記号一覧</a></nav>
+<article class="panel">
+<section id="rotation">
+<p>振動では結合の長さを変えた。今度は長さを固定し、分子の向きだけを変える。回転スペクトルから結合長を求める鍵は、二つの質量が回転中心からどれだけ離れているかだ。</p>
+
+<figure class="science"><svg viewBox="0 0 400 156" aria-hidden="true">
+<path class="green" stroke-width="3" d="M52 75H344"/><path class="muted" stroke-width="2" d="M246 16V149" stroke-dasharray="5 4"/><circle cx="52" cy="75" r="12" class="green" fill="currentColor"/><circle cx="344" cy="75" r="22" class="purple" fill="currentColor"/><circle cx="246" cy="75" r="5" class="gold" fill="currentColor"/><text x="52" y="47" class="green" font-size="15">m₁</text><text x="344" y="38" class="green" font-size="15">m₂</text><text x="266" y="20" class="green" font-size="15">G</text><text x="146" y="51" class="green" font-size="15">r₁</text><text x="293" y="51" class="green" font-size="15">r₂</text><path class="muted" stroke-width="2" d="M52 102V143M344 106V143"/><path class="purple" stroke-width="2" d="M187 129L52 129M52 129l6.14 -3.36M52 129l6.14 3.36"/><path class="purple" stroke-width="2" d="M209 129L344 129M344 129l-6.14 3.36M344 129l-6.14 -3.36"/><text x="198" y="134" class="green" font-size="15">r</text>
+</svg><figcaption>G は質量中心。重い原子ほど G に近い。結合長 r は二つの距離の和である。</figcaption></figure>
+<p>質量中心 G から左右に測った距離を r₁、r₂ とする。G では質量と距離の積が左右でつり合う。</p>
+<div class="eq" data-no-i18n>m_1r_1=m_2r_2,\quad r=r_1+r_2</div>
+<p>r₂ = r − r₁ を左の式に入れると (m₁ + m₂)r₁ = m₂r となる。</p>
+<div class="eq" data-no-i18n>r_1=\frac{m_2r}{m_1+m_2},\quad r_2=\frac{m_1r}{m_1+m_2}</div>
+<p>回転のしにくさを表す慣性モーメント I は、各質量に回転軸からの距離の二乗を掛けて足したものだ。代入すると、振動で使った換算質量 μ が再び現れる。</p>
+<div class="eq" data-no-i18n>\begin{aligned}I&amp;=m_1r_1^2+m_2r_2^2\\&amp;=\frac{m_1m_2^2+m_2m_1^2}{(m_1+m_2)^2}r^2\\&amp;=\frac{m_1m_2}{m_1+m_2}r^2=\mu r^2\end{aligned}</div>
+<p>まず平面内の回転を考える。平面波の位相 kx のように、角度 φ に比例する位相 mφ を使う。一周すると同じ向きなので、波も同じ値に戻らなければならない。</p>
+<div class="eq" data-no-i18n>\psi(\varphi)\propto e^{im\varphi},\quad\psi(\varphi+2\pi)=\psi(\varphi)</div>
+<p>一周で位相が 2π の整数倍だけ変わればよい。ここでの m はその整数を表す量子数で、質量とは区別する。</p>
+<div class="eq" data-no-i18n>e^{im(\varphi+2\pi)}=e^{im\varphi}\Rightarrow e^{2\pi im}=1</div>
+<div class="eq" data-no-i18n>m=0,\pm1,\pm2,\ldots</div>
+<p>平面波では x で微分して運動量を求めた。回転では φ で微分して、回転軸に沿う角運動量を求める。出てくる係数は ℏk から ℏm に変わる。</p>
+<div class="eq" data-no-i18n>\hat L_z\psi=-i\hbar\frac{d\psi}{d\varphi}=-i\hbar(im)\psi=m\hbar\psi</div>
+<p>直線運動で運動エネルギーを p²/(2m) と書いたように、回転では角運動量と慣性モーメント I を使う。角速度を ω とすると、回転軸方向の角運動量は Iω だ。</p>
+<div class="eq" data-no-i18n>L_z=I\omega,\quad K=\frac12 I\omega^2=\frac{L_z^2}{2I}</div>
+<div class="eq" data-no-i18n>E_m=\frac{(m\hbar)^2}{2I}=\frac{m^2\hbar^2}{2I}</div>
+<div class="eq" data-no-i18n>\frac{(\hbar m)^2}{2I}=\frac{(-\hbar m)^2}{2I}</div>
+<p>m の符号が異なる二つの波は逆向きの回転に対応する。エネルギーには m の二乗が入るため、回転の向きでエネルギーは変わらない。</p>
+<p>m = 0 では回転の向きを区別できず、状態は一つだけだ。</p>
+<h3 id="circle">円周上の波と角運動量</h3>
+<p>平面では x、y を半径 r と方位角 φ で表す。円周上を動くときは r が一定で、φ だけが変わる。</p>
+<div class="eq" data-no-i18n>x=r\cos\varphi,\qquad y=r\sin\varphi</div>
+<div class="eq" data-no-i18n>r=\sqrt{x^2+y^2},\qquad \tan\varphi=\frac yx</div>
+<p>同じ回転エネルギーを、今度はシュレディンガー方程式から確かめよう。</p>
+<p>x を変えると r と φ が両方変わる。連鎖律で ∂ₓ を二つに分け、y にも同じ操作をする。∂ᵣ と ∂φ はそれぞれ r、φ についての偏微分を表す。</p>
+<div class="eq" data-no-i18n>\begin{aligned}\frac{\partial r}{\partial x}&amp;=\frac xr=\cos\varphi\\\frac{\partial\varphi}{\partial x}&amp;=-\frac y{r^2}=-\frac{\sin\varphi}r\end{aligned}</div>
+<div class="eq" data-no-i18n>\begin{aligned}\partial_x&amp;=\cos\varphi\,\partial_r-\frac{\sin\varphi}{r}\partial_\varphi\\\partial_y&amp;=\sin\varphi\,\partial_r+\frac{\cos\varphi}{r}\partial_\varphi\end{aligned}</div>
+<p>係数も微分しながらもう一度ずつ微分する。∂ₓ² と ∂ᵧ² を足すと混合微分が消え、半径と角度の項が残る。</p>
+<div class="eq" data-no-i18n>\begin{aligned}\nabla^2_{\rm plane}&amp;=\partial_r^2+\frac1r\partial_r+\frac1{r^2}\partial_\varphi^2\\&amp;=\frac1r\partial_r(r\partial_r)+\frac1{r^2}\partial_\varphi^2\end{aligned}</div>
+<p>半径が変わらないので第1項はゼロになる。残った第2項に −ℏ²/(2μ) を掛け、μr² を I と書く。</p>
+<div class="eq" data-no-i18n>\hat H=-\frac{\hbar^2}{2I}\frac{d^2}{d\varphi^2}</div>
+<div class="eq" data-no-i18n>\frac{d^2}{d\varphi^2}e^{im\varphi}=(im)^2e^{im\varphi}=-m^2e^{im\varphi}</div>
+<p>二階微分の負号と演算子の負号が消え、先ほどのエネルギーが得られる。</p>
+<div class="eq" data-no-i18n>L_z=m\hbar,\quad E_m=\frac{m^2\hbar^2}{2I}</div>
+
+<h3 id="sphere">円から球面へ</h3>
+<p>質量中心から見た二つの原子の回転を、相対位置のベクトル 1 本で表す。長さは結合長 r、向きが変化する。換算質量 μ を使うので、慣性モーメントは先ほどの I = μr² のままだ。</p>
+<p>平面内では、結合の向きは角度 φ 一つで決まった。三次元では結合が平面の外にも傾く。結合の一端を原点に置くと、もう一端は半径 r の球面上を動く。</p>
+<p>直交座標では、結合長が一定でも x、y、z が同時に変わる。球面極座標なら r を固定し、二つの角度 θ、φ だけで向きを追える。</p>
+<p>求めたいのは、分子が空間を自由に回るときの準位差だ。円では φ だけで波を表したが、球面では二つの角度について波の変化を調べる。</p>
+<figure class="science"><svg viewBox="0 0 400 216" aria-hidden="true">
+<path class="green" stroke-width="2" d="M165 124L165 10M165 10l3.36 6.14M165 10l-3.36 6.14"/><path class="green" stroke-width="2" d="M165 124L355 124M355 124l-6.14 3.36M355 124l-6.14 -3.36"/><path class="green" stroke-width="2" d="M165 124L61 200M61 200l2.98 -6.33M61 200l6.94 -0.91"/><text x="165" y="10" class="green" font-size="15"></text><text x="149" y="15" class="green" font-size="15">z</text><text x="372" y="128" class="green" font-size="15">y</text><text x="47" y="209" class="green" font-size="15">x</text><path class="muted" stroke-width="1.8" d="M165 124L264 161V49" stroke-dasharray="5 4"/><path class="purple" stroke-width="2" d="M165 124L264 49M264 49l-2.87 6.38M264 49l-6.92 1.03"/><circle cx="264" cy="49" r="4" class="purple" fill="currentColor"/><text x="223" y="73" class="purple" font-size="18">r</text><path class="purple" stroke-width="2" d="M165 84Q187 84 197 100M133 148Q154 174 207 140"/><text x="189" y="78" class="purple" font-size="17">θ</text><text x="168" y="181" class="purple" font-size="17">φ</text>
+</svg><figcaption>θ は z 軸から測る角度。φ は xy 平面に下ろした射影が x 軸となす方位角。</figcaption></figure>
+<p>まず結合を xy 平面に投影する。鉛直成分は r cos θ、平面上の長さは r sin θ だ。後者を φ で x 方向と y 方向に分ける。</p>
+<div class="eq" data-no-i18n>\begin{aligned}x&=r\sin\theta\cos\varphi\\ y&=r\sin\theta\sin\varphi\\ z&=r\cos\theta\end{aligned}</div>
+<h3>座標の逆変換と体積素片</h3>
+<p>原点からの距離が r、xy 平面への射影の長さが √(x² + y²) である。射影の長さと鉛直成分から極角 θ が決まる。</p>
+<div class="eq" data-no-i18n>r=\sqrt{x^2+y^2+z^2}</div>
+<div class="eq" data-no-i18n>\tan\theta=\frac{\sqrt{x^2+y^2}}{z},\quad\tan\varphi=\frac yx</div>
+<div class="eq" data-no-i18n>r\ge0,\quad 0\le\theta\le\pi,\quad 0\le\varphi&lt;2\pi</div>
+<p>角度は座標の符号を見て象限を選ぶ。φ = 2π と φ = 0 は同じ向きだ。</p>
+<p>小さな体積を考える。半径方向の長さは dr、極角方向の弧の長さは r dθ。方位角方向は半径 r sin θ の円に沿うため、弧の長さは r sin θ dφ となる。この三つを掛けたものが体積素片 dτ である。</p>
+<div class="eq" data-no-i18n>\begin{aligned}d\tau&amp;=dr\,(r\,d\theta)(r\sin\theta\,d\varphi)\\&amp;=r^2\sin\theta\,dr\,d\theta\,d\varphi\end{aligned}</div>
+
+<h3>回転に必要な微分だけを取り出す</h3>
+<p>自由に回転する分子では、向きによってポテンシャルが変わらない。その値をゼロとすると、相対運動のハミルトニアンには運動エネルギーだけが残る。</p>
+<div class="eq" data-no-i18n>\hat H=-\frac{\hbar^2}{2\mu}\nabla^2,\quad\nabla^2=\partial_x^2+\partial_y^2+\partial_z^2</div>
+<p>ここで ∂ₓ は x による偏微分を表す。x を変えると r、θ、φ が変わるので、連鎖律で三つの項に分ける。</p>
+<div class="eq" data-no-i18n>\partial_x=\frac{\partial r}{\partial x}\partial_r+\frac{\partial\theta}{\partial x}\partial_\theta+\frac{\partial\varphi}{\partial x}\partial_\varphi</div>
+<p>例えば r² = x² + y² + z² より、∂r/∂x = x/r = sin θ cos φ となる。y、z についても同様に書き換え、二階微分を足すと、距離の変化と向きの変化が分かれる。</p>
+<div class="eq" data-no-i18n>\nabla^2=\frac1{r^2}\partial_r(r^2\partial_r)+\frac{\Lambda^2}{r^2}</div>
+<p>第1項は半径方向、第2項は角度方向を表す。角度だけを含む部分を Λ² と書いた。</p>
+<div class="eq" data-no-i18n>\Lambda^2=\frac{1}{\sin\theta}\partial_\theta(\sin\theta\,\partial_\theta)+\frac{1}{\sin^2\theta}\partial_\varphi^2</div>
+<h3>偏微分の計算を追う</h3>
+<p>y と z を固定する。z = r cos θ と tan φ = y/x を x で微分し、先ほど求めた ∂r/∂x を使う。</p>
+<div class="eq" data-no-i18n>0=\cos\theta\,\partial_x r-r\sin\theta\,\partial_x\theta</div>
+<div class="eq" data-no-i18n>\partial_x\theta=\frac{\cos\theta\cos\varphi}{r}</div>
+<div class="eq" data-no-i18n>\partial_x\varphi=-\frac{y}{x^2+y^2}=-\frac{\sin\varphi}{r\sin\theta}</div>
+<p>同じ手順で三方向の微分をそろえる。</p>
+<div class="eq" data-no-i18n>\begin{aligned}\partial_x&=\sin\theta\cos\varphi\,\partial_r\\&+\frac{\cos\theta\cos\varphi}{r}\partial_\theta-\frac{\sin\varphi}{r\sin\theta}\partial_\varphi\end{aligned}</div>
+<div class="eq" data-no-i18n>\begin{aligned}\partial_y&=\sin\theta\sin\varphi\,\partial_r\\&+\frac{\cos\theta\sin\varphi}{r}\partial_\theta+\frac{\cos\varphi}{r\sin\theta}\partial_\varphi\end{aligned}</div>
+<div class="eq" data-no-i18n>\partial_z=\cos\theta\,\partial_r-\frac{\sin\theta}{r}\partial_\theta</div>
+<p>もう一度微分するときは、係数も微分する。例えば ∂ᵣ の係数 x/r、y/r、z/r から次の項が生じる。</p>
+<div class="eq" data-no-i18n>\partial_x\frac{x}{r}+\partial_y\frac{y}{r}+\partial_z\frac{z}{r}=\frac3r-\frac{r^2}{r^3}=\frac2r</div>
+<p>三方向を足すと混合微分の係数はゼロになる。残る項をまとめると、上の式と一致する。</p>
+<div class="eq" data-no-i18n>\begin{aligned}\nabla^2&=\partial_r^2+\frac2r\partial_r\\&+\frac1{r^2}\left(\partial_\theta^2+\cot\theta\,\partial_\theta+\frac{\partial_\varphi^2}{\sin^2\theta}\right)\end{aligned}</div>
+
+<p>剛体回転子では結合長 r が一定なので、波動関数は向きだけで決まる。半径方向の微分はゼロになり、残った項の μr² を慣性モーメント I に置き換えられる。</p>
+<div class="eq" data-no-i18n>\partial_r\psi=0\quad\Rightarrow\quad\nabla^2\psi=\frac{\Lambda^2\psi}{r^2}</div>
+<div class="eq" data-no-i18n>-\frac{\hbar^2}{2\mu r^2}\Lambda^2\psi=-\frac{\hbar^2}{2I}\Lambda^2\psi=E\psi</div>
+<h3>球面上で許される波とエネルギー</h3>
+<p>円周上と同じく、一周したら波動関数は元に戻る。さらに球面の両極でも値が有限で一つに決まる。この条件を満たす角度の固有関数が球面調和関数 Y である。</p>
+<p>角度を表す波動関数を Y とし、エネルギーを含む定数を β とおく。こうすると、角度の方程式を解いて β が決まれば、エネルギーも決まる。</p>
+<div class="eq" data-no-i18n>-\Lambda^2Y=\beta Y,\qquad\beta=\frac{2IE}{\hbar^2}</div>
+<h3>θ と φ で方程式を書き下す</h3>
+<p>Λ² の式を代入し、両辺に sin² θ を掛けて分母を払う。</p>
+<div class="eq" data-no-i18n>\begin{aligned}&amp;\sin\theta\,\partial_\theta(\sin\theta\,\partial_\theta Y)\\&amp;\quad+\partial_\varphi^2 Y+\beta\sin^2\theta\,Y=0\end{aligned}</div>
+
+<p>球面全体で一価かつ有限な解を選ぶと、β は J(J + 1) に限られる。J = 0, 1, 2, … は回転準位を表し、M は角運動量の z 成分を区別する。β の定義から E を求めよう。</p>
+<div class="eq" data-no-i18n>E_J=\frac{\hbar^2}{2I}\beta,\qquad\beta=J(J+1)</div>
+<details><summary>補足｜球面調和関数を代入して J = 0, 1 を確かめる</summary>
+<p>最初の二つの準位で式の読み方を確かめよう。解 Y の添字 J は回転準位、M は角運動量の z 成分を区別する。ここでは φ に依存しない M = 0 の規格化した解を使う。</p>
+<div class="eq" data-no-i18n>Y_{00}=\frac1{\sqrt{4\pi}},\quad Y_{10}=\sqrt{\frac3{4\pi}}\cos\theta</div>
+<p>定数の Y₀₀ はどの向きでも同じなので、微分するとゼロになる。Y₁₀ では cos θ の部分だけが変化する。</p>
+<div class="eq" data-no-i18n>\Lambda^2\cos\theta=\frac{1}{\sin\theta}\frac{d}{d\theta}(-\sin^2\theta)=-2\cos\theta</div>
+<p>方程式の左辺は −Λ²Y なので、元の関数に掛かる係数 β は順に 0 と 2 になる。β の式を E について解く。</p>
+<div class="eq" data-no-i18n>E=\frac{\hbar^2}{2I}\beta</div>
+<div class="eq" data-no-i18n>E_0=0,\qquad E_1=\frac{\hbar^2}{2I}\times2</div>
+</details>
+<p>角運動量の二乗を表す演算子は −ℏ²Λ² なので、同じ関係を角運動量でも書ける。</p>
+<div class="eq" data-no-i18n>\hat H=-\frac{\hbar^2}{2I}\Lambda^2=\frac{\hat L^2}{2I}</div>
+<div class="eq" data-no-i18n>\hat L^2Y_{JM}=\hbar^2J(J+1)Y_{JM}</div>
+<div class="result"><strong>三次元の回転準位</strong>
+<div class="eq" data-no-i18n>E_J=\frac{\hbar^2}{2I}J(J+1)</div>
+<div class="eq" data-no-i18n>J=0,1,2,\ldots,\qquad g_J=2J+1</div>
+</div>
+<p>外場がなければ、同じ J で磁気量子数 M が −J から J まで異なる状態はすべて同じエネルギーをもつ。この数が縮重度だ。例えば J = 1 なら M = −1、0、1 の 3 状態がある。</p>
+<h3 id="harmonics">球面調和関数の一覧（ℓ = 0～3）</h3>
+<p>角度の解を表にするときは J、M をそれぞれ ℓ、mℓ と書く。φ は方位角。± と ∓ は mℓ が正なら上の符号、負なら下の符号を選ぶ。関数全体の符号を変えても確率密度は変わらない。</p>
+<table class="model-map qdata harmonics"><thead><tr><th scope="col">ℓ</th><th scope="col">mℓ</th><th scope="col">Y(θ, φ)</th></tr></thead><tbody>
+<tr><th scope="row">0</th><td>0</td><td><div class="eq" data-no-i18n>\frac1{\sqrt{4\pi}}</div></td></tr>
+<tr><th scope="row">1</th><td>0</td><td><div class="eq" data-no-i18n>\sqrt{\frac3{4\pi}}\cos\theta</div></td></tr>
+<tr><th scope="row">1</th><td>±1</td><td><div class="eq" data-no-i18n>\mp\sqrt{\frac3{8\pi}}\sin\theta\,e^{\pm i\varphi}</div></td></tr>
+<tr><th scope="row">2</th><td>0</td><td><div class="eq" data-no-i18n>\sqrt{\frac5{16\pi}}(3\cos^2\theta-1)</div></td></tr>
+<tr><th scope="row">2</th><td>±1</td><td><div class="eq" data-no-i18n>\mp\sqrt{\frac{15}{8\pi}}\cos\theta\sin\theta\,e^{\pm i\varphi}</div></td></tr>
+<tr><th scope="row">2</th><td>±2</td><td><div class="eq" data-no-i18n>\mp\sqrt{\frac{15}{32\pi}}\sin^2\theta\,e^{\pm2i\varphi}</div></td></tr>
+<tr><th scope="row">3</th><td>0</td><td><div class="eq" data-no-i18n>\sqrt{\frac7{16\pi}}(5\cos^3\theta-3\cos\theta)</div></td></tr>
+<tr><th scope="row">3</th><td>±1</td><td><div class="eq" data-no-i18n>\mp\sqrt{\frac{21}{64\pi}}(5\cos^2\theta-1)\sin\theta\,e^{\pm i\varphi}</div></td></tr>
+<tr><th scope="row">3</th><td>±2</td><td><div class="eq" data-no-i18n>\sqrt{\frac{105}{32\pi}}\sin^2\theta\cos\theta\,e^{\pm2i\varphi}</div></td></tr>
+<tr><th scope="row">3</th><td>±3</td><td><div class="eq" data-no-i18n>\mp\sqrt{\frac{35}{64\pi}}\sin^3\theta\,e^{\pm3i\varphi}</div></td></tr>
+</tbody></table>
+
+<h3 id="rotation-lines">回転準位から吸収線へ</h3>
+<p>次に、どの二つの準位の差が光に現れるかを考える。HCl のように分子に正負の電荷の偏りがあると、回転によってその向きが変わる。このような永久双極子をもつ分子の純回転遷移では ΔJ = ±1 が許される。</p>
+<p>光を吸収すると J から J + 1 へ移る。二つのエネルギーを引くと共通の因子 J + 1 が残る。差を h で割れば吸収線の振動数がわかる。</p>
+<div class="eq" data-no-i18n>\begin{aligned}E_{J+1}-E_J&amp;=\frac{\hbar^2}{2I}(J+1)\big[(J+2)-J\big]\\&amp;=\frac{\hbar^2}{2I}(J+1)\times 2\\&amp;=\frac{\hbar^2}{I}(J+1)\end{aligned}</div>
+<div class="eq" data-no-i18n>\nu_J=\frac{E_{J+1}-E_J}{h}=\frac{h(J+1)}{4\pi^2I}</div>
+<p>ここまでで求めたのは吸収線 1 本の位置だ。実験で隣り合う 2 本の間隔を読むなら、次の線の振動数から今の振動数をもう一度引く。</p>
+<div class="eq" data-no-i18n>\Delta\nu=\nu_{J+1}-\nu_J=\frac{h}{4\pi^2 I}\big[(J+2)-(J+1)\big]</div>
+<div class="result"><strong>隣り合う吸収線の間隔</strong>
+<div class="eq" data-no-i18n>I=\mu r^2,\quad\Delta\nu=\frac h{4\pi^2I}</div>
+</div>
+<p>線間隔の半分を回転定数 B と書く。波数で表す場合は、振動数と同じように B も光速 c で割る。</p>
+<div class="result"><strong>回転定数と吸収線の位置</strong>
+<div class="eq" data-no-i18n>B=\frac{h}{8\pi^2 I},\qquad\nu_J=2B(J+1)</div>
+<div class="eq" data-no-i18n>\tilde B=\frac Bc,\qquad \tilde\nu_J=2\tilde B(J+1)</div>
+</div>
+<p>J = 0、1、2 から始まる吸収線は 2B、4B、6B に現れる。準位の間隔は広がるのに、吸収線の間隔は一様に 2B となる。</p>
+<figure class="science"><svg viewBox="0 0 400 200" aria-hidden="true">
+<path class="green" stroke-width="2" d="M32 185L178 185M178 185l-6.14 3.36M178 185l-6.14 -3.36"/><path class="green" stroke-width="2" d="M32 185L32 12M32 12l3.36 6.14M32 12l-3.36 6.14"/><text x="16" y="17" class="green" font-size="15">E</text><text x="303" y="18" class="green" font-size="15">ν</text><path class="red" stroke-width="2" d="M42 176H155"/><text x="179" y="180" class="red" font-size="13">J=0</text><path class="purple" stroke-width="2" d="M58 174L58 154M58 154l3.36 6.14M58 154l-3.36 6.14"/><path class="purple" stroke-width="2.6" d="M243 107V163"/><text x="243" y="184" class="purple" font-size="15">2B</text><path class="red" stroke-width="2" d="M42 152H155"/><text x="179" y="156" class="red" font-size="13">J=1</text><path class="purple" stroke-width="2" d="M96 150L96 106M96 106l3.36 6.14M96 106l-3.36 6.14"/><path class="purple" stroke-width="2.6" d="M300 107V163"/><text x="300" y="184" class="purple" font-size="15">4B</text><path class="red" stroke-width="2" d="M42 104H155"/><text x="179" y="108" class="red" font-size="13">J=2</text><path class="purple" stroke-width="2" d="M134 102L134 34M134 34l3.36 6.14M134 34l-3.36 6.14"/><path class="purple" stroke-width="2.6" d="M357 107V163"/><text x="357" y="184" class="purple" font-size="15">6B</text><path class="red" stroke-width="2" d="M42 32H155"/><text x="179" y="36" class="red" font-size="13">J=3</text><path class="green" stroke-width="2" d="M221 163L383 163M383 163l-6.14 3.36M383 163l-6.14 -3.36"/><path class="purple" stroke-width="2" d="M243 79L300 79M300 79l-6.14 3.36M300 79l-6.14 -3.36"/><path class="purple" stroke-width="2" d="M300 79L357 79M357 79l-6.14 3.36M357 79l-6.14 -3.36"/><text x="271" y="67" class="purple" font-size="15">2B</text><text x="329" y="67" class="purple" font-size="15">2B</text>
+</svg><figcaption>左は回転準位と吸収遷移、右は対応する吸収線。測定するのは右図の線間隔である。</figcaption></figure>
+<h3>気体 HCl の赤外スペクトル</h3>
+<figure class="science"><svg viewBox="0 0 400 209" aria-hidden="true">
+<text x="22" y="16" font-size="15" class="green">T</text>
+<text x="323" y="16" font-size="15" class="green">HCl (g)</text>
+<path class="green" stroke-width="1.6" d="M44 24V156H374"/>
+<text x="22" y="149.7" font-size="13" class="green">0.3</text>
+<path class="muted" stroke-width="0.8" d="M44 144.7H374" stroke-dasharray="3 4"/>
+<text x="22" y="115.5" font-size="13" class="green">0.5</text>
+<path class="muted" stroke-width="0.8" d="M44 110.5H374" stroke-dasharray="3 4"/>
+<text x="22" y="81.3" font-size="13" class="green">0.7</text>
+<path class="muted" stroke-width="0.8" d="M44 76.30000000000001H374" stroke-dasharray="3 4"/>
+<text x="22" y="47.1" font-size="13" class="green">0.9</text>
+<path class="muted" stroke-width="0.8" d="M44 42.099999999999994H374" stroke-dasharray="3 4"/>
+<text x="69.3846" y="175" font-size="13" class="green">3400</text>
+<path class="green" stroke-width="1.6" d="M69.38461538461539 156v4"/>
+<text x="120.154" y="175" font-size="13" class="green">3200</text>
+<path class="green" stroke-width="1.6" d="M120.15384615384616 156v4"/>
+<text x="170.923" y="175" font-size="13" class="green">3000</text>
+<path class="green" stroke-width="1.6" d="M170.9230769230769 156v4"/>
+<text x="221.692" y="175" font-size="13" class="green">2800</text>
+<path class="green" stroke-width="1.6" d="M221.69230769230768 156v4"/>
+<text x="272.462" y="175" font-size="13" class="green">2600</text>
+<path class="green" stroke-width="1.6" d="M272.46153846153845 156v4"/>
+<text x="323.231" y="175" font-size="13" class="green">2400</text>
+<path class="green" stroke-width="1.6" d="M323.2307692307692 156v4"/>
+<text x="374" y="175" font-size="13" class="green">2200</text>
+<path class="green" stroke-width="1.6" d="M374.0 156v4"/>
+<path class="purple" stroke-width="1.35" d="M374 30.2154L372.73,30.22C368.71,30.22 364.70,30.22 360.67,30.22L359.67,30.22C357.81,30.22 355.94,30.22 354.08,30.22L353.41,30.22C351.59,30.22 349.77,30.22 347.95,30.22L347.55,30.06L347.28,29.91L344.88,29.91L344.48,29.87L344.08,29.72L343.82,29.56L343.15,29.56L342.75,29.37L342.42,29.21L342.09,29.21L341.69,29.18L341.42,29.02L341.02,28.87L339.02,28.87L338.62,28.60L338.29,28.37L336.56,28.37C335.87,28.37 335.18,28.37 334.49,28.37L331.43,28.37L331.03,28.64L330.69,28.87L330.03,28.87L329.69,29.06L329.29,29.21L328.63,29.21L328.29,29.41L327.63,29.72L327.30,29.91L326.56,29.91L326.23,30.10L325.90,30.22L323.50,30.22C322.81,30.22 322.12,30.22 321.43,30.22L317.97,30.22C317.28,30.22 316.59,30.22 315.90,30.22L314.17,30.22L313.84,30.37L313.50,30.56L313.10,30.60L312.10,30.60C310.26,30.60 308.42,30.60 306.57,30.60L304.84,30.60C304.18,30.60 303.51,30.60 302.84,30.60L301.11,30.60L300.71,30.68L300.38,30.87L300.05,30.95L299.71,30.95L299.38,30.79L298.98,30.64C297.30,30.55 295.25,30.62 293.52,30.60L290.05,30.60L289.72,30.68L289.39,30.87L288.98,30.95L288.32,30.95C287.65,30.95 286.99,30.95 286.32,30.95L285.25,30.95C283.41,30.95 281.57,30.95 279.72,30.95L279.39,30.83L278.99,30.64L278.72,30.60L278.06,30.60C277.41,30.62 276.53,30.56 275.93,30.64L275.59,30.83L275.26,30.95L274.86,30.95L274.19,31.14L273.53,31.52L273.13,31.60L272.86,31.60L272.46,31.79L272.19,32.22L271.80,32.49C270.04,32.50 271.03,32.55 269.73,31.95L269.40,31.95L269.00,31.91L268.73,31.72L268.33,31.56L268.00,31.37L267.66,31.26L267.33,31.26L267.00,31.33L266.60,31.49L266.33,31.87L265.93,32.64L265.60,33.72L265.27,35.34L264.93,36.41L264.60,36.41L264.20,35.84L263.87,34.03C263.72,33.50 263.60,31.22 261.80,31.26L260.47,31.26L260.07,31.37L259.74,31.68L259.40,32.06L259.07,32.53L258.74,34.72L258.34,41.73L258.00,45.00L257.67,37.99L257.34,32.60C256.86,31.95 257.12,30.70 255.27,30.99L254.94,31.10L254.61,31.29L254.21,31.49L253.87,31.91L253.54,33.37L253.21,35.26L252.87,38.99L252.54,43.84L252.14,53.70L251.81,59.47L251.47,49.23L251.14,40.15L250.81,35.64L250.48,31.91L250.07,31.76L249.74,31.60L247.68,31.60L247.34,31.79L247.01,31.95L246.68,31.95L246.28,32.60L245.94,37.95L245.61,44.54L245.28,60.67L244.94,72.52L244.61,56.12L244.28,41.15L243.88,36.53L243.55,32.49L241.48,32.49L241.15,32.64L240.81,33.72L240.48,46.58L240.15,59.86L239.75,79.84L239.41,98.39L238.75,82.07L238.41,73.68L238.02,64.82L237.68,48.39L237.35,32.79L236.28,32.79L236.02,32.83L235.62,33.53L235.28,34.18L234.95,34.37L234.62,34.95L234.28,77.45L233.89,119.95L233.62,98.74L233.22,77.49L232.89,56.20L232.55,34.99L232.15,34.37L231.89,34.18L231.49,34.03L230.82,33.64L230.42,33.53L229.75,33.53L229.49,33.33L229.09,33.14L228.42,33.14L228.02,82.88L227.75,135.35L227.36,106.67L227.02,72.60L226.69,62.28L226.29,53.85L226.02,45.65L225.62,37.49L225.36,35.72L224.96,34.64L224.62,34.49L224.29,34.49L223.89,35.53L223.62,36.64L223.22,37.84L222.89,38.99L222.56,68.94L222.16,102.20L221.89,127.57L221.49,151.86L221.23,140.01C220.41,105.88 219.82,71.77 218.76,37.65L218.43,35.91L218.03,36.34L217.76,37.11L217.36,37.95L217.09,87.50L216.70,145.90L216.30,141.24L216.03,124.07L215.63,106.94L215.36,89.85L214.96,77.33L214.56,65.86L214.30,54.43L213.90,43.03L213.63,38.65L213.23,36.07L212.90,35.53L212.56,35.53L212.16,35.87L211.90,36.30L211.50,78.99L211.23,134.89L210.83,119.95L210.43,81.69L210.17,72.72L209.77,72.41L209.50,72.14L209.10,72.02L208.77,57.59L208.43,38.42L208.03,33.60L207.77,33.80L207.37,33.83L207.03,33.83L206.70,50.85L206.30,74.41L206.04,98.01L205.63,121.68L205.37,120.41C204.45,92.76 203.75,65.11 202.90,37.45L202.57,33.83L201.50,33.83L201.17,33.72L200.84,33.53L200.50,33.37L200.17,33.18L199.77,33.14L197.37,33.14L197.04,33.26L196.71,33.45L196.37,63.44L196.04,110.94L195.64,111.48L195.38,83.07L194.97,71.68L194.64,71.25L194.31,71.02L193.98,70.83L193.64,59.59L193.24,40.49L192.91,32.49L191.91,32.49L191.51,33.95L191.18,36.57L190.84,67.40L190.51,121.57L190.18,125.03L189.84,84.69L189.51,66.63L189.11,66.33L188.78,66.06L188.45,65.86L188.11,57.86L187.78,43.07L187.38,36.07L187.05,36.07L186.71,36.14L186.38,36.34L186.05,51.20L185.71,80.45L185.31,110.21L184.98,140.39L184.65,148.75L184.31,133.92C183.68,104.40 182.88,74.87 182.25,45.34L181.92,38.11L181.58,38.80L181.18,65.21L180.85,121.14L180.52,128.38L180.18,77.26L179.85,48.89L178.79,48.89L178.45,46.54L178.12,40.99L177.79,38.57L177.45,40.53L177.05,42.57L176.72,44.69L176.39,64.71L176.05,112.29L175.72,121.61L175.32,76.68L174.99,48.69L174.65,45.73L174.32,42.76L173.99,39.88L173.65,38.11L173.32,38.11L172.92,38.45L172.59,39.38L172.26,54.35L171.92,93.97L171.59,112.94L171.19,93.81L170.86,74.72L170.52,55.85L170.19,42.69L169.86,41.11L169.46,39.45L169.19,37.84L168.79,37.14L168.46,38.34L168.13,49.43L167.79,80.38L167.46,98.05L167.06,87.65L166.79,77.33L166.39,67.13L166.06,56.39L165.73,44.50L165.33,38.49L165.06,46.81L164.66,56.70L164.33,70.44L163.99,78.72L163.59,72.10L163.33,65.44L162.93,58.93L162.66,51.85L162.26,43.11L161.93,36.49L161.60,35.57L161.20,34.87L160.93,34.87L160.53,34.91L160.20,35.07L159.86,35.84L159.46,38.34L159.20,43.19L158.80,55.47L158.53,61.86L158.13,46.77L157.80,34.95L157.46,35.26L157.06,36.26L156.80,39.80L156.40,43.69L156.06,48.89L155.73,52.24L155.33,46.96L155.07,41.80L154.67,37.22L154.40,33.60L154.00,34.30L153.60,35.53L153.33,39.30L152.93,41.73L152.67,37.99L152.27,34.95L151.93,35.53L151.60,36.07L151.20,36.26L150.93,36.41L150.54,36.22L150.27,36.03L149.87,35.76L149.47,35.53L148.14,35.53L147.74,35.37L147.47,35.22L147.07,35.22C145.58,35.26 146.43,35.15 145.34,34.87L144.01,34.87C143.43,34.87 142.85,34.87 142.27,34.87L141.94,34.87L141.61,34.68L141.21,34.49L139.21,34.49L138.81,34.68L138.54,34.87L136.41,34.87L136.08,35.03L135.74,35.22C135.17,35.22 134.59,35.22 134.01,35.22L132.95,35.22C128.96,35.11 132.15,35.64 128.15,35.53L126.08,35.53C124.60,35.53 123.11,35.53 121.62,35.53L120.55,35.53C120.00,35.53 119.44,35.53 118.89,35.53L118.15,35.53C116.59,35.56 117.61,35.36 116.42,35.99L116.09,36.07L115.09,36.07C111.51,36.07 107.94,36.07 104.36,36.07L104.03,36.07L103.70,35.91L103.36,35.64L103.03,35.72L102.63,35.95L102.36,36.07C99.12,36.07 95.88,36.07 92.64,36.07L91.70,36.07L91.30,35.95L90.97,35.64L90.64,35.53L88.91,35.53L88.51,35.45L88.24,35.30L87.84,35.22L86.11,35.22L85.84,35.10L85.44,34.95L85.11,34.87L84.37,34.87C83.80,34.87 83.22,34.87 82.64,34.87L79.98,34.87L79.58,34.80L79.24,34.60L78.91,34.49L75.85,34.49L75.45,34.45L75.11,34.30L74.78,34.18L73.05,34.18C71.90,34.20 72.24,34.17 71.32,33.83L68.92,33.83L68.58,33.80L68.25,33.60L67.85,33.53L64.79,33.53L64.45,33.45L64.12,33.29L63.72,33.10L63.05,32.79L61.32,32.79L60.99,32.76L60.66,32.60L60.32,32.49L59.99,32.49L59.59,32.53L59.26,32.68L58.92,32.72L58.59,32.29L58.26,31.91L57.86,31.76L57.53,31.60L56.86,31.60L56.53,31.41L56.19,31.26L54.79,31.26C53.21,31.39 53.65,30.46 52.06,30.60L50.00,30.60L49.60,30.41L49.26,30.22L48.60,30.22L47.93,29.91L46.53,29.91L46.20,29.72L45.87,29.56L44.00,29.56"/>
+<text x="208" y="201" font-size="16" class="green">ν̃ / cm⁻¹</text></svg><figcaption>気体 HCl の赤外透過スペクトル。縦軸は透過率 T、横軸は波数の概略値。結合の振動と分子の回転が同時に変わるため、振動の吸収帯に細かい線が並ぶ。</figcaption></figure>
+<p>次の結合長の計算に使うのは、振動状態が変わらないマイクロ波の純回転スペクトルの線間隔である。</p>
+
+<h3 class="application" id="bond">応用｜¹H³⁵Cl の結合長</h3><p>マイクロ波スペクトルの等間隔の線の間隔は 6.26 × 10¹¹ Hz である。h = 6.626 × 10⁻³⁴ J s、μ = 1.627 × 10⁻²⁷ kg を用い、結合長を pm で有効数字 3 桁まで求める。</p>
+<p>同じ ¹H³⁵Cl の μ を使う。今度の測定値は隣り合う回転吸収線の間隔 Δν だ。まず線間隔の式を慣性モーメント I について解く。</p>
+<div class="eq" data-no-i18n>\Delta\nu=\frac h{4\pi^2 I}\quad\Rightarrow\quad I=\frac h{4\pi^2\Delta\nu}</div>
+<div class="eq" data-no-i18n>\begin{aligned}I&amp;=\frac{6.626\times10^{-34}}{4\pi^2(6.26\times10^{11})}\,\mathrm{kg\,m^2}\\&amp;=2.681\ldots\times10^{-47}\,\mathrm{kg\,m^2}\end{aligned}</div>
+<p>剛体回転子では I = μr²。μ で割り、長さなので正の平方根をとる。最後に 1 m = 10¹² pm を使う。</p>
+<div class="eq" data-no-i18n>\begin{aligned}r&amp;=\sqrt{\frac I\mu}\approx\sqrt{\frac{2.681\times10^{-47}}{1.627\times10^{-27}}}\,\mathrm m\\&amp;\approx1.284\times10^{-10}\,\mathrm m\approx128\,\mathrm{pm}\end{aligned}</div>
+<p class="takeaway">同じ分子でも、赤外吸収の波数からは結合の硬さが、回転スペクトルの線間隔からは結合長がわかる。</p>
+<p>次は、原子から出る光に戻ろう。分子の回転と同様に、電子の二つのエネルギーの差がスペクトル線 1 本の位置を決める。</p>
+</section>
+</article>
+<nav class="study-nav" aria-label="ページ下部"><a rel="prev" href="/physical/quantum/models/vibration/">前の項目</a><a class="contents-link" href="/physical/quantum/models/">目次</a><a rel="next" href="/physical/quantum/atomic-structure/">次の項目</a></nav>
+</main></body></html>

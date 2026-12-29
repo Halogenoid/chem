@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=d93a4b47717c">
-<script defer src="/assets/language.js?v=8495d46d5e13"></script>
+<script defer src="/assets/language.js?v=5a12edf8b7c0"></script>
 <link rel="stylesheet" href="/assets/layout.css?v=a41d87421186">
 <script defer src="/assets/layout.js?v=3190260ac3f5"></script>
 <!-- /chem:language -->
@@ -34,7 +34,7 @@
 <nav aria-label="上位ページ"><a href="/">化学ツール一覧</a> / <a href="/physical/">物理化学</a> / <a href="/physical/quantum/">量子化学</a></nav>
 <h1>公式一覧 <small lang="en">Formula Sheet</small></h1>
 <p>見出しを選ぶと、式の意味と導出を確認できる。h はプランク定数、ℏ = h/(2π)、c は光速、ν は振動数、ν̃ は波数。</p>
-<nav class="jump"><a href="#group0">量子力学の基礎</a><a href="#group1">一次元の箱の中の粒子</a><a href="#group2">量子力学モデル</a><a href="#group3">原子の構造</a></nav><h2 id="group0">量子力学の基礎</h2>
+<nav class="jump"><a href="#group0">量子力学の基礎</a><a href="#group1">箱の中の粒子</a><a href="#group2">調和振動子</a><a href="#rotor">剛体回転子</a><a href="#group3">原子の構造</a></nav><h2 id="group0">量子力学の基礎</h2>
 <p>光子には E = hν、物質波には λ = h/p を使う。p は運動量。</p>
 <article class="sheet panel"><section><h2><a href="/physical/quantum/fundamentals/#quanta">エネルギーの量子化</a></h2><div class="eq" data-no-i18n>E_n=nh\nu,\quad n=0,1,2,\dots</div>
 <div class="eq" data-no-i18n>E=h\nu=hc/\lambda</div>
@@ -66,7 +66,7 @@
 <div class="eq" data-no-i18n>\hat H=-\frac{\hbar^2}{2m}\frac{d^2}{dx^2}+U(x)</div>
 <p>ポテンシャル U と境界条件を決め、許される波動関数 ψ とエネルギー E を求める。</p>
 </section>
-</article><h2 id="group1">一次元の箱の中の粒子</h2>
+</article><h2 id="group1">箱の中の粒子</h2>
 <p>無限に高い壁の間で 0 ≤ x ≤ a。m は粒子の質量、a は箱の長さ、n は 1 以上の整数。</p>
 <article class="sheet panel"><section><h2><a href="/physical/quantum/models/box/#energy">エネルギー準位</a></h2><div class="eq" data-no-i18n>E_n=\frac{n^2\pi^2\hbar^2}{2ma^2}=\frac{n^2h^2}{8ma^2}</div>
 <div class="eq" data-no-i18n>E_{n+1}-E_n=(2n+1)\frac{h^2}{8ma^2}</div>
@@ -91,20 +91,18 @@
 <section><h2><a href="/physical/quantum/models/box/#absorption">共役ポリエンの光吸収</a></h2><div class="eq" data-no-i18n>\Delta E=h\nu=hc\tilde\nu</div>
 <p>π 電子を下から 2 個ずつ入れ、最も高い占有準位と次の空の準位の差をとる。</p>
 <div class="examples"><a href="/physical/quantum/models/box/#carotene">応用｜β-カロテンの吸収振動数</a></div></section>
-</article><h2 id="group2">量子力学モデル</h2>
-<p>長方形の辺は a、b。二原子分子では μ は換算質量、k は力の定数、I は慣性モーメント、r は結合長。</p>
-<article class="sheet panel"><section><h2><a href="/physical/quantum/models/#multi">多次元の箱の中の粒子</a></h2><div class="eq" data-no-i18n>E=\frac{h^2}{8m}\left(\frac{n_x^2}{a^2}+\frac{n_y^2}{b^2}\right)</div>
+<section><h2><a href="/physical/quantum/models/box/#multi">多次元の箱の中の粒子</a></h2><p>長方形の辺の長さを a、b とする。</p><div class="eq" data-no-i18n>E=\frac{h^2}{8m}\left(\frac{n_x^2}{a^2}+\frac{n_y^2}{b^2}\right)</div>
 </section>
-<section><h2><a href="/physical/quantum/models/#vibration">調和振動子</a></h2><div class="eq" data-no-i18n>\mu=\frac{m_1m_2}{m_1+m_2},\quad\omega=\sqrt{k/\mu}=2\pi\nu</div>
+</article><h2 id="group2">調和振動子</h2><p>μ は換算質量、k は力の定数。</p><article class="sheet panel"><section><h2><a href="/physical/quantum/models/vibration/#vibration">換算質量と振動準位</a></h2><div class="eq" data-no-i18n>\mu=\frac{m_1m_2}{m_1+m_2},\quad\omega=\sqrt{k/\mu}=2\pi\nu</div>
 <div class="eq" data-no-i18n>E_v=(v+\tfrac12)\hbar\omega,\quad v=0,1,2,\ldots</div>
 <div class="eq" data-no-i18n>\langle x^2\rangle=(v+\tfrac12)\frac{\hbar}{\mu\omega}=(v+\tfrac12)\frac{\hbar}{\sqrt{\mu k}}</div>
 <div class="eq" data-no-i18n>\xi=\sqrt{\frac{\mu\omega}{\hbar}}x,\qquad\langle\xi^2\rangle_0=\frac12</div>
 <div class="eq" data-no-i18n>\Delta v=\pm1,\qquad E_1-E_0=\hbar\omega=hc\tilde\nu</div>
 <div class="eq" data-no-i18n>\tilde\nu=\frac{1}{2\pi c}\sqrt{\frac k\mu},\quad k=\mu(2\pi c\tilde\nu)^2</div>
 <p>赤外吸収には双極子モーメントの変化が必要。v は振動量子数、ν は振動数、ν̃ = 1/λ は光の波数。</p>
-<div class="qlinks"><a href="/physical/quantum/models/#hermite">エルミート多項式と規格化</a><a href="/physical/quantum/models/#diatomics">二原子分子の振動波数・力の定数・結合長</a></div>
-<div class="examples"><a href="/physical/quantum/models/#mass">応用｜¹H³⁵Cl の換算質量</a><a href="/physical/quantum/models/#force">応用｜¹H³⁵Cl の力の定数</a></div></section>
-<section><h2><a href="/physical/quantum/models/#rotation">剛体回転子</a></h2>
+<div class="qlinks"><a href="/physical/quantum/models/vibration/#hermite">エルミート多項式と規格化</a><a href="/physical/quantum/models/vibration/#diatomics">二原子分子の振動波数・力の定数・結合長</a></div>
+<div class="examples"><a href="/physical/quantum/models/vibration/#mass">応用｜¹H³⁵Cl の換算質量</a><a href="/physical/quantum/models/vibration/#force">応用｜¹H³⁵Cl の力の定数</a></div></section>
+</article><h2 id="rotor">剛体回転子</h2><p>I は慣性モーメント、r は結合長。</p><article class="sheet panel"><section><h2><a href="/physical/quantum/models/rotation/#rotation">慣性モーメントと回転準位</a></h2>
 <div class="eq" data-no-i18n>I=\mu r^2,\qquad E_J=\frac{\hbar^2}{2I}J(J+1)</div>
 <div class="eq" data-no-i18n>g_J=2J+1,\quad\Delta J=\pm1</div>
 <p>吸収では J が 1 増える。準位差から 1 本の線の位置を、隣り合う線の間隔から結合長を求める。</p>
@@ -112,8 +110,8 @@
 <div class="eq" data-no-i18n>\nu_J=\frac{E_{J+1}-E_J}{h}=2B(J+1)</div>
 <div class="eq" data-no-i18n>\Delta\nu=\nu_{J+1}-\nu_J=2B=\frac h{4\pi^2I}</div>
 <div class="eq" data-no-i18n>I=\frac h{4\pi^2\Delta\nu},\quad r=\sqrt{\frac I\mu}</div>
-<div class="qlinks"><a href="/physical/quantum/models/#harmonics">球面調和関数の一覧（ℓ = 0～3）</a></div>
-<div class="examples"><a href="/physical/quantum/models/#bond">応用｜¹H³⁵Cl の結合長</a></div></section>
+<div class="qlinks"><a href="/physical/quantum/models/rotation/#harmonics">球面調和関数の一覧（ℓ = 0～3）</a></div>
+<div class="examples"><a href="/physical/quantum/models/rotation/#bond">応用｜¹H³⁵Cl の結合長</a></div></section>
 </article><h2 id="group3">原子の構造</h2>
 <p>水素原子では n₁ が下の準位、n₂ が上の準位。</p>
 <article class="sheet panel"><section><h2><a href="/physical/quantum/atomic-structure/#bohr">ボーアの原子モデル</a></h2><div class="eq" data-no-i18n>r_n=\frac{4\pi\varepsilon_0\hbar^2}{m_e e^2}n^2</div>

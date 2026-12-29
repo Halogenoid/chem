@@ -14,12 +14,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f3f7f4">
-  <title>一次元の箱の中の粒子 | Chem</title>
+  <title>箱の中の粒子 | Chem</title>
   <link rel="stylesheet" href="/organic/style.css?v=c747aaccfd39">
   <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=d93a4b47717c">
-<script defer src="/assets/language.js?v=8495d46d5e13"></script>
+<script defer src="/assets/language.js?v=5a12edf8b7c0"></script>
 <link rel="stylesheet" href="/assets/layout.css?v=a41d87421186">
 <script defer src="/assets/layout.js?v=3190260ac3f5"></script>
 <!-- /chem:language -->
@@ -32,13 +32,14 @@
 <body>
 <main class="chapter-view quantum" id="top">
 <nav aria-label="上位ページ"><a href="/">化学ツール一覧</a> / <a href="/physical/">物理化学</a> / <a href="/physical/quantum/">量子化学</a> / <a href="/physical/quantum/models/">量子力学モデル</a></nav>
-<h1>一次元の箱の中の粒子 <small lang="en">Particle in a One-Dimensional Box</small></h1>
+<h1>箱の中の粒子 <small lang="en">Particle in a Box</small></h1>
 <p>電子が動ける範囲を狭めると、吸収する光の色はどう変わるのだろう。まず、電子が一本の線の上しか動けないと考える。求めたいのは、どんなエネルギーが許されるか、そしてどこに電子が見つかりやすいかの二つだ。</p>
 
-<nav class="jump"><a href="#walls">境界条件</a><a href="#energy">エネルギー準位</a><a href="#wave">規格化と波動関数</a><a href="#probability">区間内の存在確率</a><a href="#moments">位置と運動量</a><a href="#check-uncertainty">位置と運動量の不確かさ</a><a href="#orthogonality">波動関数の直交性</a><a href="#absorption">共役ポリエンの光吸収</a><a class="reference" href="/physical/quantum/formulas/">公式一覧</a></nav>
+<nav class="jump"><a href="#walls">境界条件</a><a href="#energy">エネルギー準位</a><a href="#wave">規格化と波動関数</a><a href="#probability">区間内の存在確率</a><a href="#moments">位置と運動量</a><a href="#check-uncertainty">位置と運動量の不確かさ</a><a href="#orthogonality">波動関数の直交性</a><a href="#absorption">共役ポリエンの光吸収</a><a href="#multi">多次元の箱の中の粒子</a><a href="#tunnel">トンネル効果</a><a class="reference" href="/physical/quantum/formulas/">公式一覧</a><a class="reference" href="/physical/quantum/symbols/">記号一覧</a></nav>
 <article class="panel">
 <section id="walls">
-<h2>箱の形から境界条件を決める</h2>
+<h2>一次元の箱の中の粒子</h2>
+<h3>箱の形から境界条件を決める</h3>
 <p>質量 m の粒子を長さ a の箱に閉じ込める。箱の中ではポテンシャルエネルギーがゼロで、両端には無限に高い壁がある。</p>
 <figure class="science"><svg viewBox="0 0 400 211" aria-hidden="true">
 <rect x="43" y="28" width="63" height="120" fill="#eee6f9"/><rect x="305" y="28" width="60" height="120" fill="#eee6f9"/><path class="green" stroke-width="2" d="M36 148L384 148M384 148l-6.14 3.36M384 148l-6.14 -3.36"/><path class="green" stroke-width="2" d="M36 148L36 10M36 10l3.36 6.14M36 10l-3.36 6.14"/><text x="18" y="18" class="green" font-size="15">U(x)</text><text x="389" y="165" class="green" font-size="15">x</text><path class="purple" stroke-width="3" d="M106 19V148H305V19"/><path class="purple" stroke-width="2" d="M106 44L106 14M106 14l3.36 6.14M106 14l-3.36 6.14"/><path class="purple" stroke-width="2" d="M305 44L305 14M305 14l3.36 6.14M305 14l-3.36 6.14"/><text x="75" y="78" class="purple" font-size="22">∞</text><text x="335" y="78" class="purple" font-size="22">∞</text><text x="205" y="53" class="green" font-size="15">U(x) = 0</text><circle cx="192" cy="95" r="9" class="gold" fill="currentColor"/><text x="192" y="78" class="green" font-size="15">m</text><path class="green" stroke-width="2" d="M178 95L137 95M137 95l6.14 -3.36M137 95l6.14 3.36"/><path class="green" stroke-width="2" d="M206 95L250 95M250 95l-6.14 3.36M250 95l-6.14 -3.36"/><text x="106" y="167" class="green" font-size="15">0</text><text x="305" y="167" class="green" font-size="15">a</text><path class="muted" stroke-width="1.4" d="M106 175v16M305 175v16"/><path class="purple" stroke-width="2" d="M201 183L106 183M106 183l6.14 -3.36M106 183l6.14 3.36"/><path class="purple" stroke-width="2" d="M213 183L305 183M305 183l-6.14 3.36M305 183l-6.14 -3.36"/><text x="207" y="203" class="purple" font-size="15">a</text>
@@ -137,7 +138,7 @@
 <circle cx="132.0" cy="216" r="3" fill="#c33838"/><circle cx="212.0" cy="216" r="3" fill="#c33838"/><path d="M52 12V220M292 12V220" stroke="#286b5e" stroke-width="2"/>
 <path d="M172 12V220" stroke="#88b3a5" stroke-dasharray="4 5"/>
 <g text-anchor="middle"><text x="52" y="240">0</text><text x="172" y="240">a/2</text><text x="292" y="240">a</text></g></svg></figure></div><p>赤い点は箱の内部の節で、数は n − 1 個。波動関数の符号が変わっても、絶対値を二乗した確率密度は負にならない。紫の面積が左半分に粒子を見いだす確率を表す。</p>
-<details><summary>n = 4、5 の波形も比べる</summary>
+<h3>n = 4、5 の波形も比べる</h3>
 <figure class="science"><svg viewBox="0 0 400 194" aria-hidden="true">
 <text x="131" y="16" font-size="15" class="green">ψₙ</text>
 <text x="25" y="72" font-size="14" class="green">n = 4</text>
@@ -151,24 +152,23 @@
 <path class="green" stroke-width="1.9" d="M55,152 56.2,148.6 57.5,145.3 58.8,142.1 60,139 61.2,136.2 62.5,133.6 63.8,131.4 65,129.5 66.2,128 67.5,126.9 68.8,126.2 70,126 71.2,126.2 72.5,126.9 73.8,128 75,129.5 76.2,131.4 77.5,133.6 78.8,136.2 80,139 81.2,142.1 82.5,145.3 83.8,148.6 85,152 86.2,155.4 87.5,158.7 88.8,161.9 90,165 91.2,167.8 92.5,170.4 93.8,172.6 95,174.5 96.2,176 97.5,177.1 98.8,177.8 100,178 101.2,177.8 102.5,177.1 103.8,176 105,174.5 106.2,172.6 107.5,170.4 108.8,167.8 110,165 111.2,161.9 112.5,158.7 113.8,155.4 115,152 116.2,148.6 117.5,145.3 118.8,142.1 120,139 121.2,136.2 122.5,133.6 123.8,131.4 125,129.5 126.2,128 127.5,126.9 128.8,126.2 130,126 131.2,126.2 132.5,126.9 133.8,128 135,129.5 136.2,131.4 137.5,133.6 138.8,136.2 140,139 141.2,142.1 142.5,145.3 143.8,148.6 145,152 146.2,155.4 147.5,158.7 148.8,161.9 150,165 151.2,167.8 152.5,170.4 153.8,172.6 155,174.5 156.2,176 157.5,177.1 158.8,177.8 160,178 161.2,177.8 162.5,177.1 163.8,176 165,174.5 166.2,172.6 167.5,170.4 168.8,167.8 170,165 171.2,161.9 172.5,158.7 173.8,155.4 175,152 176.2,148.6 177.5,145.3 178.8,142.1 180,139 181.2,136.2 182.5,133.6 183.8,131.4 185,129.5 186.2,128 187.5,126.9 188.8,126.2 190,126 191.2,126.2 192.5,126.9 193.8,128 195,129.5 196.2,131.4 197.5,133.6 198.8,136.2 200,139 201.2,142.1 202.5,145.3 203.8,148.6 205,152"/>
 <path class="muted" stroke-width="1" d="M236 174h150"/>
 <path class="purple" stroke-width="1.9" d="M236,174 237.2,173.1 238.5,170.6 239.8,166.5 241,161.2 242.2,155.1 243.5,148.5 244.8,141.9 246,135.8 247.2,130.5 248.5,126.4 249.8,123.9 251,123 252.2,123.9 253.5,126.4 254.8,130.5 256,135.8 257.2,141.9 258.5,148.5 259.8,155.1 261,161.2 262.2,166.5 263.5,170.6 264.8,173.1 266,174 267.2,173.1 268.5,170.6 269.8,166.5 271,161.2 272.2,155.1 273.5,148.5 274.8,141.9 276,135.8 277.2,130.5 278.5,126.4 279.8,123.9 281,123 282.2,123.9 283.5,126.4 284.8,130.5 286,135.8 287.2,141.9 288.5,148.5 289.8,155.1 291,161.3 292.2,166.5 293.5,170.6 294.8,173.1 296,174 297.2,173.1 298.5,170.6 299.8,166.5 301,161.3 302.2,155.1 303.5,148.5 304.8,141.9 306,135.8 307.2,130.5 308.5,126.4 309.8,123.9 311,123 312.2,123.9 313.5,126.4 314.8,130.5 316,135.7 317.2,141.9 318.5,148.5 319.8,155.1 321,161.2 322.2,166.5 323.5,170.6 324.8,173.1 326,174 327.2,173.1 328.5,170.6 329.8,166.5 331,161.2 332.2,155.1 333.5,148.5 334.8,141.9 336,135.8 337.2,130.5 338.5,126.4 339.8,123.9 341,123 342.2,123.9 343.5,126.4 344.8,130.5 346,135.8 347.2,141.9 348.5,148.5 349.8,155.1 351,161.2 352.2,166.5 353.5,170.6 354.8,173.1 356,174 357.2,173.1 358.5,170.6 359.8,166.5 361,161.3 362.2,155.1 363.5,148.5 364.8,141.9 366,135.8 367.2,130.5 368.5,126.4 369.8,123.9 371,123 372.2,123.9 373.5,126.4 374.8,130.5 376,135.7 377.2,141.9 378.5,148.5 379.8,155.1 381,161.2 382.2,166.5 383.5,170.6 384.8,173.1 386,174"/></svg><figcaption>同じ長さの箱で n を一つ増やすと半波長が一つ増え、内部の節も一つ増える。</figcaption></figure>
-</details>
+
 </section>
 <section id="probability">
 <h2>区間内の存在確率</h2>
 <p>確率密度は曲線の高さ、確率は指定した区間の面積である。式（2）から、箱内の任意の区間について次の式を得る。</p>
+<div class="result"><strong>区間内の存在確率</strong>
+<div class="eq" data-no-i18n>P(u\le x\le v)=\int_u^v|\psi_n(x)|^2\,dx</div>
+</div>
+<details><summary>補足｜任意の区間の確率を積分で求める</summary>
 <p>規格化と同じ半角公式を使い、今度は箱全体の代わりに u から v まで積分する。</p>
 <div class="eq" data-no-i18n>|\psi_n|^2=\frac1a\left(1-\cos\frac{2n\pi x}a\right)</div>
 <div class="eq" data-no-i18n>b=\frac{2n\pi}{a},\quad |\psi_n|^2=\frac{1-\cos bx}{a}</div>
 <div class="eq" data-no-i18n>\int_u^v|\psi_n|^2\,dx=\frac1a\int_u^v(1-\cos bx)\,dx</div>
-<div class="result"><strong>区間内の存在確率</strong>
-<div class="eq" data-no-i18n>P(u\le x\le v)=\int_u^v|\psi_n(x)|^2\,dx</div>
-<div class="eq" data-no-i18n>=\left[\frac{x}{a}-\frac{\sin(2n\pi x/a)}{2n\pi}\right]_u^v</div>
-</div>
-<details><summary>区間の公式を導く</summary>
-<div class="eq" data-no-i18n>b=\frac{2n\pi}a</div>
 <div class="eq" data-no-i18n>\int\cos(bx)\,dx=\frac{\sin(bx)}b+C</div>
 <div class="eq" data-no-i18n>\begin{aligned}P&amp;=\frac1a\left[x-\frac{\sin bx}{b}\right]_u^v\\&amp;=\left[\frac xa-\frac{\sin(2n\pi x/a)}{2n\pi}\right]_u^v\end{aligned}</div>
 </details>
+
 <h3 class="application" id="half">応用｜箱の左半分</h3><p>長さ a の一次元の箱で、量子数 n の定常状態にある粒子を 0 から a/2 の間に見いだす確率を求める。</p>
 <p>求めるのは確率密度のグラフの左半分の面積だ。式（2）の波動関数を二乗すると、係数 √(2/a) は 2/a になる。</p>
 <div class="eq" data-no-i18n>\psi_n(x)=\sqrt{\frac2a}\sin\frac{n\pi x}a</div>
@@ -412,8 +412,48 @@
 <p>同じ準位間の遷移なら、箱が短いほど準位差が大きい。したがって吸収する光の振動数は高く、波長は短くなる。異なる分子を比べるときは、箱の長さと電子数の両方を確かめよう。</p>
 <p>箱を平面や空間に広げると、波が両端でゼロになる条件を、動ける方向ごとに使うことになる。</p>
 </section>
+<section id="multi">
+<h2>多次元の箱の中の粒子</h2>
+<p>一次元の箱では、両端を節にするために整数 n が一つ必要だった。長方形の箱では、横方向と縦方向で別々にこの条件を満たす。</p>
+
+<p>辺の長さが a、b の長方形では、波動関数を X(x)Y(y) とおける。シュレディンガー方程式を XY で割ると、各方向のエネルギーの和に分かれる。</p>
+<div class="eq" data-no-i18n>-\frac{\hbar^2}{2m}(X^{\prime\prime}Y+XY^{\prime\prime})=EXY</div>
+<div class="eq" data-no-i18n>-\frac{\hbar^2}{2m}\left(\frac{X^{\prime\prime}}X+\frac{Y^{\prime\prime}}Y\right)=E</div>
+<p>x だけを変えても、y の項と全体の E は変わらない。だから x の項も一定で、それを Eₓ とおく。残りが Eᵧ = E − Eₓ だ。各項に X、Y をそれぞれ掛け戻す。</p>
+<div class="eq" data-no-i18n>\begin{aligned}-\frac{\hbar^2}{2m}X^{\prime\prime}&amp;=E_xX\\-\frac{\hbar^2}{2m}Y^{\prime\prime}&amp;=E_yY\end{aligned}</div>
+<p>x 方向は長さ a、y 方向は長さ b の一次元の箱と同じだ。規格化した波を掛け、二つのエネルギーを足す。</p>
+<div class="eq" data-no-i18n>\sqrt{\frac2a}\sqrt{\frac2b}=\frac2{\sqrt{ab}},\quad E=E_x+E_y</div>
+<div class="result"><strong>二次元の箱の固有状態</strong>
+<div class="eq" data-no-i18n>\psi=\frac2{\sqrt{ab}}\sin\frac{n_x\pi x}a\sin\frac{n_y\pi y}b</div>
+<div class="eq" data-no-i18n>E=\frac{h^2}{8m}\left(\frac{n_x^2}{a^2}+\frac{n_y^2}{b^2}\right)</div>
+</div>
+<details><summary>補足｜正方形の箱で異なる状態が同じエネルギーをもつ理由</summary>
+<figure class="science"><svg viewBox="0 0 400 180" aria-hidden="true">
+<rect x="40" y="17" width="130" height="65" fill="#eee6f9"/><path class="green" stroke-width="2" d="M40 17h130v130h-130Z"/><path class="red" stroke-width="2" d="M40 82h130" stroke-dasharray="5 4"/><text x="105" y="55" class="purple" font-size="22">+</text><text x="105" y="123" class="green" font-size="22">−</text><text x="105" y="170" class="green" font-size="15">(1, 2)</text><rect x="235" y="17" width="65" height="130" fill="#eee6f9"/><path class="green" stroke-width="2" d="M235 17h130v130h-130Z"/><path class="red" stroke-width="2" d="M300 17v130" stroke-dasharray="5 4"/><text x="267" y="88" class="purple" font-size="22">+</text><text x="333" y="88" class="green" font-size="22">−</text><text x="300" y="170" class="green" font-size="15">(2, 1)</text>
+</svg><figcaption>横が x、縦が y。符号は波動関数の正負、赤い破線は波動関数がゼロになる節線を示す。</figcaption></figure>
+<p>箱が正方形なら、エネルギーの式で分母が共通になる。そこで図の二つの状態について分子だけを比べる。</p>
+<div class="eq" data-no-i18n>a=b:\quad 1^2+2^2=2^2+1^2=5</div>
+<p class="takeaway">正方形の箱で (1, 2) と (2, 1) のように、節線の向きが異なる二つの状態が同じエネルギーをもつのは、縮退の一例である。</p>
+</details>
+<h3>三次元の箱への拡張</h3>
+<p>三次元では、さらに z 方向の波動関数を掛け、z 方向のエネルギーを加える。</p>
+<p>各方向の量子数は独立に 1、2、3、… をとる。どれか一つを 0 にすると、その方向の正弦が常に 0 になり、波動関数全体が消えてしまう。</p>
+<div class="eq" data-no-i18n>\psi=\sqrt{\frac8{abc}}\sin\frac{n_x\pi x}a\sin\frac{n_y\pi y}b\sin\frac{n_z\pi z}c</div>
+<div class="eq" data-no-i18n>E=\frac{h^2}{8m}\left(\frac{n_x^2}{a^2}+\frac{n_y^2}{b^2}+\frac{n_z^2}{c^2}\right)</div>
+</section>
+<section id="tunnel">
+<h2>トンネル効果</h2>
+<p>これまでの箱は両側の壁が無限に高かった。片側だけを、有限の高さ U と厚さをもつ壁に変える。粒子のエネルギーが E &lt; U なら、古典力学では粒子は壁を越えられない。</p>
+<figure class="science"><svg viewBox="0 0 400 265" aria-hidden="true">
+<rect x="149" y="23" width="103" height="112" fill="#eee6f9"/><path class="green" stroke-width="2" d="M23 135L381 135M381 135l-6.14 3.36M381 135l-6.14 -3.36"/><path class="green" stroke-width="2" d="M23 135L23 12M23 12l3.36 6.14M23 12l-3.36 6.14"/><text x="12" y="15" class="green" font-size="15">U</text><text x="388" y="145" class="green" font-size="15">x</text><path class="green" stroke-width="2.5" d="M24 135H149V23H252V135H372"/><path class="red" stroke-width="1.6" d="M24 77H372" stroke-dasharray="6 5"/><text x="35" y="65" class="red" font-size="15">E</text><text x="201" y="15" class="green" font-size="15">U₀</text><text x="149" y="154" class="green" font-size="15">0</text><text x="252" y="154" class="green" font-size="15">d</text><text x="201" y="53" class="purple" font-size="15">E &lt; U₀</text><rect x="149" y="169" width="103" height="93" fill="#eee6f9"/><path class="muted" stroke-width="1.4" d="M24 216H380"/><text x="14" y="195" class="green" font-size="15">ψ</text><path class="purple" stroke-width="2" d="M25,252.00 27,251.57 29,250.23 31,248.02 33,244.99 35,241.22 37,236.80 39,231.85 41,226.50 43,220.88 45,215.14 47,209.41 49,203.86 51,198.62 53,193.81 55,189.58 57,186.02 59,183.23 61,181.27 63,180.21 65,180.05 67,180.81 69,182.48 71,185.00 73,188.31 75,192.33 77,196.95 79,202.06 81,207.53 83,213.21 85,218.96 87,224.64 89,230.10 91,235.20 93,239.80 95,243.80 97,247.09 99,249.58 101,251.22 103,251.96 105,251.78 107,250.68 109,248.70 111,245.88 113,242.30 115,238.05 117,233.23 119,227.98 121,222.42 123,216.69 125,210.95 127,205.33 129,199.99 131,195.06 133,190.66 135,186.91 137,183.90 139,181.72 141,180.40 143,180.00 145,180.52 147,181.94 149,184.24"/><path class="purple" stroke-width="2" d="M149,184.24 151,185.54 153,186.80 155,188.00 157,189.15 159,190.25 161,191.31 163,192.33 165,193.30 167,194.23 169,195.13 171,195.99 173,196.81 175,197.60 177,198.36 179,199.08 181,199.78 183,200.45 185,201.09 187,201.70 189,202.29 191,202.85 193,203.39 195,203.91 197,204.41 199,204.88 201,205.34 203,205.78 205,206.20 207,206.60 209,206.99 211,207.36 213,207.72 215,208.06 217,208.38 219,208.70 221,209.00 223,209.29 225,209.56 227,209.83 229,210.08 231,210.32 233,210.56 235,210.78 237,211.00 239,211.20 241,211.40 243,211.59 245,211.77 247,211.94 249,212.11 251,212.27"/><path class="purple" stroke-width="2" d="M251,212.27 253,212.32 255,212.46 257,212.69 259,213.01 261,213.40 263,213.86 265,214.38 267,214.93 269,215.51 271,216.11 273,216.70 275,217.28 277,217.82 279,218.31 281,218.75 283,219.12 285,219.40 287,219.60 289,219.71 291,219.72 293,219.64 295,219.47 297,219.20 299,218.86 301,218.44 303,217.96 305,217.43 307,216.86 309,216.27 311,215.67 313,215.09 315,214.52 317,213.99 319,213.52 321,213.11 323,212.77 325,212.51 327,212.35 329,212.27 331,212.30 333,212.41 335,212.62 337,212.92 339,213.29 341,213.73 343,214.23 345,214.78 347,215.35 349,215.95 351,216.54 353,217.12 355,217.68 357,218.19 359,218.64 361,219.03 363,219.33 365,219.56 367,219.69 369,219.73 371,219.67 373,219.52 375,219.28 377,218.96 379,218.56"/>
+</svg><figcaption>上は障壁とエネルギー、下は波動関数の模式図。紫色の領域で波は急に途切れずに減衰し、右側に小さな透過波が続く。</figcaption></figure>
+<p>壁の手前の波だけでなく、壁の中と反対側の波も境界で滑らかにつなぐ。有限の厚さなら反対側にも波が残り、粒子が通り抜ける確率が生じる。壁の中に波が入り込むことと、壁を抜けることを区別しよう。</p>
+<p class="takeaway">粒子のエネルギー E が壁の高さ U より低くても、壁の中で波動関数は急には消えず、反対側に粒子が見つかることがある。これがトンネル効果である。E と U をそれぞれ一定に保つと、壁が薄いほど透過確率は大きい。</p>
+<details><summary>補足｜障壁の中で波が減衰する理由</summary>
+<p>箱の中では ψ″ は ψ の負の定数倍だった。壁の中では U が E を上回り、符号が反転する。このため、正弦波の代わりに指数関数が解になる。</p>
+<div class="eq" data-no-i18n>\begin{aligned}-\frac{\hbar^2}{2m}\psi^{\prime\prime}&amp;=(E-U)\psi\\\psi^{\prime\prime}&amp;=\frac{2m(U-E)}{\hbar^2}\psi\end{aligned}</div>
+</details>
+</section>
 </article>
-<nav class="study-nav" aria-label="ページ下部"><a rel="prev" href="/physical/quantum/fundamentals/">前の項目</a><a class="contents-link" href="/physical/quantum/">目次</a><a rel="next" href="/physical/quantum/models/#multi">次の項目</a></nav>
-</main>
-</body>
-</html>
+<nav class="study-nav" aria-label="ページ下部"><a rel="prev" href="/physical/quantum/fundamentals/">前の項目</a><a class="contents-link" href="/physical/quantum/models/">目次</a><a rel="next" href="/physical/quantum/models/vibration/">次の項目</a></nav>
+</main></body></html>
