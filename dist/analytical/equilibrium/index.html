@@ -17,12 +17,12 @@
 <title>化学平衡の基礎 | Chem</title>
 <link rel="stylesheet" href="/organic/style.css?v=c747aaccfd39">
 <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
-<link rel="stylesheet" href="/analytical/analysis.css?v=4dcdd011732c">
+<link rel="stylesheet" href="/analytical/analysis.css?v=26a2ddae6fd2">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=d93a4b47717c">
-<script defer src="/assets/language.js?v=a8354698daca"></script>
-<link rel="stylesheet" href="/assets/layout.css?v=b76a227fbac6">
-<script defer src="/assets/layout.js?v=3190260ac3f5"></script>
+<script defer src="/assets/language.js?v=034c4f88cdfd"></script>
+<link rel="stylesheet" href="/assets/layout.css?v=a568ebc98419">
+<script defer src="/assets/layout.js?v=6b6f9fa8c6d3"></script>
 <!-- /chem:language -->
 <script defer src="/assets/directory-return.js?v=428e5ed4fcbb"></script>
 <link rel="stylesheet" href="/vendor/katex-0.16.22/katex.min.css?v=b075123b50e5">
@@ -30,7 +30,10 @@
 <script defer src="/physical/quantum/lesson.js?v=0651d31ce87a"></script>
 <script defer src="/analytical/notation.js?v=b9b16a4b6145"></script>
 <script defer src="../math.js?v=b27cd5ec8ffa"></script>
-<script defer src="../lab.js?v=7317c496674e"></script>
+<script defer src="../lab.js?v=8004e980d150"></script>
+<link rel="stylesheet" href="/assets/formula-keys.css?v=4f5358830726">
+<script defer src="/analytical/formula-data.js?v=48ae25f487ae"></script>
+<script defer src="/assets/formula-keys.js?v=c0ec4ffacb78"></script>
 </head>
 <body>
 <main class="chapter-view">
@@ -42,7 +45,7 @@
 <p>平衡に達しても、正反応と逆反応は続く。両者の速度が等しくなると、各成分の濃度は一定になる。濃度が互いに等しいとは限らない。</p>
 
 <div class="reaction"><div class="eq" data-no-i18n>a\mathrm{A}+b\mathrm{B} \rightleftharpoons  c\mathrm{C}+d\mathrm{D}</div></div>
-<div class="key-formula">
+<div class="key-formula" data-formula="equilibrium" data-symbols="eq species bracket powers">
 <div class="eq" data-no-i18n>K=\frac{[\mathrm C]^c[\mathrm D]^d}{[\mathrm A]^a[\mathrm B]^b}</div>
 </div>
 <p>角括弧は平衡濃度を表す。生成物を分子に、反応物を分母に置く。各濃度の指数は反応式の係数に等しい。</p>
@@ -58,7 +61,7 @@
 <div class="eq" data-no-i18n>\begin{aligned}v_+&amp;=k_+[\mathrm A]^a[\mathrm B]^b\\{}v_-&amp;=k_-[\mathrm C]^c[\mathrm D]^d\end{aligned}</div>
 <p>平衡では二つの速度が等しい。生成物と反応物の濃度を左辺にまとめ、速度定数の比を右辺に残す。</p>
 <div class="eq" data-no-i18n>k_+[\mathrm A]^a[\mathrm B]^b=k_-[\mathrm C]^c[\mathrm D]^d</div>
-<div class="key-formula">
+<div class="key-formula" data-formula="rates" data-symbols="eq rates species bracket powers">
 <div class="eq" data-no-i18n>\frac{[\mathrm C]^c[\mathrm D]^d}{[\mathrm A]^a[\mathrm B]^b}=\frac{k_+}{k_-}=K</div>
 </div>
 <p>多段階反応の速度式は反応機構に依存する。全体の反応式の係数から反応次数を決めることはできない。</p>
@@ -75,19 +78,19 @@
 <h3>反応式から平衡定数を選ぶ</h3>
 <p>純固体と希薄水溶液中の水は、活量を 1 として平衡定数の式から省く。</p>
 <p>平衡定数は一般に K と表し、反応の種類を添字で区別する。下の式では活量係数を 1 と近似し、各濃度には mol/L で表した数値を代入する。</p>
-<div class="constant"><strong>酸解離定数</strong>
+<div class="constant" data-formula="acid-constant" data-symbols="ka ha proton base bracket arrow"><strong>酸解離定数</strong>
 <div class="eq" data-no-i18n>\mathrm{HA} \rightleftharpoons  \mathrm{H}^++\mathrm{A}^-</div>
 <div class="eq" data-no-i18n>K_a=\frac{[\mathrm{H}^+][\mathrm{A}^-]}{[\mathrm{HA}]}</div></div>
-<div class="constant"><strong>溶解度積</strong>
+<div class="constant" data-formula="solubility-product" data-symbols="ksp solid ions charge bracket arrow"><strong>溶解度積</strong>
 <div class="eq" data-no-i18n>\mathrm{MA}(s) \rightleftharpoons  \mathrm{M}^{n+}+\mathrm{A}^{n-}</div>
 <div class="eq" data-no-i18n>K_{\rm sp}=[\mathrm{M}^{n+}][\mathrm{A}^{n-}]</div></div>
-<div class="constant"><strong>生成定数</strong>
+<div class="constant" data-formula="formation" data-symbols="kf metal ligand ligands charges complex arrow"><strong>生成定数</strong>
 <div class="eq" data-no-i18n>\mathrm{M}^{n+}+a\mathrm{L}^{b-} \rightleftharpoons  \mathrm{ML}_a^{(n-ab)+}</div>
 <div class="eq" data-no-i18n>K_f=\frac{[\mathrm{ML}_a^{(n-ab)+}]}{[\mathrm{M}^{n+}][\mathrm{L}^{b-}]^a}</div></div>
-<div class="constant"><strong>反応平衡定数（酸化還元）</strong>
+<div class="constant" data-formula="redox" data-symbols="redox red ox bracket arrow"><strong>反応平衡定数（酸化還元）</strong>
 <div class="eq" data-no-i18n>\mathrm{A}_{\rm red}+\mathrm{B}_{\rm ox} \rightleftharpoons  \mathrm{A}_{\rm ox}+\mathrm{B}_{\rm red}</div>
 <div class="eq" data-no-i18n>K_{\rm eq}=\frac{[\mathrm{A}_{\rm ox}][\mathrm{B}_{\rm red}]}{[\mathrm{A}_{\rm red}][\mathrm{B}_{\rm ox}]}</div></div>
-<div class="constant"><strong>分配係数</strong>
+<div class="constant" data-formula="partition" data-symbols="kd org aq arrow"><strong>分配係数</strong>
 <div class="eq" data-no-i18n>\mathrm{A}(\mathrm{aq}) \rightleftharpoons  \mathrm{A}(\mathrm{org})</div>
 <div class="eq" data-no-i18n>K_D=\frac{[\mathrm{A}]_{\rm org}}{[\mathrm{A}]_{\rm aq}}</div></div>
 <p>錯体では配位子 L の数 a が指数になる。分配では同じ化学種 A の有機相と水相での濃度を比べる。</p>
@@ -148,7 +151,7 @@
 
 
 <p>難溶性塩の固体が十分に残る系に、B⁻ を含む可溶性塩を加える。加えた B⁻ の濃度を c、溶けた AB の濃度を s とし、活量係数は 1 とする。</p>
-<div class="reaction"><div class="eq" data-no-i18n>\mathrm{AB}(s) \rightleftharpoons  \mathrm{A}^++\mathrm{B}^-</div></div><div class="key-formula">
+<div class="reaction"><div class="eq" data-no-i18n>\mathrm{AB}(s) \rightleftharpoons  \mathrm{A}^++\mathrm{B}^-</div></div><div class="key-formula" data-formula="common-ion" data-symbols="salt solubility common">
 <div class="eq" data-no-i18n>K_{\rm eq}=K_{\rm sp}=s(s+c)</div>
 </div>
 <details class="practice"><summary><span>共通イオン濃度と溶解度のグラフを見る</span></summary>
@@ -195,7 +198,7 @@
 <section class="panel" id="activity">
 <h2>イオン強度と活量</h2><p>μ はイオン強度、Cᵢ はイオン i の濃度、zᵢ はその電荷数。すべてのイオンについて、濃度に電荷数の二乗を掛けて足し、合計を 2 で割る。</p>
 
-<div class="key-formula">
+<div class="key-formula" data-formula="ionic-strength" data-symbols="ionic sum ciIon zi ai fi">
 <div class="eq" data-no-i18n>\mu=\frac12\sum_i C_i z_i^2,\qquad a_i=f_i C_i</div>
 </div><p class="hint">aᵢ はイオン i の活量、fᵢ はその活量係数。Cᵢ には mol/L での数値を使う。</p>
 
@@ -216,7 +219,7 @@
 </div></details>
 <details class="practice"><summary><span>0.10 mol/L KCl の平均活量係数を求める</span></summary><div>
 <p>25 °C の拡張デバイ・ヒュッケル式で、μ は mol/L、イオンサイズ αᵢ は Å での数値を用いる。K⁺ と Cl⁻ はともに αᵢ = 3 Å と仮定する。</p>
-<div class="key-formula">
+<div class="key-formula" data-formula="debye-huckel" data-symbols="log fi zi ionic size">
 <div class="eq" data-no-i18n>-\log_{10} f_i\approx\frac{0.51z_i^2\sqrt{\mu}}{1+0.33\alpha_i\sqrt{\mu}}</div>
 </div>
 <div class="eq" data-no-i18n>\mu=0.10\,\mathrm{mol/L},\qquad-\log_{10} f_i\approx0.123</div>
@@ -230,7 +233,7 @@
 <p>AB の解離を例に、各活量 aᵢ に fᵢ Cᵢ を代入する。濃度は mol/L での数値を用い、添字 A、B はそれぞれ A⁺、B⁻ を指す。</p>
 <div class="eq" data-no-i18n>\begin{aligned}K_{\rm eq}&amp;=\frac{[\mathrm A^+][\mathrm B^-]}{[\mathrm{AB}]}\\{}K_{\rm eq}^0&amp;=\frac{a_{\rm A}a_{\rm B}}{a_{\rm AB}}\\{}&amp;=\frac{f_{\rm A}[\mathrm A^+]\,f_{\rm B}[\mathrm B^-]}{f_{\rm AB}[\mathrm{AB}]}\\{}&amp;=\frac{f_{\rm A}f_{\rm B}}{f_{\rm AB}}K_{\rm eq}\end{aligned}</div>
 <p>濃度平衡定数について解き直すと、活量係数の比が逆になる。中性の AB の活量係数を 1 と近似すれば、分母に二つのイオンの活量係数だけが残る。</p>
-<div class="key-formula">
+<div class="key-formula" data-formula="activity-constant" data-symbols="conditional factors thermo">
 <div class="eq" data-no-i18n>K_{\rm eq}=\frac{f_{\rm AB}}{f_{\rm A}f_{\rm B}}K_{\rm eq}^0</div>
 </div>
 <div class="eq" data-no-i18n>f_{\rm AB}\approx1\quad\Rightarrow\quad K_{\rm eq}\approx\frac{K_{\rm eq}^0}{f_{\rm A}f_{\rm B}}</div>

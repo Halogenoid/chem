@@ -6561,7 +6561,6 @@
  "平衡濃度の求め方": "Finding equilibrium concentrations",
  "物質収支と電荷均衡": "Mass and charge balances",
  "イオン強度と活量": "Ionic strength and activity",
- "酸 20.00 mL を同じモル濃度の NaOH で滴定する。酸を切り替えて、半当量点と当量点の pH を比べよう。": "Titrate 20.00 mL of acid with NaOH of equal molarity. Switch acids to compare the pH at half-equivalence and equivalence.",
  "酸の種類": "Acid",
  "半当量点": "Half-equivalence",
  "酢酸と酢酸イオンの量がほぼ等しくなり、pH ≈ pKₐ。強酸にはこの関係を使わない。": "Acetic acid and acetate are present in nearly equal amounts, so pH ≈ pKₐ. This does not apply to a strong acid.",
@@ -7575,5 +7574,13 @@
  "正弦波は 1 波長で位相が 2π 進むので kλ = 2π。したがって長さ a の弦には半波長が n 個入る。円軌道では 1 周に波長が整数個入ったが、弦では両端を節にすればよい。": "The phase of a sine wave advances by 2π over one wavelength, so kλ = 2π. A string of length a fits n half wavelengths. The circular orbit required whole wavelengths around the loop, whereas a string needs nodes at both ends.",
  "ラザフォードの原子模型で電子が原子核の周りを回ると、運動の向きは絶えず変わる。古典電磁気学では、このような電子は光を放ってエネルギーを失う。安定な原子と決まった振動数の輝線をどう説明すればよいだろう。": "In Rutherford’s model an electron orbiting the nucleus continually changes direction. Classical electrodynamics predicts that such an electron radiates energy. How can atoms remain stable and emit lines at definite frequencies?",
  "ボーアの量子条件で使った ℏ = h/(2π) を代入すると、下限 h/(4π) は ℏ/2 になる。": "Using ℏ = h/(2π) from the Bohr quantization condition gives the same bound h/(4π) in the form ℏ/2.",
- "星印は複素共役を表す。ψ が複素数でも、共役を掛ければ実数で 0 以上になる。確率密度の曲線の下で、全領域の面積が 1 になるようにする。": "The star denotes complex conjugation. Even for complex ψ, multiplying by its conjugate gives a nonnegative real number. After normalization the total area under the probability density is 1."
+ "星印は複素共役を表す。ψ が複素数でも、共役を掛ければ実数で 0 以上になる。確率密度の曲線の下で、全領域の面積が 1 になるようにする。": "The star denotes complex conjugation. Even for complex ψ, multiplying by its conjugate gives a nonnegative real number. After normalization the total area under the probability density is 1.",
+ "量子化学と分析化学に式ごとの記号解説を加え、目次のショートカットと滴定曲線の比較機能を追加しました。": "Added symbol explanations for equations in quantum and analytical chemistry, a shortcut to page contents and a titration curve comparison.",
+ "記号": "Symbols",
+ "現在地": "You are here",
+ "単独表示": "Single curve",
+ "比較する": "Compare",
+ "酸 20.00 mL を同じモル濃度の NaOH で滴定する。比較では酢酸と塩酸を別々に滴定し、同じ添加量での pH を示す。": "Titrate 20.00 mL of acid with NaOH of equal molarity. Compare the pH of separate acetic acid and hydrochloric acid samples at the same volume of added NaOH.",
+ "10 mL は半当量点、20 mL は当量点。": "Half-equivalence is at 10 mL and equivalence at 20 mL.",
+ "換算質量": "Reduced mass"
 }

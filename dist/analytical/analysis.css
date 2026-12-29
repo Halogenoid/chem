@@ -100,3 +100,17 @@ input:focus-visible,select:focus-visible,summary:focus-visible {outline:2px soli
   .panel .eq,.panel .key-formula,.constant {break-inside:avoid}
   .panel .eq {overflow:visible}
 }
+
+.titration-mode {display:flex;gap:.35rem}
+.titration-mode button {margin:0;min-height:2.5rem;flex:1;border:1px solid #89b1a5;color:#195c4e;background:white}
+.titration-mode button[aria-pressed=true] {background:#286b5e;color:white;font-weight:bold}
+.lab label[hidden] {display:none}
+.paired-ph .result {display:grid;grid-template-columns:1fr 1fr}
+.paired-ph .result>div {font-variant-numeric:tabular-nums}
+.paired-ph .result>div>span::before {content:"";display:inline-block;width:1.6rem;margin-right:.35rem;vertical-align:middle;border-top:3px solid #286b5e}
+.paired-ph .result>div+div>span::before {border-top:3px dashed #744497}
+.paired-ph .result>div:first-child b {color:#286b5e}
+.paired-ph .result>div+div b {color:#744497}
+@media (prefers-reduced-motion:no-preference) {
+  .titration-mode button {transition:color .16s,background-color .16s}
+}

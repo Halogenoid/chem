@@ -3,16 +3,16 @@ from pathlib import Path
 import colorsys, re, html, sys
 from collections import defaultdict
 roles = dict(row.split(' ',1) for row in """AD8BD5 选择性示意图 · 排除路径
-744497 反应中心、弯箭头、量子化学重点公式
+744497 反应中心、弯箭头、量子化学重点公式、盐酸滴定曲线（虚线）
 F7F2FC 量子化学 · 公式背景
 9265B4 微孔板 · 紫色溶液
 DAC9EC 微孔板 · 浅紫色溶液
-286B5E 首页骨架、坐标轴
+286B5E 首页骨架、坐标轴、乙酸滴定曲线（实线）
 347266 有机栏目 · 分子骨架
 18824C 断裂键 · 绿色虚线
 C63536 生成键 · 红色实线
 C33838 首页氧原子、能级
-DC8B30 八面体中心原子、箱中粒子、质心
+DC8B30 八面体中心原子、箱中粒子、质心、滴定当量点
 88B3A5 八面体后侧棱线
 89B1A5 电子配置 · 轨道边框
 19775F s 轨道

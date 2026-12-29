@@ -1,0 +1,200 @@
+# key | TeX | expression | unit | ja | zh | en
+# @section:TeX inherits the symbol, unit and all meanings from physical-symbols.tsv.
+[quantum]
+h|@constants:h|6.626\times10^{-34}
+hb|@constants:\hbar|h/(2\pi)
+light|@constants:c|2.998\times10^8
+R|@constants:R|8.314
+me|@constants:m_e|9.109\times10^{-31}
+charge|@constants:e|1.6022\times10^{-19}
+eps|@constants:\varepsilon_0|8.854\times10^{-12}
+pi|@math:\pi|3.14159\ldots
+photon|@waves:E|h\nu
+lambda|@waves:\lambda|
+nu|@waves:\nu|
+wv|@waves:\tilde\nu|1/\lambda
+angular|@waves:k|2\pi/\lambda
+omega|@waves:\omega|2\pi\nu
+work|@waves:\Phi|
+kmax|@waves:K_{\max}|h\nu-\Phi
+m|@waves:m|
+speed|@waves:v|
+mom|p|mv|kg·m·s⁻¹|非相対論的な運動量の大きさ|非相对论动量的大小|Magnitude of nonrelativistic momentum
+rn|r_n|n^2r_1|m|水素の第 n 軌道の半径|氢原子第 n 条轨道半径|Radius of hydrogen orbit n
+enH|E_n|E_1/n^2|J|水素の第 n 準位のエネルギー|氢原子第 n 能级的能量|Energy of level n in hydrogen
+principal|@atom:n|1,2,3,\ldots
+levels|@atom:n_1,\ n_2|n_2>n_1
+ryd|@atom:\tilde R_{\rm H}|1.097\times10^7
+distX|\Delta x||m|位置の標準偏差|位置的标准差|Standard deviation of position
+distP|\Delta p_x||kg·m·s⁻¹|運動量の x 成分の標準偏差|动量 x 分量的标准差|Standard deviation of momentum along x
+wave|@state:\psi|
+star|@state:\psi^*|
+rho|\rho(x)|\lvert\psi(x)\rvert^2|m⁻¹|位置 x での確率密度|位置 x 处的概率密度|Probability density at x
+x|x||m|位置座標|位置坐标|Position
+dx|dx||m|位置 x について積分する微小幅|沿 x 积分的微小宽度|Infinitesimal width along x
+whole|\int_{-\infty}^{\infty}||—|全空間で積分すると全確率は 1|在整个空间积分，总概率为 1|Integrate over all space for total probability 1
+op|\hat A||@observable|物理量 A の演算子。右の波動関数に作用する|物理量 A 的算符，作用于右侧波函数|Operator for A acting on the wavefunction to its right
+eig|\alpha||@observable|演算子の固有値|算符的本征值|Eigenvalue of the operator
+mean|\langle A\rangle||@observable|測定値の確率加重平均|测量结果按概率加权的平均值|Probability-weighted mean of measurements
+integral|\int||—|波動関数の定義域全体で積分する|对波函数的整个定义域积分|Integrate over the full domain of the wavefunction
+pressure|@gas:p|nRT/V
+volume|@gas:V|
+amount|@gas:n|
+temp|@gas:T|
+partial|(\partial p/\partial V)_{n,T}|-p/V|Pa·m⁻³|物質量と温度を固定した圧力の変化率|固定物质的量和温度时压强随体积的变化率|Rate of change of pressure with volume at fixed amount and temperature
+opP|@state:\hat p_x|-i\hbar\,d/dx
+px|p_x|\hbar k|kg·m·s⁻¹|平面波の運動量の x 成分|平面波的动量 x 分量|Momentum of the plane wave along x
+H|@state:\hat H|
+energy|E||J|定常状態のエネルギー|定态能量|Energy of the stationary state
+U|@state:U(x)|
+dd|\psi''|d^2\psi/dx^2|m⁻⁵ᐟ²|位置についての 2 階微分|波函数对位置的二阶导数|Second derivative with respect to position
+kn|@box:k_n|n\pi/a
+ln|\lambda_n|2a/n|m|第 n 状態の波長|第 n 个态的波长|Wavelength in state n
+boxN|n|1,2,3,\ldots|1|箱の状態を区別する量子数|区分箱中各态的量子数|Quantum number of the box state
+width|a||m|一次元の箱の幅|一维箱的宽度|Width of the box
+enBox|E_n|n^2h^2/(8ma^2)|J|箱の第 n 準位のエネルギー|箱中第 n 能级的能量|Energy of box level n
+next|E_{n+1}||J|一つ上の準位のエネルギー|相邻较高能级的能量|Energy of the next higher level
+wn|\psi_n(x)||m⁻¹ᐟ²|状態 n の規格化した波動関数|第 n 态的归一化波函数|Normalized wavefunction in state n
+prob|@state:P|0\le P\le1
+bounds|@box:u,\ v|0\le u\le v\le a
+area|\int_u^v||—|下限 u から上限 v まで積分|从下限 u 积分到上限 v|Integrate from lower limit u to upper limit v
+density|\lvert\psi_n\rvert^2||m⁻¹|波動関数の絶対値の二乗。位置の確率密度|波函数模的平方，即位置概率密度|Squared modulus, the position probability density
+avgX|\langle x\rangle|a/2|m|位置の期待値|位置期望值|Mean position
+avgP|\langle p_x\rangle|0|kg·m·s⁻¹|運動量の期待値|动量期望值|Mean momentum
+squareX|\langle x^2\rangle||m²|位置を二乗してから平均した値|位置平方的期望值|Mean of the squared position
+squareP|\langle p_x^2\rangle||kg²·m²·s⁻²|運動量を二乗してから平均した値|动量平方的期望值|Mean of the squared momentum
+sigX|\sigma_x||m|位置の標準偏差|位置的标准差|Standard deviation of position
+sigP|\sigma_{p_x}||kg·m·s⁻¹|運動量の標準偏差|动量的标准差|Standard deviation of momentum
+ortho|\int_0^a||—|箱の左端から右端まで積分|从箱左端积分到右端|Integrate across the entire box
+wj|\psi_j^*||m⁻¹ᐟ²|状態 j の波動関数の複素共役|第 j 态波函数的复共轭|Complex conjugate of the state j wavefunction
+delta|@box:\delta_{jn}|0,1
+gap|@state:\Delta E|h\nu
+planeWave|\psi||m⁻¹|二次元で規格化した波動関数|二维归一化波函数|Wavefunction normalized in two dimensions
+xy|x,y||m|二つの方向の位置座標|两个方向上的位置坐标|Position along each axis
+sides|@box:a,\ b|
+nxy|n_x,n_y|1,2,3,\ldots|1|各方向で独立に選ぶ量子数|两个方向各自独立的量子数|Independent quantum numbers along the two axes
+masses|@vibration:m_1,\ m_2|
+reduced|@vibration:\mu|m_1m_2/(m_1+m_2)
+spring|@vibration:k|
+vib|@vibration:v|0,1,2,\ldots
+vGap|@vibration:\Delta v|\pm1
+ev|@vibration:E_v|(v+\tfrac12)\hbar\omega
+zero|E_0|\hbar\omega/2|J|基底状態の零点エネルギー|基态零点能|Ground-state zero-point energy
+shift|@vibration:x|
+shiftAvg|\langle x\rangle|0|m|平衡位置からの変位の平均|相对平衡位置的平均位移|Mean displacement from equilibrium
+shiftSq|\langle x^2\rangle||m²|変位の二乗平均|位移平方的平均值|Mean squared displacement
+xi|@vibration:\xi|\sqrt{\mu\omega/\hbar}\,x
+xi0|\langle\xi^2\rangle_0|1/2|1|添字 0 は基底状態での平均を示す|下标 0 表示在基态取平均|Mean square in the ground state, indicated by 0
+x0|\langle x^2\rangle_0|\hbar/(2\mu\omega)|m²|基底状態での変位の二乗平均|基态的均方位移|Mean squared displacement in the ground state
+absorb|\Delta E|\hbar\omega|J|基底状態から第 1 励起状態への吸収エネルギー|从基态到第一激发态吸收的能量|Energy absorbed from the ground to the first excited state
+rotE|E_J||J|回転準位 J のエネルギー|转动能级 J 的能量|Energy of rotational level J
+J|J|0,1,2,\ldots|1|回転量子数|转动量子数|Rotational quantum number
+deg|g_J|2J+1|1|縮重度。同じエネルギーの状態数|简并度，即同一能量的状态数|Degeneracy, the number of states at the same energy
+inertia|@rotation:I|\mu r^2
+bond|@rotation:r|
+spacing|\Delta\nu|h/(4\pi^2I)|Hz|隣り合う回転吸収線の振動数差|相邻转动吸收线的频率差|Frequency spacing of adjacent rotational lines
+B|B|h/(8\pi^2I)|Hz|振動数で表した回転定数|用频率表示的转动常数|Rotational constant in frequency units
+Bwave|\tilde B|B/c|m⁻¹|波数で表した回転定数|用波数表示的转动常数|Rotational constant in wavenumber units
+freqJ|\nu_J|2B(J+1)|Hz|J から J+1 への遷移振動数|从 J 到 J+1 的跃迁频率|Transition frequency from J to J+1
+waveJ|\tilde\nu_J|\nu_J/c|m⁻¹|同じ遷移の吸収波数|同一跃迁的吸收波数|Absorption wavenumber of the same transition
+
+[analytical]
+conc|c|n/V|mol/L|溶液 1 L 当たりの溶質の物質量|每升溶液所含溶质的物质的量|Amount of solute per litre of solution
+dens|\rho||g/mL|溶液の密度。1000 倍で g/L に換算|溶液密度，乘 1000 换算为 g/L|Solution density. Multiply by 1000 for g/L
+molar|M||g/mol|溶質のモル質量|溶质的摩尔质量|Molar mass of the solute
+wt|w|0\le w\le100|%|質量百分率。100 で割ると質量分率|质量百分数，除以 100 得质量分数|Mass percentage. Divide by 100 for mass fraction
+solute|n|c_1V_1|mol|希釈で変わらない溶質の物質量|稀释前后不变的溶质物质的量|Amount of solute conserved during dilution
+c1|c_1,c_2||mol/L|順に原液と希釈後の濃度|依次为原液和稀释后的浓度|Stock and diluted concentrations, respectively
+v1|V_1,V_2||L|原液の採取量と希釈後の全体積|所取原液体积和稀释后总体积|Stock aliquot volume and final total volume
+ci|95\%\,\mathrm{CI}||@sample|母平均の 95% 信頼区間|总体均值的 95% 置信区间|95% confidence interval for the population mean
+mean|\bar x|\sum_i x_i/n|@sample|標本平均|样本均值|Sample mean
+critical|t^*|t_{0.975,n-1}|1|自由度 n−1 の両側 95% 臨界値|自由度为 n−1 的双侧 95% 临界值|Two-sided 95% critical t value with n−1 degrees of freedom
+sd|s||@sample|標本標準偏差|样本标准差|Sample standard deviation
+count|n|n\ge2|1|測定値の個数|测量次数|Number of observations
+q|Q|0\le Q\le1|1|外れ値候補の隔たりと全範囲の比|可疑值与相邻值的差距占极差的比例|Gap next to the suspect value divided by the range
+gap|\Delta||@sample|疑わしい端の値と隣の値の差の絶対値|可疑端点与邻值之差的绝对值|Absolute gap between the suspect endpoint and its neighbour
+limits|x_{\max},x_{\min}||@sample|最大値と最小値|最大值和最小值|Largest and smallest measurements
+F|F|s_B^2/s_A^2|1|B の分散を A の分散で割った比|B 组方差与 A 组方差之比|Ratio of variance B to variance A
+variances|s_B^2,s_A^2||@variance|各群の標本分散|各组样本方差|Sample variances of the two groups
+df|\mathrm{df}|(n_B-1,n_A-1)|1|分子、分母の順の自由度|按分子、分母顺序排列的自由度|Degrees of freedom for numerator then denominator
+counts|n_B,n_A||1|B 群と A 群の測定数|B 组和 A 组的测量次数|Sample sizes for B and A
+measured|x||@sample|測定値|测量值|Measured value
+ref|x_0|x_0\ne0|@sample|参照値。分母には絶対値を使う|参考值，分母取其绝对值|Reference value. Use its absolute value in the denominator
+calX|x|(y-b)/m|mg/L|求める試料の濃度|待测样品浓度|Unknown sample concentration
+signal|y|mx+b|@signal|試料の信号|样品信号|Sample signal
+intercept|b||@signal|検量線の切片。濃度 0 での予測信号|校准曲线截距，即零浓度处的预测信号|Intercept, predicted signal at zero concentration
+slope|m|m\ne0|@slope|検量線の傾き。縦線で囲むと絶対値|校准曲线斜率，两侧竖线表示绝对值|Calibration slope. Vertical bars give the absolute value
+lod|\mathrm{LOD}|3s_b/\lvert m\rvert|mg/L|検出限界の目安|检出限估计值|Estimated limit of detection
+loq|\mathrm{LOQ}|10s_b/\lvert m\rvert|mg/L|定量限界の目安|定量限估计值|Estimated limit of quantification
+blank|s_b||@signal|ブランク信号の標準偏差|空白信号的标准差|Standard deviation of the blank signal
+cx|c_x||mg/L|添加前の試料濃度|加标前的原样浓度|Original sample concentration
+cs|c_s||mg/L|標準液の濃度|标准溶液的浓度|Standard solution concentration
+vs|V_s||mL|加えた標準液の体積|加入的标准溶液体积|Volume of standard added
+vx|V_x||mL|両方に共通の試料採取量|两份溶液中相同的取样体积|Volume of sample in each aliquot
+signals|S_0,S_1||@signal|同じ最終体積での無添加、添加後の補正信号|相同终体积下未加标和加标后的校正信号|Corrected signals without and with the spike at equal final volumes
+eq|K||1|平衡定数。ここでは濃度を 1 mol/L で割って使う|平衡常数，此处浓度除以 1 mol/L 后代入|Equilibrium constant using concentrations relative to 1 mol/L
+species|\mathrm{A,B,C,D}||—|A、B は反応物、C、D は生成物|A、B 是反应物，C、D 是产物|A and B are reactants, C and D are products
+powers|a,b,c,d||1|各物質の反応係数。濃度の指数になる|各物种的化学计量数，作为浓度的指数|Stoichiometric coefficients used as exponents
+rates|k_+,k_-||@order|正反応と逆反応の速度定数。この速度式を仮定した場合|正逆反应速率常数，比值关系限于所示速率式|Forward and reverse rate constants for the assumed rate laws
+bracket|[\,\,]||mol/L|括弧内の化学種の平衡濃度。式には mol/L での数値を使う|括号内物种的平衡浓度，代入以 mol/L 表示的数值|Equilibrium concentration of the enclosed species. Use its numerical value in mol/L
+arrow|\rightleftharpoons||—|正逆両方向に進む可逆反応|正逆两个方向都能发生的可逆反应|Reversible reaction proceeding in both directions
+ka|K_a|[\mathrm H^+][\mathrm A^-]/[\mathrm{HA}]|1|酸解離定数。希薄溶液での近似|酸解离常数，采用稀溶液近似|Acid dissociation constant, dilute solution approximation
+ha|\mathrm{HA}||—|解離前の酸|未解离的酸|Undissociated acid
+proton|\mathrm H^+||—|水中の水素イオンの略記|水溶液中氢离子的简写|Shorthand for the aqueous hydrogen ion
+base|\mathrm A^-||—|HA が水素イオンを放した共役塩基|HA 失去氢离子后的共轭碱|Conjugate base left when HA loses a proton
+ksp|K_{\rm sp}|[\mathrm M^{n+}][\mathrm A^{n-}]|1|1 対 1 の塩の溶解度積。濃度は 1 mol/L 基準|一比一型盐的溶度积，浓度按 1 mol/L 归一化|Solubility product for a 1:1 salt, concentrations relative to 1 mol/L
+solid|\mathrm{MA}(s)||—|純固体。活量は 1 なので積に含めない|纯固体，活度为 1，略去不写|Pure solid, omitted because its activity is 1
+ions|\mathrm M^{n+},\mathrm A^{n-}||—|溶けて生じる陽イオンと陰イオン|溶解产生的阳离子和阴离子|Cation and anion released on dissolution
+charge|n|1,2,\ldots|1|陽イオンと陰イオンの電荷数の絶対値|正负离子电荷数的绝对值|Magnitude of each ionic charge number
+kf|K_f|\frac{[\mathrm{ML}_a^{(n-ab)+}]}{[\mathrm M^{n+}][\mathrm L^{b-}]^a}|1|錯体の生成定数。濃度は 1 mol/L 基準|配合物生成常数，浓度按 1 mol/L 归一化|Formation constant using concentrations relative to 1 mol/L
+metal|[\mathrm M^{n+}]||mol/L|配位していない金属イオンの濃度|游离金属离子浓度|Free metal ion concentration
+ligand|[\mathrm L^{b-}]||mol/L|結合していない配位子の濃度|游离配体浓度|Free ligand concentration
+ligands|a|1,2,\ldots|1|金属 1 個に結合する配位子の数|每个金属离子结合的配体数|Number of ligands bound per metal ion
+charges|n,b||1|金属の電荷数は +n、配位子は −b|金属电荷数为 +n，配体为 −b|Metal charge number +n and ligand charge number −b
+complex|[\mathrm{ML}_a^{(n-ab)+}]||mol/L|錯イオンの濃度。電荷数は n−ab|配离子浓度，其净电荷数为 n−ab|Complex concentration. The net charge number is n−ab
+redox|K_{\rm eq}|\frac{[\mathrm A_{\rm ox}][\mathrm B_{\rm red}]}{[\mathrm A_{\rm red}][\mathrm B_{\rm ox}]}|1|この酸化還元反応の平衡定数|该氧化还原反应的平衡常数|Equilibrium constant for this redox reaction
+red|\mathrm A_{\rm red},\mathrm B_{\rm red}||—|各物質の還元形。A の還元形が電子を渡す|各自的还原态，A 的还原态给出电子|Reduced forms. Reduced A donates electrons
+ox|\mathrm A_{\rm ox},\mathrm B_{\rm ox}||—|各物質の酸化形。B の酸化形が電子を受け取る|各自的氧化态，B 的氧化态接受电子|Oxidized forms. Oxidized B accepts electrons
+kd|K_D|[\mathrm A]_{\rm org}/[\mathrm A]_{\rm aq}|1|同じ化学種の分配係数。有機相を分子にとる|同一物种的分配系数，有机相在分子|Partition coefficient of one species, organic phase on top
+org|[\mathrm A]_{\rm org}||mol/L|有機相中の A の平衡濃度（分子）|有机相中 A 的平衡浓度（分子）|Equilibrium concentration of A in the organic phase (numerator)
+aq|[\mathrm A]_{\rm aq}||mol/L|水相中の A の平衡濃度（分母）|水相中 A 的平衡浓度（分母）|Equilibrium concentration of A in water (denominator)
+salt|K_{\rm eq},K_{\rm sp}|s(s+c)|1|この溶解平衡の定数。s と c は mol/L での数値|该溶解平衡的常数，代入 s、c 以 mol/L 表示的数值|Solubility product using numerical values of s and c in mol/L
+solubility|s||mol/L|塩 AB のモル溶解度|盐 AB 的摩尔溶解度|Molar solubility of AB
+common|c||mol/L|あらかじめ加えた共通イオンの濃度|预先加入的共同离子浓度|Initial concentration of the common ion
+ionic|\mu|\tfrac12\sum_i C_i z_i^2|mol/L|イオン強度。全イオンの電荷数の二乗で重み付けする|离子强度，按各离子电荷数的平方加权|Ionic strength, weighted by squared charge numbers
+sum|\sum_i||—|全てのイオン種 i について足す|对所有离子种类 i 求和|Sum over all ionic species i
+ciIon|C_i||mol/L|イオン i の濃度。活量の式では 1 mol/L を基準にする|离子 i 的浓度，计算活度时以 1 mol/L 为基准|Concentration of ion i, relative to 1 mol/L for activity
+zi|z_i||1|イオン i の符号付き電荷数|离子 i 带符号的电荷数|Signed charge number of ion i
+ai|a_i|f_i C_i|1|イオン i の活量|离子 i 的活度|Activity of ion i
+fi|f_i||1|イオン i の活量係数|离子 i 的活度系数|Activity coefficient of ion i
+size|\alpha_i||Å|イオンサイズのパラメーター|离子尺寸参数|Ion size parameter
+log|\log_{10}||—|10 を底とする対数|以 10 为底的对数|Base-ten logarithm
+conditional|K_{\rm eq}|[\mathrm A^+][\mathrm B^-]/[\mathrm{AB}]|1|濃度平衡定数。1 mol/L 基準でイオン強度に依存|浓度平衡常数，以 1 mol/L 为基准，随离子强度变化|Concentration constant relative to 1 mol/L, dependent on ionic strength
+thermo|K_{\rm eq}^0|a_{\rm A}a_{\rm B}/a_{\rm AB}|1|上付き 0 は活量で定義した熱力学的平衡定数を表す|上标 0 表示用活度定义的热力学平衡常数|Superscript 0 denotes the thermodynamic constant defined using activities
+factors|f_{\rm AB},f_{\rm A},f_{\rm B}||1|未解離の AB と生成イオン A⁺、B⁻ の活量係数|未解离的 AB 和产物离子 A⁺、B⁻ 的活度系数|Activity coefficients of intact AB and the ions A⁺ and B⁻
+acetic|K_a(\mathrm{HOAc})|1.75\times10^{-5}|1|酢酸の酸解離定数。ここでは 25 °C の値|乙酸的酸解离常数，此处取 25 °C 下的值|Acid dissociation constant of acetic acid at 25 °C
+hoac|\mathrm{HOAc}|\mathrm{CH_3COOH}|—|酢酸の略記|乙酸的简写|Abbreviation for acetic acid
+oac|\mathrm{OAc}^-|\mathrm{CH_3COO}^-|—|酢酸イオン。酢酸の共役塩基|乙酸根离子，乙酸的共轭碱|Acetate ion, the conjugate base of acetic acid
+ph|\mathrm{pH}|-\log_{10}a_{\mathrm H^+}|1|水素イオン活量の負の常用対数。希薄溶液では濃度の数値で近似|氢离子活度的负常用对数，稀溶液中可用浓度数值近似|Negative base-ten logarithm of hydrogen ion activity, approximated using concentration in dilute solutions
+poh|\mathrm{pOH}|-\log_{10}a_{\mathrm{OH}^-}|1|水酸化物イオン活量の負の常用対数|氢氧根离子活度的负常用对数|Negative base-ten logarithm of hydroxide ion activity
+pkw|\mathrm pK_w|-\log_{10}K_w|1|水のイオン積の負の常用対数。25 °C で約 14.00|水的离子积的负常用对数，25 °C 时约为 14.00|Negative base-ten logarithm of the water ion product, about 14.00 at 25 °C
+kw|K_w|\approx 1.0\times10^{-14}|1|水のイオン積。25 °C での値|水的离子积，取 25 °C 下的值|Ion product of water at 25 °C
+acetate|K_b(\mathrm{OAc}^-)|K_w/K_a(\mathrm{HOAc})|1|酢酸イオンの塩基解離定数|乙酸根离子的碱解离常数|Base dissociation constant of acetate
+weakX|x|[\mathrm H^+]|mol/L|平衡での水素イオン濃度。近似では C より十分小さい|平衡氢离子浓度，近似要求远小于 C|Equilibrium hydrogen ion concentration, assumed much smaller than C
+weakC|C||mol/L|弱酸の初濃度。式には mol/L での数値を使う|弱酸的初始浓度，代入以 mol/L 表示的数值|Initial weak acid concentration. Use the numerical value in mol/L
+pka|\mathrm pK_a|-\log_{10}K_a|1|酸解離定数の負の常用対数|酸解离常数的负常用对数|Negative base-ten logarithm of the acid dissociation constant
+cb|C_B||mol/L|弱塩基の初濃度。対数には mol/L での数値を使う|弱碱初始浓度，取以 mol/L 表示的数值求对数|Initial weak base concentration. Take the log of its numerical value in mol/L
+conjugate|\mathrm pK_a|-\log_{10}K_a|1|弱塩基の共役酸についての値|此处指弱碱的共轭酸的值|Value for the conjugate acid of the weak base
+kb|K_b|K_w/K_a|1|同じ共役酸塩基対の塩基解離定数|同一共轭酸碱对中碱的解离常数|Base dissociation constant for the same conjugate pair
+pkb|\mathrm pK_b|-\log_{10}K_b|1|塩基解離定数の負の常用対数|碱解离常数的负常用对数|Negative base-ten logarithm of the base dissociation constant
+pk|\mathrm pK|-\log_{10}K|1|平衡定数 K の負の常用対数|平衡常数 K 的负常用对数|Negative base-ten logarithm of an equilibrium constant K
+nBase|n(\mathrm A^-)||mol|中和後にある共役塩基の物質量|中和后共轭碱的物质的量|Amount of conjugate base after neutralization
+nAcid|n(\mathrm{HA})||mol|中和後に残る弱酸の物質量|中和后剩余弱酸的物质的量|Amount of weak acid remaining after neutralization
+hydrogen|[\mathrm H^+]||mol/L|水素イオン濃度。式では mol/L での数値を使う|氢离子浓度，代入以 mol/L 表示的数值|Hydrogen ion concentration. Use its numerical value in mol/L
+steps|K_1,K_2||1|両性種を生じる段階と、そこからさらに解離する段階の酸解離定数|生成两性物种及其继续解离的两步酸解离常数|Acid constants for forming the amphiprotic species and its subsequent dissociation
+psteps|\mathrm pK_1,\mathrm pK_2|-\log_{10}K_1,\,-\log_{10}K_2|1|各段階の酸解離定数の負の常用対数|两步酸解离常数各自的负常用对数|Negative base-ten logarithms of the two dissociation constants
+ratio|r|x/y|1|塩基形と酸形の濃度比|碱式与酸式的浓度比|Ratio of base form to acid form
+phosX|x|[\mathrm{HPO}_4^{2-}]|mol/L|リン酸水素イオンの濃度|磷酸氢根离子浓度|Hydrogen phosphate concentration
+phosY|y|[\mathrm{H_2PO}_4^-]|mol/L|リン酸二水素イオンの濃度|磷酸二氢根离子浓度|Dihydrogen phosphate concentration
+phosPK|\mathrm pK_2|7.12|1|リン酸の第 2 段階の条件付きの値|本算例中磷酸第二步解离的条件值|Conditional value for the second dissociation of phosphoric acid
+phosMu|\mu|3x+y|mol/L|ナトリウムイオンも含めたイオン強度|计入钠离子的离子强度|Ionic strength including sodium ions

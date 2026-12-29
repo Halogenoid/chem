@@ -35,16 +35,125 @@
   top.setAttribute('aria-label', top.title);
   top.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>';
   main.append(top);
+  // Reuse the visible chapter links, including the current language and filter.
+  const index = main.querySelector('nav:is(.jump,.contents,.topics)');
+  const sections = [...index?.querySelectorAll('a[href^="#"]') || []]
+    .map(link => ({link, target:document.getElementById(link.hash.slice(1))}))
+    .filter(item => item.target);
+  const visible = () => sections.filter(({link,target}) =>
+    link.getClientRects().length && target.getClientRects().length);
+  let trigger;
+  if (sections.length > 1 && window.HTMLDialogElement) {
+    const dialog = document.createElement('dialog');
+    dialog.className = 'chapter-dialog';
+    dialog.id = 'chapter-dialog';
+    dialog.setAttribute('aria-labelledby','chapter-title');
+    dialog.innerHTML = '<header><strong id="chapter-title">このページの目次</strong><button type="button" aria-label="閉じる">×</button></header><div></div>';
+    const list = dialog.querySelector('div');
+    document.body.append(dialog);
+    trigger = document.createElement('button');
+    trigger.className = 'back-to-top chapter-trigger';
+    trigger.type = 'button';
+    trigger.hidden = true;
+    trigger.title = 'このページの目次';
+    trigger.setAttribute('aria-label',trigger.title);
+    trigger.setAttribute('aria-haspopup','dialog');
+    trigger.setAttribute('aria-controls',dialog.id);
+    trigger.innerHTML = '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11"/></svg>';
+    main.append(trigger);
+    trigger.addEventListener('click', () => {
+      trigger.focus({preventScroll:true});
+      const entries = visible();
+      const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      const current = atEnd ? entries.at(-1) :
+        entries.filter(({target}) => target.getBoundingClientRect().top <= innerHeight * .22).pop() || entries[0];
+      list.replaceChildren();
+      for (const item of entries) {
+        const {link,target} = item;
+        const a = document.createElement('a');
+        a.href = link.hash;
+        const label = document.createElement('span');
+        label.dataset.noI18n = '';
+        label.textContent = (link.querySelector('strong') || link).textContent.trim();
+        a.append(label);
+        if (item === current) {
+          a.setAttribute('aria-current','location');
+          const badge = document.createElement('small');
+          badge.textContent = '現在地';
+          a.append(badge);
+        }
+        a.addEventListener('click', e => {
+          if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+          dialog.close();
+          if (target instanceof HTMLDetailsElement) target.open = true;
+          // Let the native fragment navigation finish before moving keyboard focus.
+          requestAnimationFrame(() => {
+            const heading = target.querySelector(':scope > :is(h2,h3,h4,summary),:scope > header > h2') || target;
+            if (!heading.matches('summary,[tabindex]')) heading.tabIndex = -1;
+            heading.focus({preventScroll:true});
+          });
+        });
+        list.append(a);
+      }
+      dialog.showModal();
+      const active = list.querySelector('[aria-current]');
+      if (active) list.scrollTop = active.offsetTop - (list.clientHeight - active.offsetHeight)/2;
+    });
+    dialog.querySelector('button').onclick = () => dialog.close();
+    dialog.addEventListener('click', e => {
+      if (e.target !== dialog) return;
+      const r = dialog.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+    });
+  }
+  // Keep the floating pair clear of the controls and readouts in the right margin.
+  // Observe visible obstacles only, including tables opened after initial load.
+  const nearby = new Set();
+  if (trigger && window.IntersectionObserver) {
+    const observer = new IntersectionObserver(entries => {
+      for (const item of entries) {
+        if (item.isIntersecting) nearby.add(item.target);
+        else nearby.delete(item.target);
+      }
+      refresh();
+    });
+    document.addEventListener('DOMContentLoaded', () => {
+      const targets = 'input,select,button:not(.back-to-top),.formula-scroll,.eq,canvas,.lab .bar';
+      main.querySelectorAll(targets).forEach(node => observer.observe(node));
+    });
+  }
   const refresh = () => {
     const hide = scrollY < innerHeight || main.offsetHeight < innerHeight * 2;
     if (top.hidden !== hide) top.hidden = hide;
+    if (trigger) {
+      const hidden = main.offsetHeight < innerHeight * 2 || index.getBoundingClientRect().bottom > 0 || visible().length < 2;
+      if (trigger.hidden !== hidden) trigger.hidden = hidden;
+      if (hidden) main.classList.remove('tools-above');
+      if (!hidden && !trigger.matches(':focus-visible') && !top.matches(':focus-visible')) {
+        const {left,right,height} = trigger.getBoundingClientRect();
+        const margin = height * 2.7;
+        let lower = false, upper = false;
+        for (const el of nearby) {
+          const rect = el.getBoundingClientRect();
+          if (rect.right <= left + 1 || rect.left >= right || rect.bottom <= 0 || rect.top >= innerHeight) continue;
+          if (rect.bottom > innerHeight - margin) lower = true;
+          if (rect.top < margin) upper = true;
+        }
+        main.classList.toggle('tools-above',lower && !upper);
+      }
+    }
   };
   top.addEventListener('click', () => {
     window.scrollTo({top: 0, behavior: 'instant'});
     main.querySelector('.site-toolbar a')?.focus({preventScroll: true});
     refresh();
   });
-  window.addEventListener('scroll', refresh, {passive:true});
+  let pending = false;
+  window.addEventListener('scroll', () => {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(() => { pending = false; refresh(); });
+  }, {passive:true});
   window.addEventListener('resize', refresh);
   window.addEventListener('pageshow', refresh);
   new ResizeObserver(refresh).observe(main);

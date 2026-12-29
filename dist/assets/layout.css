@@ -212,3 +212,21 @@ main nav a.home-link {
   vertical-align: middle;
 }
 main nav.end { align-items: center; }
+
+main .chapter-trigger:not([hidden]) {bottom:calc(4.1rem + env(safe-area-inset-bottom,0px))}
+html:has(.chapter-dialog[open]) {overflow:hidden}
+dialog.chapter-dialog {
+  padding:0;width:min(25rem,92vw);background:white;color:#193e37;
+  border:1px solid #bfd5c9;border-radius:1rem;
+}
+.chapter-dialog::backdrop {background:rgba(25,62,55,.35)}
+.chapter-dialog header {display:flex;align-items:center;justify-content:space-between;padding:.5rem .75rem .5rem 1.2rem;border-bottom:1px solid #d7e5dd}
+.chapter-dialog button {padding:0;border:none;border-radius:50%;width:2.6rem;height:2.6rem;font-size:1.45rem;background:#edf5ee;color:#195c4e;cursor:pointer}
+.chapter-dialog > div {position:relative;padding:.5rem;max-height:60vh;max-height:60dvh;overflow:auto;overscroll-behavior:contain}
+.chapter-dialog a {display:flex;align-items:center;justify-content:space-between;gap:.6rem;color:#195c4e;padding:.75rem;border-radius:.55rem;text-decoration:none;line-height:1.4;overflow-wrap:anywhere}
+.chapter-dialog a[aria-current] {background:#edf5ee;font-weight:650}
+.chapter-dialog small {flex-shrink:0;font-weight:500}
+.chapter-dialog a:hover,.chapter-dialog button:hover {background:#dbede3}
+
+main.tools-above .back-to-top:not([hidden]) {bottom:auto;top:calc(4.1rem + env(safe-area-inset-top,0px))}
+main.tools-above .chapter-trigger:not([hidden]) {top:calc(1rem + env(safe-area-inset-top,0px))}

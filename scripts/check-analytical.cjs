@@ -26,6 +26,10 @@ for(const c of [.001,.01,.1]){
     assert.ok(list.every((p,i)=>!i||p>list[i-1]));
   }
 }
+// Compare the same two independent samples at half-equivalence and equivalence.
+for(const [volume,acetic,hcl] of [[10,'4.757','1.477'],[20,'8.728','7.000']]){
+  assert.deepEqual([0,1].map(acid=>math.titration(volume,.1,acid).toFixed(3)),[acetic,hcl]);
+}
 // The paired weak-acid and weak-base examples use Ka = Kb = 1.75e-5.
 near(math.solute(2,1e-3),3.9072,0.00005);
 near(math.solute(3,1e-3),10.0928,0.00005);

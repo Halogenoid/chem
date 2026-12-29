@@ -17,12 +17,12 @@
 <title>データ処理と統計 | Chem</title>
 <link rel="stylesheet" href="/organic/style.css?v=c747aaccfd39">
 <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
-<link rel="stylesheet" href="/analytical/analysis.css?v=4dcdd011732c">
+<link rel="stylesheet" href="/analytical/analysis.css?v=26a2ddae6fd2">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=d93a4b47717c">
-<script defer src="/assets/language.js?v=a8354698daca"></script>
-<link rel="stylesheet" href="/assets/layout.css?v=b76a227fbac6">
-<script defer src="/assets/layout.js?v=3190260ac3f5"></script>
+<script defer src="/assets/language.js?v=034c4f88cdfd"></script>
+<link rel="stylesheet" href="/assets/layout.css?v=a568ebc98419">
+<script defer src="/assets/layout.js?v=6b6f9fa8c6d3"></script>
 <!-- /chem:language -->
 <script defer src="/assets/directory-return.js?v=428e5ed4fcbb"></script>
 <link rel="stylesheet" href="/vendor/katex-0.16.22/katex.min.css?v=b075123b50e5">
@@ -30,7 +30,10 @@
 <script defer src="/physical/quantum/lesson.js?v=0651d31ce87a"></script>
 <script defer src="/analytical/notation.js?v=b9b16a4b6145"></script>
 <script defer src="../math.js?v=b27cd5ec8ffa"></script>
-<script defer src="../lab.js?v=7317c496674e"></script>
+<script defer src="../lab.js?v=8004e980d150"></script>
+<link rel="stylesheet" href="/assets/formula-keys.css?v=4f5358830726">
+<script defer src="/analytical/formula-data.js?v=48ae25f487ae"></script>
+<script defer src="/assets/formula-keys.js?v=c0ec4ffacb78"></script>
 </head>
 <body>
 <main class="chapter-view">
@@ -45,14 +48,14 @@
 <label><span>Q検定の対象</span><select name="end"><option value="0">最大値</option><option value="1">最小値</option></select></label></div>
 <div class="answer" aria-live="polite"></div><button type="reset">初期値に戻す</button></form>
 <div class="eq" data-no-i18n>s^2=\frac{\sum_{i=1}^n(x_i-\bar x)^2}{n-1}</div>
-<div class="key-formula">
+<div class="key-formula" data-formula="confidence" data-symbols="ci mean critical sd count">
 <div class="eq" data-no-i18n>95\%\,\mathrm{CI}:\quad\bar x\pm t^*\frac{s}{\sqrt n}</div>
 </div>
 <div class="eq" data-no-i18n>\mathrm{RSD}=\frac{s}{\lvert\bar x\rvert}\times100\%\quad(\bar x\ne0)</div>
 <p>相対標準偏差 RSD は平均値の大きさに対するばらつき。平均が 0 に近いと不安定になり、0 では定義できない。</p>
 <p class="hint">t* は自由度 n − 1 の t 分布の 97.5 パーセンタイル。</p>
 <p class="hint">正規母集団を仮定し、母分散が未知の場合の区間。同じ手順を何度も繰り返すと、作った区間の約95%が母平均を含む。</p>
-<h3>外れ値と Dixon の Q 検定</h3><div class="key-formula">
+<h3>外れ値と Dixon の Q 検定</h3><div class="key-formula" data-formula="q-test" data-symbols="q gap limits">
 <div class="eq" data-no-i18n>Q=\frac{\Delta}{x_{\max}-x_{\min}}</div>
 </div>
 <p>端の疑わしい1点と隣の値との差が Δ。ここでは 3～10 個の測定値で簡易 Q 検定を行う。判定後も元の値は残し、測定記録と原因を確認する。</p>
@@ -68,7 +71,7 @@
 <label><span>平均値の比較</span><select name="kind"><option value="0">等分散を仮定</option><option value="1">等分散を仮定しない</option><option value="2">対応あり</option></select></label></div>
 <div class="answer" aria-live="polite"></div><button type="reset">初期値に戻す</button></form>
 <dl class="pairs"><div><dt>F</dt><dd>B の分散を A の分散で割る。自由度も分子、分母の順に並べる。</dd></div><div><dt>Welch</dt><dd>分散が等しいと仮定できないときに使う。F 検定で有意差がなくても等分散の証明にはならない。</dd></div><div><dt>対応あり</dt><dd>同じ試料を二つの方法で測った場合など、組ごとの差を検定する。入力順をそろえる。</dd></div></dl>
-<div class="key-formula">
+<div class="key-formula" data-formula="f-test" data-symbols="F variances df counts">
 <div class="eq" data-no-i18n>F=\frac{s_B^2}{s_A^2},\quad \mathrm{df}=(n_B-1,n_A-1)</div>
 </div>
 <p>初期値では F ≈ 1.886。自由度 (5, 5) で上側 5% 点は 5.05。両側 5% 検定では左右の裾に 2.5% ずつ割り当てるため、上限は上側 2.5% 点の約 7.15 となる。ここでは両側の p 値で判定する。</p>
@@ -85,7 +88,7 @@
 <h2>誤差と有効数字</h2>
 <h3 id="relative-error">相対誤差</h3>
 <p>測定値を x、真値または基準値を x₀ とする。測定値から基準値を引いた差を、基準値の絶対値で割る。基準値が 0 のときは定義できない。</p>
-<div class="key-formula">
+<div class="key-formula" data-formula="relative-error" data-symbols="measured ref">
 <div class="eq" data-no-i18n>\frac{x-x_0}{|x_0|}\times100\%</div>
 </div>
 <div class="eq" data-no-i18n>\frac{9.80-10.00}{|10.00|}\times100\%=-2.0\%</div>

@@ -17,12 +17,12 @@
 <title>分析の品質保証 | Chem</title>
 <link rel="stylesheet" href="/organic/style.css?v=c747aaccfd39">
 <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
-<link rel="stylesheet" href="/analytical/analysis.css?v=4dcdd011732c">
+<link rel="stylesheet" href="/analytical/analysis.css?v=26a2ddae6fd2">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=d93a4b47717c">
-<script defer src="/assets/language.js?v=a8354698daca"></script>
-<link rel="stylesheet" href="/assets/layout.css?v=b76a227fbac6">
-<script defer src="/assets/layout.js?v=3190260ac3f5"></script>
+<script defer src="/assets/language.js?v=034c4f88cdfd"></script>
+<link rel="stylesheet" href="/assets/layout.css?v=a568ebc98419">
+<script defer src="/assets/layout.js?v=6b6f9fa8c6d3"></script>
 <!-- /chem:language -->
 <script defer src="/assets/directory-return.js?v=428e5ed4fcbb"></script>
 <link rel="stylesheet" href="/vendor/katex-0.16.22/katex.min.css?v=b075123b50e5">
@@ -30,7 +30,10 @@
 <script defer src="/physical/quantum/lesson.js?v=0651d31ce87a"></script>
 <script defer src="/analytical/notation.js?v=b9b16a4b6145"></script>
 <script defer src="../math.js?v=b27cd5ec8ffa"></script>
-<script defer src="../lab.js?v=7317c496674e"></script>
+<script defer src="../lab.js?v=8004e980d150"></script>
+<link rel="stylesheet" href="/assets/formula-keys.css?v=4f5358830726">
+<script defer src="/analytical/formula-data.js?v=48ae25f487ae"></script>
+<script defer src="/assets/formula-keys.js?v=c0ec4ffacb78"></script>
 </head>
 <body>
 <main class="chapter-view">
@@ -41,7 +44,7 @@
 <h2>検量線と最小二乗法</h2>
 <p>標準液の濃度 x と信号 y を同じ順で入力する。縦方向の残差の二乗和が最小になる直線を求め、未知試料の信号から濃度を逆算する。</p>
 <div class="eq" data-no-i18n>y=mx+b</div>
-<div class="key-formula">
+<div class="key-formula" data-formula="calibration" data-symbols="calX signal intercept slope">
 <div class="eq" data-no-i18n>x=\frac{y-b}{m}</div>
 </div>
 <form class="lab" data-lab="calibrate" novalidate>
@@ -56,7 +59,7 @@
 <section class="panel" id="limits">
 <h2>検出限界と定量限界</h2>
 <dl class="pairs"><div><dt>LOD</dt><dd>ブランクと区別できる濃度の目安。検出できても、十分な精度で定量できるとは限らない。</dd></div><div><dt>LOQ</dt><dd>定めた精度と正確さで定量できる最低濃度。低濃度試料で実際の性能を確かめる。</dd></div></dl>
-<div class="key-formula">
+<div class="key-formula" data-formula="limits" data-symbols="lod loq blank slope">
 <div class="eq" data-no-i18n>\mathrm{LOD}\approx\frac{3s_b}{\lvert m\rvert},\qquad \mathrm{LOQ}\approx\frac{10s_b}{\lvert m\rvert}</div>
 </div>
 <p>分子にはブランク信号の標準偏差を使い、平均信号が切片に等しいと仮定する。ND はゼロを意味しない。</p>
@@ -70,7 +73,7 @@
 <h2>校正法の選び方</h2>
 <dl class="pairs"><div><dt>外部標準法</dt><dd>別に用意した標準液の検量線を使う。試料と標準液で感度が一致することを確かめる。</dd></div><div><dt>標準添加法</dt><dd>試料自身に既知量を加える。共存成分が感度を変えるときに有効。</dd></div><div><dt>内標準法</dt><dd>全試料に同じ濃度の内標準を加え、信号比を使う。注入量など両信号に共通する変動を補う。</dd></div></dl>
 <h3>1点標準添加法</h3><p>試料を同量ずつ取り、一方だけに標準液を加え、両方を同じ体積にする。ブランク補正後の信号が濃度に比例すると仮定する。</p>
-<div class="key-formula">
+<div class="key-formula" data-formula="addition" data-symbols="cx cs vs vx signals">
 <div class="eq" data-no-i18n>c_x=c_s\frac{V_s}{V_x}\frac{S_0}{S_1-S_0}</div>
 </div>
 <form class="lab" data-lab="spike" novalidate>

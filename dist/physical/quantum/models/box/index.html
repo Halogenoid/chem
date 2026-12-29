@@ -19,15 +19,18 @@
   <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=d93a4b47717c">
-<script defer src="/assets/language.js?v=a8354698daca"></script>
-<link rel="stylesheet" href="/assets/layout.css?v=b76a227fbac6">
-<script defer src="/assets/layout.js?v=3190260ac3f5"></script>
+<script defer src="/assets/language.js?v=034c4f88cdfd"></script>
+<link rel="stylesheet" href="/assets/layout.css?v=a568ebc98419">
+<script defer src="/assets/layout.js?v=6b6f9fa8c6d3"></script>
 <!-- /chem:language -->
 
 <link rel="stylesheet" href="/vendor/katex-0.16.22/katex.min.css?v=b075123b50e5">
 <script defer src="/vendor/katex-0.16.22/katex.min.js?v=e8d885505949"></script>
 <script defer src="/physical/quantum/lesson.js?v=0651d31ce87a"></script>
 <link rel="stylesheet" href="/physical/quantum/lesson.css?v=efe904f8a44b">
+<link rel="stylesheet" href="/assets/formula-keys.css?v=4f5358830726">
+<script defer src="/physical/quantum/formula-data.js?v=50a797eb5462"></script>
+<script defer src="/assets/formula-keys.js?v=c0ec4ffacb78"></script>
 </head>
 <body>
 <main class="chapter-view quantum" id="top">
@@ -64,7 +67,7 @@
 <p>B までゼロにすると全域で波動関数が消え、規格化できない。したがって右端で sin ka = 0 が必要になる。</p>
 <p>正弦がゼロになる角は π の整数倍だ。平面波で使った k と波長の関係に戻れば、箱に入る波長も求まる。</p>
 <div class="eq" data-no-i18n>ka=n\pi,\qquad k=\frac{2\pi}{\lambda}</div>
-<div class="result"><strong>許される角波数と波長</strong>
+<div class="result" data-formula="box-waves" data-symbols="kn ln boxN width pi"><strong>許される角波数と波長</strong>
 <div class="eq" data-no-i18n>k_n=\frac{n\pi}{a},\quad\lambda_n=\frac{2a}{n}</div>
 <div class="eq" data-no-i18n>n=1,2,3,\ldots</div>
 </div>
@@ -76,7 +79,7 @@
 
 <p>k² と E の関係に、境界条件から得た kₙ を代入する。ここで ℏ = h/(2π) である。</p>
 <div class="eq" data-no-i18n>E_n=\frac{\hbar^2 k_n^2}{2m}=\frac{\hbar^2}{2m}\left(\frac{n\pi}{a}\right)^2</div>
-<div class="result"><strong>エネルギー固有値（1）</strong>
+<div class="result" data-formula="box-energy" data-symbols="enBox boxN pi hb h m width"><strong>エネルギー固有値（1）</strong>
 <div class="eq" data-no-i18n>E_n=\frac{n^2\pi^2\hbar^2}{2ma^2}=\frac{n^2h^2}{8ma^2}</div>
 </div>
 <p>最低の準位は n = 1 で、エネルギーは h²/(8ma²) となる。これを零点エネルギーという。同じ n で箱の長さを 2 倍にすると、エネルギーは 1/4 になる。</p>
@@ -90,7 +93,7 @@
 <path d="M53 29h159" stroke="#c33838" stroke-width="2"/><text x="222" y="33">n = 4</text><text x="277" y="33">16E₁</text>
 </svg><figcaption>下から順にエネルギーは基底状態の 1、4、9、16 倍。赤い線の間隔は上ほど広い。</figcaption></figure><p>光を吸収して一つ上の準位に移るときに必要なのは、二本の赤い線の間のエネルギー差である。式（1）を隣り合う二つの準位に使って引き算する。</p>
 <div class="eq" data-no-i18n>\begin{aligned}E_{n+1}-E_n&amp;=\frac{h^2}{8ma^2}\big[(n+1)^2-n^2\big]\\(n+1)^2-n^2&amp;=n^2+2n+1-n^2=2n+1\end{aligned}</div>
-<div class="result"><strong>隣り合う準位の間隔</strong>
+<div class="result" data-formula="box-spacing" data-symbols="next enBox boxN h m width"><strong>隣り合う準位の間隔</strong>
 <div class="eq" data-no-i18n>E_{n+1}-E_n=(2n+1)\frac{h^2}{8ma^2}</div>
 </div>
 <p>同じ n で箱を長くすると準位の間隔は狭くなる。壁を遠ざけるほど準位は密になり、自由粒子の連続的なエネルギーに近づく。この間隔は最後に光の振動数を求めるときに使う。</p>
@@ -108,7 +111,7 @@
 <p>両端で sin 2z がゼロになるので、どの n でも積分は a/2 だ。これを規格化の条件に戻す。</p>
 <div class="eq" data-no-i18n>|B|^2\frac a2=1\quad\Rightarrow\quad |B|=\sqrt{\frac2a}</div>
 <p>B を正の実数に選ぶ。箱の外では ψₙ = 0 である。</p>
-<div class="result"><strong>規格化した波動関数（2）</strong>
+<div class="result" data-formula="box-state" data-symbols="wn boxN width x pi"><strong>規格化した波動関数（2）</strong>
 <div class="eq" data-no-i18n>\psi_n(x)=\sqrt{\frac{2}{a}}\sin\frac{n\pi x}{a}</div>
 <div class="eq" data-no-i18n>0\le x\le a</div>
 </div>
@@ -157,7 +160,7 @@
 <section id="probability">
 <h2>区間内の存在確率</h2>
 <p>確率密度は曲線の高さ、確率は指定した区間の面積である。式（2）から、箱内の任意の区間について次の式を得る。</p>
-<div class="result"><strong>区間内の存在確率</strong>
+<div class="result" data-formula="box-probability" data-symbols="prob bounds x area density wn dx"><strong>区間内の存在確率</strong>
 <div class="eq" data-no-i18n>P(u\le x\le v)=\int_u^v|\psi_n(x)|^2\,dx</div>
 </div>
 <details><summary>補足｜任意の区間の確率を積分で求める</summary>
@@ -234,7 +237,7 @@
 <p>箱内の方程式で二階微分を置き換える。残った確率密度 |ψₙ|² を 0 から a まで積分すると、規格化により 1 になる。したがって積分の外に出した 2mEₙ が答えになる。</p>
 <div class="eq" data-no-i18n>\langle p_x^2\rangle=2mE_n\int_0^a|\psi_n|^2dx=2mE_n</div>
 <div class="eq" data-no-i18n>2mE_n=2m\cdot\frac{n^2\pi^2\hbar^2}{2ma^2}=\frac{n^2\pi^2\hbar^2}{a^2}</div>
-<div class="result"><strong>期待値と二乗の期待値</strong>
+<div class="result" data-formula="box-averages" data-symbols="avgX avgP squareX squareP width boxN pi hb"><strong>期待値と二乗の期待値</strong>
 <div class="eq" data-no-i18n>\langle x\rangle=\frac a2,\quad\langle p_x\rangle=0</div>
 <div class="eq" data-no-i18n>\langle x^2\rangle=a^2\left(\frac13-\frac{1}{2n^2\pi^2}\right)</div>
 <div class="eq" data-no-i18n>\langle p_x^2\rangle=\frac{n^2\pi^2\hbar^2}{a^2}</div>
@@ -259,7 +262,7 @@
 <p>二つを掛けると a が約分される。nπ を根号の中に入れて ℏ/2 をくくると、下限と比べやすい。</p>
 <div class="eq" data-no-i18n>\begin{aligned}\sigma_x\sigma_{p_x}&amp;=a\sqrt{\frac1{12}-\frac1{2n^2\pi^2}}\cdot\frac{n\pi\hbar}{a}\\&amp;=\frac{\hbar}{2}\sqrt{\frac{n^2\pi^2}{3}-2}\end{aligned}</div>
 <p>根号の中が最小になるのは n = 1 のときだ。その値でも π²/3 − 2 ≈ 1.29 と 1 より大きい。したがって箱のどの定常状態でも等号はつかない。</p>
-<div class="result"><strong>不確定性関係</strong>
+<div class="result" data-formula="box-uncertainty" data-symbols="sigX sigP hb boxN pi"><strong>不確定性関係</strong>
 <div class="eq" data-no-i18n>\sigma_x\sigma_{p_x}=\hbar\sqrt{\frac{n^2\pi^2}{12}-\frac12}&gt;\frac{\hbar}2</div>
 </div>
 <p>n を固定して箱の長さを半分にすれば、σₓ は半分、σₚₓ は 2 倍になる。a → 0 では σₚₓ は限りなく大きくなり、逆に a → ∞ では σₓ が限りなく大きくなって σₚₓ は 0 に近づく。</p>
@@ -272,7 +275,7 @@
 
 <p>ベクトルの内積は対応する成分の積の和で、直交すればゼロになる。波動関数では位置 x が成分の目印になり、和が積分に変わる。</p>
 <p>二つの波動関数の内積では、一方の複素共役と他方を同じ位置で掛け、全域で積分する。異なる量子数なら 0、同じなら規格化により 1 になる。</p>
-<div class="result"><strong>規格直交条件</strong>
+<div class="result" data-formula="orthogonality" data-symbols="ortho width wj wn x dx delta"><strong>規格直交条件</strong>
 <div class="eq" data-no-i18n>\int_0^a\psi_j^*(x)\psi_n(x)\,dx=\delta_{jn}</div>
 <div class="eq" data-no-i18n>\delta_{jn}=\begin{cases}1&amp;j=n\\0&amp;j\ne n\end{cases}</div>
 </div>
@@ -293,7 +296,7 @@
 <p>共役鎖に広がる π 電子を箱の中の粒子とみなす。各準位に逆向きのスピンの電子が 2 個まで入る。最初の励起では、占有された最も高い準位から一つ上の空いた準位へ電子が移る。</p>
 <p>箱の k = 2π/λ は電子の波に使った。ここからは吸収される光を見る。光の波長の逆数が分光学でいう波数 ν̃ で、準位差は ΔE = hcν̃ となる。</p>
 <div class="eq" data-no-i18n>\tilde\nu=\frac1{\lambda_{\rm light}}=\frac{\nu}{c}</div>
-<div class="result"><strong>吸収する光のエネルギー</strong>
+<div class="result" data-formula="absorption" data-symbols="gap h nu light wv"><strong>吸収する光のエネルギー</strong>
 <div class="eq" data-no-i18n>\Delta E=h\nu=hc\tilde\nu</div>
 </div>
 
@@ -423,7 +426,7 @@
 <div class="eq" data-no-i18n>\begin{aligned}-\frac{\hbar^2}{2m}X^{\prime\prime}&amp;=E_xX\\-\frac{\hbar^2}{2m}Y^{\prime\prime}&amp;=E_yY\end{aligned}</div>
 <p>x 方向は長さ a、y 方向は長さ b の一次元の箱と同じだ。規格化した波を掛け、二つのエネルギーを足す。</p>
 <div class="eq" data-no-i18n>\sqrt{\frac2a}\sqrt{\frac2b}=\frac2{\sqrt{ab}},\quad E=E_x+E_y</div>
-<div class="result"><strong>二次元の箱の固有状態</strong>
+<div class="result" data-formula="rectangle" data-symbols="planeWave energy nxy xy sides pi h m"><strong>二次元の箱の固有状態</strong>
 <div class="eq" data-no-i18n>\psi=\frac2{\sqrt{ab}}\sin\frac{n_x\pi x}a\sin\frac{n_y\pi y}b</div>
 <div class="eq" data-no-i18n>E=\frac{h^2}{8m}\left(\frac{n_x^2}{a^2}+\frac{n_y^2}{b^2}\right)</div>
 </div>

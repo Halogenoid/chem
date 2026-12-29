@@ -71,3 +71,12 @@ Green, purple, golden yellow and red are recurring illustration colors. Reuse th
 ### Color reference for future illustrations
 
 Consult PALETTE.md for current colors and source paths. Use #AD8BD5 as the light purple for directory illustrations and #744497 as the deep purple for reaction-model accents. Retain dedicated orbital, ion and crystal palettes. Match colors by purpose, preserving lighter and darker tones. The inventory includes UI colors and transparent overlays as references. When adding or changing colors, update representative roles in scripts/palette.py and run `python3 scripts/palette.py` from the project root. For a searchable offline swatch sheet, run `python3 scripts/palette.py /tmp/chem-colors.html`.
+
+## Lesson design and interactions
+
+- Start with the question a reader has at this step. Keep essential reasoning, assumptions and units in reading order. Put optional references beside the relevant formula. Keep lessons readable without JavaScript.
+- Use one source for each definition and calculation. Scope a symbol by its meaning in that formula. Review the derivation, notation, unit convention, significant figures, graph, calculator and all three translations together.
+- For comparisons, share experimental conditions, axes and one control per independent variable. Update marks, numbers and explanation together. Use text, shape or stroke patterns in addition to color. Prefer SVG with the existing line weights, margins and role-based colors. Preserve the homepage card layout.
+- Reuse the site's HTML, CSS, JavaScript, KaTeX and calculation modules. Consider benefit, loading cost, maintenance, licensing and fallback reading before adding dependencies. See [DEVELOPMENT.md](DEVELOPMENT.md) for the six design references and examples.
+- Use consistent labels and placement. Check focus, Escape, touch, deep links, back/forward, reduced motion and rapid input. Keep transitions optional and interruptible. Check narrow screens, enlarged text, orientation changes and all three languages, including dynamic controls and their accessible names.
+- For in-place symbol tables, edit the relevant lesson and the sources described in [DEVELOPMENT.md](DEVELOPMENT.md). Regenerate with `node scripts/formula-keys.cjs` before refreshing shared assets. Verify existing table expansion, language switching and the shortcut menu on a rendered page.

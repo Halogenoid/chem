@@ -34,23 +34,24 @@
   const legend=items=>'<div class="legend">'+items.map(([name,color])=>`<span><i style="background:${color}"></i><span>${name}</span></span>`).join('')+'</div>';
   const grid=(a,b,n)=>Array.from({length:n+1},(_,i)=>a+(b-a)*i/n);
   // Coordinates are shared by the plotted curve and its movable reading point.
-  function plot({x0=0,x1,y0=0,y1,nx=4,ny=4,xlabel,ylabel,lines=[],points=[],at,guide}){
+  function plot({x0=0,x1,y0=0,y1,nx=4,ny=4,xlabel,ylabel,lines=[],points=[],at,guide,half}){
     const X=v=>56+293*(v-x0)/(x1-x0),Y=v=>184-153*(v-y0)/(y1-y0);
     let s=txt(56,17,ylabel,'start')+txt(350,222,xlabel,'end');
     for(const v of grid(y0,y1,ny))s+=line(56,Y(v),349,Y(v),pale)+txt(49,Y(v)+4,fmt(v,3),'end');
     for(const v of grid(x0,x1,nx))s+=line(X(v),31,X(v),184,pale)+txt(X(v),201,fmt(v,3));
     s+=line(56,31,56,184)+line(56,184,349,184);
+    if(half!=null)s+=line(X(half),31,X(half),184,green,'2 3',1.4);
     if(guide!=null)s+=line(X(guide),31,X(guide),184,orange,'4 3',1.8);
     for(const [points,color,dash] of lines){
       const xy=points.map(([x,y])=>X(x).toFixed(2)+','+Y(y).toFixed(2)).join(' ');
       s+=`<polyline fill="none" stroke="${color}" stroke-linejoin="round" stroke-width="2.5" stroke-dasharray="${dash||'none'}" points="${xy}"/>`;
     }
-    for(const [x,y,col] of points)s+=dot(X(x),Y(y),col||green);
     if(at){
       const [x,y]=at;
       s+=line(X(x),31,X(x),184,purple,'3 3',1.6);
       if(y!=null)s+=line(56,Y(y),X(x),Y(y),purple,'3 3')+dot(X(x),Y(y),purple,5);
     }
+    for(const [x,y,col,r] of points)s+=dot(X(x),Y(y),col||green,r);
     return svg(230,s);
   }
   function bars(items){
@@ -58,6 +59,16 @@
       const y=i*33+7;
       return txt(72,y+13,name,'end')+`<rect x="83" y="${y}" width="212" height="15" rx="4" fill="${pale}"/><rect x="83" y="${y}" width="${212*v}" height="15" rx="4" fill="${color}"/>`+txt(365,y+13,percent(v),'end');
     }).join(''));
+  }
+  // Only the reading point moves. Reuse the dense sampling near equivalence.
+  const curves=new Map();
+  function curve(c,acid){
+    const key=c+'-'+acid;
+    if(!curves.has(key)){
+      const volumes=[...grid(0,19,76),...grid(19.01,19.99,98),19.999,19.9999,20,20.0001,20.001,...grid(20.01,20.99,98),...grid(21,40,76)];
+      curves.set(key,volumes.map(v=>[v,M.titration(v,c,acid)]));
+    }
+    return curves.get(key);
   }
   const widgets={
     density({w,rho,M}){
@@ -171,15 +182,23 @@
       return result([typeset(tex`\mu`),fmt(mu)+' mol/L']) +
         equation(tex`\begin{aligned}\mu&=\frac12\big(${z}^2+${z}\big)\times ${num(c,8)}\,\mathrm{mmol/L}\\&=${num(mu*1000,8)}\,\mathrm{mmol/L}\end{aligned}`);
     },
-    titrate({vol,level,acid}){
-      const c=[.1,.01,.001][level],ph=v=>M.titration(v,c,acid),y=ph(vol);
-      const volumes=[...grid(0,19,76),...grid(19.01,19.99,98),19.999,19.9999,20,20.0001,20.001,...grid(20.01,20.99,98),...grid(21,40,76)];
-      return plot({x1:40,y1:14,ny:7,xlabel:'NaOH (mL)',ylabel:'pH',guide:20,at:[vol,y],lines:[[volumes.map(v=>[v,ph(v)]),green]]})+
-        result(['pH',y.toFixed(3)],['pH (10 mL)',ph(10).toFixed(3)],['pH (20 mL)',ph(20).toFixed(3)])+
-        hint(vol===20?'当量点。加えた OH⁻ と初めの酸は等モル。':
+    titrate({vol,level,acid,compare}){
+      const c=[.1,.01,.001][level],ph=v=>M.titration(v,c,acid);
+      const axes={x1:40,y1:14,ny:7,xlabel:'NaOH (mL)',ylabel:'pH',guide:20,half:10};
+      const note=hint(vol===20?'当量点。加えた OH⁻ と初めの酸は等モル。':
         vol>20?'当量点を過ぎ、NaOH が過剰。':
         vol===10?'半当量点。酸の半分を中和した。':
         '当量点より前。橙の線は当量体積を示す。');
+      const guides=hint('10 mL は半当量点、20 mL は当量点。');
+      if(compare){
+        const a=M.titration(vol,c,0),b=M.titration(vol,c,1);
+        return plot({...axes,lines:[[curve(c,0),green],[curve(c,1),purple,'5 3']],
+          at:[vol,null],points:[[vol,a,green,5],[vol,b,purple,3.3]]})+
+          '<div class="paired-ph">'+result(['CH₃COOH', 'pH '+a.toFixed(3)],['HCl','pH '+b.toFixed(3)])+'</div>'+guides+note;
+      }
+      const y=ph(vol);
+      return plot({...axes,at:[vol,y],lines:[[curve(c,acid),green]]})+
+        result(['pH',y.toFixed(3)],['pH (10 mL)',ph(10).toFixed(3)],['pH (20 mL)',ph(20).toFixed(3)])+guides+note;
     },
     ph({kind,c}){
       const ph=M.solute(kind,c);
@@ -217,6 +236,12 @@
         values[el.name]=el.type==='text'?el.value:Number(el.value);
         if(el.type==='range')el.parentElement.querySelector('output').value=el.value;
       }
+      if(form.dataset.lab==='titrate'){
+        values.compare=form.dataset.mode==='compare';
+        form.elements.acid.parentElement.hidden=values.compare;
+        form.querySelectorAll('.titration-mode button').forEach((b,i)=>
+          b.setAttribute('aria-pressed',String(i===Number(values.compare))));
+      }
       out.innerHTML=widgets[form.dataset.lab](values);
     }catch(e){
       if(!(e instanceof RangeError))throw e;
@@ -228,7 +253,11 @@
   for(const form of document.querySelectorAll('form[data-lab]')){
     form.addEventListener('input',()=>render(form));
     form.addEventListener('submit',e=>{e.preventDefault();render(form)});
-    form.addEventListener('reset',()=>setTimeout(()=>render(form),0));
+    form.querySelectorAll('.titration-mode button').forEach((b,i)=>b.addEventListener('click',()=>{
+      form.dataset.mode=i?'compare':'single';
+      render(form);
+    }));
+    form.addEventListener('reset',()=>setTimeout(()=>{delete form.dataset.mode;render(form)},0));
     for(const b of form.querySelectorAll('button[data-vol]'))b.addEventListener('click',()=>{
       form.elements.namedItem('vol').value=b.dataset.vol;render(form);
     });

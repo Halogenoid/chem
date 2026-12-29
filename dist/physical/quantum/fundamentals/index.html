@@ -19,15 +19,18 @@
   <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=d93a4b47717c">
-<script defer src="/assets/language.js?v=a8354698daca"></script>
-<link rel="stylesheet" href="/assets/layout.css?v=b76a227fbac6">
-<script defer src="/assets/layout.js?v=3190260ac3f5"></script>
+<script defer src="/assets/language.js?v=034c4f88cdfd"></script>
+<link rel="stylesheet" href="/assets/layout.css?v=a568ebc98419">
+<script defer src="/assets/layout.js?v=6b6f9fa8c6d3"></script>
 <!-- /chem:language -->
 
 <link rel="stylesheet" href="/vendor/katex-0.16.22/katex.min.css?v=b075123b50e5">
 <script defer src="/vendor/katex-0.16.22/katex.min.js?v=e8d885505949"></script>
 <script defer src="/physical/quantum/lesson.js?v=0651d31ce87a"></script>
 <link rel="stylesheet" href="/physical/quantum/lesson.css?v=efe904f8a44b">
+<link rel="stylesheet" href="/assets/formula-keys.css?v=4f5358830726">
+<script defer src="/physical/quantum/formula-data.js?v=50a797eb5462"></script>
+<script defer src="/assets/formula-keys.js?v=c0ec4ffacb78"></script>
 </head>
 <body>
 <main class="chapter-view quantum" id="top">
@@ -95,7 +98,7 @@
 <div class="eq" data-no-i18n>E_n=nh\nu,\quad n=0,1,2,\ldots</div>
 <p>この仮説で隣り合う値の差をとると、光として受け渡すエネルギーの最小単位がわかる。光速 c と波長 λ の関係は c = λν である。</p>
 <div class="eq" data-no-i18n>E_{n+1}-E_n=(n+1)h\nu-nh\nu=h\nu</div>
-<div class="result"><strong>光子 1 個のエネルギー</strong>
+<div class="result" data-formula="photon" data-symbols="photon h nu light lambda"><strong>光子 1 個のエネルギー</strong>
 <div class="eq" data-no-i18n>E=h\nu=\frac{hc}{\lambda}</div>
 </div>
 <h3>黒体放射の分布式</h3>
@@ -163,7 +166,7 @@
 <p>最も速い電子の速さを vₘₐₓ、電子の質量を mₑ として、光子のエネルギーを取り出す仕事と運動エネルギーに分ける。</p>
 <div class="eq" data-no-i18n>K_{\max}=\tfrac12m_e v_{\max}^2</div>
 <div class="eq" data-no-i18n>h\nu=\Phi+K_{\max},\qquad K_{\max}\ge 0</div>
-<div class="result"><strong>光電子の最大運動エネルギー</strong>
+<div class="result" data-formula="photoeffect" data-symbols="kmax h nu work"><strong>光電子の最大運動エネルギー</strong>
 <div class="eq" data-no-i18n>K_{\max}=h\nu-\Phi,\qquad \nu\ge\frac\Phi h</div>
 </div>
 <figure class="science"><svg viewBox="0 0 400 178" aria-hidden="true">
@@ -203,7 +206,7 @@
 <circle cx="345" cy="106" r="2.2" class="purple" fill="currentColor"/></svg><figcaption>Ni 結晶に電子線を当てると、散乱された電子が多く届く方向と少ない方向がある。結晶の異なる位置から来た波が強め合い、または打ち消し合う回折の模式図。</figcaption></figure>
 <p>デビッソンとガーマーの実験では、散乱の強さが角度によって変わった。結晶で散乱した X 線と同じように、経路の差が波長の整数倍なら山と山が重なり、半波長ずれると山と谷が重なる。電子にも波長があると考える手がかりだ。</p>
 <p>では、電子の波長はどれくらいか。ド・ブロイは運動量の大きさ p に波長 λ を対応させた。速さ v が光速より十分小さければ、質量 m を使って p = mv と書ける。</p>
-<div class="result"><strong>ド・ブロイ波長</strong>
+<div class="result" data-formula="matter-wave" data-symbols="lambda h mom m speed"><strong>ド・ブロイ波長</strong>
 <div class="eq" data-no-i18n>\lambda=\frac hp=\frac{h}{mv}</div>
 </div>
 <h3 id="wavelength">野球ボールと電子の波長</h3>
@@ -237,7 +240,7 @@
 <div class="eq" data-no-i18n>m_evr_n=n\hbar\quad\Rightarrow\quad v=\frac{n\hbar}{m_er_n}</div>
 <p>クーロン引力が向心力を与える式にこの v を入れる。両辺に rₙ³ を掛けると、左辺にだけ半径が残る。</p>
 <div class="eq" data-no-i18n>\begin{aligned}\frac{e^2}{4\pi\varepsilon_0r_n^2}&amp;=\frac{m_ev^2}{r_n}=\frac{n^2\hbar^2}{m_er_n^3}\\\frac{e^2r_n}{4\pi\varepsilon_0}&amp;=\frac{n^2\hbar^2}{m_e}\end{aligned}</div>
-<div class="result"><strong>許される軌道半径</strong>
+<div class="result" data-formula="bohr-radius" data-symbols="rn principal pi eps hb me charge"><strong>許される軌道半径</strong>
 <div class="eq" data-no-i18n>r_n=\frac{4\pi\varepsilon_0\hbar^2}{m_e e^2}n^2</div>
 </div><p>最小の軌道 n = 1 の半径をボーア半径 a₀ と呼ぶ。ε₀、ℏ、mₑ、e を SI 単位で代入する。</p>
 <div class="eq" data-no-i18n>\begin{aligned}a_0&amp;=\frac{4\pi(8.854\times10^{-12})(1.05457\times10^{-34})^2}{(9.109\times10^{-31})(1.6022\times10^{-19})^2}\\&amp;\simeq5.29\times10^{-11}\,\mathrm m=52.9\,\mathrm{pm}\end{aligned}</div>
@@ -250,7 +253,7 @@
 <div class="eq" data-no-i18n>\begin{aligned}E_n&amp;=\frac12m_ev^2-\frac{e^2}{4\pi\varepsilon_0 r_n}\\&amp;=\frac{e^2}{8\pi\varepsilon_0 r_n}-\frac{2e^2}{8\pi\varepsilon_0 r_n}\\&amp;=-\frac{e^2}{8\pi\varepsilon_0 r_n}\end{aligned}</div>
 <p>ここに rₙ を代入し、ℏ = h/(2π) を使う。半径が n² に比例するので、エネルギーの大きさは 1/n² に比例する。</p>
 <div class="eq" data-no-i18n>E_n=-\frac{e^2}{8\pi\varepsilon_0}\cdot\frac{m_e e^2}{4\pi\varepsilon_0\hbar^2 n^2}</div>
-<div class="result"><strong>水素原子のエネルギー準位</strong>
+<div class="result" data-formula="hydrogen-level" data-symbols="enH principal me charge eps h"><strong>水素原子のエネルギー準位</strong>
 <div class="eq" data-no-i18n>E_n=-\frac{m_e e^4}{8\varepsilon_0^2h^2n^2}</div>
 </div>
 <p class="takeaway">電子と陽子が無限に離れたときをエネルギーの原点とする。束縛状態のエネルギーは負で、n が大きいほど 0 に近づく。</p>
@@ -266,7 +269,7 @@
 <div class="eq" data-no-i18n>-\frac{1}{n_2^2}-\left(-\frac{1}{n_1^2}\right)=\frac{1}{n_1^2}-\frac{1}{n_2^2}</div>
 <div class="eq" data-no-i18n>\frac{E_{n_2}-E_{n_1}}{hc}=\frac C{hc}\left(\frac1{n_1^2}-\frac1{n_2^2}\right)</div>
 <p>陽子を固定した模型では、共通の係数は C/(hc) となる。実際の水素では陽子もわずかに動くため、以下の計算にはその効果を含む水素のリュードベリ定数を使う。</p>
-<div class="result"><strong>リュードベリの式</strong>
+<div class="result" data-formula="rydberg" data-symbols="wv ryd levels"><strong>リュードベリの式</strong>
 <div class="eq" data-no-i18n>\tilde\nu=\tilde R_{\rm H}\left(\frac1{n_1^2}-\frac1{n_2^2}\right)</div>
 <div class="eq" data-no-i18n>n_2=n_1+1,n_1+2,\ldots</div>
 </div>
@@ -311,7 +314,7 @@
 <p>電子の位置を光で見分けるには、見たい範囲 Δx と同程度か、それより短い波長が必要だ。波長を半分にすると、光子の運動量 h/λ は 2 倍になる。散乱の際にその一部が電子に渡り、電子の運動量が変わる。</p>
 <p>これは測定が電子に与える影響だ。さらに、同じ状態の電子を何度も用意し、位置と運動量を別々に測っても、両方の分布を同時にいくらでも狭くすることはできない。</p>
 <p>位置と運動量の広がりの積には下限がある。これが不確定性原理である。</p>
-<div class="result"><strong>位置と運動量の不確定性原理</strong>
+<div class="result" data-formula="uncertainty" data-symbols="distX distP h pi hb"><strong>位置と運動量の不確定性原理</strong>
 <div class="eq" data-no-i18n>\Delta x\,\Delta p_x\ge\frac h{4\pi}=\frac{\hbar}{2}</div>
 </div>
 <p>ボーアの量子条件で使った ℏ = h/(2π) を代入すると、下限 h/(4π) は ℏ/2 になる。</p>
@@ -332,7 +335,7 @@
 <p>一つの軌道を追う代わりに、同じ状態から出発して電子の位置を何度も測る。どの場所で何回見つかるかを予測するには、位置ごとの確率の分布が必要だ。</p>
 <p>波動関数 ψ は状態を表す。ボルンの解釈では、位置の確率密度は ψ とその複素共役の積である。粒子がどこかにある確率を 1 にする操作を規格化という。</p>
 <p>星印は複素共役を表す。ψ が複素数でも、共役を掛ければ実数で 0 以上になる。確率密度の曲線の下で、全領域の面積が 1 になるようにする。</p>
-<div class="result"><strong>確率密度と規格化</strong>
+<div class="result" data-formula="normalization" data-symbols="rho x wave star whole dx"><strong>確率密度と規格化</strong>
 <div class="eq" data-no-i18n>\rho(x)=\psi^*(x)\psi(x)=|\psi(x)|^2</div>
 <div class="eq" data-no-i18n>\int_{-\infty}^{\infty}\rho(x)\,dx=1</div>
 </div>
@@ -410,7 +413,7 @@
 
 <p>物理量 A ごとに、波動関数に対する操作が決まっている。それを演算子 Â と書く。操作の結果が元の ψ の定数倍なら、ψ を固有関数、その倍率 α を固有値と呼ぶ。この状態で A を測ると値は α に決まる。</p>
 <p>測定値にばらつきがある場合も、規格化した ψ に Â を作用させ、左から ψ の複素共役を掛けて積分すれば、測定値の平均が求まる。</p>
-<div class="result"><strong>固有値方程式と期待値</strong>
+<div class="result" data-formula="observable" data-symbols="op wave eig mean star integral dx"><strong>固有値方程式と期待値</strong>
 <div class="eq" data-no-i18n>\hat A\psi=\alpha\psi</div>
 <div class="eq" data-no-i18n>\langle A\rangle=\int\psi^*(\hat A\psi)\,dx</div>
 </div>
@@ -431,7 +434,7 @@
 <p>添字 n, T は物質量と温度を固定するという意味だ。気体定数 R も一定なので、nRT を外に出し、V の逆数だけを微分する。</p>
 <div class="eq" data-no-i18n>\begin{aligned}\left(\frac{\partial p}{\partial V}\right)_{n,T}&amp;=nRT\,\frac{d}{dV}(V^{-1})\\&amp;=nRT\,(-1)V^{-2}\\&amp;=-\frac{nRT}{V^2}\end{aligned}</div>
 <p>最後に nRT を pV に戻し、V を一つ約分する。</p>
-<div class="result"><strong>一定温度での圧力の変化率</strong>
+<div class="result" data-formula="pressure" data-symbols="partial pressure volume amount temp R"><strong>一定温度での圧力の変化率</strong>
 <div class="eq" data-no-i18n>\left(\frac{\partial p}{\partial V}\right)_{n,T}=-\frac{nRT}{V^2}=-\frac pV</div>
 </div>
 <p class="takeaway">負の符号は、体積を増やすと圧力が下がることを示す。次の波の計算でも、まず変化させる変数を一つに絞る。</p>
@@ -452,7 +455,7 @@
 <p>この結果に −iℏ を掛ける。i² = −1 なので、係数のうち (−i)i は 1 になる。</p>
 <div class="eq" data-no-i18n>\begin{aligned}\hat p_x\psi&amp;=-i\hbar\frac{\partial}{\partial x}e^{ikx}\\&amp;=-i\hbar(ik)e^{ikx}\\&amp;=\hbar k\,e^{ikx}=\hbar k\,\psi\end{aligned}</div>
 <p>固有値方程式と見比べると、元の波 ψ がそのまま残っている。したがってこの平面波は固有関数で、前に残った係数が運動量の固有値だ。</p>
-<div class="result"><strong>平面波の運動量の固有値</strong>
+<div class="result" data-formula="plane-momentum" data-symbols="op eig wave opP px hb angular h pi lambda"><strong>平面波の運動量の固有値</strong>
 <div class="eq" data-no-i18n>\begin{aligned}\hat A\psi&amp;=\alpha\psi\\\hat p_x\psi&amp;=\hbar k\,\psi\end{aligned}</div>
 <div class="eq" data-no-i18n>p_x=\hbar k=\frac{h}{2\pi}\frac{2\pi}{\lambda}=\frac h\lambda</div>
 </div>
@@ -471,7 +474,7 @@
 <p>運動エネルギーに、粒子が位置 x でもつポテンシャルエネルギー U(x) を足す。U(x) は波動関数にその値を掛ける演算子として働く。二つを合わせた全エネルギーの演算子をハミルトニアンと呼ぶ。</p>
 <div class="eq" data-no-i18n>\hat H=\frac{\hat p_x^2}{2m}+U(x)=-\frac{\hbar^2}{2m}\frac{d^2}{dx^2}+U(x)</div>
 <p>全エネルギーが一定の値 E に決まる状態を探す。固有値方程式の Â にハミルトニアン、α に E を入れたものが、時間に依存しないシュレディンガー方程式である。</p>
-<div class="result"><strong>定常状態の方程式</strong>
+<div class="result" data-formula="schrodinger" data-symbols="H wave energy hb m dd U x"><strong>定常状態の方程式</strong>
 <div class="eq" data-no-i18n>\hat H\psi=E\psi</div>
 <div class="eq" data-no-i18n>-\frac{\hbar^2}{2m}\psi^{\prime\prime}+U(x)\psi=E\psi</div>
 </div>

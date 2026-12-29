@@ -19,15 +19,18 @@
   <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=d93a4b47717c">
-<script defer src="/assets/language.js?v=a8354698daca"></script>
-<link rel="stylesheet" href="/assets/layout.css?v=b76a227fbac6">
-<script defer src="/assets/layout.js?v=3190260ac3f5"></script>
+<script defer src="/assets/language.js?v=034c4f88cdfd"></script>
+<link rel="stylesheet" href="/assets/layout.css?v=a568ebc98419">
+<script defer src="/assets/layout.js?v=6b6f9fa8c6d3"></script>
 <!-- /chem:language -->
 
 <link rel="stylesheet" href="/vendor/katex-0.16.22/katex.min.css?v=b075123b50e5">
 <script defer src="/vendor/katex-0.16.22/katex.min.js?v=e8d885505949"></script>
 <script defer src="/physical/quantum/lesson.js?v=0651d31ce87a"></script>
 <link rel="stylesheet" href="/physical/quantum/lesson.css?v=efe904f8a44b">
+<link rel="stylesheet" href="/assets/formula-keys.css?v=4f5358830726">
+<script defer src="/physical/quantum/formula-data.js?v=50a797eb5462"></script>
+<script defer src="/assets/formula-keys.js?v=c0ec4ffacb78"></script>
 </head>
 <body>
 <main class="chapter-view quantum" id="top">
@@ -143,7 +146,7 @@
 <p>角運動量の二乗を表す演算子は −ℏ²Λ² なので、同じ関係を角運動量でも書ける。</p>
 <div class="eq" data-no-i18n>\hat H=-\frac{\hbar^2}{2I}\Lambda^2=\frac{\hat L^2}{2I}</div>
 <div class="eq" data-no-i18n>\hat L^2Y_{JM}=\hbar^2J(J+1)Y_{JM}</div>
-<div class="result"><strong>三次元の回転準位</strong>
+<div class="result" data-formula="rotation" data-symbols="rotE J hb inertia deg"><strong>三次元の回転準位</strong>
 <div class="eq" data-no-i18n>E_J=\frac{\hbar^2}{2I}J(J+1)</div>
 <div class="eq" data-no-i18n>J=0,1,2,\ldots,\qquad g_J=2J+1</div>
 </div>
@@ -170,11 +173,11 @@
 <div class="eq" data-no-i18n>\nu_J=\frac{E_{J+1}-E_J}{h}=\frac{h(J+1)}{4\pi^2I}</div>
 <p>ここまでで求めたのは吸収線 1 本の位置だ。実験で隣り合う 2 本の間隔を読むなら、次の線の振動数から今の振動数をもう一度引く。</p>
 <div class="eq" data-no-i18n>\Delta\nu=\nu_{J+1}-\nu_J=\frac{h}{4\pi^2 I}\big[(J+2)-(J+1)\big]</div>
-<div class="result"><strong>隣り合う吸収線の間隔</strong>
+<div class="result" data-formula="rotational-spacing" data-symbols="inertia reduced bond spacing h pi"><strong>隣り合う吸収線の間隔</strong>
 <div class="eq" data-no-i18n>I=\mu r^2,\quad\Delta\nu=\frac h{4\pi^2I}</div>
 </div>
 <p>線間隔の半分を回転定数 B と書く。波数で表す場合は、振動数と同じように B も光速 c で割る。</p>
-<div class="result"><strong>回転定数と吸収線の位置</strong>
+<div class="result" data-formula="rotational-constant" data-symbols="B h pi inertia freqJ J Bwave light waveJ"><strong>回転定数と吸収線の位置</strong>
 <div class="eq" data-no-i18n>B=\frac{h}{8\pi^2 I},\qquad\nu_J=2B(J+1)</div>
 <div class="eq" data-no-i18n>\tilde B=\frac Bc,\qquad \tilde\nu_J=2\tilde B(J+1)</div>
 </div>

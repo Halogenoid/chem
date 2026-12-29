@@ -1,0 +1,40 @@
+.formula-header {display:flex;align-items:center;gap:.6rem}
+.formula-header button {
+  flex:none;display:flex;gap:.55rem;align-items:center;margin:0 0 0 auto;
+  font:600 .85rem/1.3 system-ui,sans-serif;min-height:2.35rem;padding:.38rem .7rem;
+  background:white;color:var(--ink,#195c4e);border:1px solid var(--rim,#89b1a5);border-radius:.65rem;cursor:pointer
+}
+.formula-header button::after {
+  content:"";width:.42rem;height:.42rem;border:solid currentColor;
+  border-width:0 1.5px 1.5px 0;transform:translateY(-20%) rotate(45deg)
+}
+.formula-header button[aria-expanded=true] {background:var(--ink,#286b5e);color:white}
+.formula-header button[aria-expanded=true]::after {transform:translateY(20%) rotate(225deg)}
+[data-formula] .eq:has(+ .formula-scroll) {margin-bottom:0}
+.formula-scroll {max-width:100%;margin-top:.65rem;overflow-x:auto;border-radius:.45rem;background:white}
+.formula-scroll:focus-visible {outline:2px solid var(--ink,#19775f)}
+.formula-scroll table {width:100%;border-collapse:collapse;margin:0;font-size:.88rem;line-height:1.5;overflow-wrap:normal}
+.formula-scroll table :is(td,th) {text-align:left;vertical-align:middle;padding:.5rem;border-bottom:1px solid #d7e5dd}
+.formula-scroll table th {color:var(--ink,#195c4e);font-weight:600}
+.formula-scroll table td:nth-child(2) {min-width:9.5rem;overflow-wrap:normal}
+.formula-scroll table td:last-child {min-width:4rem;overflow-wrap:normal}
+.formula-scroll .katex {font-size:1.08em;white-space:nowrap}
+/* Leave enough space at the end of a local scroll for the two floating buttons. */
+@media screen and (max-width:930px) {
+  .formula-scroll {padding-right:1.75rem;scroll-padding-right:1.75rem}
+  .formula-scroll table {min-width:100%}
+}
+@media (max-width:540px) {
+  .formula-scroll table {font-size:.82rem}
+  .formula-scroll table :is(td,th) {padding:.42rem .35rem}
+  .formula-scroll table td:nth-child(2) {min-width:7.5rem}
+  .formula-header button {min-height:2.55rem}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .formula-header button {transition:color .16s, background-color .16s}
+  .formula-header button::after {transition:transform .16s}
+}
+@media print {
+  .formula-header button {display:none}
+  .formula-scroll {overflow:visible}
+}

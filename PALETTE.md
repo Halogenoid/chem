@@ -26,14 +26,14 @@
 | 中性色 | `#E5F3ED` |  | organic/guide-search.css |
 | 中性色 | `#E6F2EB` |  | organic/selectivity/guide.css |
 | 中性色 | `#E6F3ED` |  | organic/chapter.css, organic/directory.css, organic/guide-search.css, organic/notation/notation.css |
-| 中性色 | `#E7F0EB` |  | assets/language.css, physical/quantum/lesson.css |
+| 中性色 | `#E7F0EB` |  | assets/language.css, assets/layout.css, physical/quantum/lesson.css |
 | 中性色 | `#E8F1EB` |  | inorganic/solid-state/crystal-structures/crystals.css |
 | 中性色 | `#E8F3ED` |  | organic/carboxylic-acids/acid.css |
-| 中性色 | `#EAF3ED` |  | analytical/analysis.css, electron-configuration/index.html, inorganic/solid-state/crystal-structures/crystals.css, organic/directory.css, organic/substitution-elimination/index.html |
+| 中性色 | `#EAF3ED` |  | analytical/analysis.css, assets/layout.css, electron-configuration/index.html, inorganic/solid-state/crystal-structures/crystals.css, organic/directory.css, organic/substitution-elimination/index.html, organic/symbols/symbols.css |
 | 中性色 | `#EAF4EE` |  | organic/acid-base/comparison.css |
 | 中性色 | `#EAF5ED` |  | history/style.css |
 | 中性色 | `#EDF4F0` |  | organic/ether/guide.css, organic/reactions.css |
-| 中性色 | `#EDF5EE` | 首页示意图底色 | analytical/analysis.css, assets/analytical.svg, assets/biochemistry.svg, assets/cobalt-en-v2.svg, assets/fe-orbitals.svg, assets/graphite-v2.svg, assets/inorganic.svg, assets/organic.svg, assets/physical.svg, index.html, ionic-radius/index.html, organic/acid-base/comparison.css, organic/chapter.css, organic/directory.css, organic/reactions.css |
+| 中性色 | `#EDF5EE` | 首页示意图底色 | analytical/analysis.css, assets/analytical.svg, assets/biochemistry.svg, assets/cobalt-en-v2.svg, assets/fe-orbitals.svg, assets/graphite-v2.svg, assets/inorganic.svg, assets/layout.css, assets/organic.svg, assets/physical.svg, index.html, ionic-radius/index.html, organic/acid-base/comparison.css, organic/chapter.css, organic/directory.css, organic/reactions.css |
 | 中性色 | `#EDF5EF` |  | organic/carbonyl/addition/addition.css, organic/notation/notation.css |
 | 中性色 | `#EDF5F1` |  | organic/notation/naming/naming.css |
 | 中性色 | `#EDF6F0` |  | ionic-radius/index.html, organic/symbols/symbols.css |
@@ -46,7 +46,7 @@
 | 中性色 | `#F1F7F4` |  | organic/carboxylic-acids/acid.css |
 | 中性色 | `#F2F7F3` |  | electron-configuration/index.html |
 | 中性色 | `#F2F8F4` |  | inorganic/solid-state/crystal-structures/crystals.css |
-| 中性色 | `#F3F7F4` | 页面背景 | analytical/acid-base/index.html, analytical/basics/index.html, analytical/concentration/index.html, analytical/equilibria/index.html, analytical/equilibrium/index.html, analytical/formulas/index.html, analytical/index.html, analytical/quality/index.html, analytical/statistics/index.html, biochemistry/index.html, electron-configuration/index.html, history/index.html, history/style.css, index.html, inorganic/coordination/index.html, inorganic/solid-state/crystal-structures/crystals.css, inorganic/solid-state/crystal-structures/index.html, ionic-radius/index.html, manifest.webmanifest, organic/acid-base/index.html, organic/alcohol/index.html, organic/alkene/index.html, organic/alkyne/index.html, organic/carbonyl/addition/index.html, organic/carbonyl/carbonyl.css, organic/carbonyl/index.html, organic/carbonyl/industry/index.html, organic/carboxylic-acids/index.html, organic/notation/index.html, organic/notation/naming/index.html, organic/selectivity/index.html, organic/style.css, organic/symbols/index.html, physical/kinetics/index.html, physical/quantum/approximation-methods/index.html, physical/quantum/atomic-structure/index.html, physical/quantum/formulas/index.html, physical/quantum/fundamentals/index.html, physical/quantum/models/box/index.html, physical/quantum/models/index.html, physical/quantum/molecular-electronic-structure/index.html, physical/thermodynamics/chemical-equilibrium/index.html, physical/thermodynamics/first-law/index.html, physical/thermodynamics/free-energy/index.html, physical/thermodynamics/gases/index.html, physical/thermodynamics/phase-equilibrium/index.html, physical/thermodynamics/second-third-laws/index.html |
+| 中性色 | `#F3F7F4` | 页面背景 | analytical/acid-base/index.html, analytical/basics/index.html, analytical/concentration/index.html, analytical/equilibria/index.html, analytical/equilibrium/index.html, analytical/formulas/index.html, analytical/index.html, analytical/quality/index.html, analytical/statistics/index.html, assets/layout.css, biochemistry/index.html, electron-configuration/index.html, history/index.html, history/style.css, index.html, inorganic/coordination/index.html, inorganic/solid-state/crystal-structures/crystals.css, inorganic/solid-state/crystal-structures/index.html, ionic-radius/index.html, manifest.webmanifest, organic/alcohol/index.html, organic/alkene/index.html, organic/alkyne/index.html, organic/carbonyl/addition/index.html, organic/carbonyl/carbonyl.css, organic/carbonyl/index.html, organic/carbonyl/industry/index.html, organic/carboxylic-acids/index.html, organic/notation/index.html, organic/notation/naming/index.html, organic/selectivity/index.html, organic/style.css, organic/symbols/index.html, physical/kinetics/index.html, physical/quantum/approximation-methods/index.html, physical/quantum/atomic-structure/index.html, physical/quantum/formulas/index.html, physical/quantum/fundamentals/index.html, physical/quantum/models/box/index.html, physical/quantum/models/rotation/index.html, physical/quantum/models/vibration/index.html, physical/quantum/molecular-electronic-structure/index.html, physical/quantum/symbols/index.html, physical/thermodynamics/chemical-equilibrium/index.html, physical/thermodynamics/first-law/index.html, physical/thermodynamics/free-energy/index.html, physical/thermodynamics/gases/index.html, physical/thermodynamics/phase-equilibrium/index.html, physical/thermodynamics/second-third-laws/index.html |
 | 中性色 | `#F3F8F5` |  | organic/symbols/symbols.css |
 | 中性色 | `#F4F8F5` |  | inorganic/solid-state/crystal-structures/crystals.css |
 | 中性色 | `#F4F9F5` |  | organic/reactions.css |
@@ -56,16 +56,16 @@
 | 中性色 | `#F5FBF7` |  | analytical/analysis.css, organic/directory.css |
 | 中性色 | `#F6FAF7` |  | inorganic/solid-state/crystal-structures/crystals.css, ionic-radius/index.html |
 | 中性色 | `#F7F2FC` | 量子化学 · 公式背景 | physical/quantum/lesson.css |
-| 中性色 | `#F7FBF8` |  | organic/model-layout.js |
+| 中性色 | `#F7FBF8` |  | organic/directory.css, organic/model-layout.js |
 | 中性色 | `#F8FCF8` |  | organic/reaction-view.js |
 | 中性色 | `#F9FCFA` |  | assets/analytical.svg, inorganic/solid-state/crystal-structures/crystals.css |
 | 中性色 | `#FAFFFC` |  | organic/chapter.css, organic/guide-search.css |
 | 中性色 | `#FBF6ED` |  | inorganic/solid-state/crystal-structures/crystals.css |
 | 中性色 | `#FBFFFA` |  | ionic-radius/model.js |
-| 中性色 | `#FFFFFF` | 卡片底色 | analytical/analysis.css, analytical/lab.js, assets/analytical.svg, assets/fe-orbitals.svg, assets/language.css, electron-configuration/index.html, history/style.css, index.html, inorganic/directory.css, inorganic/index.html, inorganic/solid-state/crystal-structures/crystals.css, ionic-radius/index.html, organic/carbonyl/addition/addition.css, organic/chapter.css, organic/directory.css, organic/ether/guide.css, organic/guide-search.css, organic/notation/naming/naming.css, organic/notation/notation.css, organic/reactions.css, organic/selectivity/guide.css, organic/selectivity/model.js, organic/style.css, organic/symbols/symbols.css |
+| 中性色 | `#FFFFFF` | 卡片底色 | analytical/analysis.css, analytical/lab.js, assets/analytical.svg, assets/fe-orbitals.svg, assets/formula-keys.css, assets/language.css, assets/layout.css, electron-configuration/index.html, history/style.css, index.html, inorganic/directory.css, inorganic/index.html, inorganic/solid-state/crystal-structures/crystals.css, ionic-radius/index.html, organic/carbonyl/addition/addition.css, organic/chapter.css, organic/directory.css, organic/ether/guide.css, organic/guide-search.css, organic/notation/naming/naming.css, organic/notation/notation.css, organic/organic-search.css, organic/reactions.css, organic/selectivity/guide.css, organic/selectivity/model.js, organic/style.css, organic/symbols/symbols.css, physical/symbols.css |
 | 紫色 | `#5A4381` | 晶体 C 层文字 | inorganic/solid-state/crystal-structures/crystals.css |
 | 紫色 | `#65508C` | 晶体 C 层暗部 | inorganic/solid-state/crystal-structures/viewer.mjs |
-| 紫色 | `#744497` | 反应中心、弯箭头、量子化学重点公式 | analytical/analysis.css, analytical/lab.js, assets/analytical.svg, organic/carbonyl/addition/addition.css, organic/model-layout.js, organic/reaction-view.js, organic/substitution-elimination/mechanism.css, physical/quantum/lesson.css, physical/quantum/models/box/index.html |
+| 紫色 | `#744497` | 反应中心、弯箭头、量子化学重点公式、盐酸滴定曲线（虚线） | analytical/analysis.css, analytical/lab.js, assets/analytical.svg, organic/carbonyl/addition/addition.css, organic/model-layout.js, organic/reaction-view.js, organic/substitution-elimination/mechanism.css, physical/quantum/lesson.css, physical/quantum/models/box/index.html |
 | 紫色 | `#74539A` | 取代与消除 · 碘 | organic/substitution-elimination/mechanism.js |
 | 紫色 | `#7853A3` | 取代与消除 · 跟踪标记 | organic/substitution-elimination/mechanism.js |
 | 紫色 | `#7956A6` | 离子模型虚线 | ionic-radius/model.js |
@@ -80,7 +80,7 @@
 | 紫色 | `#BBA3DD` | 新增阴离子中间色 | ionic-radius/model.js, physical/quantum/lesson.css |
 | 紫色 | `#DAC9EC` | 微孔板 · 浅紫色溶液 | assets/analytical.svg, physical/quantum/models/box/index.html |
 | 紫色 | `#E9DEFF` | 新增阴离子亮部 | ionic-radius/model.js |
-| 紫色 | `#EEE6F9` | 晶体 C 层标记底色 | inorganic/solid-state/crystal-structures/crystals.css, physical/quantum/fundamentals/index.html, physical/quantum/models/box/index.html, physical/quantum/models/index.html |
+| 紫色 | `#EEE6F9` | 晶体 C 层标记底色 | inorganic/solid-state/crystal-structures/crystals.css, physical/quantum/fundamentals/index.html, physical/quantum/models/box/index.html |
 | 紫色 | `#EEE7FF` | 晶体 C 层亮部 | inorganic/solid-state/crystal-structures/viewer.mjs |
 | 红色 | `#963F30` |  | inorganic/solid-state/crystal-structures/viewer.mjs |
 | 红色 | `#A03E43` | 反应模型 · 氧 | organic/carbonyl/addition/index.html, organic/reaction-view.js |
@@ -96,8 +96,8 @@
 | 红色 | `#D78978` |  | inorganic/solid-state/crystal-structures/viewer.mjs |
 | 红色 | `#FFE2D9` |  | inorganic/solid-state/crystal-structures/viewer.mjs |
 | 绿色 | `#123F33` |  | organic/trail.css |
-| 绿色 | `#124C3C` |  | organic/trail.css |
-| 绿色 | `#12634F` |  | organic/symbols/symbols.css |
+| 绿色 | `#124C3C` |  | assets/layout.css |
+| 绿色 | `#12634F` |  | organic/organic-search.css, organic/symbols/symbols.css |
 | 绿色 | `#133E35` |  | organic/pathways/style.css |
 | 绿色 | `#134837` |  | organic/carbonyl/addition/addition.css |
 | 绿色 | `#144B40` |  | electron-configuration/index.html |
@@ -118,11 +118,11 @@
 | 绿色 | `#18594A` |  | organic/pathways/style.css, organic/symbols/symbols.css |
 | 绿色 | `#185B4E` |  | organic/notation/notation.css |
 | 绿色 | `#18824C` | 断裂键 · 绿色虚线 | organic/guide-search.css |
-| 绿色 | `#193E37` | 正文 | analytical/analysis.css, electron-configuration/index.html, history/style.css, index.html, inorganic/solid-state/crystal-structures/crystals.css, ionic-radius/index.html, organic/carbonyl/addition/addition.css, organic/carbonyl/addition/index.html, organic/carbonyl/carbonyl.css, organic/reactions.css, organic/style.css, organic/symbols/symbols.css, organic/trail.css |
+| 绿色 | `#193E37` | 正文 | analytical/analysis.css, assets/layout.css, electron-configuration/index.html, history/style.css, index.html, inorganic/solid-state/crystal-structures/crystals.css, ionic-radius/index.html, organic/carbonyl/addition/addition.css, organic/carbonyl/addition/index.html, organic/carbonyl/carbonyl.css, organic/organic-search.css, organic/reactions.css, organic/style.css, organic/symbols/symbols.css |
 | 绿色 | `#195244` |  | inorganic/solid-state/crystal-structures/crystals.css |
 | 绿色 | `#195A49` |  | organic/carboxylic-acids/acid.css |
-| 绿色 | `#195C4E` | 主按钮 | analytical/analysis.css, electron-configuration/index.html, inorganic/solid-state/crystal-structures/crystals.css, ionic-radius/index.html, organic/carbonyl/carbonyl.css, organic/chapter.css, organic/guide-search.css, organic/notation/naming/naming.css, organic/notation/notation.css, organic/reactions.css, organic/style.css, organic/symbols/symbols.css |
-| 绿色 | `#19775F` | s 轨道 | analytical/analysis.css, electron-configuration/index.html, index.html, ionic-radius/index.html, organic/style.css |
+| 绿色 | `#195C4E` | 主按钮 | analytical/analysis.css, assets/formula-keys.css, assets/layout.css, electron-configuration/index.html, inorganic/solid-state/crystal-structures/crystals.css, ionic-radius/index.html, organic/carbonyl/carbonyl.css, organic/chapter.css, organic/guide-search.css, organic/notation/naming/naming.css, organic/notation/notation.css, organic/reactions.css, organic/style.css, organic/symbols/symbols.css |
+| 绿色 | `#19775F` | s 轨道 | analytical/analysis.css, assets/formula-keys.css, electron-configuration/index.html, index.html, ionic-radius/index.html, organic/style.css |
 | 绿色 | `#1A5F4D` |  | organic/carboxylic-acids/acid.css |
 | 绿色 | `#1B604C` |  | organic/carboxylic-acids/acid.css |
 | 绿色 | `#1D6354` |  | organic/carbonyl/carbonyl.css |
@@ -148,7 +148,7 @@
 | 绿色 | `#276C5D` |  | organic/acid-base/comparison.css, organic/guide-search.css, organic/notation/index.html |
 | 绿色 | `#277361` |  | organic/carbonyl/addition/addition.css, organic/carbonyl/carbonyl.css, organic/directory.css, organic/guide-search.css, organic/symbols/symbols.css |
 | 绿色 | `#286859` |  | assets/language.css |
-| 绿色 | `#286B5E` | 首页骨架、坐标轴 | analytical/acid-base/index.html, analytical/basics/index.html, analytical/concentration/index.html, analytical/equilibria/index.html, analytical/equilibrium/index.html, analytical/index.html, analytical/lab.js, analytical/quality/index.html, analytical/statistics/index.html, assets/analytical.svg, assets/biochemistry.svg, assets/cobalt-en-v2.svg, assets/fe-orbitals.svg, assets/graphite-v2.svg, assets/inorganic.svg, assets/organic.svg, assets/physical.svg, index.html, inorganic/index.html, inorganic/solid-state/index.html, organic/directory.css, physical/quantum/lesson.css, physical/quantum/models/box/index.html |
+| 绿色 | `#286B5E` | 首页骨架、坐标轴、乙酸滴定曲线（实线） | analytical/acid-base/index.html, analytical/analysis.css, analytical/basics/index.html, analytical/concentration/index.html, analytical/equilibria/index.html, analytical/equilibrium/index.html, analytical/index.html, analytical/lab.js, analytical/quality/index.html, analytical/statistics/index.html, assets/analytical.svg, assets/biochemistry.svg, assets/cobalt-en-v2.svg, assets/fe-orbitals.svg, assets/formula-keys.css, assets/graphite-v2.svg, assets/inorganic.svg, assets/organic.svg, assets/physical.svg, index.html, inorganic/index.html, inorganic/solid-state/index.html, organic/directory.css, physical/quantum/lesson.css, physical/quantum/models/box/index.html |
 | 绿色 | `#287963` |  | organic/selectivity/model.js |
 | 绿色 | `#2A554B` |  | organic/chapter.css |
 | 绿色 | `#2C6256` |  | organic/carboxylic-acids/acid.css |
@@ -159,8 +159,8 @@
 | 绿色 | `#31594C` |  | electron-configuration/index.html |
 | 绿色 | `#317B65` |  | organic/symbols/symbols.css |
 | 绿色 | `#325448` |  | organic/ether/guide.css |
-| 绿色 | `#336E60` |  | organic/trail.css |
-| 绿色 | `#347266` | 有机栏目 · 分子骨架 | organic/chapter.css, organic/ether/guide.css, organic/guide-search.css |
+| 绿色 | `#336E60` |  | assets/layout.css |
+| 绿色 | `#347266` | 有机栏目 · 分子骨架 | organic/chapter.css, organic/ether/guide.css, organic/guide-search.css, organic/organic-search.css |
 | 绿色 | `#356459` |  | organic/symbols/symbols.css |
 | 绿色 | `#375A4E` |  | organic/pathways/style.css |
 | 绿色 | `#37695B` |  | organic/carbonyl/addition/addition.css |
@@ -170,7 +170,7 @@
 | 绿色 | `#3D6055` |  | organic/carbonyl/addition/addition.css |
 | 绿色 | `#406459` |  | assets/model-rotation.css |
 | 绿色 | `#415F53` |  | organic/carbonyl/addition/addition.css, organic/ether/guide.css |
-| 绿色 | `#415F55` |  | analytical/analysis.css, assets/card-english.css, organic/acid-base/comparison.css, organic/directory.css, organic/guide-search.css |
+| 绿色 | `#415F55` |  | analytical/analysis.css, assets/card-english.css, assets/layout.css, organic/acid-base/comparison.css, organic/directory.css, organic/guide-search.css, organic/organic-search.css, physical/symbols.css |
 | 绿色 | `#417B71` |  | index.html |
 | 绿色 | `#418875` |  | ionic-radius/index.html |
 | 绿色 | `#42675D` |  | organic/carbonyl/addition/index.html |
@@ -203,7 +203,7 @@
 | 绿色 | `#4D796D` |  | inorganic/solid-state/crystal-structures/viewer.mjs |
 | 绿色 | `#4D8A77` |  | organic/carbonyl/industry/index.html |
 | 绿色 | `#4E6960` |  | organic/carbonyl/addition/extensions.js, organic/reaction-view.js |
-| 绿色 | `#4E806E` |  | organic/chapter.css, organic/ether/guide.css, organic/guide-search.css |
+| 绿色 | `#4E806E` |  | assets/layout.css, organic/chapter.css, organic/ether/guide.css, organic/guide-search.css, organic/organic-search.css |
 | 绿色 | `#508D7B` |  | inorganic/solid-state/crystal-structures/crystals.css |
 | 绿色 | `#526C61` |  | organic/chapter.css, organic/notation/notation.css |
 | 绿色 | `#526D63` |  | organic/model-layout.js |
@@ -223,7 +223,7 @@
 | 绿色 | `#69A38E` |  | organic/chapter.css, organic/ether/guide.css |
 | 绿色 | `#6C8177` |  | inorganic/solid-state/crystal-structures/crystals.css |
 | 绿色 | `#70847D` |  | organic/model-layout.js |
-| 绿色 | `#73968A` |  | organic/trail.css |
+| 绿色 | `#73968A` |  | assets/layout.css |
 | 绿色 | `#749388` |  | organic/selectivity/model.js |
 | 绿色 | `#77A795` |  | organic/ether/guide.css |
 | 绿色 | `#78928A` |  | organic/notation/naming/naming.css |
@@ -236,9 +236,9 @@
 | 绿色 | `#81AD9D` |  | organic/carbonyl/addition/addition.css |
 | 绿色 | `#83AD9C` |  | organic/carbonyl/addition/addition.css |
 | 绿色 | `#86C5AF` |  | ionic-radius/model.js |
-| 绿色 | `#88B3A5` | 八面体后侧棱线 | assets/biochemistry.svg, assets/cobalt-en-v2.svg, assets/inorganic.svg, inorganic/index.html, inorganic/solid-state/index.html, organic/directory.css, physical/quantum/atomic-structure/index.html, physical/quantum/lesson.css, physical/quantum/models/box/index.html |
+| 绿色 | `#88B3A5` | 八面体后侧棱线 | assets/biochemistry.svg, assets/cobalt-en-v2.svg, assets/inorganic.svg, inorganic/index.html, inorganic/solid-state/index.html, organic/directory.css, physical/quantum/fundamentals/index.html, physical/quantum/lesson.css, physical/quantum/models/box/index.html |
 | 绿色 | `#89AF9E` |  | organic/guide-search.css |
-| 绿色 | `#89B1A5` | 电子配置 · 轨道边框 | assets/fe-orbitals.svg, index.html |
+| 绿色 | `#89B1A5` | 电子配置 · 轨道边框 | analytical/analysis.css, assets/fe-orbitals.svg, assets/formula-keys.css, assets/layout.css, index.html, organic/symbols/symbols.css |
 | 绿色 | `#8AA89A` |  | organic/selectivity/guide.css |
 | 绿色 | `#8AB6A0` |  | electron-configuration/index.html, organic/directory.css, organic/substitution-elimination/index.html |
 | 绿色 | `#8AB6A6` |  | organic/notation/notation.css |
@@ -247,10 +247,10 @@
 | 绿色 | `#96B5A6` |  | organic/symbols/symbols.css |
 | 绿色 | `#98BDAD` |  | inorganic/solid-state/crystal-structures/crystals.css |
 | 绿色 | `#9EB7AB` |  | inorganic/solid-state/crystal-structures/viewer.mjs |
-| 绿色 | `#A3BFB4` |  | organic/trail.css |
+| 绿色 | `#A3BFB4` |  | assets/layout.css |
 | 绿色 | `#A5C2B6` |  | ionic-radius/index.html |
 | 绿色 | `#A5C8B9` |  | organic/ether/guide.css |
-| 绿色 | `#AAC5B6` |  | analytical/analysis.css, electron-configuration/index.html, organic/style.css |
+| 绿色 | `#AAC5B6` |  | analytical/analysis.css, electron-configuration/index.html, organic/style.css, physical/symbols.css |
 | 绿色 | `#AACBBB` |  | organic/chapter.css |
 | 绿色 | `#ACC9BC` |  | organic/carbonyl/carbonyl.css |
 | 绿色 | `#ADCDBF` |  | electron-configuration/index.html, organic/directory.css |
@@ -264,13 +264,13 @@
 | 绿色 | `#BBD3C5` |  | organic/symbols/symbols.css |
 | 绿色 | `#BED6C8` |  | organic/selectivity/guide.css |
 | 绿色 | `#BED6CB` |  | organic/guide-search.css |
-| 绿色 | `#BFD5C9` | 卡片边框 | electron-configuration/index.html, history/style.css, index.html, ionic-radius/index.html, organic/directory.css, organic/ether/guide.css, organic/reactions.css, organic/selectivity/guide.css, organic/style.css |
-| 绿色 | `#C0D6CB` |  | organic/directory.css, organic/guide-search.css, organic/symbols/symbols.css |
+| 绿色 | `#BFD5C9` | 卡片边框 | assets/layout.css, electron-configuration/index.html, history/style.css, index.html, ionic-radius/index.html, organic/directory.css, organic/ether/guide.css, organic/reactions.css, organic/selectivity/guide.css, organic/style.css, physical/symbols.css |
+| 绿色 | `#C0D6CB` |  | organic/directory.css, organic/guide-search.css, organic/organic-search.css, organic/symbols/symbols.css |
 | 绿色 | `#C4DCD0` |  | organic/carboxylic-acids/acid.css |
 | 绿色 | `#C5D8CC` |  | organic/reactions.css |
-| 绿色 | `#C7DFD3` |  | analytical/analysis.css, organic/chapter.css, organic/ether/guide.css |
+| 绿色 | `#C7DFD3` |  | analytical/analysis.css, assets/layout.css, organic/chapter.css, organic/ether/guide.css |
 | 绿色 | `#C9DBD1` |  | inorganic/solid-state/crystal-structures/crystals.css |
-| 绿色 | `#C9DCD2` |  | organic/directory.css |
+| 绿色 | `#C9DCD2` |  | assets/layout.css, organic/directory.css, organic/organic-search.css |
 | 绿色 | `#CADFD3` |  | organic/selectivity/guide.css |
 | 绿色 | `#CEE0D6` |  | inorganic/solid-state/crystal-structures/crystals.css |
 | 绿色 | `#CEE3D8` |  | organic/symbols/symbols.css |
@@ -284,7 +284,7 @@
 | 绿色 | `#D4F3E7` |  | inorganic/solid-state/crystal-structures/viewer.mjs |
 | 绿色 | `#D5E4DD` |  | organic/notation/notation.css |
 | 绿色 | `#D6E6DC` |  | organic/carboxylic-acids/acid.css |
-| 绿色 | `#D7E5DD` |  | analytical/analysis.css, analytical/lab.js, history/style.css, organic/directory.css, physical/quantum/lesson.css |
+| 绿色 | `#D7E5DD` |  | analytical/analysis.css, analytical/lab.js, assets/formula-keys.css, assets/layout.css, history/style.css, organic/directory.css, physical/quantum/lesson.css |
 | 绿色 | `#D7E5DE` |  | electron-configuration/index.html |
 | 绿色 | `#D7EBE1` |  | organic/carboxylic-acids/acid.css |
 | 绿色 | `#D7EEE5` |  | organic/trail.css |
@@ -294,7 +294,7 @@
 | 绿色 | `#D9ECDF` |  | inorganic/solid-state/crystal-structures/crystals.css |
 | 绿色 | `#D9F1DD` |  | ionic-radius/model.js |
 | 绿色 | `#DAEEE3` |  | organic/chapter.css, organic/ether/guide.css |
-| 绿色 | `#DBEDE3` |  | analytical/analysis.css, organic/directory.css |
+| 绿色 | `#DBEDE3` |  | analytical/analysis.css, assets/layout.css, organic/directory.css |
 | 绿色 | `#DEF0E6` |  | organic/carbonyl/addition/addition.css, organic/ether/guide.css |
 | 绿色 | `#E0EFE6` |  | inorganic/solid-state/crystal-structures/crystals.css |
 | 绿色 | `#E2F1E9` |  | organic/symbols/symbols.css |
@@ -318,6 +318,7 @@
 | 透明色 | `#001C213B` |  | organic/selectivity/model.js |
 | 透明色 | `#0B241E80` |  | organic/symbols/symbols.css |
 | 透明色 | `#193E370B` |  | inorganic/solid-state/crystal-structures/crystals.css |
+| 透明色 | `#193E371A` |  | assets/layout.css |
 | 透明色 | `#2F6A5DC9` |  | ionic-radius/model.js |
 | 透明色 | `#315C4B77` |  | ionic-radius/model.js |
 | 透明色 | `#418875AA` |  | ionic-radius/model.js |
@@ -329,7 +330,8 @@
 | 透明色 | `#FFFFFF96` |  | organic/selectivity/model.js |
 | 透明色 | `rgb(13 47 38 / .42)` |  | organic/carbonyl/carbonyl.css |
 | 透明色 | `rgb(25 62 55 / 38%)` |  | electron-configuration/index.html |
-| 透明色 | `transparent` |  | analytical/analysis.css, index.html, inorganic/solid-state/crystal-structures/crystals.css, organic/carbonyl/addition/addition.css, organic/ether/guide.css, organic/guide-search.css, organic/reactions.css, organic/selectivity/guide.css, organic/trail.css |
+| 透明色 | `rgba(25,62,55,.35)` |  | assets/layout.css |
+| 透明色 | `transparent` |  | analytical/analysis.css, index.html, inorganic/solid-state/crystal-structures/crystals.css, organic/carbonyl/addition/addition.css, organic/ether/guide.css, organic/guide-search.css, organic/organic-search.css, organic/reactions.css, organic/selectivity/guide.css, organic/trail.css, physical/quantum/lesson.css, physical/symbols.css |
 | 黄橙棕色 | `#614E39` |  | inorganic/solid-state/crystal-structures/viewer.mjs |
 | 黄橙棕色 | `#633813` |  | ionic-radius/model.js |
 | 黄橙棕色 | `#643E1C` |  | inorganic/solid-state/crystal-structures/crystals.css |
@@ -370,7 +372,7 @@
 | 黄橙棕色 | `#BC7029` |  | ionic-radius/model.js |
 | 黄橙棕色 | `#BE8954` |  | inorganic/solid-state/crystal-structures/crystals.css |
 | 黄橙棕色 | `#C98139` |  | electron-configuration/index.html, history/style.css, organic/directory.css, organic/ether/guide.css, organic/notation/notation.css, organic/selectivity/guide.css, organic/style.css |
-| 黄橙棕色 | `#DC8B30` | 八面体中心原子、箱中粒子、质心 | analytical/lab.js, assets/biochemistry.svg, assets/inorganic.svg, inorganic/solid-state/index.html, physical/quantum/lesson.css |
+| 黄橙棕色 | `#DC8B30` | 八面体中心原子、箱中粒子、质心、滴定当量点 | analytical/lab.js, assets/biochemistry.svg, assets/inorganic.svg, inorganic/solid-state/index.html, physical/quantum/lesson.css |
 | 黄橙棕色 | `#DEA86A` | 晶体 B 层中间色 | inorganic/solid-state/crystal-structures/viewer.mjs |
 | 黄橙棕色 | `#E5BB43` | 晶体空隙 | inorganic/solid-state/crystal-structures/viewer.mjs |
 | 黄橙棕色 | `#ECA047` |  | ionic-radius/model.js |

@@ -17,12 +17,12 @@
 <title>化学量論と濃度 | Chem</title>
 <link rel="stylesheet" href="/organic/style.css?v=c747aaccfd39">
 <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
-<link rel="stylesheet" href="/analytical/analysis.css?v=4dcdd011732c">
+<link rel="stylesheet" href="/analytical/analysis.css?v=26a2ddae6fd2">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=d93a4b47717c">
-<script defer src="/assets/language.js?v=a8354698daca"></script>
-<link rel="stylesheet" href="/assets/layout.css?v=b76a227fbac6">
-<script defer src="/assets/layout.js?v=3190260ac3f5"></script>
+<script defer src="/assets/language.js?v=034c4f88cdfd"></script>
+<link rel="stylesheet" href="/assets/layout.css?v=a568ebc98419">
+<script defer src="/assets/layout.js?v=6b6f9fa8c6d3"></script>
 <!-- /chem:language -->
 <script defer src="/assets/directory-return.js?v=428e5ed4fcbb"></script>
 <link rel="stylesheet" href="/vendor/katex-0.16.22/katex.min.css?v=b075123b50e5">
@@ -30,7 +30,10 @@
 <script defer src="/physical/quantum/lesson.js?v=0651d31ce87a"></script>
 <script defer src="/analytical/notation.js?v=b9b16a4b6145"></script>
 <script defer src="../math.js?v=b27cd5ec8ffa"></script>
-<script defer src="../lab.js?v=7317c496674e"></script>
+<script defer src="../lab.js?v=8004e980d150"></script>
+<link rel="stylesheet" href="/assets/formula-keys.css?v=4f5358830726">
+<script defer src="/analytical/formula-data.js?v=48ae25f487ae"></script>
+<script defer src="/assets/formula-keys.js?v=c0ec4ffacb78"></script>
 </head>
 <body>
 <main class="chapter-view">
@@ -42,7 +45,7 @@
 <p>溶液 1 L を基準に考える。密度から溶液の質量を求め、質量分率を掛けて溶質だけの質量に直し、モル質量で割る。</p>
 <div class="eq" data-no-i18n>n=\frac mM,\qquad c=\frac nV</div>
 <div class="eq" data-no-i18n>m=1000\rho\frac{w}{100}\quad(V=1\,\mathrm{L})</div>
-<div class="key-formula">
+<div class="key-formula" data-formula="concentration" data-symbols="conc dens molar wt">
 <div class="eq" data-no-i18n>c=\frac{1000\rho}{M}\frac{w}{100}</div>
 </div>
 <form class="lab" data-lab="density" novalidate>
@@ -64,7 +67,7 @@
 <p>溶媒を加えても溶質の物質量 n は変わらない。原液の体積 V₁ と希釈後の全体積 V₂ を区別する。</p>
 <div class="eq" data-no-i18n>\begin{aligned}n(\mathrm{AgNO}_3)&amp;=cV\\{}&amp;=0.010\,\mathrm{mol/L}\times0.100\,\mathrm{L}\\{}&amp;=1.0\times 10^{-3}\,\mathrm{mol}\end{aligned}</div>
 
-<div class="key-formula">
+<div class="key-formula" data-formula="dilution" data-symbols="solute c1 v1">
 <div class="eq" data-no-i18n>n=c_1V_1=c_2V_2</div>
 </div>
 <form class="lab" data-lab="dilute" novalidate>

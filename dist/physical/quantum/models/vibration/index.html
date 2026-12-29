@@ -19,23 +19,27 @@
   <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=d93a4b47717c">
-<script defer src="/assets/language.js?v=a8354698daca"></script>
-<link rel="stylesheet" href="/assets/layout.css?v=b76a227fbac6">
-<script defer src="/assets/layout.js?v=3190260ac3f5"></script>
+<script defer src="/assets/language.js?v=034c4f88cdfd"></script>
+<link rel="stylesheet" href="/assets/layout.css?v=a568ebc98419">
+<script defer src="/assets/layout.js?v=6b6f9fa8c6d3"></script>
 <!-- /chem:language -->
 
 <link rel="stylesheet" href="/vendor/katex-0.16.22/katex.min.css?v=b075123b50e5">
 <script defer src="/vendor/katex-0.16.22/katex.min.js?v=e8d885505949"></script>
 <script defer src="/physical/quantum/lesson.js?v=0651d31ce87a"></script>
 <link rel="stylesheet" href="/physical/quantum/lesson.css?v=efe904f8a44b">
+<link rel="stylesheet" href="/assets/formula-keys.css?v=4f5358830726">
+<script defer src="/physical/quantum/formula-data.js?v=50a797eb5462"></script>
+<script defer src="/assets/formula-keys.js?v=c0ec4ffacb78"></script>
 </head>
 <body>
 <main class="chapter-view quantum" id="top">
 <nav aria-label="上位ページ"><a href="/">化学ツール一覧</a> / <a href="/physical/">物理化学</a> / <a href="/physical/quantum/">量子化学</a> / <a href="/physical/quantum/models/">量子力学モデル</a></nav>
 <h1>調和振動子 <small lang="en">Harmonic Oscillator</small></h1>
-<nav class="jump"><a href="#mass">換算質量</a><a href="#classical">古典的な振動とエネルギー保存</a><a href="#levels">振動準位と零点エネルギー</a><a href="#oscillator-waves">振動の波動関数と確率密度</a><a href="#hermite">エルミート多項式と規格化</a><a href="#ir">赤外スペクトル</a><a href="#diatomics">二原子分子の振動波数・力の定数・結合長</a><a class="reference" href="/physical/quantum/formulas/">公式一覧</a><a class="reference" href="/physical/quantum/symbols/">記号一覧</a></nav>
+<nav class="jump"><a href="#reduced-mass">換算質量</a><a href="#classical">古典的な振動とエネルギー保存</a><a href="#levels">振動準位と零点エネルギー</a><a href="#oscillator-waves">振動の波動関数と確率密度</a><a href="#hermite">エルミート多項式と規格化</a><a href="#ir">赤外スペクトル</a><a href="#diatomics">二原子分子の振動波数・力の定数・結合長</a><a class="reference" href="/physical/quantum/formulas/">公式一覧</a><a class="reference" href="/physical/quantum/symbols/">記号一覧</a></nav>
 <article class="panel">
 <section id="vibration">
+<h2 id="reduced-mass">換算質量</h2>
 <p>次は、粒子を閉じ込める仕組みを変える。二原子分子では両端に壁があるわけではない。結合を伸ばしても縮めても、元の長さに戻ろうとする力が働く。</p>
 
 <p>二原子分子の結合長が平衡値から x だけずれると、復元力は小さな変位で F = −kx と近似できる。k は力の定数で、ポテンシャルは U = kx²/2 となる。</p>
@@ -53,7 +57,7 @@
 <p>この逆数の和を 1/μ とおくと、質量 μ の粒子一つの式になる。角振動数 ω で振動する cos ωt は 2 回微分すると −ω² 倍になるので、係数を比べればよい。</p>
 <div class="eq" data-no-i18n>\frac1\mu=\frac{m_1+m_2}{m_1m_2},\quad\mu\ddot x=-kx</div>
 <div class="eq" data-no-i18n>\ddot x=-\omega^2 x\quad\Rightarrow\quad\omega^2=\frac k\mu</div>
-<div class="result"><strong>換算質量と角振動数</strong>
+<div class="result" data-formula="reduced-mass" data-symbols="reduced masses omega spring pi nu"><strong>換算質量と角振動数</strong>
 <div class="eq" data-no-i18n>\mu=\frac{m_1m_2}{m_1+m_2}</div>
 <div class="eq" data-no-i18n>\omega=\sqrt{k/\mu}=2\pi\nu</div>
 </div>
@@ -98,7 +102,7 @@
 <p>箱の式の質量を μ に、ポテンシャルを kx²/2 に替える。今度は壁がないので、左右の無限遠で波動関数がゼロに近づき、規格化できることを求める。</p>
 <div class="eq" data-no-i18n>-\frac{\hbar^2}{2\mu}\psi^{\prime\prime}+\frac12kx^2\psi=E\psi</div>
 <p>この条件で方程式を解いた結果を使う。v は下から数えた準位の番号で、振動数 ν とは別の記号だ。</p>
-<div class="result"><strong>振動のエネルギー固有値</strong>
+<div class="result" data-formula="vibrational-levels" data-symbols="ev vib hb omega zero"><strong>振動のエネルギー固有値</strong>
 <div class="eq" data-no-i18n>E_v=\left(v+\frac12\right)\hbar\omega</div>
 <div class="eq" data-no-i18n>v=0,1,2,\ldots,\quad E_0=\frac12\hbar\omega</div>
 </div>
@@ -113,7 +117,7 @@
 <p>基底状態でも原子間距離には広がりがある。平均変位は左右の対称性からゼロだが、変位の二乗を平均すると、その広がりを測れる。</p>
 <p>箱で位置の二乗を平均したときと同じく、変位の二乗に確率密度を掛ける。下の式は振動準位 v の波動関数で積分した結果である。</p>
 <div class="eq" data-no-i18n>\langle x^2\rangle_v=\int_{-\infty}^{\infty}x^2|\psi_v(x)|^2\,dx</div>
-<div class="result"><strong>変位の平均と二乗平均</strong>
+<div class="result" data-formula="displacement" data-symbols="shiftAvg shiftSq shift vib hb reduced omega spring"><strong>変位の平均と二乗平均</strong>
 <div class="eq" data-no-i18n>\langle x\rangle=0,\qquad\langle x^2\rangle=\left(v+\frac12\right)\frac{\hbar}{\mu\omega}</div>
 <div class="eq" data-no-i18n>\mu\omega=\sqrt{\mu k}\quad\Rightarrow\quad\langle x^2\rangle=\left(v+\tfrac12\right)\frac{\hbar}{\sqrt{\mu k}}</div>
 </div>
@@ -121,7 +125,7 @@
 <p>基底状態では v = 0 なので、二乗平均に残るのは ℏ/(2μω) だ。分子ごとに異なる広がりを共通の尺度で比べるため、ℏ/(μω) の平方根を長さの単位 ℓ に選ぶ。</p>
 <div class="eq" data-no-i18n>\ell=\sqrt{\frac{\hbar}{\mu\omega}},\quad \xi=\frac{x}{\ell},\quad\langle x^2\rangle_0=\frac{\ell^2}{2}</div>
 <details><summary>補足｜基底状態で ξ の二乗平均が 1/2 になる理由</summary>
-<div class="result"><strong>基底状態の無次元座標</strong>
+<div class="result" data-formula="scaled-coordinate" data-symbols="xi xi0 x0 reduced omega hb shift"><strong>基底状態の無次元座標</strong>
 <div class="eq" data-no-i18n>\xi=\sqrt{\frac{\mu\omega}{\hbar}}x</div>
 <div class="eq" data-no-i18n>\langle\xi^2\rangle_0=\frac{\mu\omega}{\hbar}\langle x^2\rangle_0=\frac{\mu\omega}{\hbar}\frac{\hbar}{2\mu\omega}=\frac12</div>
 </div>
@@ -324,7 +328,7 @@
 <p>では、吸収の位置から結合の硬さまで求められるだろうか。振動が一つだけの二原子分子に戻り、角振動数を換算質量と力の定数で表す。</p>
 <p>調和振動子では吸収で v が 1 増え、放出で 1 減る。隣り合う準位の間隔はどこでも ℏω なので、回転を考えなければ同じ振動の吸収は 1 本に重なる。光のエネルギーと等しく置こう。</p>
 <div class="eq" data-no-i18n>hc\tilde\nu=\hbar\omega=\frac{h}{2\pi}\sqrt{\frac{k}{\mu}}</div>
-<div class="result"><strong>振動の選択律と吸収波数</strong>
+<div class="result" data-formula="vibrational-absorption" data-symbols="vGap absorb hb omega wv pi light spring reduced"><strong>振動の選択律と吸収波数</strong>
 <div class="eq" data-no-i18n>\Delta v=\pm1,\quad\Delta E=\hbar\omega\quad(0\to1)</div>
 <div class="eq" data-no-i18n>\tilde\nu=\frac{1}{2\pi c}\sqrt{\frac k\mu}</div>
 <div class="eq" data-no-i18n>k=\mu(2\pi c\tilde\nu)^2</div>
