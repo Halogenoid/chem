@@ -29,6 +29,7 @@ assert(latest >= 221, 'Release history is incomplete');
 
 // Match changes by reader-facing action, not by the length of the note.
 const topics = [
+  /更新履歴|メンテナンス/,
   /レイアウト|余白|行間|改行/, /ナビゲーション|リンク|戻れ/, /検索/,
   /折りたた|折り畳|開閉|展開/, /目次|構成|分類/, /共通内容/, /操作性|操作方法/,
   /引用|名言/, /表現|措辞|言い回し/, /翻訳|英語表記/, /表示|配色/,
