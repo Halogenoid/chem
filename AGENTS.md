@@ -72,6 +72,12 @@ Green, purple, golden yellow and red are recurring illustration colors. Reuse th
 
 Consult PALETTE.md for current colors and source paths. Use #AD8BD5 as the light purple for directory illustrations and #744497 as the deep purple for reaction-model accents. Retain dedicated orbital, ion and crystal palettes. Match colors by purpose, preserving lighter and darker tones. The inventory includes UI colors and transparent overlays as references. When adding or changing colors, update representative roles in scripts/palette.py and run `python3 scripts/palette.py` from the project root. For a searchable offline swatch sheet, run `python3 scripts/palette.py /tmp/chem-colors.html`.
 
+## Deciding what to add
+
+- Match feature complexity to the current size of the site and the task readers actually face. Before adding a feature, identify what readers will understand more clearly or which steps they can skip. Weigh that benefit against extra controls, reading effort and maintenance.
+- Match the amount of guidance to the difficulty of the concept. If the diagram already makes a step clear, keep it uncluttered. Add a label, arrow or animation only when it resolves a specific ambiguity. Check that the key chemical change is still easy to see on a phone.
+- Record why a proposal was deferred and what would make it worth revisiting. Distinguish an open design question from a feature with little benefit at the current scale. Reassess when the content or reader needs change. See the examples in [DEVELOPMENT.md](DEVELOPMENT.md).
+
 ## Lesson design and interactions
 
 - Start with the question a reader has at this step. Keep essential reasoning, assumptions and units in reading order. Put optional references beside the relevant formula. Keep lessons readable without JavaScript.
