@@ -29,7 +29,7 @@ assert(latest >= 221, 'Release history is incomplete');
 
 // Match changes by reader-facing action, not by the length of the note.
 const topics = [
-  /更新履歴|メンテナンス/,
+  /更新履歴|メンテナンス/, /表記|ボタン名/, /掲載順|学習順|並び順|構成/,
   /レイアウト|余白|行間|改行/, /ナビゲーション|リンク|戻れ/, /検索/,
   /折りたた|折り畳|開閉|展開/, /目次|構成|分類/, /共通内容/, /操作性|操作方法/,
   /引用|名言/, /表現|措辞|言い回し/, /翻訳|英語表記/, /表示|配色/,
@@ -105,6 +105,17 @@ for (const { version, date, text } of entries) {
   }
   showExamples(key, version);
   const advice = [];
+  // Flag details for comparison, without deleting independent outcomes.
+  if (/リンクを.{1,16}のアイコンに統一/u.test(key)) {
+    advice.push('name the affected icon directly if its appearance adds no useful distinction');
+  }
+  if (/「[^」]+」(?:・|と|、)?「[^」]+」に統一/u.test(key) && /ボタン|ナビゲーション|リンク|表記/u.test(key)) {
+    advice.push('consider summarizing the label change without quoting individual controls');
+  }
+  if (/を「[^」]+」(?:に|へ)(?:移し|移動|移設)/u.test(key) && /構成|順|整理/u.test(key)) {
+    advice.push('consider naming the section and its new organization unless readers need the destination');
+  }
+  if (/学習順/u.test(key)) advice.push('use 掲載順 when only the order on the site changed');
   // Lists of formatting details can often share one outcome. Length and lists
   // of scientific terms alone say nothing about the usefulness of a note.
   const formatting = /表示|レイアウト|余白|行間|文字サイズ|配色|フォント|書式/u;

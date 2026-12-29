@@ -11,6 +11,8 @@ Keep one chronological list in `CHANGELOG.md`. Each public release gets one Japa
 
 ### Writing a note
 
+Use V238–V240 as examples for routine edits. Draft the affected area and outcome first. Omit button text, icon appearance and item-by-item moves unless needed to find or use a feature. Use 掲載順 for page order. Compare against the diff again after shortening, as in V233. Resolve editorial prompts in all three languages before publishing.
+
 Before drafting, inspect the actual changes for this release, including work from earlier in the session. For a historical correction, compare the original note with the release diff when available. List the independent reader-visible outcomes privately. Run `node scripts/history.cjs --examples "レイアウト ナビゲーション 略号検索"` with Japanese keywords for the work at hand. Use comparable entries for phrasing and level of detail. The generator also shows earlier examples automatically. If the suggestions miss the topic, search the log directly.
 
 After shortening, match every outcome back to the draft. For example, V233 covers site layout and navigation, reference links and organic abbreviation search. “Search and navigation” alone loses information. In V236 the three model names are details of one reorganization, while collapsible supplements are a separate change. Keep both outcomes. Verify the same coverage in all three languages. Automated suggestions cannot establish completeness.
