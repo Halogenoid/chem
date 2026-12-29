@@ -4188,7 +4188,7 @@
  "基底状態へ戻り、Z 体が生じる": "Return to the ground state as Z",
  "基底面": "Basal plane",
  "基本反応（SN2）": "Basic reaction (SN2)",
- "基準": "Reference",
+ "基準": "Ref.",
  "基础有机化学": "Basic Organic Chemistry",
  "基礎": "Basics",
  "基質": "Substrate",
@@ -5103,7 +5103,7 @@
  "生成物はヘキサメチレンテトラミン（ウロトロピン）。四つの N の各組が CH₂ 一つでつながる。": "The product is hexamethylenetetramine (urotropine). Each pair of the four N atoms is linked by one CH₂.",
  "生成物も C=O をもつため、反応性の高い還元剤や有機金属試薬では次の付加まで進みうる。求める段階に合わせて試薬を選ぶ。": "The product still contains C=O, so reactive reducing agents or organometallic reagents may add again. Choose the reagent to match the desired product.",
  "生成物を比較": "Compare products",
- "略号": "Abbreviation",
+ "略号": "Abbr.",
  "略号・名称・用途で検索": "Search by abbreviation, name or use",
  "異なるアルコールの組み合わせでは、いくつかのエーテルが競争して生じうる。": "Different alcohols can give several competing ether products.",
  "異なるラジカルが結合する": "Coupling of different radicals",
@@ -7521,5 +7521,8 @@
  "有機化学の「共通内容」を目次で開けるようにし、酸性・塩基性の比較を「有機反応の基礎因子」にまとめました。": "Core Concepts now expands in the Organic Chemistry menu. The comparison of acid and base strength is now part of Key Factors in Organic Reactions.",
  "置換基、試薬・溶媒、ギリシャ文字": "Substituents, reagents, solvents and Greek letters",
  "反応前後の酸の pKₐ を比べると、H⁺ の移動を伴う平衡がどちらに偏るかが分かる。炭素を攻撃する速さは、pKₐ だけでは決まらない。": "Comparing the pKₐ values of the acids on both sides tells us which side of a proton transfer equilibrium is favored. The pKₐ alone cannot tell us how fast a reagent attacks carbon.",
- "求核性の強さは、同じ基質、溶媒、温度で反応の速度定数を比べて判断する。例えば、かさ高い塩基は H⁺ を受け取りやすくても、混み合った炭素には近づきにくい。": "To compare nucleophilicity, compare rate constants for the same substrate in the same solvent at the same temperature. For example, a bulky base may accept H⁺ readily yet struggle to approach a crowded carbon atom."
+ "求核性の強さは、同じ基質、溶媒、温度で反応の速度定数を比べて判断する。例えば、かさ高い塩基は H⁺ を受け取りやすくても、混み合った炭素には近づきにくい。": "To compare nucleophilicity, compare rate constants for the same substrate in the same solvent at the same temperature. For example, a bulky base may accept H⁺ readily yet struggle to approach a crowded carbon atom.",
+ "置換基・原子団": "Groups",
+ "試薬・溶媒": "Reagents & solvents",
+ "有機化学の「共通内容」で、検索とページ内リンク、英語版の表の表示を改善しました。": "Improved search and in-page navigation for Core Concepts in Organic Chemistry and adjusted the layout of tables in English."
 }

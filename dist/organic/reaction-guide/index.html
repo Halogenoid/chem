@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="/organic/trail.css?v=07803b839b72">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=d93a4b47717c">
-<script defer src="/assets/language.js?v=57c1f05de53a"></script>
+<script defer src="/assets/language.js?v=8495d46d5e13"></script>
 <link rel="stylesheet" href="/assets/layout.css?v=a41d87421186">
 <script defer src="/assets/layout.js?v=3190260ac3f5"></script>
 <!-- /chem:language -->
@@ -244,9 +244,11 @@
     <details class="guide-topic" id="solvent">
       <summary><span class="guide-drawing"><svg viewBox="0 0 80 48" aria-hidden="true"><text x="40" y="14">O</text><path d="M33 16 19 28 M47 16 61 28"/><text x="12" y="40">H</text><text x="68" y="40">H</text></svg></span><span class="guide-title"><strong>溶媒</strong><small>ハロゲン化物イオンの求核性が変わる理由</small></span></summary>
       <div class="lesson">
-        <p><b>極性プロトン性溶媒（水、メタノールなど）</b>　小さい F⁻ は水素結合で強く溶媒和され、炭素に近づきにくい。典型的な求核性の順は次のとおり。</p>
+        <h3>極性プロトン性溶媒（水、メタノールなど）</h3>
+        <p>小さい F⁻ は水素結合で強く溶媒和され、炭素に近づきにくい。典型的な求核性の順は次のとおり。</p>
         <p class="order">I⁻ &gt; Br⁻ &gt; Cl⁻ &gt; F⁻</p>
-        <p><b>極性非プロトン性溶媒（DMSO、DMF、アセトンなど）</b>　陰イオンを水素結合で取り囲む効果が弱まり、陰イオン性求核剤による S<sub>N</sub>2 が進みやすくなる。塩が十分に溶け、イオン対の影響が小さい場合の目安は次の順。</p>
+        <h3>極性非プロトン性溶媒（DMSO、DMF、アセトンなど）</h3>
+        <p>陰イオンを水素結合で取り囲む効果が弱まり、陰イオン性求核剤による S<sub>N</sub>2 が進みやすくなる。塩が十分に溶け、イオン対の影響が小さい場合の目安は次の順。</p>
         <p class="order">F⁻ &gt; Cl⁻ &gt; Br⁻ &gt; I⁻</p>
         <p>実際の順序には対イオンや塩の溶解度も影響する。上の二つの順序は、外から<b>攻撃する X⁻</b> の比較。脱離基の項では、基質に結合している X を比べている。</p>
       </div>
@@ -290,7 +292,7 @@
 </main>
 <script src="/organic/trail-index.js?v=164b88c15114"></script>
 <script src="/organic/trail.js?v=cd1a7523f010"></script>
-<script src="../guide-search.js?v=6370034af586"></script>
+<script src="../guide-search.js?v=f67b5fb89eec"></script>
 <script>
   for (const section of document.querySelectorAll('section.directory')) {
     bindGuideExpansion(section.querySelector('.text-button'), [...section.querySelectorAll('details.guide-topic')]);
@@ -302,6 +304,13 @@
       target.scrollIntoView({block:'start'});
     }
   }
+  // Following the same fragment again does not dispatch hashchange. A reader
+  // may have closed that section since following the link the first time.
+  document.querySelector('main').addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (link && link.hash === location.hash && !event.defaultPrevented &&
+        !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) openExample();
+  });
   window.addEventListener('hashchange', openExample);
   openExample();
 </script>

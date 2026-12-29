@@ -72,9 +72,10 @@ function mountGuideSearch({input, directory, entries, search, dialog, grouped=fa
     if(value)all=false;
     const active=!!value||all;
     const results=value?search(value):all?entries:[];
-    // A definition already has its matching formulas. Localized substring
-    // expansion would reintroduce unrelated English words like "phase".
-    const found=results[0]?.definition ? results : window.ChemLanguage?.search(results,entries,value)??results;
+    // Exact abbreviations and directory names already have a complete result
+    // set. Substring expansion would add unrelated hits such as "phase" for Ph.
+    const exact=results[0]?.definition || results[0]?.directoryItem;
+    const found=exact ? results : window.ChemLanguage?.search(results,entries,value)??results;
     directory.hidden=active;
     list.hidden=!found.length;
     list.replaceChildren(...found.map(result));

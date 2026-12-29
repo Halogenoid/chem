@@ -69,6 +69,11 @@ const common=directory.match(/<details id="common">([\s\S]*?)<\/details>/)[1];
 assert(directory.indexOf('<details id="common">')<directory.indexOf('href="substitution-elimination/"'));
 assert.deepEqual([...common.matchAll(/<a href="([^"]+)"/g)].map(m=>m[1]),
   ['symbols/','notation/','reaction-guide/','selectivity/']);
+const topics=[...common.matchAll(/<a href="([^"]+)"/g)].map(m=>({href:m[1]}));
+const directoryIndex=run(files,'createOrganicIndex('+JSON.stringify(topics)+')');
+for(const query of ['共通内容','通用知识','Core Concepts']){
+  assert.deepEqual(Array.from(directoryIndex.search(query),e=>e.href),topics.map(e=>e.href),query);
+}
 const guide=fs.readFileSync('reaction-guide/index.html','utf8');
 for(const id of ['strength','functional','bases','effects','positions','carbon','equilibrium',
                  'nucleophile','leaving','solvent','stereochemistry','secondary']){
@@ -92,7 +97,7 @@ for(const [query,suffix] of [['格氏试剂','/grignard/'],['RLi','#organolithiu
   assert(e,query);
   if(!suffix.endsWith('elimination/'))assert.equal(e.chapter,'ハロゲン化アルキル',query);
 }
-for(const [q,suffix] of [['酸碱性','/reaction-guide/#strength'],['亲核性','#nucleophile'],['反応の予測','#secondary'],['共役酸','#bases'],['置換基の効果','#effects'],['邻位效应','#positions'],['α 水素','#carbon']]){
+for(const [q,suffix] of [['酸碱性','/reaction-guide/#strength'],['亲核性','#nucleophile'],['steric hindrance','#stereochemistry'],['离去基团','#leaving'],['溶剂','#solvent'],['反応の予測','#secondary'],['共役酸','#bases'],['置換基の効果','#effects'],['邻位效应','#positions'],['α 水素','#carbon']]){
   assert(global.search(q).some(e=>e.chapter==='共通内容'&&e.href.endsWith(suffix)),q);
 }
 for(const item of acids.entries){

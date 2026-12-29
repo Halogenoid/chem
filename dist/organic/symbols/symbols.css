@@ -30,7 +30,7 @@ article p {margin:.65rem 0 0;flex:1}
 @media(max-width:660px){
   .pairs {grid-template-columns:minmax(0,1fr)}
   .symbol-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem}
-  .symbol-tabs a {display:grid;place-items:center;min-height:3.7rem;padding:.32rem .16rem;font-size:.875rem;line-height:1.4;text-wrap:balance}
+  .symbol-tabs a {display:grid;place-items:center;min-height:3.7rem;padding:.32rem .16rem;font-size:.875rem;line-height:1.4;text-wrap:balance;overflow-wrap:anywhere}
   .filters {grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:.3rem}
   .filters input,.filters select {padding:.45rem}
   article {padding:.9rem}

@@ -1,6 +1,6 @@
 'use strict';
 // The directory reuses the chapter indexes. No animation data is loaded here.
-function createOrganicIndex(){
+function createOrganicIndex(commonTopics=[]){
   const mechanism='/organic/substitution-elimination/';
   const halides='ハロゲン化アルキル';
   const organometallics='有機金属試薬';
@@ -43,10 +43,10 @@ function createOrganicIndex(){
     ['α 炭素・β 炭素と α 水素','notation/#positions','α位 β位 α-H β-H α碳 α氢 α carbon β carbon'],
     ['炭素の分類','notation/#degree','第一級 第二級 第三級 第四級 一級 二級 三級'],
     ['ギリシャ文字一覧','symbols/#greek','Greek 希腊字母'],
-    ['脱離基','reaction-guide/#leaving','早見表 I Br Cl F トシラート OTs leaving group 离去基'],
-    ['求核性と塩基性の違い','reaction-guide/#nucleophile','早見表 求核剤と塩基 求核性 塩基性 N3 EtO tBuO tert-BuO H2O 親核 亲核剂 亲核性 碱性 nucleophile nucleophilicity basicity'],
-    ['溶媒','reaction-guide/#solvent','早見表 極性 非プロトン性 水 アセトン メタノール DMSO DMF solvent'],
-    ['立体障害','reaction-guide/#stereochemistry','早見表 立体効果 かさ高い steric 位阻'],
+    ['脱離基','reaction-guide/#leaving','早見表 I Br Cl F トシラート OTs leaving group 离去基团'],
+    ['求核性と塩基性の違い','reaction-guide/#nucleophile','早見表 求核剤と塩基 求核性と塩基性 親核性 N3 EtO tBuO tert-BuO H2O 親核 亲核剂 亲核性 碱性 nucleophile nucleophilicity basicity'],
+    ['溶媒','reaction-guide/#solvent','早見表 極性 非プロトン性 水 アセトン メタノール DMSO DMF 溶剂 solvent'],
+    ['立体障害','reaction-guide/#stereochemistry','早見表 立体効果 かさ高い steric hindrance 空间位阻'],
     ['二級炭素でも SN2 は起こる？','reaction-guide/#secondary','早見表 判断例 反応の予測 反应预测 reaction prediction 2-ブロモブタン NaI アセトン tert-BuOK E2']
   ].map(([title,url,terms])=>({title,href:'/organic/'+url,terms,textOnly:true}));
   const families=simpleGuideIndex([
@@ -85,6 +85,10 @@ function createOrganicIndex(){
     definitions.set(guideKey(alias),definitions.get(guideKey(ab)));
   }
   function collect(query){
+    // Searching for the directory itself returns its four direct destinations.
+    if (query && commonTopics.length && ['共通内容','通用知识','共同内容','coreconcepts'].includes(guideKey(query))) {
+      return commonTopics;
+    }
     const found=new Map();
     for(const [chapter,source] of chapters){
       for(const entry of query?source.search(query):source.entries){
@@ -150,9 +154,13 @@ if(typeof document!=='undefined'){
   }
   followCommonBookmark();
   window.addEventListener('hashchange',followCommonBookmark);
+  const topics=[...document.querySelectorAll('#common .common-topics > a')].map(link=>({
+    title:link.querySelector('strong').firstChild.textContent.trim(),
+    href:link.getAttribute('href'),textOnly:true,resultType:'共通内容',directoryItem:true
+  }));
   mountGuideSearch({
     input:document.getElementById('organicFilter'),
     directory:document.getElementById('organicDirectory'),
-    ...createOrganicIndex()
+    ...createOrganicIndex(topics)
   });
 }

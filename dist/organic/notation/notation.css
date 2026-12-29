@@ -136,6 +136,7 @@ tr > :last-child small { margin-left: .5em; }
   #groups thead { display: block; background: #edf5ef; }
   #groups thead tr { grid-template-columns: 3.3rem auto 1fr; padding-block: .35rem; }
   #groups thead th:last-child::before { content: " / "; color: #69867a; }
+  html:lang(en) #groups thead th {font-size:.875rem;padding-inline:.15rem}
   #groups tr > :last-child small { display: inline-block; margin-left: .35em; }
   #groups td:nth-child(2) { font-size: 1rem; }
   #groups td:last-child { font-size: .9rem; color: #465f54; }
@@ -146,6 +147,8 @@ tr > :last-child small { margin-left: .5em; }
 #greek th, #greek td { width:auto; padding:.35rem .55rem; }
 #greek tr > :nth-child(-n+2) { width:28%; text-align:center; }
 #greek tbody tr > :nth-child(-n+2) { font:1.25rem/1.35 Georgia,serif; }
+html:lang(en) #greek tr > :nth-child(-n+2) {width:33%}
+html:lang(en) #greek th {padding-inline:.2rem;font-size:.875rem;overflow-wrap:anywhere}
 #greek [lang=en] { font:1rem/1.5 system-ui,sans-serif; text-align:left; }
 
 .formula-example { display:flex; justify-content:center; align-items:center; gap:.6rem 2rem; flex-wrap:wrap; margin:1rem 0; padding:1rem; background:#f0f6f2; border-radius:10px; }
