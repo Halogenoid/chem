@@ -27,9 +27,20 @@ for (const line of changeLog.trim().split(/\r?\n/)) {
 }
 assert(latest >= 221, 'Release history is incomplete');
 
+// Matching locale key sets alone cannot detect a note omitted in both languages.
+// Match the browser's lookup in dist/assets/language.js before HTML escaping.
+const zh = JSON.parse(read('dist/assets/locale-zh.json'));
+const en = JSON.parse(read('dist/assets/locale-en.json'));
+const {reviewTranslations} = require('./history-review.cjs');
+const translations = row => {
+  const key = row.text.trim().replace(/\s+/g, ' ');
+  return [key, zh[key], en[key]];
+};
+
 // Match changes by reader-facing action, not by the length of the note.
 const topics = [
-  /更新履歴|メンテナンス/, /表記|ボタン名/, /掲載順|学習順|並び順|構成/,
+  /更新履歴|历史版本|version history/i, /開発|保守|メンテナンス|开发|维护|development|maintenance/i,
+  /表記|ボタン名/, /掲載順|学習順|並び順|構成/,
   /レイアウト|余白|行間|改行/, /ナビゲーション|リンク|戻れ/, /検索/,
   /折りたた|折り畳|開閉|展開/, /目次|構成|分類/, /共通内容/, /操作性|操作方法/,
   /引用|名言/, /表現|措辞|言い回し/, /翻訳|英語表記/, /表示|配色/,
@@ -39,7 +50,7 @@ const topics = [
 function showExamples(draft, before) {
   const groups = topics.filter(pattern => pattern.test(draft));
   const previous = entries.slice(0, before - 1).reverse();
-  const terms = draft.split(/\s+/u).filter(term => term.length > 1);
+  const terms = draft.toLowerCase().split(/\s+/u).filter(term => term.length > 1);
   const covered = new Set();
   const seen = new Set();
   // Prefer an example for each kind of change before showing similar repeats.
@@ -47,7 +58,8 @@ function showExamples(draft, before) {
     let row, best = 0;
     for (const candidate of previous) {
       if (seen.has(candidate.text)) continue;
-      let score = terms.filter(term => candidate.text.includes(term)).length * 2;
+      const values = translations(candidate).join(' ').toLowerCase();
+      let score = terms.filter(term => values.includes(term)).length * 2;
       for (const group of groups) {
         if (group.test(candidate.text)) score += covered.has(group) ? 1 : 5;
       }
@@ -57,7 +69,7 @@ function showExamples(draft, before) {
     if (!row) break;
     for (const group of groups) if (group.test(row.text)) covered.add(group);
     seen.add(row.text);
-    console.log(`  参考 V${row.version}  ${row.text}`);
+    console.log(`  参考 V${row.version}  ${translations(row).join(' | ')}`);
   }
   if (!seen.size) console.log('  No matching note. Check the nearest comparable change in CHANGELOG.md.');
 }
@@ -67,12 +79,21 @@ function showExamples(draft, before) {
 if (!check && review === undefined) {
   const {spawnSync} = require('node:child_process');
   const git = args => spawnSync('git', args, {cwd: root, encoding: 'utf8'}).stdout || '';
-  const paths = git(['diff', '--name-only', 'HEAD', '--', 'dist']) +
-    git(['ls-files', '--others', '--exclude-standard', '--', 'dist']);
-  const areas = new Set(paths.split('\n').filter(Boolean)
+  const scope = ['dist', 'scripts', 'AGENTS.md', 'DEVELOPMENT.md', 'PALETTE.md'];
+  // Translation edits update the script fingerprint on every page.
+  const token = '^<script defer src="/assets/language.js[?]v=[a-f0-9]+"></script>$';
+  const lastRelease = git(['log', '-1', '--format=%H', '--', 'CHANGELOG.md']).trim() || 'HEAD';
+  const tracked = git(['diff', '--numstat', '-I', token, lastRelease, '--', ...scope])
+    .split('\n').map(line => line.split('\t').at(-1));
+  const untracked = git(['ls-files', '--others', '--exclude-standard', '--', ...scope]);
+  const areas = new Set([...tracked, ...untracked.split('\n')].filter(Boolean)
     .filter(file => !/^dist\/(history\/|assets\/(locale-.*\.json|language\.js)$)/.test(file))
     .map(file => file.replace(/^dist\//, '').replace(/\/index\.html$/, '/')));
-  if (areas.size) console.log('Check coverage against the working tree:', [...areas].join(', '));
+  if (areas.size) console.log('Check changes since the last history commit:', [...areas].join(', '));
+  if (examples === undefined && (areas.has('AGENTS.md') || areas.has('DEVELOPMENT.md')) &&
+      !/方針|基準|規約|ガイドライン|保守|メンテナンス/.test(entries.at(-1).text)) {
+    console.warn('Check whether the development or maintenance guidelines changed enough to mention.');
+  }
 }
 if (examples !== undefined) {
   assert(examples.trim() && review === undefined && !check, 'Use --examples "keywords or draft" alone');
@@ -80,15 +101,20 @@ if (examples !== undefined) {
   return;
 }
 
-// Matching locale key sets alone cannot detect a note omitted in both languages.
-// Match the browser's lookup in dist/assets/language.js before HTML escaping.
-const zh = JSON.parse(read('dist/assets/locale-zh.json'));
-const en = JSON.parse(read('dist/assets/locale-en.json'));
 const problems = [];
+// The home link, page heading and browser title use the same name.
+for (const key of ['更新履歴', 'Version History', 'Version History | Chem']) {
+  if (zh[key] !== (key.endsWith(' | Chem') ? '历史版本 | Chem' : '历史版本')) {
+    problems.push('Use 历史版本 for ' + key);
+  }
+}
 const from = review === undefined ? latest : Number(review);
 assert(Number.isInteger(from) && from >= 1 && from <= latest, 'Use --review <first version>');
 for (const { version, date, text } of entries) {
   const key = text.trim().replace(/\s+/g, ' ');
+  if (key.includes('更新履歴') && !String(zh[key]).includes('历史版本')) {
+    problems.push(`V${version}: use 历史版本 for 更新履歴`);
+  }
   if (!key) problems.push(`V${version}: empty Japanese note`);
   for (const [lang, table] of [['zh', zh], ['en', en]]) {
     const value = table[key];
@@ -96,15 +122,19 @@ for (const { version, date, text } of entries) {
       problems.push(`V${version}: missing or untranslated ${lang} note for "${key}"`);
     }
   }
-  // Give writing advice on the latest note, or on a requested range of past notes.
-  if (version < from) continue;
+  // Check translations across the full log in CI, including edits to older versions.
+  // Limit examples and style reminders to the requested range.
+  const advice = reviewTranslations(key, zh[key], en[key]);
+  if (version < from) {
+    if (check && advice.length) console.warn(`V${version} editorial review: ${advice.join(' / ')}`);
+    continue;
+  }
   if (review !== undefined) {
     console.log(`V${version} ${date} (${[...key].length}字)\n  ja  ${key}\n  zh  ${zh[key]}\n  en  ${en[key]}`);
   } else {
     console.log(`V${version}  ${key}`);
   }
   showExamples(key, version);
-  const advice = [];
   // Flag details for comparison, without deleting independent outcomes.
   if (/リンクを.{1,16}のアイコンに統一/u.test(key)) {
     advice.push('name the affected icon directly if its appearance adds no useful distinction');
@@ -129,7 +159,7 @@ for (const { version, date, text } of entries) {
   if (entries[version - 2]?.text === text) advice.push('consider naming the section to distinguish consecutive notes');
   if (advice.length) console.warn(`V${version} editorial review: ${advice.join(' / ')}`);
 }
-console.log('Review against the actual changes: keep each distinct outcome and combine details of the same change.');
+console.log('Compare all three languages with this release: check site changes, maintenance tools and guidelines. Keep distinct outcomes together in their original version.');
 assert(!problems.length, problems.join('\n'));
 // Review is read-only and works on the sources before the page is regenerated.
 if (review !== undefined && !check) return;
@@ -155,7 +185,7 @@ const page = render('history/index.html', `<!doctype html>
   <main id="top">
     <nav aria-label="上位ページ"><a href="/">化学ツール一覧</a></nav>
     <div class="heading">
-      <h1 lang="en">Version History</h1>
+      <h1>Version History</h1>
       <a href="#v${latest}">最新版を見る</a>
     </div>
     <dl>

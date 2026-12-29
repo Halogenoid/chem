@@ -113,6 +113,6 @@ if issues:
     raise SystemExit('\n'.join(issues))
 print(f'{len(pages)} pages, {count} local references, {len(data)} matching locale keys', flush=True)
 
-for script in ('assets', 'history', 'carbonyl-index', 'reaction-trails',
+for script in ('assets', 'history', 'check-history-review', 'carbonyl-index', 'reaction-trails',
                'check-organic-links', 'check-acids', 'check-pathways', 'check-analytical', 'formula-keys'):
     subprocess.run(['node', f'scripts/{script}.cjs', '--check'], cwd=root, check=True)

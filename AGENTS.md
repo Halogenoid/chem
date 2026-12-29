@@ -7,13 +7,13 @@
 
 ## Release history
 
-Keep one chronological list in `CHANGELOG.md`. Each public release gets one Japanese line in the form `- <version> YYYY-MM-DD <note>`. Use the next number after the last entry and the actual release date in Japan (Asia/Tokyo). Use the same zero-padded date immediately after the version in all languages. Omit times, update counts and stage headings. Corrections to historical notes, their translations and the history tooling alone do not create a release. Preserve every version and date, including the homepage version.
+Keep one chronological list in `CHANGELOG.md`. Each public release gets one Japanese line in the form `- <version> YYYY-MM-DD <note>`. Use the next number after the last entry and the actual release date in Japan (Asia/Tokyo). Use the same zero-padded date immediately after the version in all languages. Omit times, update counts and stage headings. Keep the original version and date for historical corrections. Wording fixes alone do not require a new release. Record substantive changes to maintenance tools and guidelines as release outcomes, including maintenance-only releases. Keep the homepage at the latest release. Never move work between releases to avoid repetition. For example, V243 documented design guidelines and V244 refined them. Include unrecorded changes since the last release when preparing the next one.
 
 ### Writing a note
 
 Use V238–V240 as examples for routine edits. Draft the affected area and outcome first. Omit button text, icon appearance and item-by-item moves unless needed to find or use a feature. Use 掲載順 for page order. Compare against the diff again after shortening, as in V233. Resolve editorial prompts in all three languages before publishing.
 
-Before drafting, inspect the actual changes for this release, including work from earlier in the session. For a historical correction, compare the original note with the release diff when available. List the independent reader-visible outcomes privately. Run `node scripts/history.cjs --examples "レイアウト ナビゲーション 略号検索"` with Japanese keywords for the work at hand. Use comparable entries for phrasing and level of detail. The generator also shows earlier examples automatically. If the suggestions miss the topic, search the log directly.
+Before drafting, inspect the actual changes for this release, including work from earlier in the session. For a historical correction, compare the original note with the release diff when available. List each independent change to the site, maintenance tools and guidelines privately. Run `node scripts/history.cjs --examples "レイアウト ナビゲーション 略号検索"` with keywords in Japanese, Chinese or English for the work at hand. Use comparable entries for phrasing and level of detail. The generator also shows earlier examples automatically. If the suggestions miss the topic, search the log directly.
 
 After shortening, match every outcome back to the draft. For example, V233 covers site layout and navigation, reference links and organic abbreviation search. “Search and navigation” alone loses information. In V236 the three model names are details of one reorganization, while collapsible supplements are a separate change. Keep both outcomes. Verify the same coverage in all three languages. Automated suggestions cannot establish completeness.
 
@@ -34,12 +34,32 @@ Judge each detail by what the reader learns. Would removing it hide a new featur
 - If two consecutive notes sound identical, add the topic when it helps readers tell them apart. Never pad, truncate or split a release to make entries look uniform.
 - Refer to the hidden interface only as 隠し画面 and never publish access details.
 
+### Release wording in Japanese, Chinese and English
+
+Choose the action by comparing the old and new behavior. Use the same meaning in all three languages. These are examples, not required literal translations.
+
+| Change | 日本語 | 简体中文 | English |
+| --- | --- | --- | --- |
+| Organize existing content, menus or records | 整理しました | 整理了、梳理了 | Organized, reorganized |
+| Establish or refine standards and maintenance procedures | 整備しました | 制定了、完善了 | Established, documented, refined |
+| Reconsider the structure, order or reasoning | 見直しました | 重新编排了、修订了、调整了…的顺序 | Revised, restructured, reordered |
+| Improve an existing capability or its usability | 改善しました | 改进了、改善了 | Improved, made … easier to use |
+| Make a small layout, diagram or wording change | 調整しました | 调整了、微调了 | Adjusted, fine-tuned |
+| Introduce new content or a feature | 追加しました | 新增、添加了 | Added, introduced |
+| Correct an error or fix a bug | 修正しました | 修正了错误、修复了问题 | Corrected, fixed |
+| Make existing variants consistent | 統一しました | 统一了 | Standardized, aligned |
+
+- Japanese: use concise polite past tense. Combine shared actions. Use 「整備」 when establishing or refining a system, not for every edit to an existing rule.
+- 中文：用简体中文，按语境选动词。新增功能、改进现有功能、修复故障要分清。章节顺序可以“调整”，推导可以“修订”。合并相同动作，避免连续堆叠“了”。
+- English: lead with a past-tense verb when natural. Use “Fixed” for a defect and “Corrected” for an error in content. Avoid generic “Updated” if it hides what changed. Split long clauses where needed.
+- Use the site's section names (更新履歴 / 历史版本 / Version History, 共通内容 / 通用知识 / Core Concepts). Keep the same scope and facts in each language. Read each translation independently, then check every action and its object side by side. Keep valid earlier wording unless it misstates a change or conflicts with a site term.
+
 ### Translation and checks
 
 1. Use the full Japanese sentence as the key in `dist/assets/locale-zh.json` and `dist/assets/locale-en.json`. Match the meaning, section names and level of detail in natural Chinese and English. When rewording an entry, check other uses before removing the old key. Identical Japanese notes share one translation.
-2. Run `node scripts/history.cjs --review 206` with the first version being edited in place of 206. This read-only view shows all three languages from that version onward. Compare the text and confirm version numbers and dates against the original. Character counts are informational only. Review prompts about lists of formatting edits, punctuation and consecutive repeats are advisory. Missing, blank or verbatim Japanese translations fail validation for any version.
+2. Run `node scripts/history.cjs --review 206` with the first version being edited in place of 206. This read-only view shows all three languages from that version onward. Compare the text and confirm version numbers and dates against the original. Character counts are informational only. Check prompts for action or topic mismatches, excess detail, punctuation and repetition. They are advisory. Compare with the change itself before editing. Missing, blank or verbatim Japanese translations fail validation for any version.
 3. Run `node scripts/history.cjs` to regenerate the history and homepage version, then `node scripts/assets.cjs --write` to refresh language and page asset references. Keep the generated HTML in sync with the sources.
-4. Run `node scripts/history.cjs --check` and `python3 scripts/check-site.py`. Generation and checks review the latest note by default. Verify the homepage version, latest link, dates and rendered entries in Japanese, Chinese and English before deployment.
+4. Run `node scripts/history.cjs --check` and `python3 scripts/check-site.py`. Generation shows comparable examples for the latest note. The site check reviews translation cues across all versions and enforces 历史版本 in Chinese for the section name. Verify the homepage version, latest link, dates and rendered entries in Japanese, Chinese and English before deployment.
 
 ## Shared assets and release checks
 
