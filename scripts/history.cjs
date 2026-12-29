@@ -3,8 +3,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const {parseArgs} = require('node:util');
-const {values: {check, review}} = parseArgs({
-  options: {check: {type: 'boolean'}, review: {type: 'string'}}
+const {values: {check, review, examples}} = parseArgs({
+  options: {check: {type: 'boolean'}, review: {type: 'string'}, examples: {type: 'string'}}
 });
 const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
@@ -27,6 +27,58 @@ for (const line of changeLog.trim().split(/\r?\n/)) {
 }
 assert(latest >= 221, 'Release history is incomplete');
 
+// Match changes by reader-facing action, not by the length of the note.
+const topics = [
+  /レイアウト|余白|行間|改行/, /ナビゲーション|リンク|戻れ/, /検索/,
+  /折りたた|折り畳|開閉|展開/, /目次|構成|分類/, /共通内容/, /操作性|操作方法/,
+  /引用|名言/, /表現|措辞|言い回し/, /翻訳|英語表記/, /表示|配色/,
+  /公式一覧|記号一覧|略号/, /導出|途中式/, /例題|計算例/, /図を|図表|示意図/,
+  /立体模型|反応模型/, /アイコン/, /不具合|誤り|誤植/
+];
+function showExamples(draft, before) {
+  const groups = topics.filter(pattern => pattern.test(draft));
+  const previous = entries.slice(0, before - 1).reverse();
+  const terms = draft.split(/\s+/u).filter(term => term.length > 1);
+  const covered = new Set();
+  const seen = new Set();
+  // Prefer an example for each kind of change before showing similar repeats.
+  while (seen.size < Math.max(3, groups.length)) {
+    let row, best = 0;
+    for (const candidate of previous) {
+      if (seen.has(candidate.text)) continue;
+      let score = terms.filter(term => candidate.text.includes(term)).length * 2;
+      for (const group of groups) {
+        if (group.test(candidate.text)) score += covered.has(group) ? 1 : 5;
+      }
+      if (score && candidate.text === draft) score += 5;
+      if (score > best) { best = score; row = candidate; }
+    }
+    if (!row) break;
+    for (const group of groups) if (group.test(row.text)) covered.add(group);
+    seen.add(row.text);
+    console.log(`  参考 V${row.version}  ${row.text}`);
+  }
+  if (!seen.size) console.log('  No matching note. Check the nearest comparable change in CHANGELOG.md.');
+}
+
+// Before writing, surface files behind the draft, including untracked pages.
+// Never require a Git checkout to render or validate a packaged site.
+if (!check && review === undefined) {
+  const {spawnSync} = require('node:child_process');
+  const git = args => spawnSync('git', args, {cwd: root, encoding: 'utf8'}).stdout || '';
+  const paths = git(['diff', '--name-only', 'HEAD', '--', 'dist']) +
+    git(['ls-files', '--others', '--exclude-standard', '--', 'dist']);
+  const areas = new Set(paths.split('\n').filter(Boolean)
+    .filter(file => !/^dist\/(history\/|assets\/(locale-.*\.json|language\.js)$)/.test(file))
+    .map(file => file.replace(/^dist\//, '').replace(/\/index\.html$/, '/')));
+  if (areas.size) console.log('Check coverage against the working tree:', [...areas].join(', '));
+}
+if (examples !== undefined) {
+  assert(examples.trim() && review === undefined && !check, 'Use --examples "keywords or draft" alone');
+  showExamples(examples.trim(), latest + 1);
+  return;
+}
+
 // Matching locale key sets alone cannot detect a note omitted in both languages.
 // Match the browser's lookup in dist/assets/language.js before HTML escaping.
 const zh = JSON.parse(read('dist/assets/locale-zh.json'));
@@ -47,18 +99,25 @@ for (const { version, date, text } of entries) {
   if (version < from) continue;
   if (review !== undefined) {
     console.log(`V${version} ${date} (${[...key].length}字)\n  ja  ${key}\n  zh  ${zh[key]}\n  en  ${en[key]}`);
+  } else {
+    console.log(`V${version}  ${key}`);
   }
+  showExamples(key, version);
   const advice = [];
   // Lists of formatting details can often share one outcome. Length and lists
   // of scientific terms alone say nothing about the usefulness of a note.
   const formatting = /表示|レイアウト|余白|行間|文字サイズ|配色|フォント|書式/u;
-  if (formatting.test(key) && /[・、][^。]+[・、]/u.test(key)) {
+  if (formatting.test(key) && /(?:本文|一覧|計算欄|表|見出し|リンク|ボタン|余白|行間|フォント)[・、].*?[・、]/u.test(key)) {
     advice.push('consider grouping related formatting edits by their visible effect');
+  }
+  if (/・[^。]+・[^。]+(?:に分け|にまとめ|に分類)/u.test(key)) {
+    advice.push('consider describing the new organization instead of listing every subtopic');
   }
   if (!key.endsWith('。')) advice.push('end the note with 。');
   if (entries[version - 2]?.text === text) advice.push('consider naming the section to distinguish consecutive notes');
   if (advice.length) console.warn(`V${version} editorial review: ${advice.join(' / ')}`);
 }
+console.log('Review against the actual changes: keep each distinct outcome and combine details of the same change.');
 assert(!problems.length, problems.join('\n'));
 // Review is read-only and works on the sources before the page is regenerated.
 if (review !== undefined && !check) return;

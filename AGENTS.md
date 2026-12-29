@@ -11,6 +11,10 @@ Keep one chronological list in `CHANGELOG.md`. Each public release gets one Japa
 
 ### Writing a note
 
+Before drafting, inspect the actual changes for this release, including work from earlier in the session. For a historical correction, compare the original note with the release diff when available. List the independent reader-visible outcomes privately. Run `node scripts/history.cjs --examples "レイアウト ナビゲーション 略号検索"` with Japanese keywords for the work at hand. Use comparable entries for phrasing and level of detail. The generator also shows earlier examples automatically. If the suggestions miss the topic, search the log directly.
+
+After shortening, match every outcome back to the draft. For example, V233 covers site layout and navigation, reference links and organic abbreviation search. “Search and navigation” alone loses information. In V236 the three model names are details of one reorganization, while collapsible supplements are a separate change. Keep both outcomes. Verify the same coverage in all three languages. Automated suggestions cannot establish completeness.
+
 Write for a student scanning the list. Start with the main change they can find or use. Check comparable entries and the preceding note for terminology and context. Prefer one natural Japanese sentence ending in 「。」. Keep implementation details, step-by-step work and exhaustive lists in the commit message.
 
 Judge each detail by what the reader learns. Would removing it hide a new feature, obscure a correction or make this release indistinguishable from the previous one? If so, keep it. When several edits have the same effect, describe that effect once. Complex releases can take as much space as needed. There is no character target or limit.
