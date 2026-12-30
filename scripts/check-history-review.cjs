@@ -1,6 +1,6 @@
 'use strict';
 const assert = require('node:assert/strict');
-const {reviewTranslations} = require('./history-review.cjs');
+const {reviewTranslations, reviewBugWording} = require('./history-review.cjs');
 
 // A reasonable alternative must pass, but a missing action should be flagged
 // for the affected language even when the other translation is correct.
@@ -30,4 +30,33 @@ const missingFeature = reviewTranslations('ショートカットと滴定曲線�
   '新增快捷入口。', 'Added a tool for comparing titration curves.');
 assert(missingFeature.some(s => s.startsWith('zh:') && s.includes('滴定曲線')));
 assert(missingFeature.some(s => s.startsWith('en:') && s.includes('ショートカット')));
+// Exercise V245, V246 and V248 before and after the approved wording changes.
+const symptoms = [
+  ['ページの先頭に戻るとホームアイコンに枠が表示される問題を修正しました。',
+    '修复了返回页面顶部时主页图标出现边框的问题。',
+    'Fixed an issue where an outline appeared around the home icon after returning to the top of the page.'],
+  ['ページ内目次の操作時に不要な枠が表示される問題を修正し、言語の切り替えや目次・記号表の開閉を滑らかにしました。',
+    '修复了使用页内目录时出现多余边框的问题，让语言切换和目录、符号表的开合更流畅。',
+    'Fixed an unwanted outline in the page contents menu and smoothed language changes and the opening and closing of the menu and symbol tables.'],
+  ['初回の言語切り替えを改善し、ページ移動時に日本語が一瞬選択される問題を修正しました。',
+    '改进了首次语言切换，修复了页面跳转时短暂选中日语的问题。',
+    'Improved the first language switch and fixed a brief flash of Japanese as the selected language during navigation.']
+];
+for (const notes of symptoms) {
+  const advice = reviewBugWording(...notes);
+  for (const lang of ['ja', 'zh', 'en']) assert(advice.some(a => a.startsWith(lang + ':')), notes[0]);
+}
+for (const notes of [
+  ['ページの先頭へ戻る際の不具合を修正しました。', '修复了返回页面顶部时的问题。', 'Fixed an issue with returning to the top of the page.'],
+  ['ページ内目次の不具合を修正し、言語切り替えや目次・記号表の操作性を改善しました。', '修复了页内目录的问题，改善了语言切换及目录、符号表的操作体验。', 'Fixed an issue with the page contents menu and improved interactions with the language switcher, menu and symbol tables.'],
+  ['言語切り替えを改善し、ページ移動時の不具合を修正しました。', '改进了语言切换，修复了页面跳转时的问题。', 'Improved language switching and fixed an issue during page navigation.'],
+  ['表示を調整しました。', '调整了显示效果。', 'Adjusted the display.']
+]) {
+  assert.deepEqual(reviewBugWording(...notes), []);
+  assert.deepEqual(reviewTranslations(...notes), []);
+}
+// A cosmetic adjustment alone does not preserve a bug fix in translation.
+const visualOnly = reviewTranslations('ページ内目次の不具合を修正しました。', '调整了显示效果。', 'Adjusted the display.');
+assert(visualOnly.some(a => a.startsWith('zh:')));
+assert(visualOnly.some(a => a.startsWith('en:')));
 console.log('Checked release wording in Japanese, Chinese and English.');

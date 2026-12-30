@@ -31,7 +31,7 @@ assert(latest >= 221, 'Release history is incomplete');
 // Match the browser's lookup in dist/assets/language.js before HTML escaping.
 const zh = JSON.parse(read('dist/assets/locale-zh.json'));
 const en = JSON.parse(read('dist/assets/locale-en.json'));
-const {reviewTranslations} = require('./history-review.cjs');
+const {reviewTranslations, reviewBugWording} = require('./history-review.cjs');
 const translations = row => {
   const key = row.text.trim().replace(/\s+/g, ' ');
   return [key, zh[key], en[key]];
@@ -45,7 +45,7 @@ const topics = [
   /折りたた|折り畳|開閉|展開/, /目次|構成|分類/, /共通内容/, /操作性|操作方法/,
   /引用|名言/, /表現|措辞|言い回し/, /翻訳|英語表記/, /表示|配色/,
   /公式一覧|記号一覧|略号/, /導出|途中式/, /例題|計算例/, /図を|図表|示意図/,
-  /立体模型|反応模型/, /アイコン/, /不具合|誤り|誤植/
+  /立体模型|反応模型/, /アイコン/, /不具合|問題を修正|誤り|誤植|修复|故障|\b(?:fixed|bug)\b/i
 ];
 function showExamples(draft, before) {
   const groups = topics.filter(pattern => pattern.test(draft));
@@ -135,6 +135,7 @@ for (const { version, date, text } of entries) {
     console.log(`V${version}  ${key}`);
   }
   showExamples(key, version);
+  advice.push(...reviewBugWording(key, zh[key], en[key]));
   // Flag details for comparison, without deleting independent outcomes.
   if (/リンクを.{1,16}のアイコンに統一/u.test(key)) {
     advice.push('name the affected icon directly if its appearance adds no useful distinction');

@@ -25,6 +25,7 @@ const subjects = [
   [/記号解説|記号の解説/, /符号/, /\bsymbols?\b/i],
   [/ショートカット/, /快捷|快速/, /\bshortcuts?\b/i],
   [/滴定曲線/, /滴定曲线/, /\btitration curves?\b/i],
+  [/記載方針/, /撰写|记载|记录规范/, /\b(?:writing|editorial) guidelines\b/i],
   [/チェック機能/, /检查|校验|核对/, /\b(checks?|checked|checking|validation)\b/i]
 ];
 
@@ -49,4 +50,20 @@ function reviewTranslations(ja, zh, en) {
   return advice;
 }
 
-module.exports = {reviewTranslations};
+// A symptom can be useful, especially for a significant correction. These
+// cues cover routine interface symptoms and leave the decision to the editor.
+function reviewBugWording(ja, zh, en) {
+  const advice = [];
+  for (const [lang, note, fix, symptom] of [
+    ['ja', ja, /(?:問題|不具合)を修正/, /(?:枠|輪郭|フォーカス).{0,18}(?:表示|残|出)|(?:一瞬|一時的に).{0,18}(?:表示|選択|切り替)/u],
+    ['zh', zh, /修复|修正|解决/, /(?:出现|显示|残留).{0,10}(?:边框|黄框|焦点框)|(?:短暂|一瞬间|闪现|闪一下)/u],
+    ['en', en, /\b(?:fixed|corrected|resolved)\b/i, /\bunwanted outline\b|\b(?:outline|focus ring|border)\b.{0,35}\b(?:appeared|appears|remained|showed)\b|\b(?:brief flash|momentarily|briefly)\b/i]
+  ]) {
+    if (fix.test(note) && symptom.test(note)) {
+      advice.push(lang + ': consider naming the affected operation and bug fix without the routine symptom; keep the symptom if needed for clarity');
+    }
+  }
+  return advice;
+}
+
+module.exports = {reviewTranslations, reviewBugWording};
