@@ -87,7 +87,7 @@
   for (const box of document.querySelectorAll('[data-formula][data-symbols]')) {
     const bar = document.createElement('div');
     bar.className = 'formula-header';
-    const title = box.querySelector(':scope > strong');
+    const title = box.querySelector(':scope > strong, :scope > h2');
     if (title) bar.append(title);
     const button = document.createElement('button');
     button.type = 'button';
@@ -98,6 +98,10 @@
     region.dataset.noI18n = '';
     region.hidden = true;
     button.id = 'toggle-'+region.id;
+    if (title?.matches('h2')) {
+      title.id = 'heading-'+box.dataset.formula;
+      button.setAttribute('aria-labelledby',button.id+' '+title.id);
+    }
     region.tabIndex = 0;
     region.setAttribute('role','group');
     region.setAttribute('aria-labelledby',button.id);

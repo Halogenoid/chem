@@ -43,3 +43,7 @@
    locally scrollable in the final open state. */
 .formula-scroll {overflow-y:hidden}
 .formula-scroll[inert] {pointer-events:none}
+
+.sheet-formula .formula-header {margin-bottom:.55rem}
+.sheet-formula .formula-header h2 {min-width:0;margin:0;overflow-wrap:anywhere}
+.sheet-formula thead th:first-child {white-space:nowrap}

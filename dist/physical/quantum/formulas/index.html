@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=fe02da831ca4">
-<script defer src="/assets/language.js?v=0618b8116996"></script>
+<script defer src="/assets/language.js?v=9552807db997"></script>
 <link rel="stylesheet" href="/assets/layout.css?v=94fb3fb0d900">
 <script defer src="/assets/layout.js?v=33cd07bc5fee"></script>
 <!-- /chem:language -->
@@ -28,6 +28,9 @@
 <script defer src="/vendor/katex-0.16.22/katex.min.js?v=e8d885505949"></script>
 <script defer src="/physical/quantum/lesson.js?v=0651d31ce87a"></script>
 <link rel="stylesheet" href="/physical/quantum/lesson.css?v=efe904f8a44b">
+<link rel="stylesheet" href="/assets/formula-keys.css?v=3f62fe16cb15">
+<script defer src="/physical/quantum/formula-data.js?v=85d38185dbce"></script>
+<script defer src="/assets/formula-keys.js?v=7a1ef863c9e9"></script>
 </head>
 <body>
 <main class="chapter-view quantum" id="top">
@@ -36,87 +39,130 @@
 <p>見出しを選ぶと、式の意味と導出を確認できる。h はプランク定数、ℏ = h/(2π)、c は光速、ν は振動数、ν̃ は波数。</p>
 <nav class="jump"><a href="#group0">量子力学の基礎</a><a href="#group1">箱の中の粒子</a><a href="#group2">調和振動子</a><a href="#rotor">剛体回転子</a></nav><h2 id="group0">量子力学の基礎</h2>
 <p>光子には E = hν、物質波には λ = h/p を使う。p は運動量。</p>
-<article class="sheet panel"><section><h2><a href="/physical/quantum/fundamentals/#quanta">エネルギーの量子化</a></h2><div class="eq" data-no-i18n>E_n=nh\nu,\quad n=0,1,2,\dots</div>
+<article class="sheet panel"><section><div class="sheet-formula" data-formula="sheet-quanta" data-symbols="planckE planckN h nu photon light lambda">
+<h2><a href="/physical/quantum/fundamentals/#quanta">エネルギーの量子化</a></h2><div class="eq" data-no-i18n>E_n=nh\nu,\quad n=0,1,2,\dots</div>
 <div class="eq" data-no-i18n>E=h\nu=hc/\lambda</div>
+</div>
 </section>
-<section><h2><a href="/physical/quantum/fundamentals/#hydrogen">水素原子スペクトル</a></h2><div class="eq" data-no-i18n>\nu\simeq8.2202\times10^{14}\left(1-\frac{4}{n^2}\right)\mathrm{Hz}</div>
+<section><div class="sheet-formula" data-formula="sheet-hydrogen" data-symbols="nu balmerN">
+<h2><a href="/physical/quantum/fundamentals/#hydrogen">水素原子スペクトル</a></h2><div class="eq" data-no-i18n>\nu\simeq8.2202\times10^{14}\left(1-\frac{4}{n^2}\right)\mathrm{Hz}</div>
+</div>
 </section>
-<section><h2><a href="/physical/quantum/fundamentals/#photo">光電効果</a></h2><div class="eq" data-no-i18n>\nu_0=\frac{\Phi}{h},\qquad K_{\max}=h\nu-\Phi\quad(\nu\ge\nu_0)</div>
+<section><div class="sheet-formula" data-formula="sheet-photo" data-symbols="threshold work h kmax nu">
+<h2><a href="/physical/quantum/fundamentals/#photo">光電効果</a></h2><div class="eq" data-no-i18n>\nu_0=\frac{\Phi}{h},\qquad K_{\max}=h\nu-\Phi\quad(\nu\ge\nu_0)</div>
 <p>Φ は仕事関数。ν₀ より低い振動数では光子 1 個で電子を取り出せない。</p>
+</div>
 </section>
-<section><h2><a href="/physical/quantum/fundamentals/#duality">波動性と粒子性</a></h2><div class="eq" data-no-i18n>\lambda=h/p</div>
+<section><div class="sheet-formula" data-formula="sheet-duality" data-symbols="lambda h mom">
+<h2><a href="/physical/quantum/fundamentals/#duality">波動性と粒子性</a></h2><div class="eq" data-no-i18n>\lambda=h/p</div>
+</div>
 <div class="qlinks"><a href="/physical/quantum/fundamentals/#wavelength">野球ボールと電子の波長</a></div>
 </section>
-<section id="group3"><h2><a href="/physical/quantum/fundamentals/#bohr">ボーアの原子モデル</a></h2><div class="eq" data-no-i18n>m_evr_n=n\hbar,\qquad \hbar=\frac{h}{2\pi}</div><div class="eq" data-no-i18n>r_n=\frac{4\pi\varepsilon_0\hbar^2}{m_e e^2}n^2</div>
+<section id="group3"><div class="sheet-formula" data-formula="sheet-bohr" data-symbols="me speed rn principal hb h pi eps charge enH">
+<h2><a href="/physical/quantum/fundamentals/#bohr">ボーアの原子モデル</a></h2><div class="eq" data-no-i18n>m_evr_n=n\hbar,\qquad \hbar=\frac{h}{2\pi}</div><div class="eq" data-no-i18n>r_n=\frac{4\pi\varepsilon_0\hbar^2}{m_e e^2}n^2</div>
 <div class="eq" data-no-i18n>E_n=-\frac{m_e e^4}{8\varepsilon_0^2h^2n^2}</div>
+</div>
 <div class="examples"><a href="/physical/quantum/fundamentals/#radius">応用｜水素原子の半径とエネルギー</a></div></section>
-<section><h2><a href="/physical/quantum/fundamentals/#spectrum">準位差から水素のスペクトルを求める</a></h2><div class="eq" data-no-i18n>\tilde\nu=\tilde R_{\rm H}\left(\frac1{n_1^2}-\frac1{n_2^2}\right)</div>
+<section><div class="sheet-formula" data-formula="sheet-spectrum" data-symbols="wv ryd levels">
+<h2><a href="/physical/quantum/fundamentals/#spectrum">準位差から水素のスペクトルを求める</a></h2><div class="eq" data-no-i18n>\tilde\nu=\tilde R_{\rm H}\left(\frac1{n_1^2}-\frac1{n_2^2}\right)</div>
 <p>水素原子では n₁ が下の準位、n₂ が上の準位。</p>
 <p>下の準位 n₁ は系列ごとに固定する。最小波数は n₂ = n₁ + 1、系列極限は n₂ → ∞ で求める。</p>
+</div>
 <div class="qlinks"><a href="/physical/quantum/fundamentals/#lyman-long">ライマン系列の長波長端</a></div>
 <div class="examples"><a href="/physical/quantum/fundamentals/#lyman">応用｜ライマン系列の短波長端</a><a href="/physical/quantum/fundamentals/#balmer">応用｜バルマー系列の最小波数と最大波数</a></div></section>
-<section><h2><a href="/physical/quantum/fundamentals/#uncertainty">ハイゼンベルグの不確定性原理</a></h2><div class="eq" data-no-i18n>\Delta x\,\Delta p_x\ge\frac{h}{4\pi}=\frac{\hbar}{2}</div>
+<section><div class="sheet-formula" data-formula="sheet-uncertainty" data-symbols="distX distP h pi hb m speedSpread xmin">
+<h2><a href="/physical/quantum/fundamentals/#uncertainty">ハイゼンベルグの不確定性原理</a></h2><div class="eq" data-no-i18n>\Delta x\,\Delta p_x\ge\frac{h}{4\pi}=\frac{\hbar}{2}</div>
 <div class="eq" data-no-i18n>\Delta p_x=m\Delta v,\qquad \Delta x_{\min}=\frac{h}{4\pi\Delta p_x}</div>
+</div>
 <div class="examples"><a href="/physical/quantum/fundamentals/#bullet">応用｜弾丸の位置の不確かさ</a></div></section>
-<section><h2><a href="/physical/quantum/fundamentals/#probability">波動関数と確率</a></h2><div class="eq" data-no-i18n>\rho=|\psi|^2,\quad\int\rho\,dx=1</div>
+<section><div class="sheet-formula" data-formula="sheet-probability" data-symbols="rho wave x integral dx expected outcome sum sample observation">
+<h2><a href="/physical/quantum/fundamentals/#probability">波動関数と確率</a></h2><div class="eq" data-no-i18n>\rho=|\psi|^2,\quad\int\rho\,dx=1</div>
 <div class="eq" data-no-i18n>\langle f\rangle=\sum_i f_i p_i,\qquad\bar f=\frac1N\sum_{j=1}^N f_j</div>
 <p>fᵢ とその確率 pᵢ から求めるのが期待値。実際に得た N 個の値を足して N で割ったものが標本平均だ。</p>
+</div>
 <div class="examples"><a href="/physical/quantum/fundamentals/#dice">応用｜N 個のサイコロの平均</a></div></section>
-<section><h2><a href="/physical/quantum/fundamentals/#waves">進行波と定在波</a></h2><div class="eq" data-no-i18n>\hbar=\frac{h}{2\pi},\quad k=\frac{2\pi}\lambda,\quad p=\hbar k</div>
+<section><div class="sheet-formula" data-formula="sheet-waves" data-symbols="hb h pi angular lambda mom stringK mode stringLength stringNu stringSpeed">
+<h2><a href="/physical/quantum/fundamentals/#waves">進行波と定在波</a></h2><div class="eq" data-no-i18n>\hbar=\frac{h}{2\pi},\quad k=\frac{2\pi}\lambda,\quad p=\hbar k</div>
 <div class="eq" data-no-i18n>k_n=\frac{n\pi}{a},\qquad\nu_n=\frac{nc_s}{2a}</div>
+</div>
 </section>
-<section><h2><a href="/physical/quantum/fundamentals/#gas">偏微分で固定する量</a></h2>
+<section><div class="sheet-formula" data-formula="sheet-gas" data-symbols="pressure amount R temp volume partial">
+<h2><a href="/physical/quantum/fundamentals/#gas">偏微分で固定する量</a></h2>
 <p>ここでの p は圧力。物質量 n と温度 T を固定し、体積 V だけを変える。</p>
 <div class="eq" data-no-i18n>p=\frac{nRT}V,\quad\left(\frac{\partial p}{\partial V}\right)_{n,T}=-\frac{nRT}{V^2}=-\frac pV</div>
+</div>
 <div class="examples"><a href="/physical/quantum/fundamentals/#gas">応用｜理想気体の圧力と体積</a></div></section>
-<section><h2><a href="/physical/quantum/fundamentals/#operators">演算子と固有値</a></h2><div class="eq" data-no-i18n>\hat p_x=-i\hbar\partial_x,\quad\hat A\psi=\alpha\psi</div>
+<section><div class="sheet-formula" data-formula="sheet-operators" data-symbols="opP imag hb deriv x op wave eig order exponential mean star integral dx angular px">
+<h2><a href="/physical/quantum/fundamentals/#operators">演算子と固有値</a></h2><div class="eq" data-no-i18n>\hat p_x=-i\hbar\partial_x,\quad\hat A\psi=\alpha\psi</div>
 <div class="eq" data-no-i18n>\frac{d^n}{dx^n}e^{ax}=a^ne^{ax}</div>
 <div class="eq" data-no-i18n>\langle A\rangle=\int\psi^*(x)\hat A\psi(x)\,dx</div>
 <p>演算子を作用させて元の波が残れば、その係数が固有値。平面波では運動量の固有値が ℏk になる。</p>
 <div class="eq" data-no-i18n>\psi=e^{ikx},\qquad\hat p_x\psi=\hbar k\,\psi</div>
+</div>
 <div class="qlinks"><a href="/physical/quantum/fundamentals/#exponential">微分しても形の変わらない関数</a></div>
 <div class="examples"><a href="/physical/quantum/fundamentals/#plane">応用｜平面波の運動量</a></div></section>
-<section><h2><a href="/physical/quantum/fundamentals/#schrodinger">シュレディンガー方程式</a></h2><div class="eq" data-no-i18n>\hat H\psi=E\psi</div>
+<section><div class="sheet-formula" data-formula="sheet-schrodinger" data-symbols="H wave energy hb m second U x">
+<h2><a href="/physical/quantum/fundamentals/#schrodinger">シュレディンガー方程式</a></h2><div class="eq" data-no-i18n>\hat H\psi=E\psi</div>
 <div class="eq" data-no-i18n>\hat H=-\frac{\hbar^2}{2m}\frac{d^2}{dx^2}+U(x)</div>
 <p>ポテンシャル U と境界条件を決め、許される波動関数 ψ とエネルギー E を求める。</p>
+</div>
 </section>
 </article><h2 id="group1">箱の中の粒子</h2>
 <p>無限に高い壁の間で 0 ≤ x ≤ a。m は粒子の質量、a は箱の長さ、n は 1 以上の整数。</p>
-<article class="sheet panel"><section><h2><a href="/physical/quantum/models/box/#energy">エネルギー準位</a></h2><div class="eq" data-no-i18n>E_n=\frac{n^2\pi^2\hbar^2}{2ma^2}=\frac{n^2h^2}{8ma^2}</div>
+<article class="sheet panel"><section><div class="sheet-formula" data-formula="sheet-energy" data-symbols="enBox boxN pi hb h m width next">
+<h2><a href="/physical/quantum/models/box/#energy">エネルギー準位</a></h2><div class="eq" data-no-i18n>E_n=\frac{n^2\pi^2\hbar^2}{2ma^2}=\frac{n^2h^2}{8ma^2}</div>
 <div class="eq" data-no-i18n>E_{n+1}-E_n=(2n+1)\frac{h^2}{8ma^2}</div>
+</div>
 </section>
-<section><h2><a href="/physical/quantum/models/box/#wave">規格化と波動関数</a></h2><div class="eq" data-no-i18n>\psi_n(x)=\sqrt{\frac{2}{a}}\sin\frac{n\pi x}{a}</div>
+<section><div class="sheet-formula" data-formula="sheet-wave" data-symbols="wn boxN width x pi">
+<h2><a href="/physical/quantum/models/box/#wave">規格化と波動関数</a></h2><div class="eq" data-no-i18n>\psi_n(x)=\sqrt{\frac{2}{a}}\sin\frac{n\pi x}{a}</div>
+</div>
 </section>
-<section><h2><a href="/physical/quantum/models/box/#probability">区間内の存在確率</a></h2><div class="eq" data-no-i18n>P(u\le x\le v)=\int_u^v|\psi_n(x)|^2\,dx</div>
+<section><div class="sheet-formula" data-formula="sheet-probabilityBox" data-symbols="prob bounds x area density wn dx boxN pi width">
+<h2><a href="/physical/quantum/models/box/#probability">区間内の存在確率</a></h2><div class="eq" data-no-i18n>P(u\le x\le v)=\int_u^v|\psi_n(x)|^2\,dx</div>
 <div class="eq" data-no-i18n>=\left[\frac{x}{a}-\frac{\sin(2n\pi x/a)}{2n\pi}\right]_u^v</div>
+</div>
 <div class="examples"><a href="/physical/quantum/models/box/#half">応用｜箱の左半分</a></div></section>
-<section><h2><a href="/physical/quantum/models/box/#moments">位置と運動量</a></h2><div class="eq" data-no-i18n>\langle x\rangle=\frac a2,\quad\langle p_x\rangle=0</div>
+<section><div class="sheet-formula" data-formula="sheet-moments" data-symbols="avgX avgP squareX squareP sigX sigP width boxN pi hb">
+<h2><a href="/physical/quantum/models/box/#moments">位置と運動量</a></h2><div class="eq" data-no-i18n>\langle x\rangle=\frac a2,\quad\langle p_x\rangle=0</div>
 <div class="eq" data-no-i18n>\langle x^2\rangle=a^2\left(\frac13-\frac{1}{2n^2\pi^2}\right)</div>
 <div class="eq" data-no-i18n>\langle p_x^2\rangle=\frac{n^2\pi^2\hbar^2}{a^2}</div>
 <div class="eq" data-no-i18n>\sigma_x^2=\langle x^2\rangle-\langle x\rangle^2,\quad \sigma_{p_x}^2=\langle p_x^2\rangle-\langle p_x\rangle^2</div>
+</div>
 </section>
-<section><h2><a href="/physical/quantum/models/box/#check-uncertainty">不確定性関係</a></h2><div class="eq" data-no-i18n>\sigma_x=a\sqrt{\frac1{12}-\frac1{2n^2\pi^2}}</div>
+<section><div class="sheet-formula" data-formula="sheet-check-uncertainty" data-symbols="sigX sigP width boxN pi hb">
+<h2><a href="/physical/quantum/models/box/#check-uncertainty">不確定性関係</a></h2><div class="eq" data-no-i18n>\sigma_x=a\sqrt{\frac1{12}-\frac1{2n^2\pi^2}}</div>
 <div class="eq" data-no-i18n>\sigma_{p_x}=\frac{n\pi\hbar}{a}</div>
 <div class="eq" data-no-i18n>\sigma_x\sigma_{p_x}=\hbar\sqrt{\frac{n^2\pi^2}{12}-\frac12}&gt;\frac{\hbar}2</div>
+</div>
 </section>
-<section><h2><a href="/physical/quantum/models/box/#orthogonality">波動関数の直交性</a></h2><div class="eq" data-no-i18n>\int_0^a\psi_j^*(x)\psi_n(x)\,dx=\delta_{jn}</div>
+<section><div class="sheet-formula" data-formula="sheet-orthogonality" data-symbols="ortho width wj wn x dx delta">
+<h2><a href="/physical/quantum/models/box/#orthogonality">波動関数の直交性</a></h2><div class="eq" data-no-i18n>\int_0^a\psi_j^*(x)\psi_n(x)\,dx=\delta_{jn}</div>
 <p>同じ状態なら δ は 1、異なる量子数の状態なら 0 になる。</p>
+</div>
 <div class="examples"><a href="/physical/quantum/models/box/#overlap">応用｜二つの状態の内積</a></div></section>
-<section><h2><a href="/physical/quantum/models/box/#absorption">共役ポリエンの光吸収</a></h2><div class="eq" data-no-i18n>\Delta E=h\nu=hc\tilde\nu</div>
+<section><div class="sheet-formula" data-formula="sheet-absorption" data-symbols="gap h nu light wv">
+<h2><a href="/physical/quantum/models/box/#absorption">共役ポリエンの光吸収</a></h2><div class="eq" data-no-i18n>\Delta E=h\nu=hc\tilde\nu</div>
 <p>π 電子を下から 2 個ずつ入れ、最も高い占有準位と次の空の準位の差をとる。</p>
+</div>
 <div class="examples"><a href="/physical/quantum/models/box/#carotene">応用｜β-カロテンの吸収振動数</a></div></section>
-<section><h2><a href="/physical/quantum/models/box/#multi">多次元の箱の中の粒子</a></h2><p>長方形の辺の長さを a、b とする。</p><div class="eq" data-no-i18n>E=\frac{h^2}{8m}\left(\frac{n_x^2}{a^2}+\frac{n_y^2}{b^2}\right)</div>
+<section><div class="sheet-formula" data-formula="sheet-multi" data-symbols="energy h m nxy sides">
+<h2><a href="/physical/quantum/models/box/#multi">多次元の箱の中の粒子</a></h2><p>長方形の辺の長さを a、b とする。</p><div class="eq" data-no-i18n>E=\frac{h^2}{8m}\left(\frac{n_x^2}{a^2}+\frac{n_y^2}{b^2}\right)</div>
+</div>
 </section>
-</article><h2 id="group2">調和振動子</h2><p>μ は換算質量、k は力の定数。</p><article class="sheet panel"><section><h2><a href="/physical/quantum/models/vibration/#vibration">換算質量と振動準位</a></h2><div class="eq" data-no-i18n>\mu=\frac{m_1m_2}{m_1+m_2},\quad\omega=\sqrt{k/\mu}=2\pi\nu</div>
+</article><h2 id="group2">調和振動子</h2><p>μ は換算質量、k は力の定数。</p><article class="sheet panel"><section><div class="sheet-formula" data-formula="sheet-vibration" data-symbols="reduced masses omega spring pi nu ev vib hb shiftSq shift xi xi0 vGap zero absorb wv lambda light h">
+<h2><a href="/physical/quantum/models/vibration/#vibration">換算質量と振動準位</a></h2><div class="eq" data-no-i18n>\mu=\frac{m_1m_2}{m_1+m_2},\quad\omega=\sqrt{k/\mu}=2\pi\nu</div>
 <div class="eq" data-no-i18n>E_v=(v+\tfrac12)\hbar\omega,\quad v=0,1,2,\ldots</div>
 <div class="eq" data-no-i18n>\langle x^2\rangle=(v+\tfrac12)\frac{\hbar}{\mu\omega}=(v+\tfrac12)\frac{\hbar}{\sqrt{\mu k}}</div>
 <div class="eq" data-no-i18n>\xi=\sqrt{\frac{\mu\omega}{\hbar}}x,\qquad\langle\xi^2\rangle_0=\frac12</div>
 <div class="eq" data-no-i18n>\Delta v=\pm1,\qquad E_1-E_0=\hbar\omega=hc\tilde\nu</div>
 <div class="eq" data-no-i18n>\tilde\nu=\frac{1}{2\pi c}\sqrt{\frac k\mu},\quad k=\mu(2\pi c\tilde\nu)^2</div>
 <p>赤外吸収には双極子モーメントの変化が必要。v は振動量子数、ν は振動数、ν̃ = 1/λ は光の波数。</p>
+</div>
 <div class="qlinks"><a href="/physical/quantum/models/vibration/#hermite">エルミート多項式と規格化</a><a href="/physical/quantum/models/vibration/#diatomics">二原子分子の振動波数・力の定数・結合長</a></div>
 <div class="examples"><a href="/physical/quantum/models/vibration/#mass">応用｜¹H³⁵Cl の換算質量</a><a href="/physical/quantum/models/vibration/#force">応用｜¹H³⁵Cl の力の定数</a></div></section>
-</article><h2 id="rotor">剛体回転子</h2><p>I は慣性モーメント、r は結合長。</p><article class="sheet panel"><section><h2><a href="/physical/quantum/models/rotation/#rotation">慣性モーメントと回転準位</a></h2>
+</article><h2 id="rotor">剛体回転子</h2><p>I は慣性モーメント、r は結合長。</p><article class="sheet panel"><section><div class="sheet-formula" data-formula="sheet-rotation" data-symbols="inertia reduced bond rotE hb J deg jump B h pi Bwave light freqJ spacing">
+<h2><a href="/physical/quantum/models/rotation/#rotation">慣性モーメントと回転準位</a></h2>
 <div class="eq" data-no-i18n>I=\mu r^2,\qquad E_J=\frac{\hbar^2}{2I}J(J+1)</div>
 <div class="eq" data-no-i18n>g_J=2J+1,\quad\Delta J=\pm1</div>
 <p>吸収では J が 1 増える。準位差から 1 本の線の位置を、隣り合う線の間隔から結合長を求める。</p>
@@ -124,6 +170,7 @@
 <div class="eq" data-no-i18n>\nu_J=\frac{E_{J+1}-E_J}{h}=2B(J+1)</div>
 <div class="eq" data-no-i18n>\Delta\nu=\nu_{J+1}-\nu_J=2B=\frac h{4\pi^2I}</div>
 <div class="eq" data-no-i18n>I=\frac h{4\pi^2\Delta\nu},\quad r=\sqrt{\frac I\mu}</div>
+</div>
 <div class="qlinks"><a href="/physical/quantum/models/rotation/#harmonics">球面調和関数の一覧（ℓ = 0～3）</a></div>
 <div class="examples"><a href="/physical/quantum/models/rotation/#bond">応用｜¹H³⁵Cl の結合長</a></div></section>
 </article><nav class="topic-navigation"><a href="/physical/quantum/">量子化学</a><a href="#top">ページの先頭へ</a></nav>

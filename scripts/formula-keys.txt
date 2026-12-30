@@ -98,6 +98,29 @@ Bwave|\tilde B|B/c|m⁻¹|波数で表した回転定数|用波数表示的转�
 freqJ|\nu_J|2B(J+1)|Hz|J から J+1 への遷移振動数|从 J 到 J+1 的跃迁频率|Transition frequency from J to J+1
 waveJ|\tilde\nu_J|\nu_J/c|m⁻¹|同じ遷移の吸収波数|同一跃迁的吸收波数|Absorption wavenumber of the same transition
 
+planckE|E_n|nh\nu|J|プランクの模型での振動子のエネルギー|普朗克模型中振子的能量|Oscillator energy in Planck’s model
+planckN|n|0,1,2,\ldots|1|エネルギー量子 hν の個数|能量量子 hν 的个数|Number of energy quanta hν
+balmerN|n|3,4,5,\ldots|1|バルマー系列の上の準位。下の準位は 2|巴耳末系的上能级编号，下能级固定为 2|Upper level of a Balmer transition to level 2
+threshold|@waves:\nu_0|\Phi/h
+speedSpread|\Delta v|\Delta p_x/m|m·s⁻¹|速度の x 成分の標準偏差|速度 x 分量的标准差|Standard deviation of velocity along x
+xmin|\Delta x_{\min}|\hbar/(2\Delta p_x)|m|運動量の広がりを指定したときの位置の標準偏差の下限|给定动量标准差时位置标准差的下限|Lower bound on the position spread for a given momentum spread
+expected|\langle f\rangle|\sum_i f_i p_i|@observable|確率で重み付けした期待値|按概率加权的期望值|Probability-weighted expectation
+outcome|@math:f_i,\ p_i|
+sum|@math:\sum_i|
+sample|@math:\bar f,\ N|
+observation|f_j||@observable|j 回目に観測した値|第 j 次测量得到的值|Value recorded on trial j
+stringK|k_n|n\pi/a|m⁻¹|弦の第 n モードの角波数|弦的第 n 个振动模式的角波数|Angular wavenumber of string mode n
+mode|n|1,2,3,\ldots|1|弦に入る半波長の個数|弦长包含的半波长数|Number of half wavelengths along the string
+stringLength|a||m|両端を固定した弦の長さ|两端固定的弦长|Length of the string fixed at both ends
+stringNu|\nu_n|nc_s/(2a)|Hz|第 n モードの振動数|第 n 个模式的频率|Frequency of mode n
+stringSpeed|@waves:c_s|
+imag|@math:i|i^2=-1
+deriv|@math:\partial_x|
+order|n||1|微分の回数|求导次数|Order of differentiation
+exponential|a||m⁻¹|指数 ax の係数。平面波では ik|指数 ax 中的系数，平面波中为 ik|Coefficient in the exponent ax, equal to ik for a plane wave
+second|d^2/dx^2||m⁻²|右側の関数を x で 2 回微分する演算子|对右侧函数关于 x 求二阶导数的算符|Operator taking the second derivative of the function to its right with respect to x
+jump|@rotation:\Delta J|\pm1
+
 [analytical]
 conc|c|n/V|mol/L|溶液 1 L 当たりの溶質の物質量|每升溶液所含溶质的物质的量|Amount of solute per litre of solution
 dens|\rho||g/mL|溶液の密度。1000 倍で g/L に換算|溶液密度，乘 1000 换算为 g/L|Solution density. Multiply by 1000 for g/L

@@ -7590,5 +7590,6 @@
  "ページ内目次の不具合を修正し、言語切り替えや目次・記号表の操作性を改善しました。": "Fixed an issue with the page contents menu and improved interactions with the language switcher, menu and symbol tables.",
  "操作時のアニメーションとブラウザー間の互換性を改善し、作成者欄を見直しました。また、開発・保守方針を整備しました。": "Improved interaction animations and cross-browser compatibility, revised the credits, and refined development and maintenance guidelines.",
  "言語切り替えを改善し、ページ移動時の不具合を修正しました。": "Improved language switching and fixed an issue during page navigation.",
- "更新履歴を整理し、記載方針を整備しました。": "Reorganized Version History and refined its writing guidelines."
+ "更新履歴を整理し、記載方針を整備しました。": "Reorganized Version History and refined its writing guidelines.",
+ "量子化学の公式一覧に式ごとの記号解説を追加しました。": "Added symbol explanations for each group of formulas on the quantum chemistry formula sheet."
 }

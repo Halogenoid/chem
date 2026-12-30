@@ -45,19 +45,20 @@ for (const line of read('formula-keys.txt')) {
 }
 const formulas = new Set();
 for (const [subject,dir,pages] of [
-  ['quantum','physical/quantum',{'fundamentals':12,'models/box':10,'models/vibration':5,'models/rotation':3}],
+  ['quantum','physical/quantum',{'formulas':22,'fundamentals':12,'models/box':10,'models/vibration':5,'models/rotation':3}],
   ['analytical','analytical',{concentration:2,statistics:4,quality:3,equilibrium:11,'acid-base':10}]
 ]) {
   const used = new Set();
   for (const [page,total] of Object.entries(pages)) {
     const html = fs.readFileSync(path.join(root,dir,page,'index.html'),'utf8');
-    const boxes = [...html.matchAll(/<div class="(result|constant|key-formula)" data-formula="([^"]+)" data-symbols="([^"]+)">/g)];
+    const boxes = [...html.matchAll(/<div class="(result|constant|key-formula|sheet-formula)" data-formula="([^"]+)" data-symbols="([^"]+)">/g)];
     assert.equal(boxes.length,total,page);
     assert.ok(html.includes('/'+dir+'/formula-data.js') && html.includes('/assets/formula-keys.js'),page);
     for (const [,type,key,ids] of boxes) {
       assert.ok(!formulas.has(key),key);
       formulas.add(key);
-      assert.equal(type==='result',subject==='quantum',key);
+      assert.equal(type==='sheet-formula',page==='formulas',key);
+      assert.equal(type==='result' || type==='sheet-formula',subject==='quantum',key);
       const keys = ids.split(' ');
       assert.equal(new Set(keys).size, keys.length,key);
       for (const id of keys) {
