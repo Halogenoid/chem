@@ -109,15 +109,20 @@
     const b=document.createElement('button');
     b.type='button';b.lang=tags[code];b.dataset.language=code;
     b.textContent=names[code];
+    // Share the in-flight request with the click, including touch and keyboard.
+    const warm=()=>{if(!locales[code])load(code).catch(()=>{})};
+    b.addEventListener('pointerenter',warm);
+    b.addEventListener('pointerdown',warm);
+    b.addEventListener('focus',warm);
     b.addEventListener('click',()=>switchTo(code,true));
     bar.append(b);
   }
   function mark(){
-    for(const b of bar.children)b.setAttribute('aria-pressed',String(b.dataset.language===active));
+    for(const b of bar.children)b.setAttribute('aria-pressed',String(b.dataset.language===requested));
   }
   function load(code){
     if(locales[code])return Promise.resolve();
-    return pending[code]??=fetch('/assets/locale-'+code+'.json?v=8183ddb10aec')
+    return pending[code]??=fetch('/assets/locale-'+code+'.json?v=1c08c4e9e6b2')
       .then(r=>{if(!r.ok)throw Error();return r.json()})
       .then(d=>{locales[code]=d}).finally(()=>delete pending[code]);
   }
@@ -129,6 +134,7 @@
   async function switchTo(code,persist){
     if(!Object.hasOwn(tags,code))return;
     requested=code;
+    mark();
     const request=++revision;
     transition?.skipTransition();
     fade?.cancel();
@@ -137,6 +143,8 @@
     try{await load(code)}catch{
       if(request!==revision)return;
       bar.setAttribute('aria-busy','false');
+      requested=active;
+      mark();
       const error=document.createElement('div');
       error.className='site-language-error';error.setAttribute('role','alert');
       error.textContent=code==='zh'?'语言包加载失败，请重试。':'Unable to load English. Please try again.';
@@ -173,7 +181,6 @@
     ready=true;active=code;
     observer.disconnect();
     html.lang=tags[code];
-    mark();
     if(!first||code!=='ja'){
       walk(html);
       document.dispatchEvent(new CustomEvent('chem-language',{detail:code}));
@@ -207,6 +214,6 @@
     original:el=>Array.from(el.childNodes,n=>originals.get(n)?.data?.source??n.textContent).join('')};
   const nav=document.querySelector('main > .lesson-head,main > nav:first-child, .wrap > .home-link');
   if(nav){nav.before(tools);tools.append(nav)}else document.body.prepend(tools);
-  tools.append(bar);mark();switchTo(requested,false);
+  tools.append(bar);switchTo(requested,false);
   window.addEventListener('pageshow',e=>{if(e.persisted&&saved()!==requested)switchTo(saved(),false)});
 })();
