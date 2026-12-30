@@ -1,6 +1,44 @@
 'use strict';
 (()=>{
   if (!window.ChemFormulaData || !window.katex) return;
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  const running = new Map();
+  // Measure the natural and currently displayed heights. Reversals start at
+  // the current frame, including on engines without interpolate-size.
+  function setExpanded(region,open,animate=true){
+    const before = region.hidden ? {height:'0px',opacity:'0',marginTop:'0px'} : {
+      height:region.getBoundingClientRect().height+'px',
+      opacity:getComputedStyle(region).opacity,
+      marginTop:getComputedStyle(region).marginTop
+    };
+    running.get(region)?.cancel();
+    running.delete(region);
+    region.inert = !open;
+    region.hidden = false;
+    const after = open ? {height:region.getBoundingClientRect().height+'px',
+      opacity:'1',marginTop:getComputedStyle(region).marginTop} :
+      {height:'0px',opacity:'0',marginTop:'0px'};
+    if (!animate || !motion.matches || !region.animate){
+      region.hidden = !open;
+      return;
+    }
+    const animation = region.animate([before,after],{
+      duration:180,easing:'cubic-bezier(.2,.7,.2,1)',fill:'both'
+    });
+    running.set(region,animation);
+    animation.onfinish = () => {
+      if (running.get(region)!==animation) return;
+      region.hidden = !open;
+      animation.cancel();
+      running.delete(region);
+    };
+  }
+  motion.addEventListener('change', () => {
+    if (!motion.matches) for (const region of [...running.keys()]) {
+      const button = document.getElementById('toggle-'+region.id);
+      setExpanded(region,button.getAttribute('aria-expanded')==='true',false);
+    }
+  });
   const headers = [
     ['記号','意味','式・値','単位'],
     ['符号','含义','公式或数值','单位'],
@@ -67,8 +105,9 @@
     button.setAttribute('aria-expanded','false');
     button.addEventListener('click',()=>{
       if (!region.firstChild) render(box,region);
-      region.hidden = !region.hidden;
-      button.setAttribute('aria-expanded',String(!region.hidden));
+      const open = button.getAttribute('aria-expanded')!=='true';
+      button.setAttribute('aria-expanded',String(open));
+      setExpanded(region,open);
     });
     bar.append(button);
     box.prepend(bar);
@@ -77,6 +116,10 @@
   document.addEventListener('chem-language',()=>{
     for (const region of document.querySelectorAll('.formula-scroll:has(table)')) {
       render(region.parentElement,region);
+      if (running.has(region)) {
+        const button = document.getElementById('toggle-'+region.id);
+        setExpanded(region,button.getAttribute('aria-expanded')==='true');
+      }
     }
   });
 })();

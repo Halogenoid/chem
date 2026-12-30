@@ -39,15 +39,7 @@
   .formula-scroll {overflow:visible}
 }
 
-@media (prefers-reduced-motion:no-preference) {
-  @supports (interpolate-size:allow-keywords) and (transition-behavior:allow-discrete) {
-    .formula-scroll {
-      interpolate-size:allow-keywords;overflow-y:hidden;
-      transition:height 180ms ease-out,opacity 150ms ease-out,margin-top 180ms ease-out,display 180ms allow-discrete;
-    }
-    .formula-scroll[hidden] {height:0;opacity:0;margin-top:0;pointer-events:none}
-    @starting-style {
-      .formula-scroll:not([hidden]) {height:0;opacity:0;margin-top:0}
-    }
-  }
-}
+/* The measured height animation is clipped vertically; wide tables remain
+   locally scrollable in the final open state. */
+.formula-scroll {overflow-y:hidden}
+.formula-scroll[inert] {pointer-events:none}

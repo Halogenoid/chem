@@ -7587,5 +7587,6 @@
  "10 mL は半当量点、20 mL は当量点。": "Half-equivalence is at 10 mL and equivalence at 20 mL.",
  "換算質量": "Reduced mass",
  "ページの先頭に戻るとホームアイコンに枠が表示される問題を修正しました。": "Fixed an issue where an outline appeared around the home icon after returning to the top of the page.",
- "ページ内目次の操作時に不要な枠が表示される問題を修正し、言語の切り替えや目次・記号表の開閉を滑らかにしました。": "Fixed an unwanted outline in the page contents menu and smoothed language changes and the opening and closing of the menu and symbol tables."
+ "ページ内目次の操作時に不要な枠が表示される問題を修正し、言語の切り替えや目次・記号表の開閉を滑らかにしました。": "Fixed an unwanted outline in the page contents menu and smoothed language changes and the opening and closing of the menu and symbol tables.",
+ "操作時のアニメーションとブラウザー間の互換性を改善し、作成者欄を見直しました。また、開発・保守方針を整備しました。": "Improved interaction animations and cross-browser compatibility, revised the credits, and refined development and maintenance guidelines."
 }
