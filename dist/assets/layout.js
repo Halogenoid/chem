@@ -27,6 +27,7 @@
 
   // Watch the actual height: opening a table or changing language can turn
   // a short page into a long one. Returning to the top keeps the URL intact.
+  const keyboardActivation = event => event.detail === 0 && !event.pointerType;
   const top = document.createElement('button');
   top.type = 'button';
   top.className = 'back-to-top';
@@ -61,7 +62,15 @@
     trigger.setAttribute('aria-controls',dialog.id);
     trigger.innerHTML = '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11"/></svg>';
     main.append(trigger);
-    trigger.addEventListener('click', () => {
+    // Native dialogs can give the close button or opener a focus ring even
+    // after a tap. Keep focus restoration, but only show rings for keyboard use.
+    const pointerNav = on => document.documentElement.toggleAttribute('data-pointer-nav',on);
+    for (const el of [trigger,dialog]) {
+      el.addEventListener('pointerdown', () => pointerNav(true));
+    }
+    document.addEventListener('keydown', () => pointerNav(false), true);
+    trigger.addEventListener('click', event => {
+      pointerNav(!keyboardActivation(event));
       trigger.focus({preventScroll:true});
       const entries = visible();
       const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
@@ -84,12 +93,16 @@
         }
         a.addEventListener('click', e => {
           if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+          pointerNav(!keyboardActivation(e));
           dialog.close();
           if (target instanceof HTMLDetailsElement) target.open = true;
           // Let the native fragment navigation finish before moving keyboard focus.
           requestAnimationFrame(() => {
             const heading = target.querySelector(':scope > :is(h2,h3,h4,summary),:scope > header > h2') || target;
             if (!heading.matches('summary,[tabindex]')) heading.tabIndex = -1;
+            if (dialog.open) return;
+            heading.classList.add('chapter-destination');
+            heading.addEventListener('blur', () => heading.classList.remove('chapter-destination'), {once:true});
             heading.focus({preventScroll:true});
           });
         });
@@ -99,7 +112,10 @@
       const active = list.querySelector('[aria-current]');
       if (active) list.scrollTop = active.offsetTop - (list.clientHeight - active.offsetHeight)/2;
     });
-    dialog.querySelector('button').onclick = () => dialog.close();
+    dialog.querySelector('button').onclick = event => {
+      pointerNav(!keyboardActivation(event));
+      dialog.close();
+    };
     dialog.addEventListener('click', e => {
       if (e.target !== dialog) return;
       const r = dialog.getBoundingClientRect();
@@ -147,7 +163,7 @@
     window.scrollTo({top: 0, behavior: 'instant'});
     // The button disappears at the top. Give keyboard and assistive activations
     // a visible next focus target without moving pointer users onto the home link.
-    if (event.detail === 0 && !event.pointerType) {
+    if (keyboardActivation(event)) {
       main.querySelector('.site-toolbar a')?.focus({preventScroll: true});
     }
     refresh();

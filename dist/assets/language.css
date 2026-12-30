@@ -67,3 +67,16 @@ html:lang(en) button[data-structure="diamond"] {align-content:center}
   .site-toolbar .lesson-head #openGuide {font-size:.8rem;padding-inline:.36rem;white-space:normal}
   .site-toolbar:has(#openGuide) #site-language button {padding-inline:.36rem;min-width:2.35rem}
 }
+
+/* Keep the page interactive while the old and new translations crossfade. */
+::view-transition {pointer-events:none}
+::view-transition-group(root),::view-transition-old(root),::view-transition-new(root) {
+  animation-duration:180ms;
+  animation-timing-function:ease-in-out;
+}
+@media (prefers-reduced-motion:no-preference) {
+  #site-language button {transition:background-color 150ms ease-out,color 150ms ease-out}
+}
+@media (prefers-reduced-motion:reduce) {
+  ::view-transition-group(root),::view-transition-old(root),::view-transition-new(root) {animation:none}
+}

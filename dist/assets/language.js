@@ -117,13 +117,16 @@
   }
   function load(code){
     if(locales[code])return Promise.resolve();
-    return pending[code]??=fetch('/assets/locale-'+code+'.json?v=2454cabe3732')
+    return pending[code]??=fetch('/assets/locale-'+code+'.json?v=d538105a20ec')
       .then(r=>{if(!r.ok)throw Error();return r.json()})
       .then(d=>{locales[code]=d}).finally(()=>delete pending[code]);
   }
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  let transition;
   async function switchTo(code,persist){
     if(!Object.hasOwn(tags,code))return;
     requested=code;
+    transition?.skipTransition();
     bar.setAttribute('aria-busy','true');
     tools.querySelector('.site-language-error')?.remove();
     try{await load(code)}catch{
@@ -138,6 +141,28 @@
     if(persist)try{sessionStorage.setItem(key,code)}catch{}
     bar.setAttribute('aria-busy','false');
     if(ready&&code===active)return;
+    // Load the dictionary first. Only animate explicit switches, never initial
+    // navigation. A newer selection can supersede a pending snapshot.
+    if (persist && ready && motion.matches && document.startViewTransition) {
+      const next=document.startViewTransition(()=>{
+        if (requested===code && active!==code) applyLanguage(code);
+      });
+      transition=next;
+      next.ready.catch(()=>{}); // Skipping an in-flight transition rejects ready.
+      next.finished.then(()=>{if (transition===next) transition=null});
+    } else {
+      applyLanguage(code);
+      if (persist && motion.matches) {
+        document.querySelector('main')?.animate?.([{opacity:.85},{opacity:1}],{duration:160,easing:'ease-out'});
+      }
+    }
+  }
+  function applyLanguage(code){
+    // Keep the same passage in view if translation changes the height above it.
+    const passage=scrollY>innerHeight/2
+      ? document.elementFromPoint(innerWidth/2,innerHeight*.25)?.closest('p,h2,h3,li,figure,[data-formula],section')
+      : null;
+    const before=passage?.getBoundingClientRect().top;
     const first=!ready;
     ready=true;active=code;
     observer.disconnect();
@@ -149,6 +174,9 @@
       walk(html);
     }
     if(!first||code!=='ja')watch();
+    if (!first && passage?.getClientRects().length) {
+      window.scrollBy({top:passage.getBoundingClientRect().top-before,behavior:'instant'});
+    }
     if(first&&location.hash&&!history.state?.guideSearch&&code!=='ja'){
       const anchor=document.getElementById(location.hash.slice(1));
       if(anchor&&anchor.getClientRects().length&&!location.search.includes('locate='))anchor.scrollIntoView({block:'start'});

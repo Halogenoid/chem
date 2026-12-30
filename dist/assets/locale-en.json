@@ -7586,5 +7586,6 @@
  "酸 20.00 mL を同じモル濃度の NaOH で滴定する。比較では酢酸と塩酸を別々に滴定し、同じ添加量での pH を示す。": "Titrate 20.00 mL of acid with NaOH of equal molarity. Compare the pH of separate acetic acid and hydrochloric acid samples at the same volume of added NaOH.",
  "10 mL は半当量点、20 mL は当量点。": "Half-equivalence is at 10 mL and equivalence at 20 mL.",
  "換算質量": "Reduced mass",
- "ページの先頭に戻るとホームアイコンに枠が表示される問題を修正しました。": "Fixed an issue where an outline appeared around the home icon after returning to the top of the page."
+ "ページの先頭に戻るとホームアイコンに枠が表示される問題を修正しました。": "Fixed an issue where an outline appeared around the home icon after returning to the top of the page.",
+ "ページ内目次の操作時に不要な枠が表示される問題を修正し、言語の切り替えや目次・記号表の開閉を滑らかにしました。": "Fixed an unwanted outline in the page contents menu and smoothed language changes and the opening and closing of the menu and symbol tables."
 }
