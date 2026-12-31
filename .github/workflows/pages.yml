@@ -44,7 +44,7 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/chem" --no-audit --no-fund --ignore-scripts --no-save playwright@1.57.0
           export NODE_PATH="$RUNNER_TEMP/chem/node_modules"
-          "$NODE_PATH/.bin/playwright" install --with-deps chromium firefox webkit
+          "$NODE_PATH/.bin/playwright" install --with-deps --only-shell chromium firefox webkit
           node scripts/check-browser.cjs "$SCOPE"
       - name: Prepare project URLs
         run: python3 scripts/pages.py

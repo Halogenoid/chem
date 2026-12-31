@@ -75,7 +75,11 @@ async function history(page) {
   }
   assert.equal(translations.size,3,'Latest release missing a translation');
   await language(page,'zh');
-  await page.reload();
+  // Use the page's native reload. A protocol reload can create a fresh
+  // navigation without a referrer in Firefox, which should start in Japanese.
+  const loaded = page.waitForEvent('load');
+  await page.evaluate(() => location.reload());
+  await loaded;
   await page.waitForFunction(() => window.ChemLanguage?.language === 'zh');
   await page.goBack();
   await page.waitForFunction(() => window.ChemLanguage?.language === 'zh' && document.querySelector('.credit-version'));
@@ -215,8 +219,11 @@ async function run(engine) {
           if (measure()<=2) return;
           await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
           if (measure()<=2) return;
-          const el = [...document.body.querySelectorAll('*')].find(e=>e.getBoundingClientRect().right>innerWidth+2);
-          return [measure(),el?.tagName,el?.id,el?.getAttribute('class')];
+          const nodes = [...document.body.querySelectorAll('*')];
+          const el = nodes.find(e => e.getBoundingClientRect().right>innerWidth+2) ||
+            nodes.reverse().find(e => e.clientWidth && e.scrollWidth>e.clientWidth+2 &&
+              e.getBoundingClientRect().left+e.scrollWidth>innerWidth+2);
+          return [measure(),el?.tagName,el?.id,el?.getAttribute('class'),el?.clientWidth,el?.scrollWidth];
         });
         if (overflow) console.warn('REVIEW overflow',engine,name,width,overflow);
       }
