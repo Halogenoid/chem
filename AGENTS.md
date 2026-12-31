@@ -21,6 +21,12 @@ Write for a student scanning the list. Start with the main change they can find 
 
 Judge each detail by what the reader learns. Would removing it hide a new feature, obscure a correction or make this release indistinguishable from the previous one? If so, keep it. When several edits have the same effect, describe that effect once. Complex releases can take as much space as needed. There is no character target or limit.
 
+Choose the level of detail by its relevance to learning and using Chem. Use these distinctions when reviewing the draft.
+
+- For chemistry content, keep the topic and substantive additions or corrections. For learning tools such as molecular and crystal models, calculators, experiment graphs and chemistry-specific search or reference features, identify the affected tool and meaningful changes to its behavior, even when the implementation is purely technical. V74 and V75 retain the rotation correction and the new view reset because they affect working with chemical structures.
+- For general site navigation, language switching, animation, appearance and maintenance, summarize the affected feature and visible outcome. Include a specific symptom only when it matters to the reader. Preserve independent new features and important fixes. Leave implementation details in the commit description.
+- For wording adjustments to Version History, use 「更新履歴の表現を調整しました」 / “调整了历史版本的表述” / “Adjusted the wording in Version History” (V253–V254). Omit the individual words and phrases being standardized, including bug terminology. Record substantive changes to writing guidelines and checks separately in the same note when applicable.
+
 | Change | What to keep | Example |
 | --- | --- | --- |
 | Minor | A standard phrase is enough for an incidental adjustment. | 図を調整しました。 |
