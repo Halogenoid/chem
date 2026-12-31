@@ -17,10 +17,10 @@
 <title>分析化学の公式と記号一覧 | Chem</title>
 <link rel="stylesheet" href="/organic/style.css?v=c747aaccfd39">
 <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
-<link rel="stylesheet" href="/analytical/analysis.css?v=26a2ddae6fd2">
+<link rel="stylesheet" href="/analytical/analysis.css?v=24634cda5e2e">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=fe02da831ca4">
-<script defer src="/assets/language.js?v=76a900eda22c"></script>
+<script defer src="/assets/language.js?v=8c7671393cb5"></script>
 <link rel="stylesheet" href="/assets/layout.css?v=e4677ffabf81">
 <script defer src="/assets/layout.js?v=33cd07bc5fee"></script>
 <!-- /chem:language -->
@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="/vendor/katex-0.16.22/katex.min.css?v=b075123b50e5">
 <script defer src="/vendor/katex-0.16.22/katex.min.js?v=e8d885505949"></script>
 <script defer src="/physical/quantum/lesson.js?v=0651d31ce87a"></script>
-<script defer src="/analytical/notation.js?v=b9b16a4b6145"></script>
+<script defer src="/analytical/notation.js?v=1781b88c7bbc"></script>
 </head>
 <body>
 <main class="chapter-view analytical-sheet">
@@ -106,23 +106,23 @@
 <div class="eq" data-no-i18n>v_+=v_-</div>
 <div class="eq" data-no-i18n>\frac{[\mathrm C]^c[\mathrm D]^d}{[\mathrm A]^a[\mathrm B]^b}=\frac{k_+}{k_-}=K</div>
 <p>多段階反応の速度式は反応機構に依存する。全体の反応式の係数から反応次数を決めることはできない。</p>
-<h3>酸解離定数</h3>
+<h3><a href="../equilibrium/#constants">酸解離定数</a></h3>
 <div class="eq" data-no-i18n>\mathrm{HA}\rightleftharpoons\mathrm H^++\mathrm A^-</div>
 <div class="eq" data-no-i18n>K_a=\frac{[\mathrm H^+][\mathrm A^-]}{[\mathrm{HA}]}</div>
 <p>酸解離定数。HA が H⁺ を放して共役塩基 A⁻ になる。</p>
-<h3>溶解度積</h3>
+<h3><a href="../equilibrium/#constants">溶解度積</a></h3>
 <div class="eq" data-no-i18n>\mathrm{MA}(s)\rightleftharpoons\mathrm M^{n+}+\mathrm A^{n-}</div>
 <div class="eq" data-no-i18n>K_{\rm sp}=[\mathrm M^{n+}][\mathrm A^{n-}]</div>
 <p>溶解度積。純固体を除き、飽和溶液のイオンを使う。CaF₂ では F⁻ が 2 個なのでフッ化物イオン濃度を二乗する。</p>
-<h3>生成定数</h3>
+<h3><a href="../equilibrium/#constants">生成定数</a></h3>
 <div class="eq" data-no-i18n>\mathrm M^{n+}+a\mathrm L^{b-}\rightleftharpoons\mathrm{ML}_a^{(n-ab)+}</div>
 <div class="eq" data-no-i18n>K_f=\frac{[\mathrm{ML}_a^{(n-ab)+}]}{[\mathrm M^{n+}][\mathrm L^{b-}]^a}</div>
 <p>錯体の生成定数。M は金属、L は配位子。この反応では a 個の配位子が一つの金属に結合する。</p>
-<h3>反応平衡定数（酸化還元）</h3>
+<h3><a href="../equilibrium/#constants">反応平衡定数（酸化還元）</a></h3>
 <div class="eq" data-no-i18n>\mathrm A_{\rm red}+\mathrm B_{\rm ox}\rightleftharpoons\mathrm A_{\rm ox}+\mathrm B_{\rm red}</div>
 <div class="eq" data-no-i18n>K_{\rm eq}=\frac{[\mathrm A_{\rm ox}][\mathrm B_{\rm red}]}{[\mathrm A_{\rm red}][\mathrm B_{\rm ox}]}</div>
 <p>反応平衡定数。red は還元形、ox は酸化形。eq は平衡を表し、弱電解質の解離や固体の溶解にも使う。</p>
-<h3>分配係数</h3>
+<h3><a href="../equilibrium/#constants">分配係数</a></h3>
 <div class="eq" data-no-i18n>\mathrm A_{\rm aq}\rightleftharpoons\mathrm A_{\rm org}</div>
 <div class="eq" data-no-i18n>K_D=\frac{[\mathrm A]_{\rm org}}{[\mathrm A]_{\rm aq}}</div>
 <p>分配係数。同じ化学種の有機相（org）での濃度を水相（aq）での濃度で割る。</p>
@@ -131,7 +131,8 @@
 <h2><a href="../equilibrium/#ice">平衡濃度と共通イオン</a></h2>
 <div class="eq" data-no-i18n>\mathrm A+\mathrm B\rightleftharpoons\mathrm C+\mathrm D</div>
 <div class="eq" data-no-i18n>K=\frac{x^2}{(0.20-x)(0.50-x)}</div>
-<p>最初の例で x は消費された A の濃度。K が非常に大きい次の例では、残った A の濃度を x とおき直す。</p>
+<p>初濃度は A が 0.20、B が 0.50、C と D はともに 0 mol/L。x は反応で減った A の濃度。</p>
+<h3><a href="../equilibrium/#shift">共通イオン効果</a></h3>
 <div class="eq" data-no-i18n>K_{\rm eq}=\frac{[\mathrm A^+][\mathrm B^-]}{[\mathrm{AB}]},\qquad K_{\rm sp}=s(s+c)</div>
 <p>左は溶存 AB の解離。右は固体 AB が残る場合で、s はモル溶解度、c は添加した B⁻ の濃度。</p>
 </section>
@@ -146,7 +147,7 @@
 <div class="eq" data-no-i18n>f_{\rm AB}\approx1\quad\Rightarrow\quad K_{\rm eq}\approx\frac{K_{\rm eq}^0}{f_{\rm A}f_{\rm B}}</div>
 <div class="eq" data-no-i18n>\mu\to0\quad\Rightarrow\quad f_i\to1,\quad K_{\rm eq}\to K_{\rm eq}^0</div>
 <p>AB の解離で上付きの 0 は活量を使う熱力学的定数。温度一定でも濃度での定数はイオン強度の影響を受ける。</p>
-<h3>イオンの活量係数</h3>
+<h3><a href="../equilibrium/#activity">イオンの活量係数</a></h3>
 <div class="eq" data-no-i18n>-\log_{10} f_i\approx\frac{0.51 z_i^2\sqrt\mu}{1+0.33\alpha_i\sqrt\mu}</div>
 <div class="eq" data-no-i18n>f_\pm^{m+n}=f_{\mathrm M}^{m}f_{\mathrm N}^{n}</div>
 <p>25 °C の希薄水溶液で μ は mol/L、イオンサイズ αᵢ は Å での数値。m、n は塩 MₘNₙ のイオン数。</p>
@@ -171,7 +172,7 @@
 <div class="eq" data-no-i18n>\mathrm{pH}=-\log_{10}[\mathrm H^+]</div>
 <div class="eq" data-no-i18n>\mathrm{pOH}=-\log_{10}[\mathrm{OH}^-]</div>
 <div class="eq" data-no-i18n>\mathrm{pH}+\mathrm{pOH}=\mathrm pK_w</div>
-<h3>弱酸の pH</h3>
+<h3><a href="../acid-base/#weak-acid">弱酸の pH</a></h3>
 <div class="eq" data-no-i18n>K_a=\frac{x^2}{C-x},\quad x\approx\sqrt{K_a C}</div>
 <p>一価の弱酸の初濃度 C、電離した濃度 x。水の電離を無視し、さらに x が C より十分小さいときに平方根を使う。</p>
 <div class="eq" data-no-i18n>\mathrm{pH}\approx\tfrac12(\mathrm pK_a-\log_{10} C)</div>
@@ -192,6 +193,7 @@
 <div class="eq" data-no-i18n>K_2=\frac{[\mathrm H^+][\mathrm{HPO}_4^{2-}]}{[\mathrm H_2\mathrm{PO}_4^-]}</div>
 <div class="eq" data-no-i18n>K_3=\frac{[\mathrm H^+][\mathrm{PO}_4^{3-}]}{[\mathrm{HPO}_4^{2-}]}</div>
 <p>H⁺ が一つ外れるごとに定数が変わる。この例の pK₁、pK₂、pK₃ は順に 1.96、7.12、12.32。</p>
+<h3><a href="../acid-base/#amphiprotic">両性塩の pH</a></h3>
 <div class="eq" data-no-i18n>\mathrm{pH}\approx\tfrac12(\mathrm pK_j+\mathrm pK_{j+1})</div>
 <p>両性イオンの両隣の化学種がほぼ等量のとき。H₂PO₄⁻ なら j = 1、HPO₄²⁻ なら j = 2。</p>
 <h3><a href="../acid-base/#prepare">リン酸緩衝液の調製</a></h3>

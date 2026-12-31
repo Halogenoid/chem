@@ -17,10 +17,10 @@
 <title>化学量論と濃度 | Chem</title>
 <link rel="stylesheet" href="/organic/style.css?v=c747aaccfd39">
 <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
-<link rel="stylesheet" href="/analytical/analysis.css?v=26a2ddae6fd2">
+<link rel="stylesheet" href="/analytical/analysis.css?v=24634cda5e2e">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=fe02da831ca4">
-<script defer src="/assets/language.js?v=76a900eda22c"></script>
+<script defer src="/assets/language.js?v=8c7671393cb5"></script>
 <link rel="stylesheet" href="/assets/layout.css?v=e4677ffabf81">
 <script defer src="/assets/layout.js?v=33cd07bc5fee"></script>
 <!-- /chem:language -->
@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="/vendor/katex-0.16.22/katex.min.css?v=b075123b50e5">
 <script defer src="/vendor/katex-0.16.22/katex.min.js?v=e8d885505949"></script>
 <script defer src="/physical/quantum/lesson.js?v=0651d31ce87a"></script>
-<script defer src="/analytical/notation.js?v=b9b16a4b6145"></script>
+<script defer src="/analytical/notation.js?v=1781b88c7bbc"></script>
 <script defer src="../math.js?v=b27cd5ec8ffa"></script>
 <script defer src="../lab.js?v=8004e980d150"></script>
 <link rel="stylesheet" href="/assets/formula-keys.css?v=3f62fe16cb15">
@@ -42,47 +42,62 @@
 <nav class="jump"><a href="#density">質量分率とモル濃度</a> <a href="#dilute">希釈と混合</a> <a href="#trace">微量成分の単位</a> <a href="#ratio">反応式と定量</a> <a href="../formulas/#amount">公式と記号一覧</a></nav>
 <section class="panel" id="density">
 <h2>質量分率とモル濃度</h2>
-<p>溶液 1 L を基準に考える。密度から溶液の質量を求め、質量分率を掛けて溶質だけの質量に直し、モル質量で割る。</p>
+<p>モル濃度 c は溶液 1 L あたりの物質量。溶質の質量 m をモル質量 M で割ると物質量 n が求まる。</p>
 <div class="eq" data-no-i18n>n=\frac mM,\qquad c=\frac nV</div>
+<p class="hint">質量モル濃度では、溶媒 1 kg あたりの物質量を使う。</p>
+<h3>質量百分率からモル濃度へ</h3>
+<p>溶液 1 L は 1000 mL。密度 ρ（g/mL）を掛けて溶液の質量を求め、さらに質量百分率 w を 100 で割って掛けると、溶質の質量になる。</p>
 <div class="eq" data-no-i18n>m=1000\rho\frac{w}{100}\quad(V=1\,\mathrm{L})</div>
 <div class="key-formula" data-formula="concentration" data-symbols="conc dens molar wt">
 <div class="eq" data-no-i18n>c=\frac{1000\rho}{M}\frac{w}{100}</div>
 </div>
+<div class="worked">
+<h3>塩酸 38.00%（密度 1.188 g/mL）</h3>
+<div class="eq" data-no-i18n>\begin{aligned}m(\mathrm{HCl})&amp;=1188\,\mathrm{g}\times0.3800\\{}&amp;=451.44\,\mathrm{g}\end{aligned}</div>
+<div class="eq" data-no-i18n>\begin{aligned}n(\mathrm{HCl})&amp;=\frac{451.44\,\mathrm{g}}{36.46\,\mathrm{g}/\mathrm{mol}}\\{}&amp;\approx12.38\,\mathrm{mol}\end{aligned}</div>
+<div class="eq" data-no-i18n>c(\mathrm{HCl})\approx12.38\,\mathrm{mol/L}</div>
+<p class="hint">HCl の質量を先に 451 g に丸めると、濃度は 12.37 mol/L になる。ここでは 451.44 g のまま計算し、最後に濃度を丸める。</p>
+</div>
+<div class="worked">
+<h3>NaOH 水溶液 20%（密度 1.2 g/mL）</h3>
+<div class="eq" data-no-i18n>\begin{aligned}m(\mathrm{NaOH})&amp;=1.2\,\mathrm{g/mL}\times1000\,\mathrm{mL}\\{}&amp;\quad\times0.20\\{}&amp;=240\,\mathrm{g}\end{aligned}</div>
+<div class="eq" data-no-i18n>n(\mathrm{NaOH})=\frac{240\,\mathrm{g}}{40\,\mathrm{g}/\mathrm{mol}}=6\,\mathrm{mol}</div>
+<div class="eq" data-no-i18n>c(\mathrm{NaOH})=6\,\mathrm{mol/L}</div>
+</div>
+<div class="study-tool">
+<h3>密度と質量百分率から計算する</h3>
 <form class="lab" data-lab="density" novalidate>
 <div class="inputs"><label><span>質量百分率 w（%）</span><input type="number" name="w" step="any" min="0" max="100" value="38.00" required></label>
 <label><span>密度 ρ（g/mL）</span><input type="number" name="rho" step="any" min="1e-09" max="30" value="1.188" required></label>
 <label><span>モル質量 M（g/mol）</span><input type="number" name="M" step="any" min="1e-09" max="1000000.0" value="36.46" required></label></div>
 <div class="answer" aria-live="polite"></div><button type="reset">初期値に戻す</button></form>
-<div class="eq" data-no-i18n>\begin{aligned}m(\mathrm{HCl})&amp;=1188\,\mathrm{g}\times0.3800\\{}&amp;=451.44\,\mathrm{g}\end{aligned}</div>
-<div class="eq" data-no-i18n>\begin{aligned}n(\mathrm{HCl})&amp;=\frac{451.44\,\mathrm{g}}{36.46\,\mathrm{g}/\mathrm{mol}}\\{}&amp;\approx12.38\,\mathrm{mol}\end{aligned}</div>
-<div class="eq" data-no-i18n>c(\mathrm{HCl})\approx12.38\,\mathrm{mol/L}</div>
-<p class="hint">HCl の質量を先に 451 g に丸めると、濃度は 12.37 mol/L になる。ここでは 451.44 g のまま計算し、最後に濃度を丸める。</p>
-<div class="eq" data-no-i18n>\begin{aligned}m(\mathrm{NaOH})&amp;=1.2\,\mathrm{g/mL}\times1000\,\mathrm{mL}\\{}&amp;\quad\times0.20\\{}&amp;=240\,\mathrm{g}\end{aligned}</div>
-<div class="eq" data-no-i18n>n(\mathrm{NaOH})=\frac{240\,\mathrm{g}}{40\,\mathrm{g}/\mathrm{mol}}=6\,\mathrm{mol}</div>
-<div class="eq" data-no-i18n>c(\mathrm{NaOH})=6\,\mathrm{mol/L}</div>
-<p class="hint">初期値は塩酸の計算例。質量モル濃度の分母は溶媒の質量（kg）で、溶液の体積ではない。</p>
+</div>
 </section>
 <section class="panel" id="dilute">
 <h2>希釈と混合</h2>
+<h3>希釈で変わらない量</h3>
 <p>溶媒を加えても溶質の物質量 n は変わらない。原液の体積 V₁ と希釈後の全体積 V₂ を区別する。</p>
-<div class="eq" data-no-i18n>\begin{aligned}n(\mathrm{AgNO}_3)&amp;=cV\\{}&amp;=0.010\,\mathrm{mol/L}\times0.100\,\mathrm{L}\\{}&amp;=1.0\times 10^{-3}\,\mathrm{mol}\end{aligned}</div>
-
 <div class="key-formula" data-formula="dilution" data-symbols="solute c1 v1">
 <div class="eq" data-no-i18n>n=c_1V_1=c_2V_2</div>
+</div>
+<div class="worked">
+<h3>硝酸銀水溶液 100 mL 中の物質量</h3>
+<div class="eq" data-no-i18n>\begin{aligned}n(\mathrm{AgNO}_3)&amp;=cV\\{}&amp;=0.010\,\mathrm{mol/L}\times0.100\,\mathrm{L}\\{}&amp;=1.0\times 10^{-3}\,\mathrm{mol}\end{aligned}</div>
 </div>
 <form class="lab" data-lab="dilute" novalidate>
 <div class="inputs"><label><span>c₁ (mol/L)</span><input type="number" name="c" step="any" min="1e-09" max="1000000.0" value="0.1" required></label>
 <label><span>V₁ (mL)</span><input type="number" name="a" step="any" min="1e-09" max="1000000.0" value="10" required></label>
 <label><span>V₂ (mL)</span><input type="number" name="b" step="any" min="1e-09" max="1000000.0" value="100" required></label></div>
 <div class="answer" aria-live="polite"></div><button type="reset">初期値に戻す</button></form>
-<details class="practice"><summary><span>同じ溶質の溶液を混ぜるときは？</span></summary><div><p>反応がなければ物質量を足して、混合後の実際の体積で割る。</p><div class="eq" data-no-i18n>c=\frac{c_1V_1+c_2V_2}{V_{\rm mix}}</div></div></details>
+<h3>同じ溶質の溶液を混ぜるとき</h3>
+<p>反応がなければ物質量を足して、混合後の実際の体積で割る。</p><div class="eq" data-no-i18n>c=\frac{c_1V_1+c_2V_2}{V_{\rm mix}}</div>
 </section>
 <section class="panel" id="trace">
 <h2>微量成分の単位</h2>
+<p>ここでは質量比で表す。mg/L に直すには mg/kg に密度（kg/L）を掛ける。密度が 1 kg/L に近い希薄水溶液では、数値がほぼ一致する。</p>
 <div class="key-formula">
 <div class="eq" data-no-i18n>\begin{aligned}1\,\mathrm{ppm}&amp;=1\,\mathrm{mg}/\mathrm{kg}\\{}1\,\mathrm{ppb}&amp;=1\,\mu\mathrm{g}/\mathrm{kg}\\{}1\,\mathrm{ppt}&amp;=1\,\mathrm{ng}/\mathrm{kg}\end{aligned}</div>
 </div>
-<p>ここでは質量比で表す。mg/L に直すには mg/kg に密度（kg/L）を掛ける。密度が 1 kg/L に近い希薄水溶液では、数値がほぼ一致する。</p>
 <form class="lab" data-lab="trace" novalidate>
 <div class="inputs"><label><span>質量比（ppb）</span><input type="number" name="v" step="any" min="0" max="1000000.0" value="25" required></label>
 <label><span>密度（kg/L）</span><input type="number" name="rho" step="any" min="1e-09" max="30" value="1" required></label></div>
@@ -92,7 +107,10 @@
 <h2>反応式と定量</h2>
 <div class="eq" data-no-i18n>\mathrm{H}_2\mathrm{A}+2\,\mathrm{OH}^- \rightarrow  \mathrm{A}^{2-}+2\,\mathrm{H}_2\mathrm{O}</div>
 <p>二価の酸を完全に中和するには酸 1 mol あたり OH⁻ が 2 mol 必要になる。第2当量点では n(H₂A) = n(OH⁻)/2。</p>
-<details class="practice"><summary><span>酸 20.00 mL に 0.1000 mol/L NaOH を 16.40 mL 要した。酸の濃度は？</span></summary><div><div class="eq" data-no-i18n>\begin{aligned}n(\mathrm{OH}^-)&amp;=1.640\,\mathrm{mmol}\\{}n(\mathrm{H}_2\mathrm{A})&amp;=0.8200\,\mathrm{mmol}\end{aligned}</div><div class="eq" data-no-i18n>\begin{aligned}c(\mathrm{H}_2\mathrm{A})&amp;=\frac{0.8200\,\mathrm{mmol}}{20.00\,\mathrm{mL}}\\{}&amp;=0.04100\,\mathrm{mol/L}\end{aligned}</div></div></details>
+<div class="worked">
+<h3>酸 20.00 mL に 0.1000 mol/L NaOH を 16.40 mL 要した。酸の濃度は？</h3>
+<div class="eq" data-no-i18n>\begin{aligned}n(\mathrm{OH}^-)&amp;=1.640\,\mathrm{mmol}\\{}n(\mathrm{H}_2\mathrm{A})&amp;=0.8200\,\mathrm{mmol}\end{aligned}</div><div class="eq" data-no-i18n>\begin{aligned}c(\mathrm{H}_2\mathrm{A})&amp;=\frac{0.8200\,\mathrm{mmol}}{20.00\,\mathrm{mL}}\\{}&amp;=0.04100\,\mathrm{mol/L}\end{aligned}</div>
+</div>
 <p><a href="../acid-base/#titration">滴定曲線で当量点を調べる</a></p>
 </section>
 <nav class="study-nav" aria-label="ページ下部"><a rel="prev" href="../basics/">前の項目</a><a class="contents-link" href="../">目次</a><a rel="next" href="../statistics/">次の項目</a></nav><p class="refs"><span>参考資料</span> · <cite>Christian’s Analytical Chemistry</cite>, Ch. 5</p>

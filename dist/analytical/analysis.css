@@ -114,3 +114,32 @@ input:focus-visible,select:focus-visible,summary:focus-visible {outline:2px soli
 @media (prefers-reduced-motion:no-preference) {
   .titration-mode button {transition:color .16s,background-color .16s}
 }
+
+/* Keep explanations in reading order. Distinguish worked values from general rules. */
+.panel .worked {margin:1rem 0;padding:.1rem 0 .1rem 1rem;border-inline-start:3px solid #ad8bd5;min-width:0}
+.panel .worked>h3 {margin:0 0 .4rem;color:#744497;font-size:.97rem;line-height:1.55}
+.panel .worked>:last-child,.panel .study-tool>:last-child {margin-bottom:0}
+.panel .study-tool {margin:1.15rem 0}
+.panel .study-tool>h3 {font-size:.96rem;margin:0 0 .45rem}
+.panel .study-tool>.lab {margin-top:.45rem}
+.panel>.key-formula + h3,.panel>.worked + h3,.panel>.study-tool + h3,.panel>.lab + h3 {margin-top:1.4rem}
+.panel .compare-examples {display:grid;gap:1rem;margin:1rem 0}
+.panel .compare-examples>.worked {margin:0}
+@media (min-width:50rem) {
+  .panel .compare-examples {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .panel .constant,.panel .acid-step {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:.15rem 1rem}
+  .panel .constant>:is(strong,.formula-header,.formula-scroll) {grid-column:1/-1}
+  .panel .constant>.eq,.panel .acid-step>.eq {min-width:0;margin:0}
+}
+@media(max-width:540px) {
+  .panel .worked {padding-inline-start:.65rem}
+  .panel .worked .eq {font-size:.96rem}
+}
+@media(max-width:360px) {
+  .panel .lab .answer .eq {margin-inline:-.4rem}
+  .panel .eq .katex {font-size:clamp(.9em,4.5vw,1.04em)}
+}
+.panel :is(h2,h3) {text-wrap:pretty;scroll-margin-top:.8rem}
+.panel h3:has(+.key-formula) {margin-bottom:0}
+.panel h3+.key-formula {margin-top:.5rem}
+.panel .worked,.panel .study-tool {break-inside:avoid}

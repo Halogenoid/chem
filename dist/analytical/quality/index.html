@@ -17,10 +17,10 @@
 <title>分析の品質保証 | Chem</title>
 <link rel="stylesheet" href="/organic/style.css?v=c747aaccfd39">
 <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
-<link rel="stylesheet" href="/analytical/analysis.css?v=26a2ddae6fd2">
+<link rel="stylesheet" href="/analytical/analysis.css?v=24634cda5e2e">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=fe02da831ca4">
-<script defer src="/assets/language.js?v=76a900eda22c"></script>
+<script defer src="/assets/language.js?v=8c7671393cb5"></script>
 <link rel="stylesheet" href="/assets/layout.css?v=e4677ffabf81">
 <script defer src="/assets/layout.js?v=33cd07bc5fee"></script>
 <!-- /chem:language -->
@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="/vendor/katex-0.16.22/katex.min.css?v=b075123b50e5">
 <script defer src="/vendor/katex-0.16.22/katex.min.js?v=e8d885505949"></script>
 <script defer src="/physical/quantum/lesson.js?v=0651d31ce87a"></script>
-<script defer src="/analytical/notation.js?v=b9b16a4b6145"></script>
+<script defer src="/analytical/notation.js?v=1781b88c7bbc"></script>
 <script defer src="../math.js?v=b27cd5ec8ffa"></script>
 <script defer src="../lab.js?v=8004e980d150"></script>
 <link rel="stylesheet" href="/assets/formula-keys.css?v=3f62fe16cb15">
@@ -42,29 +42,33 @@
 <nav class="jump"><a href="#calibration">検量線と最小二乗法</a> <a href="#limits">検出限界と定量限界</a> <a href="#methods">校正法の選び方</a> <a href="#validation">分析法の妥当性確認</a> <a href="../formulas/#quality">公式と記号一覧</a></nav>
 <section class="panel" id="calibration">
 <h2>検量線と最小二乗法</h2>
-<p>標準液の濃度 x と信号 y を同じ順で入力する。縦方向の残差の二乗和が最小になる直線を求め、未知試料の信号から濃度を逆算する。</p>
+<p>濃度 x が分かっている標準液の信号 y を測る。検量線を使えば、未知試料では逆に信号から濃度を求められる。</p>
 <div class="eq" data-no-i18n>y=mx+b</div>
+<p>傾き m は感度、切片 b は濃度が 0 のときの予測信号。信号から b を引き、m で割る。傾きが 0 では濃度を求められない。</p>
 <div class="key-formula" data-formula="calibration" data-symbols="calX signal intercept slope">
 <div class="eq" data-no-i18n>x=\frac{y-b}{m}</div>
 </div>
+<h3>最小二乗法</h3>
+<p>各測定点から直線までの縦の差が残差。その二乗和が最も小さくなる直線を選ぶ。</p>
+<p class="hint">無重みの直線回帰。x の誤差が十分小さく、信号の分散がほぼ一定の場合を想定する。R² が大きくても残差が曲線状なら直線性を再検討する。</p>
+<div class="study-tool">
+<h3>濃度と信号を同じ順で入力</h3>
 <form class="lab" data-lab="calibrate" novalidate>
 <div class="inputs"><label class="wide"><span>標準液 x（mg/L）</span><input type="text" name="x" value="0 1 2 3 4 5" autocomplete="off" maxlength="1200" required></label>
 <label class="wide"><span>信号 y</span><input type="text" name="y" value="0.010 0.111 0.207 0.314 0.408 0.510" autocomplete="off" maxlength="1200" required></label>
 <label><span>試料の信号</span><input type="number" name="signal" step="any" min="-1000000.0" max="1000000.0" value="0.263" required></label>
 <label><span>ブランクの標準偏差</span><input type="number" name="noise" step="any" min="1e-09" max="1000000.0" value="0.003" required></label></div>
 <div class="answer" aria-live="polite"></div><button type="reset">初期値に戻す</button></form>
-<p>傾き m が 0 なら信号から濃度を決められない。逆算できても、検量範囲内で LOQ 以上のときだけ数値を定量結果にする。LOD 以上 LOQ 未満は検出のみ。</p>
-<p class="hint">無重みの直線回帰。x の誤差が十分小さく、信号の分散がほぼ一定の場合を想定する。R² が大きくても残差が曲線状なら直線性を再検討する。</p>
+</div>
 </section>
 <section class="panel" id="limits">
 <h2>検出限界と定量限界</h2>
 <dl class="pairs"><div><dt>LOD</dt><dd>ブランクと区別できる濃度の目安。検出できても、十分な精度で定量できるとは限らない。</dd></div><div><dt>LOQ</dt><dd>定めた精度と正確さで定量できる最低濃度。低濃度試料で実際の性能を確かめる。</dd></div></dl>
+<p>LOD 未満は不検出（ND）で、濃度が 0 とは限らない。LOD 以上で LOQ 未満なら検出のみ。LOQ 以上で検量範囲内なら濃度を報告できる。</p>
 <div class="key-formula" data-formula="limits" data-symbols="lod loq blank slope">
 <div class="eq" data-no-i18n>\mathrm{LOD}\approx\frac{3s_b}{\lvert m\rvert},\qquad \mathrm{LOQ}\approx\frac{10s_b}{\lvert m\rvert}</div>
 </div>
-<p>分子にはブランク信号の標準偏差を使い、平均信号が切片に等しいと仮定する。ND はゼロを意味しない。</p>
-<details class="practice"><summary><span>傾きが2倍になると LOD は？</span></summary><div><p>ブランクのばらつきが同じなら半分になる。検量線の傾きは感度を表す。</p></div></details>
-
+<p>ブランク信号の平均を切片とみなし、その標準偏差を s_b とする。ばらつきが同じなら、検量線の傾きが 2 倍になると LOD は半分になる。</p>
 <details class="practice"><summary><span>小テスト · 検出限界と定量限界をどう区別する？</span></summary><div>
 <p>検出限界は存在を判別できる最低濃度、定量限界は必要な精度と正確さで値を報告できる最低濃度。信号が濃度とともに増す場合、ブランク平均に標準偏差の 3 倍、10 倍を加えた信号をそれぞれの目安とする。</p>
 </div></details>
@@ -86,26 +90,26 @@
 </section>
 <section class="panel" id="validation">
 <h2>分析法の妥当性確認</h2>
-<p>使用目的を先に決める。妨害成分があっても測れるか、必要な濃度範囲で正確さと精度が保たれるか、温度や pH の小さな変化に耐えられるかを評価する。</p>
-<dl class="pairs"><div><dt>GLP</dt><dd>試験の計画、実施、記録、報告と保存を管理するための原則。</dd></div><div><dt>SOP</dt><dd>操作手順、使用器具、判定基準を文書にしてそろえる。</dd></div><div><dt>添加回収率</dt><dd>同じ体積基準で、添加後と添加前の濃度差を添加濃度で割り、100 を掛ける。</dd></div></dl>
-<details class="practice"><summary><span>2.00 mg/L に 1.00 mg/L を添加し、2.94 mg/L を得た。回収率は？</span></summary><div><div class="eq" data-no-i18n>\frac{2.94-2.00}{1.00}\times100\%=94\%</div></div></details>
-
-<details class="practice"><summary><span>GLP・SOP・QAU と品質保証の関係</span></summary><div>
-<p>GLP の下で試料の受け渡しから報告までを記録する。試験計画と SOP に沿って作業し、独立した品質保証ユニット（QAU）が記録と実施状況を点検する。妥当性確認後も性能を継続的に確認し、記録するのが品質保証（QA）である。</p>
-</div></details>
-<details class="practice"><summary><span>選択性・直線性・感度・範囲の調べ方</span></summary><div>
-<p>共存成分の有無で応答を比べ、試料マトリックスによる増感・減感を調べる。標準液の直線の傾きが感度。正確さと精度を満たす濃度域が使用範囲になる。</p>
-<p>設計例では目標濃度の 50～150% に 5 水準を設け、各 3 回以上測る。R² &gt; 0.998、切片の大きさが目標応答の 2% 以下などは判定例であり、基準は目的に応じて決める。</p>
-</div></details>
-<details class="practice"><summary><span>正確さ・精度・堅牢性・頑健性の違い</span></summary><div>
-<p>正確さは組成の近い標準物質（SRM）、独立した方法との比較、添加回収で確かめる。精度は反復測定のばらつき。注入だけを繰り返す場合と前処理から繰り返す場合を分ける。段階ごとに 7 回以上測る設計例がある。</p>
-<p>堅牢性は日・担当者・装置・試薬の違い、頑健性は温度・pH・反応時間などの小さな変動に対する安定性を調べる。報告の桁数は実際に識別できる差に合わせる。</p>
-</div></details>
-<details class="practice"><summary><span>研究室間のばらつきは濃度でどう変わる？</span></summary><div>
+<p>使用目的に合う濃度範囲で、何をどこまで正確に測れるかを確かめる。</p>
+<dl class="pairs">
+<div><dt>選択性と感度</dt><dd>共存成分の有無で応答を比べる。検量線の傾きが大きいほど、同じ濃度変化に対する信号の変化が大きい。</dd></div>
+<div><dt>直線性と範囲</dt><dd>応答が直線に従うかを調べ、正確さと精度を保てる濃度範囲を決める。</dd></div>
+<div><dt>正確さと精度</dt><dd>正確さは組成の近い標準物質（SRM）、独立した方法との比較、添加回収で確かめる。精度は反復測定のばらつき。注入だけを繰り返す場合と前処理から繰り返す場合を分ける。段階ごとに 7 回以上測る設計例がある。</dd></div>
+<div><dt>堅牢性と頑健性</dt><dd>堅牢性は日・担当者・装置・試薬の違い、頑健性は温度・pH・反応時間などの小さな変動に対する安定性を調べる。報告の桁数は実際に識別できる差に合わせる。</dd></div>
+</dl>
+<p class="hint">設計例では目標濃度の 50～150% に 5 水準を設け、各 3 回以上測る。R² > 0.998、切片の大きさが目標応答の 2% 以下などは判定例であり、基準は目的に応じて決める。</p>
+<div class="worked">
+<h3>添加回収率</h3>
+<p>試料の濃度は 2.00 mg/L。1.00 mg/L 分を添加すると測定値は 2.94 mg/L になった。同じ体積を基準に、実際の増加分を添加量で割る。</p>
+<div class="eq" data-no-i18n>\frac{2.94-2.00}{1.00}\times100\%=94\%</div>
+</div>
+<h3>研究室間のばらつき</h3>
 <p>質量分率 C に対する経験式。研究室間の標準偏差を C で割ると相対標準偏差になる。濃度が 1/100 になると相対標準偏差は約 2 倍。研究室内より研究室間の変動が大きくなることがある。</p>
 <div class="eq" data-no-i18n>\begin{aligned}s_R&amp;\approx0.02C^{0.85}\\{}\mathrm{RSD}&amp;\approx2C^{-0.15}\%\end{aligned}</div>
 <div class="eq" data-no-i18n>C=10^{-6}\ (1\,\mathrm{ppm})\quad\Rightarrow \quad\mathrm{RSD}\approx16\%</div>
-</div></details>
+<h3>品質保証（QA）</h3>
+<dl class="pairs"><div><dt>GLP</dt><dd>試験の計画、実施、記録、報告と保存を管理するための原則。</dd></div><div><dt>SOP</dt><dd>操作手順、使用器具、判定基準を文書にしてそろえる。</dd></div><div><dt>QAU</dt><dd>試験計画や SOP どおりに作業したかを独立した部門が記録と照合する。</dd></div></dl>
+<p>手順を決めた後も、試料の受け渡しから報告までを記録し、性能を継続して確認する。</p>
 </section>
 <nav class="study-nav" aria-label="ページ下部"><a rel="prev" href="../statistics/">前の項目</a><a class="contents-link" href="../">目次</a><a rel="next" href="../equilibria/">次の項目</a></nav><p class="refs"><span>参考資料</span> · <cite>Christian’s Analytical Chemistry</cite>, Ch. 4</p>
 </main>

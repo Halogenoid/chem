@@ -5,7 +5,7 @@
   if(!window.katex)return;
   const tex=String.raw;
   const terms={
-    'C_B':'C_B','x₀':'x_0','v₊':'v_+','v₋':'v_-',
+    's_b':'s_b','C_B':'C_B','x₀':'x_0','v₊':'v_+','v₋':'v_-',
     's/√n':tex`s/\sqrt n`,'x/C':tex`x/C`,
     'log₁₀':tex`\log_{10}`,'R²':'R^2','s²':'s^2',
     'zᵢ²':'z_i^2','Sₚ':'S_p','S₀':'S_0','S₁':'S_1','V₁':'V_1','V₂':'V_2',

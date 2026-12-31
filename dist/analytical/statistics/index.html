@@ -17,10 +17,10 @@
 <title>データ処理と統計 | Chem</title>
 <link rel="stylesheet" href="/organic/style.css?v=c747aaccfd39">
 <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
-<link rel="stylesheet" href="/analytical/analysis.css?v=26a2ddae6fd2">
+<link rel="stylesheet" href="/analytical/analysis.css?v=24634cda5e2e">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=fe02da831ca4">
-<script defer src="/assets/language.js?v=76a900eda22c"></script>
+<script defer src="/assets/language.js?v=8c7671393cb5"></script>
 <link rel="stylesheet" href="/assets/layout.css?v=e4677ffabf81">
 <script defer src="/assets/layout.js?v=33cd07bc5fee"></script>
 <!-- /chem:language -->
@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="/vendor/katex-0.16.22/katex.min.css?v=b075123b50e5">
 <script defer src="/vendor/katex-0.16.22/katex.min.js?v=e8d885505949"></script>
 <script defer src="/physical/quantum/lesson.js?v=0651d31ce87a"></script>
-<script defer src="/analytical/notation.js?v=b9b16a4b6145"></script>
+<script defer src="/analytical/notation.js?v=1781b88c7bbc"></script>
 <script defer src="../math.js?v=b27cd5ec8ffa"></script>
 <script defer src="../lab.js?v=8004e980d150"></script>
 <link rel="stylesheet" href="/assets/formula-keys.css?v=3f62fe16cb15">
@@ -42,60 +42,86 @@
 <nav class="jump"><a href="#sample">平均値と信頼区間</a> <a href="#tests">F検定とt検定</a> <a href="#uncertainty">誤差と有効数字</a> <a href="../formulas/#stats">公式と記号一覧</a></nav>
 <section class="panel" id="sample">
 <h2>平均値と信頼区間</h2>
-<p>独立に繰り返した測定値を空白またはコンマで区切って入力する。標準偏差 s は個々の値の散らばり、標準誤差 s/√n は平均値のばらつきの目安になる。</p>
-<form class="lab" data-lab="sample" novalidate>
-<div class="inputs"><label class="wide"><span>測定値（2～100個）</span><input type="text" name="a" value="3.5 3.1 3.3 4.0 3.2 3.8 4.5" autocomplete="off" maxlength="1200" required></label>
-<label><span>Q検定の対象</span><select name="end"><option value="0">最大値</option><option value="1">最小値</option></select></label></div>
-<div class="answer" aria-live="polite"></div><button type="reset">初期値に戻す</button></form>
+<p>標準偏差 s は測定値の散らばりを表す。独立な測定を n 回行うと、平均値の標準誤差は s/√n になる。</p>
 <div class="eq" data-no-i18n>s^2=\frac{\sum_{i=1}^n(x_i-\bar x)^2}{n-1}</div>
+<p>相対標準偏差 RSD は平均値の大きさに対するばらつき。平均が 0 に近いと不安定になり、0 では定義できない。</p>
+<div class="eq" data-no-i18n>\mathrm{RSD}=\frac{s}{\lvert\bar x\rvert}\times100\%\quad(\bar x\ne0)</div>
+<h3>平均値の 95% 信頼区間</h3>
 <div class="key-formula" data-formula="confidence" data-symbols="ci mean critical sd count">
 <div class="eq" data-no-i18n>95\%\,\mathrm{CI}:\quad\bar x\pm t^*\frac{s}{\sqrt n}</div>
 </div>
-<div class="eq" data-no-i18n>\mathrm{RSD}=\frac{s}{\lvert\bar x\rvert}\times100\%\quad(\bar x\ne0)</div>
-<p>相対標準偏差 RSD は平均値の大きさに対するばらつき。平均が 0 に近いと不安定になり、0 では定義できない。</p>
 <p class="hint">t* は自由度 n − 1 の t 分布の 97.5 パーセンタイル。</p>
 <p class="hint">正規母集団を仮定し、母分散が未知の場合の区間。同じ手順を何度も繰り返すと、作った区間の約95%が母平均を含む。</p>
 <h3>外れ値と Dixon の Q 検定</h3><div class="key-formula" data-formula="q-test" data-symbols="q gap limits">
 <div class="eq" data-no-i18n>Q=\frac{\Delta}{x_{\max}-x_{\min}}</div>
 </div>
-<p>端の疑わしい1点と隣の値との差が Δ。ここでは 3～10 個の測定値で簡易 Q 検定を行う。判定後も元の値は残し、測定記録と原因を確認する。</p>
-<details class="practice"><summary><span>4.5 ppb は棄却できるか？</span></summary><div><div class="eq" data-no-i18n>Q=\frac{4.5-4.0}{4.5-3.1}\approx0.357&lt;0.568</div><p>初期データでは棄却できない。最大値が平均から遠いという印象だけで削除しない。</p></div></details>
+<p>測定値を小さい順に並べる。端の値と隣の値との差 Δ を、最大値と最小値の差で割る。ここでは測定値が 3～10 個のときに使う。</p>
+<div class="worked">
+<h3>最大値 4.5 ppb の判定</h3>
+<p>最大値は 4.5、その隣は 4.0、最小値は 3.1。7 個の測定値に対する 95% の臨界値は 0.568。</p>
+<div class="eq" data-no-i18n>Q=\frac{4.5-4.0}{4.5-3.1}\approx0.357&lt;0.568</div><p>Q は臨界値より小さいので、4.5 ppb は棄却できない。判定にかかわらず測定記録は残す。</p>
+</div>
+<div class="study-tool">
+<h3>測定値を空白かコンマで区切って入力</h3>
+<form class="lab" data-lab="sample" novalidate>
+<div class="inputs"><label class="wide"><span>測定値（2～100個）</span><input type="text" name="a" value="3.5 3.1 3.3 4.0 3.2 3.8 4.5" autocomplete="off" maxlength="1200" required></label>
+<label><span>Q検定の対象</span><select name="end"><option value="0">最大値</option><option value="1">最小値</option></select></label></div>
+<div class="answer" aria-live="polite"></div><button type="reset">初期値に戻す</button></form>
+</div>
 </section>
 <section class="panel" id="tests">
 <h2>F検定とt検定</h2>
-<p>独立な二群の分散を F 検定で、平均を t 検定で比較する。どちらも正規性を仮定した両側検定で、有意水準は 5%。</p>
-<p>同じ試料を二つの方法で測った場合は各組の差を使う。別々の試料なら独立二群として扱い、等分散を仮定できるかで標準誤差の式を選ぶ。</p>
+<p>ばらつきの違いは F 検定、平均値の違いは t 検定で調べる。ここでは正規性を仮定し、有意水準 5% の両側検定を行う。</p>
+<h3>独立な二群の分散を比べる</h3>
+<p>B の分散を A の分散で割る。自由度も分子、分母の順に並べる。</p>
+<div class="key-formula" data-formula="f-test" data-symbols="F variances df counts">
+<div class="eq" data-no-i18n>F=\frac{s_B^2}{s_A^2},\quad \mathrm{df}=(n_B-1,n_A-1)</div>
+</div>
+<p class="hint">初期値では F ≈ 1.886。自由度 (5, 5) で上側 5% 点は 5.05。両側 5% 検定では左右の裾に 2.5% ずつ割り当てるため、上限は上側 2.5% 点の約 7.15 となる。ここでは両側の p 値で判定する。</p>
+<h3>平均値を比べるときの選び方</h3>
+<p>同じ試料を二つの方法で測ったら、組ごとの差を使う。別々の試料なら、二群の分散を等しいとみなせるかで式を選ぶ。</p>
+<h3>対応あり</h3>
+<p>対応がある場合は n 組の差 dᵢ だけを使う。差がすべて同じなら標準偏差が 0 になり、t を計算できない。</p>
+<div class="eq" data-no-i18n>d_i=B_i-A_i,\qquad \mathrm{df}=n-1</div>
+<div class="eq" data-no-i18n>t=\frac{\bar d}{s_d/\sqrt n}</div>
+<h3>独立二群・等分散</h3>
+<p>二群の分散を自由度で重み付けしてまとめる。平均値の差をその標準誤差で割ると t が求まる。</p>
+<div class="eq" data-no-i18n>S_p^2=\frac{(n_A-1)s_A^2+(n_B-1)s_B^2}{n_A+n_B-2}</div>
+<div class="eq" data-no-i18n>t=\frac{\bar x_B-\bar x_A}{S_p\sqrt{\frac1{n_A}+\frac1{n_B}}}</div>
+<h3>独立二群・等分散を仮定しない（Welch）</h3>
+<p>分散が等しいと仮定できないときに使う。F 検定で有意差がなくても等分散の証明にはならない。</p>
+<div class="eq" data-no-i18n>\text{Welch}\qquad t=\frac{\bar x_B-\bar x_A}{\sqrt{\frac{s_A^2}{n_A}+\frac{s_B^2}{n_B}}}</div>
+<div class="study-tool">
+<h3>二つの測定系列を比べる</h3>
+<p>初期値では等分散を仮定し、Sₚ ≈ 5.23、t ≈ 0.331、自由度は 10。対応がある場合は、同じ試料が同じ位置に来るように入力する。</p>
 <form class="lab" data-lab="compare" novalidate>
 <div class="inputs"><label class="wide"><span>A</span><input type="text" name="a" value="50 47 42 45 41 52" autocomplete="off" maxlength="1200" required></label>
 <label class="wide"><span>B</span><input type="text" name="b" value="55 53 40 42 48 45" autocomplete="off" maxlength="1200" required></label>
 <label><span>平均値の比較</span><select name="kind"><option value="0">等分散を仮定</option><option value="1">等分散を仮定しない</option><option value="2">対応あり</option></select></label></div>
 <div class="answer" aria-live="polite"></div><button type="reset">初期値に戻す</button></form>
-<dl class="pairs"><div><dt>F</dt><dd>B の分散を A の分散で割る。自由度も分子、分母の順に並べる。</dd></div><div><dt>Welch</dt><dd>分散が等しいと仮定できないときに使う。F 検定で有意差がなくても等分散の証明にはならない。</dd></div><div><dt>対応あり</dt><dd>同じ試料を二つの方法で測った場合など、組ごとの差を検定する。入力順をそろえる。</dd></div></dl>
-<div class="key-formula" data-formula="f-test" data-symbols="F variances df counts">
-<div class="eq" data-no-i18n>F=\frac{s_B^2}{s_A^2},\quad \mathrm{df}=(n_B-1,n_A-1)</div>
 </div>
-<p>初期値では F ≈ 1.886。自由度 (5, 5) で上側 5% 点は 5.05。両側 5% 検定では左右の裾に 2.5% ずつ割り当てるため、上限は上側 2.5% 点の約 7.15 となる。ここでは両側の p 値で判定する。</p>
-<h3>平均値の差を標準誤差で割る</h3>
-<p>等分散なら二群の分散を自由度で重み付けしてまとめる。初期値では Sₚ ≈ 5.23、t ≈ 0.331、自由度 10。</p>
-<div class="eq" data-no-i18n>S_p^2=\frac{(n_A-1)s_A^2+(n_B-1)s_B^2}{n_A+n_B-2}</div>
-<div class="eq" data-no-i18n>t=\frac{\bar x_B-\bar x_A}{S_p\sqrt{\frac1{n_A}+\frac1{n_B}}}</div>
-<div class="eq" data-no-i18n>\text{Welch}\qquad t=\frac{\bar x_B-\bar x_A}{\sqrt{\frac{s_A^2}{n_A}+\frac{s_B^2}{n_B}}}</div>
-<p>対応がある場合は n 組の差 dᵢ だけを使う。差がすべて同じなら標準偏差が 0 になり、t を計算できない。</p>
-<div class="eq" data-no-i18n>d_i=B_i-A_i,\qquad \mathrm{df}=n-1</div>
-<div class="eq" data-no-i18n>t=\frac{\bar d}{s_d/\sqrt n}</div>
 </section>
 <section class="panel" id="uncertainty">
 <h2>誤差と有効数字</h2>
+<dl class="pairs"><div><dt>正確さと精度</dt><dd>基準値にどれだけ近いかと、繰り返した値がどれだけそろうかは別の性質。</dd></div><div><dt>系統誤差と偶然誤差</dt><dd>偏りには校正やブランクを検討する。独立な偶然誤差は平均を取ることで影響を小さくできる。</dd></div><div><dt>有効数字</dt><dd>加減算は小数位、乗除算は有効数字の少ない方に合わせるのが目安。途中では丸めない。</dd></div></dl>
 <h3 id="relative-error">相対誤差</h3>
 <p>測定値を x、真値または基準値を x₀ とする。測定値から基準値を引いた差を、基準値の絶対値で割る。基準値が 0 のときは定義できない。</p>
 <div class="key-formula" data-formula="relative-error" data-symbols="measured ref">
 <div class="eq" data-no-i18n>\frac{x-x_0}{|x_0|}\times100\%</div>
 </div>
 <div class="eq" data-no-i18n>\frac{9.80-10.00}{|10.00|}\times100\%=-2.0\%</div>
-
-<dl class="pairs"><div><dt>正確さと精度</dt><dd>基準値にどれだけ近いかと、繰り返した値がどれだけそろうかは別の性質。</dd></div><div><dt>系統誤差と偶然誤差</dt><dd>偏りには校正やブランクを検討する。独立な偶然誤差は平均を取ることで影響を小さくできる。</dd></div><div><dt>有効数字</dt><dd>加減算は小数位、乗除算は有効数字の少ない方に合わせるのが目安。途中では丸めない。</dd></div></dl>
+<p>負の符号は、測定値が基準値より小さいことを表す。</p>
 <h3>独立な標準不確かさの伝播</h3><div class="eq" data-no-i18n>z=a\pm b</div>
 <div class="eq" data-no-i18n>u(z)=\sqrt{u(a)^2+u(b)^2}</div>
+<p>独立な量では、引き算でも分散を足す。差を取るときの係数 −1 も、二乗すると 1 になるためである。</p>
+<div class="worked">
+<h3>加減算の例</h3>
+<div class="eq" data-no-i18n>115.2+1085-538=662.2</div>
+<p>それぞれの標準不確かさは 2、8、4。</p>
+<div class="eq" data-no-i18n>u=\sqrt{2^2+8^2+4^2}\approx9.17</div>
+<div class="eq" data-no-i18n>662\pm9</div>
+</div>
+<h3>積の標準不確かさ</h3>
 <div class="eq" data-no-i18n>z=ab</div>
 <div class="eq" data-no-i18n>u(z)\approx\sqrt{b^2u(a)^2+a^2u(b)^2}</div>
 <form class="lab" data-lab="propagate" novalidate>
@@ -105,8 +131,6 @@
 <label><span>b</span><input type="number" name="b" step="any" min="-1000000.0" max="1000000.0" value="10" required></label>
 <label><span>u(b)</span><input type="number" name="v" step="any" min="0" max="1000000.0" value="0.02" required></label></div>
 <div class="answer" aria-live="polite"></div><button type="reset">初期値に戻す</button></form>
-<details class="practice"><summary><span>引き算でも分散を足すのはなぜ？</span></summary><div><p>独立な入力では共分散がゼロで、係数 −1 を二乗すると 1 になる。例えば 115.2 + 1085 − 538 = 662.2 で、各標準不確かさが 2、8、4 なら次のようになる。</p><div class="eq" data-no-i18n>u=\sqrt{2^2+8^2+4^2}\approx9.17</div>
-<div class="eq" data-no-i18n>662\pm9</div></div></details>
 </section>
 <nav class="study-nav" aria-label="ページ下部"><a rel="prev" href="../concentration/">前の項目</a><a class="contents-link" href="../">目次</a><a rel="next" href="../quality/">次の項目</a></nav><p class="refs"><span>参考資料</span> · <cite>Christian’s Analytical Chemistry</cite>, Ch. 3 · <a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda353.htm">NIST · t-test</a> · <a href="https://chem.libretexts.org/Bookshelves/Analytical_Chemistry/Analytical_Chemistry_2.1_by_David_Harvey/Analytical_Chemistry_Volume_I_(Harvey)/10%3A_Appendix/10.06%3A_Critical_Values_for_Dixon%27s_Q-Test">Dixon Q</a></p>
 </main>

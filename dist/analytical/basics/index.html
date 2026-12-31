@@ -17,10 +17,10 @@
 <title>分析化学の基礎 | Chem</title>
 <link rel="stylesheet" href="/organic/style.css?v=c747aaccfd39">
 <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
-<link rel="stylesheet" href="/analytical/analysis.css?v=26a2ddae6fd2">
+<link rel="stylesheet" href="/analytical/analysis.css?v=24634cda5e2e">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=fe02da831ca4">
-<script defer src="/assets/language.js?v=76a900eda22c"></script>
+<script defer src="/assets/language.js?v=8c7671393cb5"></script>
 <link rel="stylesheet" href="/assets/layout.css?v=e4677ffabf81">
 <script defer src="/assets/layout.js?v=33cd07bc5fee"></script>
 <!-- /chem:language -->
@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="/vendor/katex-0.16.22/katex.min.css?v=b075123b50e5">
 <script defer src="/vendor/katex-0.16.22/katex.min.js?v=e8d885505949"></script>
 <script defer src="/physical/quantum/lesson.js?v=0651d31ce87a"></script>
-<script defer src="/analytical/notation.js?v=b9b16a4b6145"></script>
+<script defer src="/analytical/notation.js?v=1781b88c7bbc"></script>
 </head>
 <body>
 <main class="chapter-view">
@@ -37,21 +37,30 @@
 <nav class="jump"><a href="#question">何を測るか</a> <a href="#sample">試料採取と前処理</a> <a href="#glass">体積を量る器具</a> <a href="../formulas/#amount">公式と記号一覧</a></nav>
 <section class="panel" id="question">
 <h2>何を測るか</h2>
-<p>川の水を例に、分析の目的を二つに分けてみよう。「鉄があるか」と「鉄が何 mg/L あるか」では、必要な証拠が異なる。</p>
-<dl class="pairs"><div><dt>定性分析</dt><dd>色やスペクトルなどを標準と比較し、成分を識別する。</dd></div><div><dt>定量分析</dt><dd>反応量や検量線から含有量を求め、単位と不確かさを添える。</dd></div><div><dt>選択性と特異性</dt><dd>共存成分より目的成分に応答しやすければ選択的。目的成分だけに応答する場合を特異的という。</dd></div><div><dt>絶対分析と比較分析</dt><dd>重量分析では沈殿の質量と組成から、吸光光度法では標準液との比較から量を求められる。</dd></div></dl>
+<p>川の水に鉄は含まれるか。含まれるなら、1 L に何 mg あるか。</p>
+<dl class="pairs">
+<div><dt>定性分析</dt><dd>何があるかを調べる。色やスペクトルを標準と比べて成分を特定する。</dd></div>
+<div><dt>定量分析</dt><dd>どれだけあるかを求める。反応量や検量線から濃度を求め、単位と不確かさを添える。</dd></div>
+<div><dt>選択性と特異性</dt><dd>目的成分により強く応答するのが選択的な反応。目的成分だけに応答するのが特異的な反応。</dd></div>
+</dl>
+<h3>量を求める二つの方法</h3>
+<dl class="pairs">
+<div><dt>絶対分析法</dt><dd>重量分析では、沈殿の質量と組成から目的成分の量を計算する。</dd></div>
+<div><dt>相対分析法（比較分析）</dt><dd>吸光光度法では、既知濃度の標準液で濃度と信号の関係（検量線）を求め、試料の信号と比べる。</dd></div>
+</dl>
 </section>
 <section class="panel" id="sample">
 <h2>試料採取と前処理</h2>
-<h3>溶存鉄か、全鉄か</h3><p>採取地点と時刻を記録する。ろ過で粒子を除けば、粒子に含まれる鉄は測定対象から外れる。分析する成分の定義を先に決める。</p>
+<h3>溶存鉄と全鉄</h3>
+<p>ろ過すると、粒子に含まれる鉄はろ紙に残る。全鉄を求めるなら、この分も測る。採取地点と時刻も記録する。</p>
 <h3>固体を量り、測定できる形にする</h3>
 <p>乾燥質量を基準にする場合は、乾燥後にデシケーター内で室温まで冷ましてから量る。必要に応じて酸などで分解し、妨害成分を分離するか、マスキング剤でその反応を抑える。</p>
-<p>相対分析法では、既知濃度の標準液と試料の信号を同じ条件で比べる。この対応をグラフにしたものが検量線。</p>
+<h3>結果を確かめるには</h3>
 <dl class="pairs"><div><dt>代表試料</dt><dd>採取の偏りは同じ試料の反復測定だけでは消えない。</dd></div><div><dt>ブランク</dt><dd>試料を除いて同じ処理を行い、試薬や容器由来の信号を調べる。</dd></div><div><dt>標準物質と標準液</dt><dd>値が付与された標準物質で方法を確かめる。既知濃度の標準液は装置の校正などに使う。</dd></div></dl>
 </section>
 <section class="panel" id="glass">
 <h2>体積を量る器具</h2>
-<dl class="pairs"><div><dt>ホールピペット</dt><dd>一定体積を移す。内壁に水が残ると試料が薄まるため、通常は移す液で共洗いする。</dd></div><div><dt>メスフラスコ</dt><dd>標線まで溶媒を加えて全体積を定め、栓をして転倒混和する。</dd></div><div id="reading"><dt>ビュレット</dt><dd><span>目盛りは下ほど大きい。無色透明な液は、液面の最下部に目の高さを合わせて読む。</span> <span>滴下量は終了時の読みから開始時の読みを引いて求める。</span><br><span data-no-i18n>18.02 − 0.32 = 17.70 mL</span></dd></div></dl>
-<details class="practice"><summary><span>メスフラスコに少量の純水が残っていたら？</span></summary><div><p>水溶液を調製する場合、溶質の量と標線までの最終体積が同じなら濃度は変わらない。</p></div></details>
+<dl class="pairs"><div><dt>ホールピペット</dt><dd>一定体積を移す。内壁に水が残ると試料が薄まるため、通常は移す液で共洗いする。</dd></div><div><dt>メスフラスコ</dt><dd>標線まで溶媒を加え、栓をして転倒混和する。水溶液なら、少量の純水が残っていても溶質量と最終体積が同じなら濃度は変わらない。</dd></div><div id="reading"><dt>ビュレット</dt><dd><span>目盛りは下ほど大きい。無色透明な液は、液面の最下部に目の高さを合わせて読む。</span> <span>滴下量は終了時の読みから開始時の読みを引いて求める。</span><br><span data-no-i18n>18.02 − 0.32 = 17.70 mL</span></dd></div></dl>
 </section>
 <nav class="study-nav" aria-label="ページ下部"><a class="contents-link" href="../">目次</a><a rel="next" href="../concentration/">次の項目</a></nav><p class="refs"><span>参考資料</span> · <cite>Christian’s Analytical Chemistry</cite>, Ch. 1–2</p>
 </main>
