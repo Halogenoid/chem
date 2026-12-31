@@ -7515,7 +7515,7 @@
  "量子化学の公式と記号解説を整理し、表示を調整しました。": "Reorganized quantum chemistry formulas and symbol explanations, and adjusted the display.",
  "黒体放射のエネルギー密度": "Blackbody spectral energy density",
  "分析化学に引用を追加し、引用の表記を統一しました。": "Added a quotation to Analytical Chemistry and standardized quotation attribution formatting.",
- "変更内容に応じて自動チェックを行うようにし、複数のブラウザーでの動作確認を追加しました。また、保守方針を整備しました。": "Made automated checks depend on what changed, added cross-browser tests and refined the maintenance guidelines.",
+ "自動チェックを改善し、ブラウザー検証を追加しました。また、保守方針を整備しました。": "Improved automated checks, added cross-browser tests, and refined the maintenance guidelines.",
  "川の水に鉄は含まれるか。含まれるなら、1 L に何 mg あるか。": "Does the river water contain iron? If so, how many milligrams are in one liter?",
  "何があるかを調べる。色やスペクトルを標準と比べて成分を特定する。": "Identify what is present by comparing a color or spectrum with a standard.",
  "どれだけあるかを求める。反応量や検量線から濃度を求め、単位と不確かさを添える。": "Determine how much is present. Use the amount reacted or a calibration curve to find the concentration and report its unit and uncertainty.",
@@ -7704,7 +7704,7 @@
  "ln 10 は 10 の自然対数で約 2.303。": "The natural logarithm of 10 is about 2.303.",
  "pH の標準不確かさ": "Standard uncertainty of pH",
  "希薄水溶液では c を H⁺ 濃度の mol/L での数値とする。": "In a dilute solution, c is the numerical value of the H⁺ concentration in mol/L.",
- "分析化学の不確かさの伝播に、乗除算・累乗・対数・指数関数と pH の公式や計算例を追加しました。": "Added formulas and worked examples for uncertainty propagation in products, quotients, powers, logarithms, exponentials and pH in Analytical Chemistry.",
+ "分析化学の不確かさの伝播に関する公式と計算例を補いました。": "Added more formulas and worked examples for uncertainty propagation in Analytical Chemistry.",
  "分母に注目しよう。溶液 1 L を基準にするか、溶媒 1 kg を基準にするかで、同じ溶液でも濃度の数値が変わることがある。": "Start with the denominator. For the same sample, the amount per litre of solution can differ from the amount per kilogram of solvent.",
  "モル濃度（物質量濃度）": "Molarity (amount concentration)",
  "モル濃度 c は溶液 1 L あたりの溶質の物質量。溶質の質量 m をモル質量 M で割って物質量 n に直し、溶液の体積 V（L）で割る。": "Molarity c is the amount of solute per litre of solution. Divide solute mass m by molar mass M to obtain the amount n, then divide by solution volume V in litres.",
@@ -7777,5 +7777,5 @@
  "下側信頼限界": "Lower confidence limit",
  "上側信頼限界": "Upper confidence limit",
  "95% 信頼区間の半幅": "95% interval half-width",
- "分析化学に濃度の表し方と換算例を追加し、平均偏差・実験標準偏差・信頼限界の解説と計算機能を充実させました。": "Added concentration units and conversion examples to Analytical Chemistry and expanded the explanations and calculator for mean absolute deviation, experimental standard deviation and confidence limits."
+ "分析化学の濃度と統計の解説を補い、計算機能を拡充しました。": "Expanded the explanations of concentration and statistics in Analytical Chemistry and extended the calculation features."
 }
