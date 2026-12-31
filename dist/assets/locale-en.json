@@ -7605,5 +7605,6 @@
  "角度の固有値方程式": "Angular eigenvalue equation",
  "角運動量の二乗": "Squared angular momentum",
  "量子化学の公式と記号解説を整理し、表示を調整しました。": "Reorganized quantum chemistry formulas and symbol explanations, and adjusted the display.",
- "黒体放射のエネルギー密度": "Blackbody spectral energy density"
+ "黒体放射のエネルギー密度": "Blackbody spectral energy density",
+ "分析化学に引用を追加し、引用の表記を統一しました。": "Added a quotation to Analytical Chemistry and standardized quotation attribution formatting."
 }
