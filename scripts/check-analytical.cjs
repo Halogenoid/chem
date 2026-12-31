@@ -43,6 +43,22 @@ for(const c of [0,.00001,.005]) {
   const s=math.solubility(1e-10,c);
   near(s*(s+c)/1e-10,1);
 }
+// The seven readings used in the table, worked example and Dixon test.
+const sample=math.sampleSummary([3.5,3.1,3.3,4.0,3.2,3.8,4.5]);
+near(sample.m,3.62857142857);
+near(sample.aad,0.40408163265);
+near(sample.sd,0.50237531028);
+near(sample.rsd,0.13844988866);
+near(sample.se,0.18988001940);
+near(sample.width,0.46461967);
+near(sample.lower,3.16395176);
+near(sample.upper,4.09319110);
+assert.equal(math.sampleSummary([.1,.2,-.3]).rsd,null);
+const same=math.sampleSummary([.1,.1,.1]);
+assert.equal(same.aad,0);
+assert.equal(same.lower,same.upper);
+near(math.sampleSummary([-1,-3]).rsd,Math.SQRT1_2);
+near(math.sampleSummary([1e-12,3e-12]).rsd,Math.SQRT1_2);
 // Decimal cancellation must not generate spurious test statistics or inverse predictions.
 assert.equal(math.compare([.1,.2,.3],[.2,.3,.4],2),null);
 assert.equal(math.regression([.1,.2,.3],[.1,.2,.1]),null);

@@ -17,10 +17,10 @@
 <title>化学量論と濃度 | Chem</title>
 <link rel="stylesheet" href="/organic/style.css?v=c747aaccfd39">
 <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
-<link rel="stylesheet" href="/analytical/analysis.css?v=24634cda5e2e">
+<link rel="stylesheet" href="/analytical/analysis.css?v=148c00309ad0">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=fe02da831ca4">
-<script defer src="/assets/language.js?v=75e7b477a669"></script>
+<script defer src="/assets/language.js?v=c29c1694b944"></script>
 <link rel="stylesheet" href="/assets/layout.css?v=e4677ffabf81">
 <script defer src="/assets/layout.js?v=33cd07bc5fee"></script>
 <!-- /chem:language -->
@@ -28,24 +28,65 @@
 <link rel="stylesheet" href="/vendor/katex-0.16.22/katex.min.css?v=b075123b50e5">
 <script defer src="/vendor/katex-0.16.22/katex.min.js?v=e8d885505949"></script>
 <script defer src="/physical/quantum/lesson.js?v=0651d31ce87a"></script>
-<script defer src="/analytical/notation.js?v=1781b88c7bbc"></script>
-<script defer src="../math.js?v=b27cd5ec8ffa"></script>
-<script defer src="../lab.js?v=8004e980d150"></script>
+<script defer src="/analytical/notation.js?v=c3217d71f9ba"></script>
+<script defer src="../math.js?v=45f770f46b04"></script>
+<script defer src="../lab.js?v=555b7e5f4df5"></script>
 <link rel="stylesheet" href="/assets/formula-keys.css?v=3f62fe16cb15">
-<script defer src="/analytical/formula-data.js?v=4152a0721964"></script>
+<script defer src="/analytical/formula-data.js?v=3ec270013a3f"></script>
 <script defer src="/assets/formula-keys.js?v=7a1ef863c9e9"></script>
 </head>
 <body>
 <main class="chapter-view">
   <nav aria-label="上位ページ"><a href="/">化学ツール一覧</a> / <a href="../">分析化学</a></nav>
 <div class="chapter-title"><h1>化学量論と濃度 <small lang="en">Stoichiometry and Concentration</small></h1><svg viewBox="0 0 80 52" aria-hidden="true" class="sketch" stroke-width="2.2" fill="none" stroke="var(--directory-green,#286b5e)" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H23 M11 4V21C-1 29 1 45 12 48H20C32 45 33 29 21 21V4 M53 4H67 M55 4V21C43 29 45 45 56 48H64C76 45 77 29 65 21V4 M32 25H46L41 20M46 25L41 30"/><path stroke="var(--directory-purple,#ad8bd5)" stroke-width="2.6" d="M10 14H22M54 14H66 M6 31H26M50 31H70"/></svg></div>
-<nav class="jump"><a href="#density">質量分率とモル濃度</a> <a href="#dilute">希釈と混合</a> <a href="#trace">微量成分の単位</a> <a href="#ratio">反応式と定量</a> <a href="../formulas/#amount">公式と記号一覧</a></nav>
+<nav class="jump"><a href="#density">濃度の表し方</a> <a href="#percent">w/v・w/w・v/v</a> <a href="#mass-percent">w/w% から mol/L へ</a> <a href="#dilute">希釈と混合</a> <a href="#trace">ppm・ppb・ppt</a> <a href="#ratio">反応式と定量</a> <a href="../formulas/#amount">公式と記号一覧</a></nav>
 <section class="panel" id="density">
-<h2>質量分率とモル濃度</h2>
-<p>モル濃度 c は溶液 1 L あたりの物質量。溶質の質量 m をモル質量 M で割ると物質量 n が求まる。</p>
-<div class="eq" data-no-i18n>n=\frac mM,\qquad c=\frac nV</div>
-<p class="hint">質量モル濃度では、溶媒 1 kg あたりの物質量を使う。</p>
-<h3>質量百分率からモル濃度へ</h3>
+<h2>濃度の表し方</h2>
+<p>分母に注目しよう。溶液 1 L を基準にするか、溶媒 1 kg を基準にするかで、同じ溶液でも濃度の数値が変わることがある。</p>
+<h3>モル濃度（物質量濃度）</h3>
+<p>モル濃度 c は溶液 1 L あたりの溶質の物質量。溶質の質量 m をモル質量 M で割って物質量 n に直し、溶液の体積 V（L）で割る。</p>
+<div class="key-formula" data-formula="molarity" data-symbols="massSolute molar amountSolute solutionLitres conc">
+<div class="eq" data-no-i18n>n=\frac{m}{M},\qquad c=\frac{n}{V}</div>
+</div>
+<p>溶液 1 L に溶質が 0.10 mol あれば 0.10 mol/L。濃度の単位として 0.10 M とも書く。</p>
+<h3>質量濃度と質量モル濃度</h3>
+<p>質量濃度 γ は溶液 1 L あたりの溶質の質量。質量モル濃度 b では溶媒の質量 m₀ を kg で使う。</p>
+<div class="key-formula" data-formula="mass-molality" data-symbols="massConc massSolute solutionLitres molality amountSolute solventKg">
+<div class="eq" data-no-i18n>\gamma=\frac{m}{V},\qquad b=\frac{n}{m_0}</div>
+</div>
+<p>例えば 0.10 mol を水 0.50 kg に溶かすと 0.20 mol/kg。モル濃度を求めるには溶かした後の体積も必要になる。</p>
+<h3>モル分率</h3>
+<p>モル分率は、成分 i の物質量を溶媒も含む全成分の物質量の合計で割った値。</p>
+<div class="key-formula" data-formula="mole-fraction" data-symbols="moleFrac component totalMoles">
+<div class="eq" data-no-i18n>x_i=\frac{n_i}{\sum_j n_j}</div>
+</div>
+<h3>分析濃度と平衡濃度</h3>
+<p>酢酸だけを水に溶かした場合、加えた酢酸の全量から分析濃度 C を求める。電離後の酢酸と酢酸イオンの平衡濃度を足すと C に戻る。</p>
+<div class="eq" data-no-i18n>C=[\mathrm{CH_3COOH}]+[\mathrm{CH_3COO^-}]</div>
+</section>
+<section class="panel" id="percent">
+<h2>百分率濃度（w/v・w/w・v/v）</h2>
+<p>w は質量、v は体積。左が溶質、右が溶液全体を表す。同じ 5% でも何を量るかが違う。</p>
+<dl class="pairs">
+<div><dt>質量対容量百分率（w/v%）</dt><dd>溶液 100 mL 中の溶質の質量（g）。5 w/v% なら 5 g を溶かして全量を 100 mL にする。</dd></div>
+<div><dt>質量百分率（w/w%）</dt><dd>溶液 100 g 中の溶質の質量（g）。5 w/w% なら溶質 5 g と溶媒 95 g。</dd></div>
+<div><dt>体積百分率（v/v%）</dt><dd>溶液 100 mL あたりの液体溶質の体積（mL）。5 v/v% なら 5 mL を取り、混合後の全量を 100 mL にする。</dd></div>
+</dl>
+<h3 id="wv">w/v% から必要な質量を求める</h3>
+<p>p は w/v% の数値、V は調製後の溶液の体積（mL）、m は量り取る溶質の質量（g）。</p>
+<div class="key-formula" data-formula="mass-volume-percent" data-symbols="wvPercent finalMl massSolute">
+<div class="eq" data-no-i18n>p=\frac{100m}{V},\qquad m=\frac{p\,V}{100}</div>
+</div>
+<div class="worked">
+<h3>0.900 w/v% の NaCl 水溶液を 250.0 mL 調製する</h3>
+<div class="eq" data-no-i18n>m=\frac{0.900\times250.0}{100}=2.25\,\mathrm{g}</div>
+<p>NaCl 2.25 g を少量の水に溶かし、水を加えて全量を 250.0 mL にする。250.0 mL は溶液の体積で、水だけの体積ではない。</p>
+<p>100 mL に 0.900 g なので、1 L なら 9.00 g。モル質量で割るとモル濃度になる。</p>
+<div class="eq" data-no-i18n>\begin{aligned}c&amp;=\frac{9.00\,\mathrm{g/L}}{58.44\,\mathrm{g/mol}}\\ &amp;\approx0.154\,\mathrm{mol/L}\end{aligned}</div>
+</div>
+</section>
+<section class="panel" id="mass-percent">
+<h2>質量百分率からモル濃度へ</h2>
 <p>溶液 1 L は 1000 mL。密度 ρ（g/mL）を掛けて溶液の質量を求め、さらに質量百分率 w を 100 で割って掛けると、溶質の質量になる。</p>
 <div class="eq" data-no-i18n>m=1000\rho\frac{w}{100}\quad(V=1\,\mathrm{L})</div>
 <div class="key-formula" data-formula="concentration" data-symbols="conc dens molar wt">
@@ -65,7 +106,8 @@
 <div class="eq" data-no-i18n>c(\mathrm{NaOH})=6\,\mathrm{mol/L}</div>
 </div>
 <div class="study-tool">
-<h3>密度と質量百分率から計算する</h3>
+<h3>w/w% と密度から計算する</h3>
+
 <form class="lab" data-lab="density" novalidate>
 <div class="inputs"><label><span>質量百分率 w（%）</span><input type="number" name="w" step="any" min="0" max="100" value="38.00" required></label>
 <label><span>密度 ρ（g/mL）</span><input type="number" name="rho" step="any" min="1e-09" max="30" value="1.188" required></label>
@@ -93,10 +135,13 @@
 <p>反応がなければ物質量を足して、混合後の実際の体積で割る。</p><div class="eq" data-no-i18n>c=\frac{c_1V_1+c_2V_2}{V_{\rm mix}}</div>
 </section>
 <section class="panel" id="trace">
-<h2>微量成分の単位</h2>
-<p>ここでは質量比で表す。mg/L に直すには mg/kg に密度（kg/L）を掛ける。密度が 1 kg/L に近い希薄水溶液では、数値がほぼ一致する。</p>
-<div class="key-formula">
-<div class="eq" data-no-i18n>\begin{aligned}1\,\mathrm{ppm}&amp;=1\,\mathrm{mg}/\mathrm{kg}\\{}1\,\mathrm{ppb}&amp;=1\,\mu\mathrm{g}/\mathrm{kg}\\{}1\,\mathrm{ppt}&amp;=1\,\mathrm{ng}/\mathrm{kg}\end{aligned}</div>
+<h2>ppm・ppb・ppt</h2>
+<p>ここでは質量比で、ppt は 1 兆分の 1 を表す。1 ppm は 1000 ppb、1 ppb は 1000 ppt。</p>
+<div class="eq" data-no-i18n>\begin{aligned}1\,\mathrm{ppm}&amp;=10^{-6}=1\,\mathrm{mg/kg}\\ 1\,\mathrm{ppb}&amp;=10^{-9}=1\,\mu\mathrm{g/kg}\\ 1\,\mathrm{ppt}&amp;=10^{-12}=1\,\mathrm{ng/kg}\end{aligned}</div>
+<p>mg/kg に溶液の密度（kg/L）を掛けると mg/L になる。密度が約 1 kg/L の希薄水溶液なら、1 ppm は約 1 mg/L、1 ppb は約 1 μg/L、1 ppt は約 1 ng/L。</p>
+<div class="worked">
+<h3>25 ppb を換算する</h3>
+<div class="eq" data-no-i18n>0.025\,\mathrm{ppm}=25\,\mathrm{ppb}=25\,000\,\mathrm{ppt}</div>
 </div>
 <form class="lab" data-lab="trace" novalidate>
 <div class="inputs"><label><span>質量比（ppb）</span><input type="number" name="v" step="any" min="0" max="1000000.0" value="25" required></label>
@@ -111,9 +156,12 @@
 <h3>酸 20.00 mL に 0.1000 mol/L NaOH を 16.40 mL 要した。酸の濃度は？</h3>
 <div class="eq" data-no-i18n>\begin{aligned}n(\mathrm{OH}^-)&amp;=1.640\,\mathrm{mmol}\\{}n(\mathrm{H}_2\mathrm{A})&amp;=0.8200\,\mathrm{mmol}\end{aligned}</div><div class="eq" data-no-i18n>\begin{aligned}c(\mathrm{H}_2\mathrm{A})&amp;=\frac{0.8200\,\mathrm{mmol}}{20.00\,\mathrm{mL}}\\{}&amp;=0.04100\,\mathrm{mol/L}\end{aligned}</div>
 </div>
+<h3 id="normality">当量濃度（規定度）</h3>
+<p>当量濃度は溶液 1 L あたりの当量数で、反応によって変わる。二価の酸 H₂A では、酸 1 mol が第 1 当量点までに OH⁻ を 1 mol、第 2 当量点までに合計 2 mol 消費する。</p>
+<p>この酸を 0.100 mol/L とすると、第 1 当量点を基準にすれば 0.100 N、第 2 当量点なら 0.200 N となる。</p>
 <p><a href="../acid-base/#titration">滴定曲線で当量点を調べる</a></p>
 </section>
-<nav class="study-nav" aria-label="ページ下部"><a rel="prev" href="../basics/">前の項目</a><a class="contents-link" href="../">目次</a><a rel="next" href="../statistics/">次の項目</a></nav><p class="refs"><span>参考資料</span> · <cite>Christian’s Analytical Chemistry</cite>, Ch. 5</p>
+<nav class="study-nav" aria-label="ページ下部"><a rel="prev" href="../basics/">前の項目</a><a class="contents-link" href="../">目次</a><a rel="next" href="../statistics/">次の項目</a></nav><p class="refs"><span>参考資料</span> · <cite>Christian’s Analytical Chemistry</cite>, Ch. 5 · <a href="https://chem.libretexts.org/Bookshelves/Analytical_Chemistry/Analytical_Chemistry_2.1_(Harvey)/02%3A_Basic_Tools_of_Analytical_Chemistry/2.02%3A_Concentration">Harvey · Concentration</a></p>
 </main>
 </body>
 </html>

@@ -42,6 +42,8 @@ input:focus-visible,select:focus-visible,summary:focus-visible {outline:2px soli
 .result>div>span,.legend {font-size:.86rem;color:#415f55}
 .result b {font-size:1.15rem;line-height:1.45;font-weight:650;color:#195c4e}
 .result>div:first-child b {color:#744497}
+.lab[data-lab="sample"] .result {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:end;overflow-wrap:anywhere}
+@media(max-width:700px){.lab[data-lab="sample"] .result{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .answer .hint {margin:.5rem 0}
 .lab button {padding:.27rem .64rem;font-size:.85rem;min-height:2.1rem;margin-top:.28rem}
 .error {color:#823912}

@@ -101,6 +101,16 @@ const AnalysisMath = (() => {
     }
     return (lo+hi)/2;
   }
+  function sampleSummary(values){
+    const summary=stats(values);
+    const {n,m,sd,sorted}=summary;
+    const aad=sd===0?0:mean(values.map(v=>Math.abs(v-m)));
+    const se=sd/Math.sqrt(n),crit=critical(n-1),width=crit*se;
+    // Symmetric decimal readings can leave a tiny nonzero mean after summation.
+    const scale=Math.max(Math.abs(sorted[0]),Math.abs(sorted[n-1]));
+    const rsd=Math.abs(m)<=Number.EPSILON*scale?null:sd/Math.abs(m);
+    return {...summary,aad,rsd,se,crit,width,lower:m-width,upper:m+width};
+  }
   function compare(x,y,mode){
     // The handout compares B with A, in both the variance ratio and mean difference.
     if(mode===2){
@@ -121,6 +131,6 @@ const AnalysisMath = (() => {
     const t=(b.m-a.m)/Math.sqrt(mode===1?u+v:pooled*(1/a.n+1/b.n));
     return {t,df,p:tP(t,df),f,sp:Math.sqrt(pooled),pF:fP(f,b.n-1,a.n-1)};
   }
-  return {ice,acidPH,solute,titration,buffer,phosphate,solubility,stats,regression,compare,critical,tP,fP};
+  return {ice,acidPH,solute,titration,buffer,phosphate,solubility,stats,sampleSummary,regression,compare,critical,tP,fP};
 })();
 if(typeof module!=='undefined')module.exports=AnalysisMath;

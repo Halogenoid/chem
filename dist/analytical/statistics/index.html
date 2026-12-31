@@ -17,10 +17,10 @@
 <title>データ処理と統計 | Chem</title>
 <link rel="stylesheet" href="/organic/style.css?v=c747aaccfd39">
 <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
-<link rel="stylesheet" href="/analytical/analysis.css?v=24634cda5e2e">
+<link rel="stylesheet" href="/analytical/analysis.css?v=148c00309ad0">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=fe02da831ca4">
-<script defer src="/assets/language.js?v=75e7b477a669"></script>
+<script defer src="/assets/language.js?v=c29c1694b944"></script>
 <link rel="stylesheet" href="/assets/layout.css?v=e4677ffabf81">
 <script defer src="/assets/layout.js?v=33cd07bc5fee"></script>
 <!-- /chem:language -->
@@ -28,31 +28,72 @@
 <link rel="stylesheet" href="/vendor/katex-0.16.22/katex.min.css?v=b075123b50e5">
 <script defer src="/vendor/katex-0.16.22/katex.min.js?v=e8d885505949"></script>
 <script defer src="/physical/quantum/lesson.js?v=0651d31ce87a"></script>
-<script defer src="/analytical/notation.js?v=1781b88c7bbc"></script>
-<script defer src="../math.js?v=b27cd5ec8ffa"></script>
-<script defer src="../lab.js?v=8004e980d150"></script>
+<script defer src="/analytical/notation.js?v=c3217d71f9ba"></script>
+<script defer src="../math.js?v=45f770f46b04"></script>
+<script defer src="../lab.js?v=555b7e5f4df5"></script>
 <link rel="stylesheet" href="/assets/formula-keys.css?v=3f62fe16cb15">
-<script defer src="/analytical/formula-data.js?v=4152a0721964"></script>
+<script defer src="/analytical/formula-data.js?v=3ec270013a3f"></script>
 <script defer src="/assets/formula-keys.js?v=7a1ef863c9e9"></script>
 </head>
 <body>
 <main class="chapter-view">
   <nav aria-label="上位ページ"><a href="/">化学ツール一覧</a> / <a href="../">分析化学</a></nav>
 <div class="chapter-title"><h1>データ処理と統計 <small lang="en">Data Analysis and Statistics</small></h1><svg viewBox="0 0 80 52" aria-hidden="true" class="sketch" stroke-width="2.2" fill="none" stroke="var(--directory-green,#286b5e)" stroke-linecap="round" stroke-linejoin="round"><path d="M4 45H76 M5 42C27 42 26 6 40 6S53 42 75 42"/><path stroke="var(--directory-purple,#ad8bd5)" stroke-width="2.6" d="M40 6V45 M25 27V45 M55 27V45"/></svg></div>
-<nav class="jump"><a href="#sample">平均値と信頼区間</a> <a href="#tests">F検定とt検定</a> <a href="#uncertainty">誤差と有効数字</a> <a href="#propagation">不確かさの伝播</a> <a href="#ph-uncertainty">対数・指数と pH</a> <a href="../formulas/#stats">公式と記号一覧</a></nav>
+<nav class="jump"><a href="#sample">平均値とばらつき</a> <a href="#confidence">信頼限界</a> <a href="#q-test">Q 検定と計算</a> <a href="#tests">F検定とt検定</a> <a href="#uncertainty">誤差と有効数字</a> <a href="#propagation">不確かさの伝播</a> <a href="#ph-uncertainty">対数・指数と pH</a> <a href="../formulas/#stats">公式と記号一覧</a></nav>
 <section class="panel" id="sample">
-<h2>平均値と信頼区間</h2>
-<p>標準偏差 s は測定値の散らばりを表す。独立な測定を n 回行うと、平均値の標準誤差は s/√n になる。</p>
-<div class="eq" data-no-i18n>s^2=\frac{\sum_{i=1}^n(x_i-\bar x)^2}{n-1}</div>
-<p>相対標準偏差 RSD は平均値の大きさに対するばらつき。平均が 0 に近いと不安定になり、0 では定義できない。</p>
-<div class="eq" data-no-i18n>\mathrm{RSD}=\frac{s}{\lvert\bar x\rvert}\times100\%\quad(\bar x\ne0)</div>
-<h3>平均値の 95% 信頼区間</h3>
-<div class="key-formula" data-formula="confidence" data-symbols="ci mean critical sd count">
-<div class="eq" data-no-i18n>95\%\,\mathrm{CI}:\quad\bar x\pm t^*\frac{s}{\sqrt n}</div>
+<h2>平均値とばらつき</h2>
+<p>土壌中の鉄を 7 回測定した。以下では同じ 7 個の値から、平均とばらつき、母平均の信頼限界を求める。</p>
+<div class="eq" data-no-i18n>3.5,\ 3.1,\ 3.3,\ 4.0,\ 3.2,\ 3.8,\ 4.5\ \mathrm{ppb}</div>
+<h3>平均値と偏差</h3>
+<p>測定値 xᵢ をすべて足して、測定回数 n で割る。</p>
+<div class="eq" data-no-i18n>\bar x=\frac{\sum_{i=1}^{n}x_i}{n}</div>
+<div class="eq" data-no-i18n>\bar x=\frac{25.4}{7}\approx3.629\,\mathrm{ppb}</div>
+<h3 id="deviation">平均偏差（平均絶対偏差）</h3>
+<p>各測定値と平均値の差が偏差。符号のまま足すと正負が打ち消し合うため、平均偏差では絶対値を取ってから n 個の平均を求める。</p>
+<div class="key-formula" data-formula="average-deviation" data-symbols="aad reading mean count">
+<div class="eq" data-no-i18n>\mathrm{AAD}=\frac{\sum_{i=1}^{n}|x_i-\bar x|}{n}</div>
 </div>
-<p class="hint">t* は自由度 n − 1 の t 分布の 97.5 パーセンタイル。</p>
-<p class="hint">正規母集団を仮定し、母分散が未知の場合の区間。同じ手順を何度も繰り返すと、作った区間の約95%が母平均を含む。</p>
-<h3>外れ値と Dixon の Q 検定</h3><div class="key-formula" data-formula="q-test" data-symbols="q gap limits">
+<h3 id="experimental-sd">実験標準偏差と分散</h3>
+<p>実験標準偏差 s は繰り返し測定した値のばらつき。平均値を同じデータから求めると偏差の和は 0 になり、自由度は n − 1。偏差の二乗和を n − 1 で割った不偏分散 s² の平方根をとる。</p>
+<div class="key-formula" data-formula="experimental-sd" data-symbols="sampleVariance reading mean count sd">
+<div class="eq" data-no-i18n>s^2=\frac{\sum_{i=1}^{n}(x_i-\bar x)^2}{n-1}</div>
+<div class="eq" data-no-i18n>s=\sqrt{\frac{\sum_{i=1}^{n}(x_i-\bar x)^2}{n-1}}</div>
+</div>
+<div class="worked">
+<h3>7 個の測定値で比べる</h3>
+<p>最初の 3.5 ppb の偏差は約 −0.129 ppb。平均偏差には 0.129、分散にはその二乗を使う。計算の途中では丸めない。</p>
+<div class="eq" data-no-i18n>\begin{aligned}\mathrm{AAD}&amp;\approx\frac{2.82857}{7}\approx0.404\,\mathrm{ppb}\\[.55em] s&amp;\approx\sqrt{\frac{1.51429}{6}}\approx0.502\,\mathrm{ppb}\end{aligned}</div>
+</div>
+<h3 id="rsd">相対標準偏差と標準誤差</h3>
+<p>RSD は平均値の大きさに対する s の割合。平均が 0 に近いと不安定で、0 では定義できない。</p>
+<p>1 回ごとの値のばらつきは s で見る。独立な測定を n 回行ったとき、平均値のばらつきを見積もるのが標準誤差 SE。</p>
+<div class="key-formula" data-formula="rsd-and-se" data-symbols="rsd sd mean se count">
+<div class="eq" data-no-i18n>\mathrm{RSD}=\frac{s}{\lvert\bar x\rvert}\times100\%\quad(\bar x\ne0)</div>
+<div class="eq" data-no-i18n>\mathrm{SE}=\frac{s}{\sqrt n}</div>
+</div>
+<div class="eq" data-no-i18n>\begin{aligned}\mathrm{RSD}&amp;\approx\frac{0.502375}{3.62857}\times100\%\approx13.8\%\\[.55em] \mathrm{SE}&amp;\approx\frac{0.502375}{\sqrt 7}\approx0.190\,\mathrm{ppb}\end{aligned}</div>
+</section>
+<section class="panel" id="confidence">
+<h2>95% 信頼区間と信頼限界</h2>
+<p>母平均を推定するとき、信頼区間の左端が下側信頼限界 L、右端が上側信頼限界 U。測定値の最小値と最大値とは異なる。</p>
+<p>独立な正規標本で母分散が未知のとき、両側 95% の区間には自由度 n − 1 の t 分布の 97.5 パーセンタイル t* を使う。</p>
+<div class="key-formula" data-formula="confidence" data-symbols="ci mean critical sd count lowerCI upperCI">
+<div class="eq" data-no-i18n>95\%\,\mathrm{CI}:\quad\bar x\pm t^*\frac{s}{\sqrt n}</div>
+<div class="eq" data-no-i18n>\begin{aligned}L&amp;=\bar x-t^*\frac{s}{\sqrt n}\\ U&amp;=\bar x+t^*\frac{s}{\sqrt n}\end{aligned}</div>
+</div>
+<div class="worked">
+<h3>7 回測定したときの信頼限界</h3>
+<p>自由度は 6 なので t* は約 2.447。標準誤差に掛けると区間の半幅が求まる。</p>
+<div class="eq" data-no-i18n>t^*\frac{s}{\sqrt n}\approx0.465\,\mathrm{ppb}</div>
+<div class="eq" data-no-i18n>\begin{aligned}L&amp;\approx3.164\,\mathrm{ppb}\\ U&amp;\approx4.093\,\mathrm{ppb}\end{aligned}</div>
+<p>途中の値を丸めずに計算すると、母平均の 95% 信頼区間は 3.164～4.093 ppb となる。</p>
+</div>
+<p>同じ方法で標本を取り、区間を作ることを繰り返すと、長期的には約 95% の区間が母平均を含む。</p>
+<p class="hint"><a href="#sample-calculator">自分の測定値で計算する</a></p>
+</section>
+<section class="panel" id="q-test">
+<h2>外れ値と Dixon の Q 検定</h2>
+<div class="key-formula" data-formula="q-test" data-symbols="q gap limits">
 <div class="eq" data-no-i18n>Q=\frac{\Delta}{x_{\max}-x_{\min}}</div>
 </div>
 <p>測定値を小さい順に並べる。端の値と隣の値との差 Δ を、最大値と最小値の差で割る。ここでは測定値が 3～10 個のときに使う。</p>
@@ -61,7 +102,8 @@
 <p>最大値は 4.5、その隣は 4.0、最小値は 3.1。7 個の測定値に対する 95% の臨界値は 0.568。</p>
 <div class="eq" data-no-i18n>Q=\frac{4.5-4.0}{4.5-3.1}\approx0.357&lt;0.568</div><p>Q は臨界値より小さいので、4.5 ppb は棄却できない。判定にかかわらず測定記録は残す。</p>
 </div>
-<div class="study-tool">
+<p>平均値から遠いという理由だけで値を消さず、測定記録をたどって原因を確かめる。</p>
+<div class="study-tool" id="sample-calculator">
 <h3>測定値を空白かコンマで区切って入力</h3>
 <form class="lab" data-lab="sample" novalidate>
 <div class="inputs"><label class="wide"><span>測定値（2～100個）</span><input type="text" name="a" value="3.5 3.1 3.3 4.0 3.2 3.8 4.5" autocomplete="off" maxlength="1200" required></label>
@@ -210,7 +252,7 @@
 </div>
 <p><a href="../acid-base/#ph">塩酸の pH の求め方</a></p>
 </section>
-<nav class="study-nav" aria-label="ページ下部"><a rel="prev" href="../concentration/">前の項目</a><a class="contents-link" href="../">目次</a><a rel="next" href="../quality/">次の項目</a></nav><p class="refs"><span>参考資料</span> · <cite>Christian’s Analytical Chemistry</cite>, Ch. 3 · <a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda353.htm">NIST · t-test</a> · <a href="https://chem.libretexts.org/Bookshelves/Analytical_Chemistry/Analytical_Chemistry_2.1_by_David_Harvey/Analytical_Chemistry_Volume_I_(Harvey)/10%3A_Appendix/10.06%3A_Critical_Values_for_Dixon%27s_Q-Test">Dixon Q</a></p>
+<nav class="study-nav" aria-label="ページ下部"><a rel="prev" href="../concentration/">前の項目</a><a class="contents-link" href="../">目次</a><a rel="next" href="../quality/">次の項目</a></nav><p class="refs"><span>参考資料</span> · <cite>Christian’s Analytical Chemistry</cite>, Ch. 3 · <a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm">NIST · Measures of Scale</a> · <a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm">NIST · Confidence Limits</a> · <a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda353.htm">NIST · t-test</a> · <a href="https://chem.libretexts.org/Bookshelves/Analytical_Chemistry/Analytical_Chemistry_2.1_by_David_Harvey/Analytical_Chemistry_Volume_I_(Harvey)/10%3A_Appendix/10.06%3A_Critical_Values_for_Dixon%27s_Q-Test">Dixon Q</a></p>
 </main>
 </body>
 </html>

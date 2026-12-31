@@ -85,22 +85,26 @@
       return result(['μg/L',fmt(v*rho)],['mg/L',fmt(v*rho/1000)],['ppm',fmt(v/1000)],['ppt',fmt(v*1000)]);
     },
     sample({a,end}){
-      const {m,n,sorted,sd,variance,median}=M.stats(many(a));
-      const se=sd/Math.sqrt(n),crit=M.critical(n-1),width=crit*se;
+      const {m,n,sorted,sd,variance,median,aad,rsd,se,crit,width,lower,upper}=M.sampleSummary(many(a));
       const min=sorted[0],max=sorted[n-1];
       let chart='';
       if(max>min){
-        const left=Math.min(min,m-width),right=Math.max(max,m+width);
+        const left=Math.min(min,lower),right=Math.max(max,upper);
         const X=x=>37+298*(x-left)/(right-left);
         const counts=new Map();
         for(const v of sorted)counts.set(v,(counts.get(v)||0)+1);
         const pts=Array.from(counts,([v,n])=>n>5
           ?dot(X(v),37,green,3.5)+txt(X(v),25,'×'+n)
           :Array.from({length:n},(_,i)=>dot(X(v),37-7*i,green,3.5)).join('')).join('');
-        chart=svg(108,pts+line(37,46,335,46)+line(X(m-width),72,X(m+width),72,purple,'',3)+line(X(m-width),66,X(m-width),78,purple)+line(X(m+width),66,X(m+width),78,purple)+dot(X(m),72,purple,5)+txt(37,99,fmt(left))+txt(335,99,fmt(right)))+
+        chart=svg(108,pts+line(37,46,335,46)+line(X(lower),72,X(upper),72,purple,'',3)+line(X(lower),66,X(lower),78,purple)+line(X(upper),66,X(upper),78,purple)+dot(X(m),72,purple,5)+txt(37,99,fmt(left))+txt(335,99,fmt(right)))+
           legend([['測定値',green],['平均と95%信頼区間',purple]]);
       }
-      let out=chart+result([typeset(tex`\bar x`),fmt(m,6)],['n',n],['中央値',fmt(median,6)],[typeset(tex`s^2`),fmt(variance)],['s',fmt(sd)],['RSD',m?percent(sd/Math.abs(m)):'—'],[typeset(tex`s/\sqrt n`),fmt(se)],[typeset(tex`t^*`),fmt(crit)],['95% CI',fmt(m-width,6)+' – '+fmt(m+width,6)]);
+      let out=chart+result(
+        [typeset(tex`\bar x`),fmt(m,6)],['n',n],['中央値',fmt(median,6)],
+        ['平均偏差',fmt(aad)],[typeset(tex`s^2`),fmt(variance)],
+        ['実験標準偏差',fmt(sd)],['RSD',rsd==null?'—':percent(rsd)],
+        ['平均値の標準誤差',fmt(se)],[typeset(tex`t^*`),fmt(crit)],
+        ['95% 信頼区間の半幅',fmt(width)],['下側信頼限界',fmt(lower,6)],['上側信頼限界',fmt(upper,6)]);
       if(max===min)return out+hint('全測定値が同じため、Q は定義できない。');
       if(n<3||n>10)return out+hint('Q検定は3～10個の値で表示します。');
       const gap=end===0?max-sorted[n-2]:sorted[1]-min,q=gap/(max-min);

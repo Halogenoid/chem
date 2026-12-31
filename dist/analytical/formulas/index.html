@@ -17,10 +17,10 @@
 <title>分析化学の公式と記号一覧 | Chem</title>
 <link rel="stylesheet" href="/organic/style.css?v=c747aaccfd39">
 <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
-<link rel="stylesheet" href="/analytical/analysis.css?v=24634cda5e2e">
+<link rel="stylesheet" href="/analytical/analysis.css?v=148c00309ad0">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=fe02da831ca4">
-<script defer src="/assets/language.js?v=75e7b477a669"></script>
+<script defer src="/assets/language.js?v=c29c1694b944"></script>
 <link rel="stylesheet" href="/assets/layout.css?v=e4677ffabf81">
 <script defer src="/assets/layout.js?v=33cd07bc5fee"></script>
 <!-- /chem:language -->
@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="/vendor/katex-0.16.22/katex.min.css?v=b075123b50e5">
 <script defer src="/vendor/katex-0.16.22/katex.min.js?v=e8d885505949"></script>
 <script defer src="/physical/quantum/lesson.js?v=0651d31ce87a"></script>
-<script defer src="/analytical/notation.js?v=1781b88c7bbc"></script>
+<script defer src="/analytical/notation.js?v=c3217d71f9ba"></script>
 </head>
 <body>
 <main class="chapter-view analytical-sheet">
@@ -39,20 +39,45 @@
 <nav class="jump"><a href="#amount">物質量と濃度</a> <a href="#stats">測定値と信頼区間</a> <a href="#tests">分散と平均値の比較</a> <a href="#relative-error">相対誤差</a> <a href="#uncertainty">不確かさの伝播</a> <a href="#quality">検量線と定量限界</a> <a href="#spike">標準添加と回収率</a> <a href="#constants">平衡定数の使い分け</a> <a href="#ice">平衡濃度と共通イオン</a> <a href="#activity">イオン強度と活量</a> <a href="#acid">酸・塩基と水のイオン積</a> <a href="#buffer">緩衝溶液</a> <a href="#phosphate">リン酸の段階解離と調製</a></nav>
 <section class="panel" id="amount">
 <h2><a href="../concentration/#density">物質量と濃度</a></h2>
-<div class="eq" data-no-i18n>n=\frac{m}{M},\quad c=\frac nV=\frac{1000\rho}{M}\frac{w}{100}</div>
-<p>n は物質量（mol）、m は溶質の質量（g）、M はモル質量（g/mol）、V は溶液の体積（L）。密度 ρ は g/mL、w には質量百分率の数値を入れる。</p>
+<div class="eq" data-no-i18n>n=\frac{m}{M},\qquad c=\frac{n}{V}</div>
+<p>m は溶質の質量（g）、M はモル質量（g/mol）、n は物質量（mol）、V は溶液の体積（L）。</p>
+<div class="eq" data-no-i18n>\gamma=\frac{m}{V},\qquad b=\frac{n}{m_0}</div>
+<p>質量濃度 γ は溶液 1 L あたりの溶質の質量。質量モル濃度 b では溶媒の質量 m₀ を kg で使う。</p>
+<div class="eq" data-no-i18n>x_i=\frac{n_i}{\sum_j n_j}</div>
+<p>モル分率は、成分 i の物質量を溶媒も含む全成分の物質量の合計で割った値。</p>
+<h3><a href="../concentration/#percent">百分率濃度（w/v・w/w・v/v）</a></h3>
+<p>w/v% は溶液 100 mL 中の溶質の g 数、w/w% は溶液 100 g 中の g 数、v/v% は溶液 100 mL あたりの溶質の mL 数。</p>
+<div class="eq" data-no-i18n>p=\frac{100m}{V},\qquad m=\frac{p\,V}{100}</div>
+<p>p は w/v% の数値、V は調製後の溶液の体積（mL）、m は量り取る溶質の質量（g）。</p>
+<h3><a href="../concentration/#mass-percent">質量百分率からモル濃度へ</a></h3>
+<div class="eq" data-no-i18n>c=\frac{1000\rho}{M}\frac{w}{100}</div>
+<p>ここで ρ は溶液の密度（g/mL）、w は w/w% の数値。</p>
+<h3><a href="../concentration/#dilute">希釈と混合</a></h3>
 <div class="eq" data-no-i18n>c_1V_1=c_2V_2,\quad \Delta V=V_{\rm end}-V_{\rm start}</div>
 <p>希釈前後で溶質の量が同じときに使う。滴定ではビュレットの読みの差が滴下量。mol/L と mL の積は mmol。</p>
-<div class="eq" data-no-i18n>\begin{aligned}1\,\mathrm{ppm}&amp;=1\,\mathrm{mg}/\mathrm{kg}\\{}1\,\mathrm{ppb}&amp;=1\,\mu\mathrm{g}/\mathrm{kg}\\{}1\,\mathrm{ppt}&amp;=1\,\mathrm{ng}/\mathrm{kg}\end{aligned}</div>
+<h3><a href="../concentration/#normality">当量濃度（規定度）</a></h3>
+<p>当量濃度は溶液 1 L あたりの当量数で、反応によって変わる。二価の酸 H₂A では、酸 1 mol が第 1 当量点までに OH⁻ を 1 mol、第 2 当量点までに合計 2 mol 消費する。</p>
+<h3><a href="../concentration/#trace">ppm・ppb・ppt</a></h3>
+<div class="eq" data-no-i18n>\begin{aligned}1\,\mathrm{ppm}&amp;=10^{-6}=1\,\mathrm{mg/kg}\\ 1\,\mathrm{ppb}&amp;=10^{-9}=1\,\mu\mathrm{g/kg}\\ 1\,\mathrm{ppt}&amp;=10^{-12}=1\,\mathrm{ng/kg}\end{aligned}</div>
 <p>質量比での表示。mg/kg に溶液の密度（kg/L）を掛ければ mg/L になる。</p>
 </section>
 <section class="panel" id="stats">
 <h2><a href="../statistics/#sample">測定値と信頼区間</a></h2>
-<div class="eq" data-no-i18n>\bar x=\frac{\sum x_i}{n},\quad s^2=\frac{\sum(x_i-\bar x)^2}{n-1}</div>
-<div class="eq" data-no-i18n>\mathrm{RSD}=\frac{s}{|\bar x|}\times100\%</div>
-<p>測定値 xᵢ が n 個。s² は不偏分散、s は標準偏差。平均が 0 なら相対標準偏差は定義できない。</p>
-<div class="eq" data-no-i18n>\bar x\pm t_{0.975,\,n-1}\frac{s}{\sqrt n},\qquad Q=\frac{\Delta}{x_{\max}-x_{\min}}</div>
-<p>左は独立な正規標本の母平均の 95% 信頼区間。右は Dixon の Q。Δ は端の値と隣の値の差の絶対値。</p>
+<div class="eq" data-no-i18n>\bar x=\frac{\sum_{i=1}^{n}x_i}{n}</div>
+<div class="eq" data-no-i18n>\mathrm{AAD}=\frac{\sum_{i=1}^{n}|x_i-\bar x|}{n}</div>
+<p>xᵢ は各測定値、n は個数。平均偏差 AAD では、平均値からの距離を合計して n で割る。</p>
+<h3><a href="../statistics/#experimental-sd">実験標準偏差と分散</a></h3>
+<div class="eq" data-no-i18n>s^2=\frac{\sum_{i=1}^{n}(x_i-\bar x)^2}{n-1}</div>
+<div class="eq" data-no-i18n>s=\sqrt{s^2},\qquad \mathrm{SE}=\frac{s}{\sqrt n}</div>
+<div class="eq" data-no-i18n>\mathrm{RSD}=\frac{s}{\lvert\bar x\rvert}\times100\%\quad(\bar x\ne0)</div>
+<p>s² は不偏分散、s は実験標準偏差、SE は平均値の標準誤差。相対標準偏差 RSD は平均が 0 のとき定義できない。</p>
+<h3><a href="../statistics/#confidence">95% 信頼区間と信頼限界</a></h3>
+<div class="eq" data-no-i18n>\bar x\pm t_{0.975,\,n-1}\frac{s}{\sqrt n}</div>
+<div class="eq" data-no-i18n>\begin{aligned}L&amp;=\bar x-t^*\frac{s}{\sqrt n}\\ U&amp;=\bar x+t^*\frac{s}{\sqrt n}\end{aligned}</div>
+<p>独立な正規標本で母分散が未知の場合、t* は自由度 n − 1 の 97.5 パーセンタイル。L と U は母平均の下側・上側信頼限界。</p>
+<h3><a href="../statistics/#q-test">外れ値と Dixon の Q 検定</a></h3>
+<div class="eq" data-no-i18n>Q=\frac{\Delta}{x_{\max}-x_{\min}}</div>
+<p>Δ は端の値と隣の値の差の絶対値。</p>
 </section>
 <section class="panel" id="tests">
 <h2><a href="../statistics/#tests">分散と平均値の比較</a></h2>
