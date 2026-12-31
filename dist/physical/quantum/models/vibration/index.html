@@ -19,8 +19,8 @@
   <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=fe02da831ca4">
-<script defer src="/assets/language.js?v=9552807db997"></script>
-<link rel="stylesheet" href="/assets/layout.css?v=94fb3fb0d900">
+<script defer src="/assets/language.js?v=91ac69deef83"></script>
+<link rel="stylesheet" href="/assets/layout.css?v=e4677ffabf81">
 <script defer src="/assets/layout.js?v=33cd07bc5fee"></script>
 <!-- /chem:language -->
 
@@ -29,14 +29,14 @@
 <script defer src="/physical/quantum/lesson.js?v=0651d31ce87a"></script>
 <link rel="stylesheet" href="/physical/quantum/lesson.css?v=efe904f8a44b">
 <link rel="stylesheet" href="/assets/formula-keys.css?v=3f62fe16cb15">
-<script defer src="/physical/quantum/formula-data.js?v=85d38185dbce"></script>
+<script defer src="/physical/quantum/formula-data.js?v=37aee8d03396"></script>
 <script defer src="/assets/formula-keys.js?v=7a1ef863c9e9"></script>
 </head>
 <body>
 <main class="chapter-view quantum" id="top">
 <nav aria-label="上位ページ"><a href="/">化学ツール一覧</a> / <a href="/physical/">物理化学</a> / <a href="/physical/quantum/">量子化学</a> / <a href="/physical/quantum/models/">量子力学モデル</a></nav>
 <h1>調和振動子 <small lang="en">Harmonic Oscillator</small></h1>
-<nav class="jump"><a href="#reduced-mass">換算質量</a><a href="#classical">古典的な振動とエネルギー保存</a><a href="#levels">振動準位と零点エネルギー</a><a href="#oscillator-waves">振動の波動関数と確率密度</a><a href="#hermite">エルミート多項式と規格化</a><a href="#ir">赤外スペクトル</a><a href="#diatomics">二原子分子の振動波数・力の定数・結合長</a><a class="reference" href="/physical/quantum/formulas/">公式一覧</a><a class="reference" href="/physical/quantum/symbols/">記号一覧</a></nav>
+<nav class="jump"><a href="#reduced-mass">換算質量</a><a href="#classical">古典的な振動とエネルギー保存</a><a href="#levels">振動準位と零点エネルギー</a><a href="#oscillator-waves">振動の波動関数と確率密度</a><a href="#hermite">エルミート多項式と規格化</a><a href="#ir">赤外スペクトル</a><a href="#diatomics">二原子分子の振動波数・力の定数・結合長</a><a class="reference" data-quantum-sheet href="/physical/quantum/formulas/">公式一覧</a><a class="reference" href="/physical/quantum/symbols/">記号一覧</a></nav>
 <article class="panel">
 <section id="vibration">
 <h2 id="reduced-mass">換算質量</h2>
@@ -48,7 +48,9 @@
 <p>ここでの k は結合の硬さを表し、単位は N/m。箱で使った角波数とは単位が違う。</p>
 <p>分子全体が移動しても、結合が伸び縮みするとは限らない。二つの原子の運動から、分子全体の移動と結合の振動を分けよう。</p>
 <p>原子の位置を x₁、x₂、平衡結合長を rₑ とする。文字の上の点は時間微分で、二つなら加速度を表す。</p>
-<div class="eq" data-no-i18n>x=(x_2-x_1)-r_e,\qquad\ddot x=\ddot x_2-\ddot x_1</div>
+<div class="result" data-formula="extension" data-symbols="shift positions equilibrium force spring accel"><strong>結合の伸びと復元力</strong>
+<div class="eq" data-no-i18n>x=(x_2-x_1)-r_e,\qquad\ddot x=\ddot x_2-\ddot x_1</div><div class="eq" data-no-i18n>F=-kx</div>
+</div>
 <div class="eq" data-no-i18n>m_1\ddot x_1=kx,\quad m_2\ddot x_2=-kx</div>
 <p>二つの式を足すと内力が打ち消し合う。質量で重みをつけた平均位置を質量中心 X とすると、外力がないのでその速度は変わらない。</p>
 <div class="eq" data-no-i18n>\begin{aligned}X&amp;=\frac{m_1x_1+m_2x_2}{m_1+m_2}\\(m_1+m_2)\ddot X&amp;=kx-kx=0\end{aligned}</div>
@@ -125,15 +127,17 @@
 <p>基底状態では v = 0 なので、二乗平均に残るのは ℏ/(2μω) だ。分子ごとに異なる広がりを共通の尺度で比べるため、ℏ/(μω) の平方根を長さの単位 ℓ に選ぶ。</p>
 <div class="eq" data-no-i18n>\ell=\sqrt{\frac{\hbar}{\mu\omega}},\quad \xi=\frac{x}{\ell},\quad\langle x^2\rangle_0=\frac{\ell^2}{2}</div>
 <details><summary>補足｜基底状態で ξ の二乗平均が 1/2 になる理由</summary>
-<div class="result" data-formula="scaled-coordinate" data-symbols="xi xi0 x0 reduced omega hb shift"><strong>基底状態の無次元座標</strong>
-<div class="eq" data-no-i18n>\xi=\sqrt{\frac{\mu\omega}{\hbar}}x</div>
+<div class="result" data-formula="scaled-coordinate" data-symbols="xi xi0 x0 reduced omega hb shift lengthV"><strong>基底状態の無次元座標</strong>
+<div class="eq" data-no-i18n>\xi=\frac{x}{\ell}=\sqrt{\frac{\mu\omega}{\hbar}}x</div>
 <div class="eq" data-no-i18n>\langle\xi^2\rangle_0=\frac{\mu\omega}{\hbar}\langle x^2\rangle_0=\frac{\mu\omega}{\hbar}\frac{\hbar}{2\mu\omega}=\frac12</div>
 </div>
 <p>1/2 は基底状態の ξ の二乗平均。実際の長さの二乗平均には上式の μ と k が残る。</p>
 </details>
 <h3 id="oscillator-waves">振動の波動関数と確率密度</h3>
 <p>分布の幅がわかった。次はどこに山と節があるかを見よう。振動の方程式を解くと、波動関数は多項式 Hᵥ と釣鐘形のガウス関数の積になる。Nᵥ は規格化定数である。</p>
+<div class="result" data-formula="vib-state" data-symbols="psiV hermite vib xi shift lengthV"><strong>振動の波動関数</strong>
 <div class="eq" data-no-i18n>\psi_v(x)=N_v H_v(\xi)e^{-\xi^2/2},\quad \xi=x/\ell</div>
+</div>
 
 <div class="eq" data-no-i18n>H_0=1,\quad H_1=2\xi,\quad H_2=4\xi^2-2</div>
 <p>ガウス関数が遠方での減衰を決め、多項式の零点が v 個の節を決める。基底状態では中心の確率密度が最大で、第一励起状態では中心が節になる。</p>

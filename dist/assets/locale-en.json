@@ -6737,8 +6737,6 @@
  "量子化学の目次": "Quantum chemistry contents",
  "次の項目": "Next",
  "前の項目": "Prev",
- "見出しを選ぶと、式の意味と導出を確認できる。h はプランク定数、ℏ = h/(2π)、c は光速、ν は振動数、ν̃ は波数。": "Select a heading to see the explanation and derivation. Here h is Planck’s constant, ℏ = h/(2π), c is the speed of light, ν is frequency and ν̃ is wavenumber.",
- "光子には E = hν、物質波には λ = h/p を使う。p は運動量。": "Use E = hν for photons and λ = h/p for matter waves of momentum p.",
  "無限に高い壁の間で 0 ≤ x ≤ a。m は粒子の質量、a は箱の長さ、n は 1 以上の整数。": "For infinite walls at 0 and a, m is particle mass, a is box length and n is a positive integer.",
  "長方形の辺は a、b。二原子分子では μ は換算質量、k は力の定数、I は慣性モーメント、r は結合長。": "The rectangle has sides a and b. For a diatomic molecule, μ is reduced mass, k the force constant, I the moment of inertia and r the bond length.",
  "水素原子では n₁ が下の準位、n₂ が上の準位。": "For hydrogen, n₁ denotes the lower level and n₂ the upper level.",
@@ -7591,5 +7589,17 @@
  "操作時のアニメーションとブラウザー間の互換性を改善し、作成者欄を見直しました。また、開発・保守方針を整備しました。": "Improved interaction animations and cross-browser compatibility, revised the credits, and refined development and maintenance guidelines.",
  "言語切り替えを改善し、ページ移動時の不具合を修正しました。": "Improved language switching and fixed an issue during page navigation.",
  "更新履歴を整理し、記載方針を整備しました。": "Reorganized Version History and refined its writing guidelines.",
- "量子化学の公式一覧に式ごとの記号解説を追加しました。": "Added symbol explanations for each group of formulas on the quantum chemistry formula sheet."
+ "量子化学の公式一覧に式ごとの記号解説を追加しました。": "Added symbol explanations for each group of formulas on the quantum chemistry formula sheet.",
+ "上の式は真空中の光についての関係。質量 m の粒子の速さ v が光速に比べて十分小さいときは、次のように運動量から波長を求める。": "The relations above describe light in vacuum. For a particle of mass m moving at a speed v far below the speed of light, use its momentum to find the matter wavelength.",
+ "基本公式": "Basic formulas",
+ "平面回転の角運動量": "Angular momentum in planar rotation",
+ "弦の変位": "String displacement",
+ "振動の波動関数": "Vibrational wavefunction",
+ "直交座標でのラプラシアン": "Cartesian Laplacian",
+ "結合の伸びと復元力": "Bond extension and restoring force",
+ "見出しから導出を、各式の「記号」から文字の意味と単位を確認できる。": "Follow a linked heading for the derivation or select Symbols for meanings and units.",
+ "角度の固有値方程式": "Angular eigenvalue equation",
+ "角運動量の二乗": "Squared angular momentum",
+ "量子化学の公式一覧に基本公式をまとめ、式の変形と記号の説明を補いました。": "Grouped basic formulas on the quantum chemistry formula sheet and added intermediate steps and symbol explanations.",
+ "黒体放射のエネルギー密度": "Blackbody spectral energy density"
 }

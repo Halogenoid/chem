@@ -46,7 +46,7 @@ def build(subject):
         parts.extend([f'<section class="symbols panel" id="{key}"><h2>{name}</h2>',
                       f'<table aria-label="{name}"><thead><tr>' + ''.join(f'<th scope="col">{h}</th>' for h in headings) + '</tr></thead><tbody>',
                       *rows, '</tbody></table></section>'])
-    parts.append('<nav class="topic-navigation"><a href="../formulas/">公式一覧</a>' + sheet.split('<nav class="topic-navigation">')[1])
+    parts.append('<nav class="topic-navigation"><a data-quantum-sheet href="../formulas/">公式一覧</a>' + sheet.split('<nav class="topic-navigation">')[1])
     (directory/'symbols/index.html').write_text('\n'.join(parts))
 
 build('quantum')

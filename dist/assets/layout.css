@@ -246,3 +246,13 @@ html[data-pointer-nav] :is(.chapter-trigger,.chapter-dialog button,.chapter-dial
   .chapter-dialog[open]:not([data-visible]) {opacity:0;transform:translateY(6px)}
   .chapter-dialog[open]:not([data-visible])::backdrop {opacity:0}
 }
+
+/* Quantum formula sheet links keep the subject color in every navigation. */
+body main nav a[data-quantum-sheet]:any-link {
+  color:#633984;
+  border-color:#cdb8e5;
+  background-color:#f3edfa;
+}
+body main nav a[data-quantum-sheet]:any-link:is(:hover,:focus-visible) {
+  background-color:#e8dcf5;
+}

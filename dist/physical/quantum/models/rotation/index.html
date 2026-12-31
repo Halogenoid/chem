@@ -19,8 +19,8 @@
   <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=fe02da831ca4">
-<script defer src="/assets/language.js?v=9552807db997"></script>
-<link rel="stylesheet" href="/assets/layout.css?v=94fb3fb0d900">
+<script defer src="/assets/language.js?v=91ac69deef83"></script>
+<link rel="stylesheet" href="/assets/layout.css?v=e4677ffabf81">
 <script defer src="/assets/layout.js?v=33cd07bc5fee"></script>
 <!-- /chem:language -->
 
@@ -29,14 +29,14 @@
 <script defer src="/physical/quantum/lesson.js?v=0651d31ce87a"></script>
 <link rel="stylesheet" href="/physical/quantum/lesson.css?v=efe904f8a44b">
 <link rel="stylesheet" href="/assets/formula-keys.css?v=3f62fe16cb15">
-<script defer src="/physical/quantum/formula-data.js?v=85d38185dbce"></script>
+<script defer src="/physical/quantum/formula-data.js?v=37aee8d03396"></script>
 <script defer src="/assets/formula-keys.js?v=7a1ef863c9e9"></script>
 </head>
 <body>
 <main class="chapter-view quantum" id="top">
 <nav aria-label="上位ページ"><a href="/">化学ツール一覧</a> / <a href="/physical/">物理化学</a> / <a href="/physical/quantum/">量子化学</a> / <a href="/physical/quantum/models/">量子力学モデル</a></nav>
 <h1>剛体回転子 <small lang="en">Rigid Rotor</small></h1>
-<nav class="jump"><a href="#circle">円周上の波と角運動量</a><a href="#sphere">球面極座標</a><a href="#harmonics">球面調和関数の一覧（ℓ = 0～3）</a><a href="#rotation-lines">回転準位から吸収線へ</a><a href="#bond">応用｜¹H³⁵Cl の結合長</a><a class="reference" href="/physical/quantum/formulas/">公式一覧</a><a class="reference" href="/physical/quantum/symbols/">記号一覧</a></nav>
+<nav class="jump"><a href="#circle">円周上の波と角運動量</a><a href="#sphere">球面極座標</a><a href="#harmonics">球面調和関数の一覧（ℓ = 0～3）</a><a href="#rotation-lines">回転準位から吸収線へ</a><a href="#bond">応用｜¹H³⁵Cl の結合長</a><a class="reference" data-quantum-sheet href="/physical/quantum/formulas/">公式一覧</a><a class="reference" href="/physical/quantum/symbols/">記号一覧</a></nav>
 <article class="panel">
 <section id="rotation">
 <p>振動では結合の長さを変えた。今度は長さを固定し、分子の向きだけを変える。回転スペクトルから結合長を求める鍵は、二つの質量が回転中心からどれだけ離れているかだ。</p>
@@ -51,12 +51,15 @@
 <p>回転のしにくさを表す慣性モーメント I は、各質量に回転軸からの距離の二乗を掛けて足したものだ。代入すると、振動で使った換算質量 μ が再び現れる。</p>
 <div class="eq" data-no-i18n>\begin{aligned}I&amp;=m_1r_1^2+m_2r_2^2\\&amp;=\frac{m_1m_2^2+m_2m_1^2}{(m_1+m_2)^2}r^2\\&amp;=\frac{m_1m_2}{m_1+m_2}r^2=\mu r^2\end{aligned}</div>
 <p>まず平面内の回転を考える。平面波の位相 kx のように、角度 φ に比例する位相 mφ を使う。一周すると同じ向きなので、波も同じ値に戻らなければならない。</p>
+
+<div class="result" data-formula="plane-rotation" data-symbols="lz rotPsi azimuth planar imag hb prop pi"><strong>平面回転の角運動量</strong>
 <div class="eq" data-no-i18n>\psi(\varphi)\propto e^{im\varphi},\quad\psi(\varphi+2\pi)=\psi(\varphi)</div>
 <p>一周で位相が 2π の整数倍だけ変わればよい。ここでの m はその整数を表す量子数で、質量とは区別する。</p>
 <div class="eq" data-no-i18n>e^{im(\varphi+2\pi)}=e^{im\varphi}\Rightarrow e^{2\pi im}=1</div>
 <div class="eq" data-no-i18n>m=0,\pm1,\pm2,\ldots</div>
 <p>平面波では x で微分して運動量を求めた。回転では φ で微分して、回転軸に沿う角運動量を求める。出てくる係数は ℏk から ℏm に変わる。</p>
 <div class="eq" data-no-i18n>\hat L_z\psi=-i\hbar\frac{d\psi}{d\varphi}=-i\hbar(im)\psi=m\hbar\psi</div>
+</div>
 <p>直線運動で運動エネルギーを p²/(2m) と書いたように、回転では角運動量と慣性モーメント I を使う。角速度を ω とすると、回転軸方向の角運動量は Iω だ。</p>
 <div class="eq" data-no-i18n>L_z=I\omega,\quad K=\frac12 I\omega^2=\frac{L_z^2}{2I}</div>
 <div class="eq" data-no-i18n>E_m=\frac{(m\hbar)^2}{2I}=\frac{m^2\hbar^2}{2I}</div>
@@ -127,7 +130,9 @@
 <h3>球面上で許される波とエネルギー</h3>
 <p>円周上と同じく、一周したら波動関数は元に戻る。さらに球面の両極でも値が有限で一つに決まる。この条件を満たす角度の固有関数が球面調和関数 Y である。</p>
 <p>角度を表す波動関数を Y とし、エネルギーを含む定数を β とおく。こうすると、角度の方程式を解いて β が決まれば、エネルギーも決まる。</p>
+<div class="result" data-formula="angular-equation" data-symbols="angularPart harmonics angles inertia energy hb"><strong>角度の固有値方程式</strong>
 <div class="eq" data-no-i18n>-\Lambda^2Y=\beta Y,\qquad\beta=\frac{2IE}{\hbar^2}</div>
+</div>
 <h3>θ と φ で方程式を書き下す</h3>
 <p>Λ² の式を代入し、両辺に sin² θ を掛けて分母を払う。</p>
 <div class="eq" data-no-i18n>\begin{aligned}&amp;\sin\theta\,\partial_\theta(\sin\theta\,\partial_\theta Y)\\&amp;\quad+\partial_\varphi^2 Y+\beta\sin^2\theta\,Y=0\end{aligned}</div>
@@ -145,7 +150,9 @@
 </details>
 <p>角運動量の二乗を表す演算子は −ℏ²Λ² なので、同じ関係を角運動量でも書ける。</p>
 <div class="eq" data-no-i18n>\hat H=-\frac{\hbar^2}{2I}\Lambda^2=\frac{\hat L^2}{2I}</div>
+<div class="result" data-formula="angular-square" data-symbols="lSq harmonics jm hb"><strong>角運動量の二乗</strong>
 <div class="eq" data-no-i18n>\hat L^2Y_{JM}=\hbar^2J(J+1)Y_{JM}</div>
+</div>
 <div class="result" data-formula="rotation" data-symbols="rotE J hb inertia deg"><strong>三次元の回転準位</strong>
 <div class="eq" data-no-i18n>E_J=\frac{\hbar^2}{2I}J(J+1)</div>
 <div class="eq" data-no-i18n>J=0,1,2,\ldots,\qquad g_J=2J+1</div>

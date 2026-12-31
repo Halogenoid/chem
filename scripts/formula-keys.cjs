@@ -45,7 +45,7 @@ for (const line of read('formula-keys.txt')) {
 }
 const formulas = new Set();
 for (const [subject,dir,pages] of [
-  ['quantum','physical/quantum',{'formulas':22,'fundamentals':12,'models/box':10,'models/vibration':5,'models/rotation':3}],
+  ['quantum','physical/quantum',{'formulas':23,'fundamentals':15,'models/box':10,'models/vibration':7,'models/rotation':6}],
   ['analytical','analytical',{concentration:2,statistics:4,quality:3,equilibrium:11,'acid-base':10}]
 ]) {
   const used = new Set();

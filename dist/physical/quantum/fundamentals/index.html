@@ -19,8 +19,8 @@
   <link rel="stylesheet" href="/organic/chapter.css?v=a011a8e7faaa">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=fe02da831ca4">
-<script defer src="/assets/language.js?v=9552807db997"></script>
-<link rel="stylesheet" href="/assets/layout.css?v=94fb3fb0d900">
+<script defer src="/assets/language.js?v=91ac69deef83"></script>
+<link rel="stylesheet" href="/assets/layout.css?v=e4677ffabf81">
 <script defer src="/assets/layout.js?v=33cd07bc5fee"></script>
 <!-- /chem:language -->
 
@@ -29,7 +29,7 @@
 <script defer src="/physical/quantum/lesson.js?v=0651d31ce87a"></script>
 <link rel="stylesheet" href="/physical/quantum/lesson.css?v=efe904f8a44b">
 <link rel="stylesheet" href="/assets/formula-keys.css?v=3f62fe16cb15">
-<script defer src="/physical/quantum/formula-data.js?v=85d38185dbce"></script>
+<script defer src="/physical/quantum/formula-data.js?v=37aee8d03396"></script>
 <script defer src="/assets/formula-keys.js?v=7a1ef863c9e9"></script>
 </head>
 <body>
@@ -37,7 +37,7 @@
 <nav aria-label="上位ページ"><a href="/">化学ツール一覧</a> / <a href="/physical/">物理化学</a> / <a href="/physical/quantum/">量子化学</a></nav>
 <h1>量子力学の基礎 <small lang="en">Fundamentals of Quantum Mechanics</small></h1>
 <p>同じ族の元素はなぜ性質が似ているのか。水分子の結合角はなぜ 104.5° なのか。原子や分子の性質を決める電子を、まず光を手がかりに調べよう。</p>
-<nav class="jump"><a href="#quanta">エネルギーの量子化</a><a href="#hydrogen">水素原子スペクトル</a><a href="#duality">波動性と粒子性</a><a href="#bohr">ボーアの原子モデル</a><a href="#spectrum">準位差から水素のスペクトルを求める</a><a href="#limits">ボーア模型の限界</a><a href="#uncertainty">ハイゼンベルグの不確定性原理</a><a href="#probability">波動関数と確率</a><a href="#waves">進行波と定在波</a><a href="#operators">演算子と固有値</a><a href="#schrodinger">シュレディンガー方程式</a><a class="reference" href="/physical/quantum/formulas/">公式一覧</a><a class="reference" href="/physical/quantum/symbols/">記号一覧</a></nav>
+<nav class="jump"><a href="#quanta">エネルギーの量子化</a><a href="#hydrogen">水素原子スペクトル</a><a href="#duality">波動性と粒子性</a><a href="#bohr">ボーアの原子モデル</a><a href="#spectrum">準位差から水素のスペクトルを求める</a><a href="#limits">ボーア模型の限界</a><a href="#uncertainty">ハイゼンベルグの不確定性原理</a><a href="#probability">波動関数と確率</a><a href="#waves">進行波と定在波</a><a href="#operators">演算子と固有値</a><a href="#schrodinger">シュレディンガー方程式</a><a class="reference" data-quantum-sheet href="/physical/quantum/formulas/">公式一覧</a><a class="reference" href="/physical/quantum/symbols/">記号一覧</a></nav>
 <article class="panel">
 <section id="quanta">
 <h2>エネルギーの量子化</h2>
@@ -106,7 +106,9 @@
 
 <p>古典論では各振動モードの平均エネルギーは一律に kBT と見積もる。短波長ほどモードの数が増えるので、この見積もりでは短波長側で発散する。</p>
 <p>T は絶対温度、kB はボルツマン定数。エネルギーの量子化を取り入れたプランク分布が上図の実線だ。長波長で古典式に近づく理由を確かめよう。</p>
+<div class="result" data-formula="black-spectrum" data-symbols="spectral lambda h light boltz temp pi"><strong>黒体放射のエネルギー密度</strong>
 <div class="eq" data-no-i18n>u_\lambda=\frac{8\pi hc}{\lambda^5}\frac{1}{e^{hc/(\lambda k_BT)}-1}</div>
+</div>
 <p>長波長では指数の中身が小さい。分母を次のように近似すると、分子の hc が消え、λ のべきが一つ減る。</p>
 <div class="eq" data-no-i18n>e^{hc/(\lambda k_BT)}-1\simeq\frac{hc}{\lambda k_BT}</div>
 <div class="eq" data-no-i18n>u_\lambda^{\rm RJ}=\frac{8\pi k_BT}{\lambda^4}</div>
@@ -166,8 +168,8 @@
 <p>最も速い電子の速さを vₘₐₓ、電子の質量を mₑ として、光子のエネルギーを取り出す仕事と運動エネルギーに分ける。</p>
 <div class="eq" data-no-i18n>K_{\max}=\tfrac12m_e v_{\max}^2</div>
 <div class="eq" data-no-i18n>h\nu=\Phi+K_{\max},\qquad K_{\max}\ge 0</div>
-<div class="result" data-formula="photoeffect" data-symbols="kmax h nu work"><strong>光電子の最大運動エネルギー</strong>
-<div class="eq" data-no-i18n>K_{\max}=h\nu-\Phi,\qquad \nu\ge\frac\Phi h</div>
+<div class="result" data-formula="photoeffect" data-symbols="kmax h nu work threshold"><strong>光電子の最大運動エネルギー</strong>
+<div class="eq" data-no-i18n>K_{\max}=h\nu-\Phi,\qquad \nu\ge\nu_0=\frac\Phi h</div>
 </div>
 <figure class="science"><svg viewBox="0 0 400 178" aria-hidden="true">
 <rect x="15" y="103" width="148" height="41" fill="#eee6f9"/><text x="87" y="129" class="purple" font-size="18">Φ</text><path class="green" stroke-width="2.3" d="M25,25.00 27,32.81 29,35.21 31,31.75 33,27.38 35,27.89 37,34.56 39,43.04 41,47.29 43,45.16 45,40.39 47,39.12 49,44.28 51,52.90 53,58.81 55,58.35 57,53.70 59,50.91 61,54.30 63,62.53 65,69.79 67,71.18 69,67.18 71,63.24 73,64.74 75,72.07 77,80.26 79,83.53 81,80.66 83,76.03 85,75.68"/><path class="green" stroke-width="2" d="M86 85L96 101M96 101l-6.10 -3.43M96 101l-0.41 -6.99"/><text x="67" y="25" class="green" font-size="15">hν</text><path class="purple" stroke-width="2" d="M95 101L137 49M137 49l-1.25 6.89M137 49l-6.47 2.67"/><circle cx="142" cy="42" r="5" class="purple" fill="currentColor"/><text x="159" y="40" class="green" font-size="15">e⁻</text><path class="green" stroke-width="2" d="M221 144L382 144M382 144l-6.14 3.36M382 144l-6.14 -3.36"/><path class="green" stroke-width="2" d="M221 144L221 20M221 20l3.36 6.14M221 20l-3.36 6.14"/><text x="204" y="15" class="green" font-size="15">Kₘₐₓ</text><text x="391" y="151" class="green" font-size="15">ν</text><path class="purple" stroke-width="2.2" d="M234 144l79 -99"/><circle cx="234" cy="144" r="3" class="purple" fill="currentColor"/><text x="313" y="35" font-size="14" class="purple">Rb</text><path class="green" stroke-width="2.2" d="M273 144l79 -99"/><circle cx="273" cy="144" r="3" class="green" fill="currentColor"/><text x="352" y="35" font-size="14" class="green">K</text><path class="red" stroke-width="2.2" d="M298 144l79 -99"/><circle cx="298" cy="144" r="3" class="red" fill="currentColor"/><text x="377" y="35" font-size="14" class="red">Na</text><text x="261" y="166" font-size="15" class="green">ν₀ = Φ/h</text>
@@ -240,8 +242,8 @@
 <div class="eq" data-no-i18n>m_evr_n=n\hbar\quad\Rightarrow\quad v=\frac{n\hbar}{m_er_n}</div>
 <p>クーロン引力が向心力を与える式にこの v を入れる。両辺に rₙ³ を掛けると、左辺にだけ半径が残る。</p>
 <div class="eq" data-no-i18n>\begin{aligned}\frac{e^2}{4\pi\varepsilon_0r_n^2}&amp;=\frac{m_ev^2}{r_n}=\frac{n^2\hbar^2}{m_er_n^3}\\\frac{e^2r_n}{4\pi\varepsilon_0}&amp;=\frac{n^2\hbar^2}{m_e}\end{aligned}</div>
-<div class="result" data-formula="bohr-radius" data-symbols="rn principal pi eps hb me charge"><strong>許される軌道半径</strong>
-<div class="eq" data-no-i18n>r_n=\frac{4\pi\varepsilon_0\hbar^2}{m_e e^2}n^2</div>
+<div class="result" data-formula="bohr-radius" data-symbols="rn principal pi eps hb me charge bohrA"><strong>許される軌道半径</strong>
+<div class="eq" data-no-i18n>r_n=\frac{4\pi\varepsilon_0\hbar^2}{m_e e^2}n^2=a_0 n^2</div>
 </div><p>最小の軌道 n = 1 の半径をボーア半径 a₀ と呼ぶ。ε₀、ℏ、mₑ、e を SI 単位で代入する。</p>
 <div class="eq" data-no-i18n>\begin{aligned}a_0&amp;=\frac{4\pi(8.854\times10^{-12})(1.05457\times10^{-34})^2}{(9.109\times10^{-31})(1.6022\times10^{-19})^2}\\&amp;\simeq5.29\times10^{-11}\,\mathrm m=52.9\,\mathrm{pm}\end{aligned}</div>
 <div class="eq" data-no-i18n>r_n=n^2a_0</div>
@@ -269,8 +271,8 @@
 <div class="eq" data-no-i18n>-\frac{1}{n_2^2}-\left(-\frac{1}{n_1^2}\right)=\frac{1}{n_1^2}-\frac{1}{n_2^2}</div>
 <div class="eq" data-no-i18n>\frac{E_{n_2}-E_{n_1}}{hc}=\frac C{hc}\left(\frac1{n_1^2}-\frac1{n_2^2}\right)</div>
 <p>陽子を固定した模型では、共通の係数は C/(hc) となる。実際の水素では陽子もわずかに動くため、以下の計算にはその効果を含む水素のリュードベリ定数を使う。</p>
-<div class="result" data-formula="rydberg" data-symbols="wv ryd levels"><strong>リュードベリの式</strong>
-<div class="eq" data-no-i18n>\tilde\nu=\tilde R_{\rm H}\left(\frac1{n_1^2}-\frac1{n_2^2}\right)</div>
+<div class="result" data-formula="rydberg" data-symbols="wv ryd levels gap enH h nu light lambda"><strong>リュードベリの式</strong>
+<div class="eq" data-no-i18n>\Delta E=E_{n_2}-E_{n_1}=h\nu=hc\tilde\nu</div><div class="eq" data-no-i18n>\tilde\nu=\tilde R_{\rm H}\left(\frac1{n_1^2}-\frac1{n_2^2}\right)</div><div class="eq" data-no-i18n>\lambda=\frac1{\tilde\nu}=\frac c\nu=\frac{hc}{\Delta E}</div>
 <div class="eq" data-no-i18n>n_2=n_1+1,n_1+2,\ldots</div>
 </div>
 <p>最初のバルマー系列では n₁ = 2、n₂ = n だ。両辺に c を掛けて振動数に戻し、1/4 をくくると、実験で見た直線と同じ形になる。</p>
@@ -335,7 +337,7 @@
 <p>一つの軌道を追う代わりに、同じ状態から出発して電子の位置を何度も測る。どの場所で何回見つかるかを予測するには、位置ごとの確率の分布が必要だ。</p>
 <p>波動関数 ψ は状態を表す。ボルンの解釈では、位置の確率密度は ψ とその複素共役の積である。粒子がどこかにある確率を 1 にする操作を規格化という。</p>
 <p>星印は複素共役を表す。ψ が複素数でも、共役を掛ければ実数で 0 以上になる。確率密度の曲線の下で、全領域の面積が 1 になるようにする。</p>
-<div class="result" data-formula="normalization" data-symbols="rho x wave star whole dx"><strong>確率密度と規格化</strong>
+<div class="result" data-formula="normalization" data-symbols="rho x wave star whole dx infty"><strong>確率密度と規格化</strong>
 <div class="eq" data-no-i18n>\rho(x)=\psi^*(x)\psi(x)=|\psi(x)|^2</div>
 <div class="eq" data-no-i18n>\int_{-\infty}^{\infty}\rho(x)\,dx=1</div>
 </div>
@@ -378,7 +380,9 @@
 <p>正弦波は 1 波長で位相が 2π 進むので kλ = 2π。したがって長さ a の弦には半波長が n 個入る。円軌道では 1 周に波長が整数個入ったが、弦では両端を節にすればよい。</p>
 <div class="eq" data-no-i18n>\lambda_n=\frac{2\pi}{k}=\frac{2a}{n},\qquad n=1,2,\ldots</div>
 <p>時間の方は T″ = −(cₛk)²T となる。振幅を Aₙ、初期位相を δₙ として二つの解を掛け合わせる。</p>
+<div class="result" data-formula="string-displacement" data-symbols="stringU amp mode angular x stringSpeed time"><strong>弦の変位</strong>
 <div class="eq" data-no-i18n>u_n=A_n\sin(kx)\cos(c_skt+\delta_n)</div>
+</div>
 <p>この一つ一つが基準モードで、弦の内部の節は n − 1 個。一般の振動は各モードの和で表せる。</p>
 <div class="eq" data-no-i18n>\nu_n=\frac{c_s k}{2\pi}=\frac{nc_s}{2a}</div>
 <div class="eq" data-no-i18n>u(x,t)=\sum_{n=1}^\infty u_n(x,t)</div>
@@ -455,7 +459,7 @@
 <p>この結果に −iℏ を掛ける。i² = −1 なので、係数のうち (−i)i は 1 になる。</p>
 <div class="eq" data-no-i18n>\begin{aligned}\hat p_x\psi&amp;=-i\hbar\frac{\partial}{\partial x}e^{ikx}\\&amp;=-i\hbar(ik)e^{ikx}\\&amp;=\hbar k\,e^{ikx}=\hbar k\,\psi\end{aligned}</div>
 <p>固有値方程式と見比べると、元の波 ψ がそのまま残っている。したがってこの平面波は固有関数で、前に残った係数が運動量の固有値だ。</p>
-<div class="result" data-formula="plane-momentum" data-symbols="op eig wave opP px hb angular h pi lambda"><strong>平面波の運動量の固有値</strong>
+<div class="result" data-formula="plane-momentum" data-symbols="op eig wave opP px hb angular h pi lambda imag deriv x"><strong>平面波の運動量の固有値</strong>
 <div class="eq" data-no-i18n>\begin{aligned}\hat A\psi&amp;=\alpha\psi\\\hat p_x\psi&amp;=\hbar k\,\psi\end{aligned}</div>
 <div class="eq" data-no-i18n>p_x=\hbar k=\frac{h}{2\pi}\frac{2\pi}{\lambda}=\frac h\lambda</div>
 </div>
@@ -490,7 +494,9 @@
 <p>両辺に −ℏ²/(2m) を掛け、Uψ を左辺に移すと、先ほどの定常状態の式が得られる。</p>
 
 <p>三次元では x、y、z 各方向の運動エネルギーを足す。三つの二階微分をまとめた記号がラプラシアンである。</p>
+<div class="result" data-formula="laplace" data-symbols="lap coords deriv"><strong>直交座標でのラプラシアン</strong>
 <div class="eq" data-no-i18n>\nabla^2=\frac{\partial^2}{\partial x^2}+\frac{\partial^2}{\partial y^2}+\frac{\partial^2}{\partial z^2}</div>
+</div>
 <div class="eq" data-no-i18n>\hat H\psi=-\frac{\hbar^2}{2m}\nabla^2\psi+U\psi=E\psi</div>
 <p>次に必要なのは、どこでどんな力が働くかを表す U と、波が端で満たす条件だ。まずは両端に壁があるだけの箱で、この方程式を解いてみよう。</p>
 </section>

@@ -20,7 +20,7 @@ kmax|@waves:K_{\max}|h\nu-\Phi
 m|@waves:m|
 speed|@waves:v|
 mom|p|mv|kg·m·s⁻¹|非相対論的な運動量の大きさ|非相对论动量的大小|Magnitude of nonrelativistic momentum
-rn|r_n|n^2r_1|m|水素の第 n 軌道の半径|氢原子第 n 条轨道半径|Radius of hydrogen orbit n
+rn|r_n|n^2a_0|m|水素の第 n 軌道の半径|氢原子第 n 条轨道半径|Radius of hydrogen orbit n
 enH|E_n|E_1/n^2|J|水素の第 n 準位のエネルギー|氢原子第 n 能级的能量|Energy of level n in hydrogen
 principal|@atom:n|1,2,3,\ldots
 levels|@atom:n_1,\ n_2|n_2>n_1
@@ -121,6 +121,35 @@ exponential|a||m⁻¹|指数 ax の係数。平面波では ik|指数 ax 中的�
 second|d^2/dx^2||m⁻²|右側の関数を x で 2 回微分する演算子|对右侧函数关于 x 求二阶导数的算符|Operator taking the second derivative of the function to its right with respect to x
 jump|@rotation:\Delta J|\pm1
 
+boltz|@constants:k_B|1.380649\times10^{-23}
+spectral|@waves:u_\lambda|
+time|@waves:t|
+stringU|@waves:u_n|
+amp|@waves:A_n,\ \delta_n|
+lap|@math:\nabla^2|
+coords|@box:x,\ y,\ z|
+expFunc|@math:e^{ax}|
+diff|@math:\frac{d}{dx}|
+approx|@math:\approx,\ \simeq|
+infty|@math:\infty|
+lengthV|@vibration:\ell|\sqrt{\hbar/(\mu\omega)}
+hermite|@vibration:H_v,\ N_v|
+equilibrium|@vibration:r_e|
+force|@vibration:F|-kx
+angles|@rotation:\theta,\ \varphi|
+planar|@rotation:m|0,\pm1,\pm2,\ldots
+angularPart|@rotation:\Lambda^2,\ \beta|
+jm|@rotation:J,\ M|
+harmonics|Y_{JM}|Y_{\ell m_\ell}|1|球面調和関数。表では ℓ = J、mℓ = M|球谐函数，表中 ℓ 对应 J，mℓ 对应 M|Spherical harmonic, with ℓ = J and mℓ = M in the table
+bohrA|a_0|5.29\times10^{-11}|m|ボーア半径。n = 1 の軌道半径|玻尔半径，即 n = 1 的轨道半径|Bohr radius, the orbital radius at n = 1
+positions|x_1, x_2||m|結合軸上の二原子の位置|两个原子在键轴上的位置|Positions of the two atoms along the bond
+accel|\ddot x|d^2x/dt^2|m·s⁻²|変位の時間に関する二階微分|位移对时间的二阶导数|Second time derivative of displacement
+psiV|\psi_v(x)||m⁻¹ᐟ²|振動準位 v の波動関数|振动能级 v 的波函数|Wavefunction of vibrational level v
+lz|\hat L_z|-i\hbar\,d/d\varphi|J·s|角運動量の z 成分の演算子|角动量 z 分量算符|Operator for the z component of angular momentum
+lSq|\hat L^2|-\hbar^2\Lambda^2|(J·s)²|角運動量の二乗の演算子|角动量平方算符|Squared angular momentum operator
+azimuth|\varphi||rad|方位角|方位角|Azimuthal angle
+rotPsi|\psi(\varphi)||1|平面回転の波動関数|平面转动波函数|Planar rotation wavefunction
+prop|@math:\propto|
 [analytical]
 conc|c|n/V|mol/L|溶液 1 L 当たりの溶質の物質量|每升溶液所含溶质的物质的量|Amount of solute per litre of solution
 dens|\rho||g/mL|溶液の密度。1000 倍で g/L に換算|溶液密度，乘 1000 换算为 g/L|Solution density. Multiply by 1000 for g/L
