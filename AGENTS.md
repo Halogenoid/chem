@@ -25,16 +25,22 @@ Judge each detail by what the reader learns. Would removing it hide a new featur
 | --- | --- | --- |
 | Minor | A standard phrase is enough for an incidental adjustment. | 図を調整しました。 |
 | Routine | Name the affected topic and the result. | 分析化学の数式表示を改善しました。 |
-| Complex | Retain distinct changes, even across sections. | 分析化学に「公式と記号一覧」を追加し、量子化学の解説を改訂しました。 |
+| Complex | Retain distinct changes, even across sections. | 分析化学に「公式と記号一覧」を追加し、計算機能を修正しました。また、量子化学の解説を改訂しました。 |
 
 - For a new section, use its name. For a rename, include the new title. For a move, removal or feature change, state the effect readers will notice. For quotations, use wording such as 「物理化学の引用を変更・追加しました。」.
 - For formula and symbol work, compare the formula sheet, lesson pages and symbol data together before drafting. Follow V220, V227 and V251 when regrouping and supplementing existing formulas or notation: 「公式と記号解説を整理し」 / “整理了公式与符号说明” / “Reorganized formulas and symbol explanations”. Use 「追加」 for a genuinely new resource or feature, as in V250. When content work also includes a small visual adjustment (such as matching the appearance of existing reference links), retain that outcome as 「表示を調整しました。」 / “调整了显示效果” / “Adjusted the display”. State the specific link or color only when the detail matters. Do not hide a new feature, a substantive correction or a change of page scope in a generic phrase. Check the previous comparable wording against the full diff before and after editing.
 - Group related edits. For example, changes to equations in lessons, reference lists and calculators can share the single sentence in the routine example. Omit styling incidental to a content change; preserve an independent visual adjustment. Keep the distinguishing notation, model, corrected result or broken action when its omission could mislead. Preserve scientific accuracy even when the note runs longer.
-- For a bug fix, name the affected action or feature and use 「不具合を修正しました。」, “修复了…的问题” or “Fixed an issue with …”. Compare V245, V246 and V248. Routine focus outlines and brief wrong-language flashes can be summarized this way. Describe particular symptoms only if they are needed to understand or distinguish the correction. Keep the full symptom and technical explanation in the commit message or maintenance documentation. A visual defect is still a bug. Use 「表示を調整しました。」 / “调整了显示效果” / “Adjusted the display” for intentional appearance changes, and 「操作性を改善しました。」 / “改善了操作体验” / “Improved usability” for usability improvements. If both a bug and an improvement are involved, retain both outcomes in every language.
 - For wording-only edits, follow V187, V197 and V202 and use 「表現を調整しました。」 even when several pages, captions or models are involved. List the affected areas only if the underlying content changed. Use 「表示を調整しました。」 for visual changes.
 - Reserve general phrases for small changes. Use 「レイアウトを調整しました。」 for spacing or line breaks, 「レイアウトと図を調整しました。」 for both, 「表示を調整しました。」 for visual styling, 「表現を調整しました。」 for wording and 「翻訳を修正しました。」 for translation fixes. Use 「英語表記を追加しました。」 when English labels first appear.
 - If two consecutive notes sound identical, add the topic when it helps readers tell them apart. Never pad, truncate or split a release to make entries look uniform.
 - Refer to the hidden interface only as 隠し画面 and never publish access details.
+
+### Classifying fixes
+
+- Verify the old behavior and the change in the release diff, including tests. For older releases with incomplete evidence, keep the documented scope. A generic 「修正」 alone does not establish a software bug.
+- For confirmed failures of an interaction, display or calculator, name the affected feature. Use 「不具合を修正しました」, “修复了…的问题” and “Fixed a bug” or “Fixed … bugs” as appropriate. Use natural word order in combined notes (V245, V246, V248). Keep a symptom when it identifies what was wrong, such as reversed arrows (V87). Leave routine focus outlines and language flashes in the commit description.
+- For incorrect scientific content, notation or translations, describe the correction (V43). For a calculation, distinguish the written formula from the calculator's behavior (V216). Use 「表示を調整」 for intentional styling and 「操作性を改善」 for usability. Keep independent changes such as new checks (V211) and display adjustments (V235) in all three languages.
+- Before publishing, compare each action and affected feature across languages. Review warnings against the diff. Never replace every occurrence of “issue” or “corrected” automatically. Check all uses of a shared key before changing its translation.
 
 ### Release wording in Japanese, Chinese and English
 
@@ -48,7 +54,8 @@ Choose the action by comparing the old and new behavior. Use the same meaning in
 | Improve an existing capability or its usability | 改善しました | 改进了、改善了 | Improved, made … easier to use |
 | Make a small layout, diagram or wording change | 調整しました | 调整了、微调了 | Adjusted, fine-tuned |
 | Introduce new content or a feature | 追加しました | 新增、添加了 | Added, introduced |
-| Correct an error or fix a bug | 修正しました | 修正了错误、修复了问题 | Corrected, fixed |
+| Fix a software bug | 不具合を修正しました | 修复了…的问题 | Fixed a bug, fixed … bugs |
+| Correct content | 誤りを修正しました | 修正了错误 | Corrected |
 | Make existing variants consistent | 統一しました | 统一了 | Standardized, aligned |
 
 - Japanese: use concise polite past tense. Combine shared actions. Use 「整備」 when establishing or refining a system, not for every edit to an existing rule.

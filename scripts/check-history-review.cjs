@@ -1,6 +1,6 @@
 'use strict';
 const assert = require('node:assert/strict');
-const {reviewTranslations, reviewBugWording, reviewChangeCoverage} = require('./history-review.cjs');
+const {reviewTranslations, reviewStyle, reviewChangeCoverage} = require('./history-review.cjs');
 
 // A reasonable alternative must pass, but a missing action should be flagged
 // for the affected language even when the other translation is correct.
@@ -43,22 +43,36 @@ const symptoms = [
     'Improved the first language switch and fixed a brief flash of Japanese as the selected language during navigation.']
 ];
 for (const notes of symptoms) {
-  const advice = reviewBugWording(...notes);
+  const advice = reviewStyle(...notes);
   for (const lang of ['ja', 'zh', 'en']) assert(advice.some(a => a.startsWith(lang + ':')), notes[0]);
 }
 for (const notes of [
-  ['ページの先頭へ戻る際の不具合を修正しました。', '修复了返回页面顶部时的问题。', 'Fixed an issue with returning to the top of the page.'],
-  ['ページ内目次の不具合を修正し、言語切り替えや目次・記号表の操作性を改善しました。', '修复了页内目录的问题，改善了语言切换及目录、符号表的操作体验。', 'Fixed an issue with the page contents menu and improved interactions with the language switcher, menu and symbol tables.'],
-  ['言語切り替えを改善し、ページ移動時の不具合を修正しました。', '改进了语言切换，修复了页面跳转时的问题。', 'Improved language switching and fixed an issue during page navigation.'],
+  ['ページの先頭へ戻る際の不具合を修正しました。', '修复了返回页面顶部时的问题。', 'Fixed a bug when returning to the top of the page.'],
+  ['ページ内目次の不具合を修正し、言語切り替えや目次・記号表の操作性を改善しました。', '修复了页内目录的问题，改善了语言切换及目录、符号表的操作体验。', 'Fixed a bug in the page contents menu and improved interactions with the language switcher, menu and symbol tables.'],
+  ['言語切り替えを改善し、ページ移動時の不具合を修正しました。', '改进了语言切换，修复了页面跳转时的问题。', 'Improved language switching and fixed a page navigation bug.'],
   ['表示を調整しました。', '调整了显示效果。', 'Adjusted the display.']
 ]) {
-  assert.deepEqual(reviewBugWording(...notes), []);
+  assert.deepEqual(reviewStyle(...notes), []);
   assert.deepEqual(reviewTranslations(...notes), []);
 }
 // A cosmetic adjustment alone does not preserve a bug fix in translation.
 const visualOnly = reviewTranslations('ページ内目次の不具合を修正しました。', '调整了显示效果。', 'Adjusted the display.');
 assert(visualOnly.some(a => a.startsWith('zh:')));
 assert(visualOnly.some(a => a.startsWith('en:')));
+// Review both the classification and independent outcomes on mixed releases.
+const displayFix = '量子化学の数式表示の不具合を修正し、チェック機能を改善しました。';
+const displayZh = '修复了量子化学的公式显示问题，改进了检查功能。';
+const displayEn = 'Fixed a display bug in Quantum Chemistry and improved site checks.';
+assert.deepEqual(reviewTranslations(displayFix, displayZh, displayEn), []);
+assert(reviewTranslations(displayFix, displayZh, displayEn.replace('a display bug', 'an issue')).some(x => x.startsWith('en:')));
+assert(reviewTranslations(displayFix, displayZh.replace('问题', ''), displayEn).some(x => x.startsWith('zh:')));
+assert(reviewTranslations(displayFix, displayZh, displayEn.replace('site checks', 'layout')).some(x => x.includes('チェック機能')));
+assert(reviewTranslations('表記の誤りを修正しました。', '修正了标记错误。', 'Fixed a bug.').some(x => x.startsWith('en:')));
+assert.deepEqual(reviewTranslations('計算機能を修正しました。', '修复了计算功能的问题。', 'Fixed calculation bugs.'), []);
+assert.deepEqual(reviewTranslations('回転方向を修正しました。', '修正了旋转方向。', 'Corrected the rotation direction.'), []);
+assert(reviewTranslations('検索とリンクの不具合を修正しました。', '修复了搜索问题。', 'Fixed search bugs.').length === 2);
+assert(reviewStyle('学習順を変更しました。', '', '').some(x => x.includes('掲載順')));
+assert.deepEqual(reviewTranslations('不具合の表記を統一しました。', '统一了问题修复的表述。', 'Standardized bug fix wording.'), []);
 // V251: a formula sheet and lesson equations changed, alongside an existing
 // reference link's appearance. A cache-only page change is not lesson work.
 const referencePatch = [

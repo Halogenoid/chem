@@ -1,5 +1,17 @@
 'use strict';
 
+// Match changes by reader-facing action, not by the length of the note.
+const topics = [
+  /更新履歴|历史版本|version history/i, /開発|保守|メンテナンス|开发|维护|development|maintenance/i,
+  /表記|ボタン名/, /掲載順|学習順|並び順|構成/,
+  /レイアウト|余白|行間|改行/, /ナビゲーション|リンク|戻れ/, /検索/,
+  /折りたた|折り畳|開閉|展開/, /目次|構成|分類/, /共通内容/, /操作性|操作方法/,
+  /引用|名言/, /表現|措辞|言い回し/, /翻訳|英語表記/, /表示|配色|显示|display|appearance|styling/i,
+  /公式|記号解説|記号一覧|略号|符号说明|\b(?:formulas?|symbol explanations?)\b/i, /整理|まとめ|梳理|\b(?:re)?organi[sz]ed\b|\bgrouped\b/i, /導出|途中式/, /例題|計算例/, /図を|図表|示意図/,
+  /立体模型|反応模型/, /アイコン/, /不具合|問題を修正|修复|故障|\b(?:fixed|bugs?)\b/i,
+  /誤り|誤植|错误|纠正|\b(?:corrected|typos?|errors?)\b/i, /チェック機能|检查功能|\bchecks?\b/i
+];
+
 // These are editorial cues, never substitutions. One change can have several
 // natural translations, and several changes can share a verb.
 const actions = [
@@ -15,7 +27,11 @@ const actions = [
 
 // Compare key subjects separately. Matching verbs alone can hide an omitted
 // feature, especially when two features were added in the same sentence.
+const bugFix = /不具合を修正|計算機能を修正/;
 const subjects = [
+  [bugFix, /修复.*(?:问题|故障)/, /\bfixed\b[^.]*\bbugs?\b/i],
+  [/計算機能/, /计算/, /\b(?:calculations?|calculators?)\b/i],
+  [/検索とリンク/, /搜索.*链接|链接.*搜索/, /\bsearch\b.*\blinks?\b|\blinks?\b.*\bsearch\b/i],
   [/更新履歴/, /历史版本/, /\bVersion History\b/],
   [/共通内容/, /通用知识/, /\bCore Concepts\b/],
   [/開発/, /开发/, /\bdevelopment\b/i],
@@ -34,6 +50,10 @@ const subjects = [
 function reviewTranslations(ja, zh, en) {
   const notes = [ja, zh, en];
   const advice = [];
+  if (/問題(?:を修正|に対処)/.test(ja)) advice.push('ja: check whether the documented defect calls for 不具合');
+  if (/\bbugs?\b/i.test(en) && /\bfixed\b/i.test(en) && !bugFix.test(ja)) {
+    advice.push('en: confirm a software defect before using bug for a correction');
+  }
   for (const patterns of [...actions, ...subjects]) {
     const match = ja.match(patterns[0]);
     if (!match) continue;
@@ -65,6 +85,32 @@ function reviewBugWording(ja, zh, en) {
       advice.push(lang + ': consider naming the affected operation and bug fix without the routine symptom; keep the symptom if needed for clarity');
     }
   }
+  return advice;
+}
+
+function reviewStyle(key, zh, en) {
+  const advice = reviewBugWording(key, zh, en);
+  // Flag details for comparison, without deleting independent outcomes.
+  if (/リンクを.{1,16}のアイコンに統一/u.test(key)) {
+    advice.push('name the affected icon directly if its appearance adds no useful distinction');
+  }
+  if (/「[^」]+」(?:・|と|、)?「[^」]+」に統一/u.test(key) && /ボタン|ナビゲーション|リンク|表記/u.test(key)) {
+    advice.push('consider summarizing the label change without quoting individual controls');
+  }
+  if (/を「[^」]+」(?:に|へ)(?:移し|移動|移設)/u.test(key) && /構成|順|整理/u.test(key)) {
+    advice.push('consider naming the section and its new organization unless readers need the destination');
+  }
+  if (/学習順/u.test(key)) advice.push('use 掲載順 when only the order on the site changed');
+  // Lists of formatting details can often share one outcome. Length and lists
+  // of scientific terms alone say nothing about the usefulness of a note.
+  const formatting = /表示|レイアウト|余白|行間|文字サイズ|配色|フォント|書式/u;
+  if (formatting.test(key) && /(?:本文|一覧|計算欄|表|見出し|リンク|ボタン|余白|行間|フォント)[・、].*?[・、]/u.test(key)) {
+    advice.push('consider grouping related formatting edits by their visible effect');
+  }
+  if (/・[^。]+・[^。]+(?:に分け|にまとめ|に分類)/u.test(key)) {
+    advice.push('consider describing the new organization instead of listing every subtopic');
+  }
+  if (!key.endsWith('。')) advice.push('end the note with 。');
   return advice;
 }
 
@@ -104,4 +150,4 @@ function reviewChangeCoverage(ja, patch) {
   return advice;
 }
 
-module.exports = {reviewTranslations, reviewBugWording, reviewChangeCoverage};
+module.exports = {topics, reviewTranslations, reviewStyle, reviewChangeCoverage};

@@ -31,22 +31,12 @@ assert(latest >= 221, 'Release history is incomplete');
 // Match the browser's lookup in dist/assets/language.js before HTML escaping.
 const zh = JSON.parse(read('dist/assets/locale-zh.json'));
 const en = JSON.parse(read('dist/assets/locale-en.json'));
-const {reviewTranslations, reviewBugWording, reviewChangeCoverage} = require('./history-review.cjs');
+const {topics, reviewTranslations, reviewStyle, reviewChangeCoverage} = require('./history-review.cjs');
 const translations = row => {
   const key = row.text.trim().replace(/\s+/g, ' ');
   return [key, zh[key], en[key]];
 };
 
-// Match changes by reader-facing action, not by the length of the note.
-const topics = [
-  /更新履歴|历史版本|version history/i, /開発|保守|メンテナンス|开发|维护|development|maintenance/i,
-  /表記|ボタン名/, /掲載順|学習順|並び順|構成/,
-  /レイアウト|余白|行間|改行/, /ナビゲーション|リンク|戻れ/, /検索/,
-  /折りたた|折り畳|開閉|展開/, /目次|構成|分類/, /共通内容/, /操作性|操作方法/,
-  /引用|名言/, /表現|措辞|言い回し/, /翻訳|英語表記/, /表示|配色|显示|display|appearance|styling/i,
-  /公式|記号解説|記号一覧|略号|符号说明|\b(?:formulas?|symbol explanations?)\b/i, /整理|まとめ|梳理|\b(?:re)?organi[sz]ed\b|\bgrouped\b/i, /導出|途中式/, /例題|計算例/, /図を|図表|示意図/,
-  /立体模型|反応模型/, /アイコン/, /不具合|問題を修正|誤り|誤植|修复|故障|\b(?:fixed|bug)\b/i
-];
 function showExamples(draft, before) {
   const groups = topics.filter(pattern => pattern.test(draft));
   const previous = entries.slice(0, before - 1).reverse();
@@ -78,7 +68,11 @@ function showExamples(draft, before) {
 // Never require a Git checkout to render or validate a packaged site.
 if (!check && review === undefined) {
   const {spawnSync} = require('node:child_process');
-  const git = args => spawnSync('git', args, {cwd: root, encoding: 'utf8'}).stdout || '';
+  const git = args => {
+    const result = spawnSync('git', args, {cwd: root, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024});
+    if (result.error) console.warn('Git review incomplete. Check the release diff manually.', result.error.message);
+    return result.status === 0 ? result.stdout : '';
+  };
   const scope = ['dist', 'scripts', 'AGENTS.md', 'DEVELOPMENT.md', 'PALETTE.md'];
   // Translation edits update the script fingerprint on every page.
   const token = '^<script defer src="/assets/language.js[?]v=[a-f0-9]+"></script>$';
@@ -93,6 +87,10 @@ if (!check && review === undefined) {
   if (examples === undefined) {
     const patch = git(['diff', '--no-color', '--no-ext-diff', '--no-renames', '--unified=0', lastRelease, '--', 'dist']);
     for (const cue of reviewChangeCoverage(entries.at(-1).text, patch)) console.warn('Coverage review: ' + cue);
+  }
+  if (examples === undefined && [...areas].some(file => /^scripts\/check[-.]/.test(file)) &&
+      !/チェック|検証|テスト|メンテナンス|保守/.test(entries.at(-1).text)) {
+    console.warn('Check whether a new validation capability belongs in the note. Routine test updates can be omitted.');
   }
   if (examples === undefined && (areas.has('AGENTS.md') || areas.has('DEVELOPMENT.md')) &&
       !/方針|基準|規約|ガイドライン|保守|メンテナンス/.test(entries.at(-1).text)) {
@@ -139,28 +137,7 @@ for (const { version, date, text } of entries) {
     console.log(`V${version}  ${key}`);
   }
   showExamples(key, version);
-  advice.push(...reviewBugWording(key, zh[key], en[key]));
-  // Flag details for comparison, without deleting independent outcomes.
-  if (/リンクを.{1,16}のアイコンに統一/u.test(key)) {
-    advice.push('name the affected icon directly if its appearance adds no useful distinction');
-  }
-  if (/「[^」]+」(?:・|と|、)?「[^」]+」に統一/u.test(key) && /ボタン|ナビゲーション|リンク|表記/u.test(key)) {
-    advice.push('consider summarizing the label change without quoting individual controls');
-  }
-  if (/を「[^」]+」(?:に|へ)(?:移し|移動|移設)/u.test(key) && /構成|順|整理/u.test(key)) {
-    advice.push('consider naming the section and its new organization unless readers need the destination');
-  }
-  if (/学習順/u.test(key)) advice.push('use 掲載順 when only the order on the site changed');
-  // Lists of formatting details can often share one outcome. Length and lists
-  // of scientific terms alone say nothing about the usefulness of a note.
-  const formatting = /表示|レイアウト|余白|行間|文字サイズ|配色|フォント|書式/u;
-  if (formatting.test(key) && /(?:本文|一覧|計算欄|表|見出し|リンク|ボタン|余白|行間|フォント)[・、].*?[・、]/u.test(key)) {
-    advice.push('consider grouping related formatting edits by their visible effect');
-  }
-  if (/・[^。]+・[^。]+(?:に分け|にまとめ|に分類)/u.test(key)) {
-    advice.push('consider describing the new organization instead of listing every subtopic');
-  }
-  if (!key.endsWith('。')) advice.push('end the note with 。');
+  advice.push(...reviewStyle(key, zh[key], en[key]));
   if (entries[version - 2]?.text === text) advice.push('consider naming the section to distinguish consecutive notes');
   if (advice.length) console.warn(`V${version} editorial review: ${advice.join(' / ')}`);
 }
