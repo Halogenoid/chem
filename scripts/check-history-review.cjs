@@ -1,6 +1,6 @@
 'use strict';
 const assert = require('node:assert/strict');
-const {reviewTranslations, reviewBugWording} = require('./history-review.cjs');
+const {reviewTranslations, reviewBugWording, reviewChangeCoverage} = require('./history-review.cjs');
 
 // A reasonable alternative must pass, but a missing action should be flagged
 // for the affected language even when the other translation is correct.
@@ -59,4 +59,38 @@ for (const notes of [
 const visualOnly = reviewTranslations('ページ内目次の不具合を修正しました。', '调整了显示效果。', 'Adjusted the display.');
 assert(visualOnly.some(a => a.startsWith('zh:')));
 assert(visualOnly.some(a => a.startsWith('en:')));
+// V251: a formula sheet and lesson equations changed, alongside an existing
+// reference link's appearance. A cache-only page change is not lesson work.
+const referencePatch = [
+  'diff --git a/dist/physical/quantum/formulas/index.html b/dist/physical/quantum/formulas/index.html',
+  '+++ b/dist/physical/quantum/formulas/index.html',
+  '+<div class="eq">E=hν</div>',
+  'diff --git a/dist/physical/quantum/fundamentals/index.html b/dist/physical/quantum/fundamentals/index.html',
+  '+++ b/dist/physical/quantum/fundamentals/index.html',
+  '+<div class="result" data-formula="energy" data-symbols="h nu">',
+  'diff --git a/dist/assets/layout.css b/dist/assets/layout.css',
+  '+++ b/dist/assets/layout.css',
+  '+body main nav a[data-quantum-sheet]:any-link {',
+  '+  color:#633984;',
+  '+}'
+].join('\n');
+const original251 = '量子化学の公式一覧に基本公式をまとめ、式の変形と記号の説明を補いました。';
+const revised251 = '量子化学の公式と記号解説を整理し、表示を調整しました。';
+assert.equal(reviewChangeCoverage(original251, referencePatch).length, 2);
+assert.deepEqual(reviewChangeCoverage(revised251, referencePatch), []);
+const sheetOnly = [
+  'diff --git a/dist/physical/quantum/formulas/index.html b/dist/physical/quantum/formulas/index.html',
+  '+++ b/dist/physical/quantum/formulas/index.html',
+  '+<div class="eq">E=hν</div>',
+  'diff --git a/dist/physical/quantum/fundamentals/index.html b/dist/physical/quantum/fundamentals/index.html',
+  '+++ b/dist/physical/quantum/fundamentals/index.html',
+  '+<script defer src="/assets/language.js?v=0123456789ab"></script>'
+].join('\n');
+assert.deepEqual(reviewChangeCoverage('量子化学の公式一覧に式ごとの記号解説を追加しました。', sheetOnly), []);
+assert.deepEqual(reviewTranslations(revised251, '整理了量子化学的公式与符号说明，并调整了显示效果。',
+  'Reorganized quantum chemistry formulas and symbol explanations, and adjusted the display.'), []);
+const omitted251 = reviewTranslations(revised251, '整理了量子化学的符号说明，并调整了显示效果。',
+  'Reorganized quantum chemistry formulas and symbol explanations.');
+assert(omitted251.some(s => s.startsWith('zh:') && s.includes('公式')));
+assert(omitted251.some(s => s.startsWith('en:') && s.includes('表示を調整')));
 console.log('Checked release wording in Japanese, Chinese and English.');

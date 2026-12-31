@@ -31,7 +31,7 @@ assert(latest >= 221, 'Release history is incomplete');
 // Match the browser's lookup in dist/assets/language.js before HTML escaping.
 const zh = JSON.parse(read('dist/assets/locale-zh.json'));
 const en = JSON.parse(read('dist/assets/locale-en.json'));
-const {reviewTranslations, reviewBugWording} = require('./history-review.cjs');
+const {reviewTranslations, reviewBugWording, reviewChangeCoverage} = require('./history-review.cjs');
 const translations = row => {
   const key = row.text.trim().replace(/\s+/g, ' ');
   return [key, zh[key], en[key]];
@@ -43,8 +43,8 @@ const topics = [
   /表記|ボタン名/, /掲載順|学習順|並び順|構成/,
   /レイアウト|余白|行間|改行/, /ナビゲーション|リンク|戻れ/, /検索/,
   /折りたた|折り畳|開閉|展開/, /目次|構成|分類/, /共通内容/, /操作性|操作方法/,
-  /引用|名言/, /表現|措辞|言い回し/, /翻訳|英語表記/, /表示|配色/,
-  /公式一覧|記号一覧|略号/, /導出|途中式/, /例題|計算例/, /図を|図表|示意図/,
+  /引用|名言/, /表現|措辞|言い回し/, /翻訳|英語表記/, /表示|配色|显示|display|appearance|styling/i,
+  /公式|記号解説|記号一覧|略号|符号说明|\b(?:formulas?|symbol explanations?)\b/i, /整理|まとめ|梳理|\b(?:re)?organi[sz]ed\b|\bgrouped\b/i, /導出|途中式/, /例題|計算例/, /図を|図表|示意図/,
   /立体模型|反応模型/, /アイコン/, /不具合|問題を修正|誤り|誤植|修复|故障|\b(?:fixed|bug)\b/i
 ];
 function showExamples(draft, before) {
@@ -90,6 +90,10 @@ if (!check && review === undefined) {
     .filter(file => !/^dist\/(history\/|assets\/(locale-.*\.json|language\.js)$)/.test(file))
     .map(file => file.replace(/^dist\//, '').replace(/\/index\.html$/, '/')));
   if (areas.size) console.log('Check changes since the last history commit:', [...areas].join(', '));
+  if (examples === undefined) {
+    const patch = git(['diff', '--no-color', '--no-ext-diff', '--no-renames', '--unified=0', lastRelease, '--', 'dist']);
+    for (const cue of reviewChangeCoverage(entries.at(-1).text, patch)) console.warn('Coverage review: ' + cue);
+  }
   if (examples === undefined && (areas.has('AGENTS.md') || areas.has('DEVELOPMENT.md')) &&
       !/方針|基準|規約|ガイドライン|保守|メンテナンス/.test(entries.at(-1).text)) {
     console.warn('Check whether the development or maintenance guidelines changed enough to mention.');

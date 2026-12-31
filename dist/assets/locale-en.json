@@ -7589,6 +7589,7 @@
  "操作時のアニメーションとブラウザー間の互換性を改善し、作成者欄を見直しました。また、開発・保守方針を整備しました。": "Improved interaction animations and cross-browser compatibility, revised the credits, and refined development and maintenance guidelines.",
  "言語切り替えを改善し、ページ移動時の不具合を修正しました。": "Improved language switching and fixed an issue during page navigation.",
  "更新履歴を整理し、記載方針を整備しました。": "Reorganized Version History and refined its writing guidelines.",
+ "更新履歴を整理し、記載方針とチェック機能を整備しました。": "Reorganized Version History and refined its writing guidelines and checks.",
  "量子化学の公式一覧に式ごとの記号解説を追加しました。": "Added symbol explanations for each group of formulas on the quantum chemistry formula sheet.",
  "上の式は真空中の光についての関係。質量 m の粒子の速さ v が光速に比べて十分小さいときは、次のように運動量から波長を求める。": "The relations above describe light in vacuum. For a particle of mass m moving at a speed v far below the speed of light, use its momentum to find the matter wavelength.",
  "基本公式": "Basic formulas",
@@ -7600,6 +7601,6 @@
  "見出しから導出を、各式の「記号」から文字の意味と単位を確認できる。": "Follow a linked heading for the derivation or select Symbols for meanings and units.",
  "角度の固有値方程式": "Angular eigenvalue equation",
  "角運動量の二乗": "Squared angular momentum",
- "量子化学の公式一覧に基本公式をまとめ、式の変形と記号の説明を補いました。": "Grouped basic formulas on the quantum chemistry formula sheet and added intermediate steps and symbol explanations.",
+ "量子化学の公式と記号解説を整理し、表示を調整しました。": "Reorganized quantum chemistry formulas and symbol explanations, and adjusted the display.",
  "黒体放射のエネルギー密度": "Blackbody spectral energy density"
 }

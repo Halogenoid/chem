@@ -22,6 +22,8 @@ const subjects = [
   [/保守|メンテナンス/, /维护/, /\bmaintenance\b/i],
   [/量子化学/, /量子化学/, /\bquantum chemistry\b/i],
   [/分析化学/, /分析化学/, /\banalytical chemistry\b/i],
+  [/公式と記号解説|公式・記号解説/, /公式/, /\b(?:formulas?|equations?)\b/i],
+  [/表示を調整/, /显示|呈现|排版/, /\b(?:display|appearance|presentation|styling|formatting|layout|view)\b/i],
   [/記号解説|記号の解説/, /符号/, /\bsymbols?\b/i],
   [/ショートカット/, /快捷|快速/, /\bshortcuts?\b/i],
   [/滴定曲線/, /滴定曲线/, /\btitration curves?\b/i],
@@ -66,4 +68,40 @@ function reviewBugWording(ja, zh, en) {
   return advice;
 }
 
-module.exports = {reviewTranslations, reviewBugWording};
+// Use changed lines, rather than generated HTML file counts, to prompt a
+// review of independent outcomes. These checks do not establish completeness.
+function reviewChangeCoverage(ja, patch) {
+  const files = new Map();
+  let file;
+  for (const line of patch.split('\n')) {
+    if (line.startsWith('diff --git ')) file = undefined;
+    else if (line.startsWith('+++ b/')) {
+      file = line.slice(6);
+      if (!files.has(file)) files.set(file, []);
+    } else if (file && /^[+-][^+-]/.test(line)) files.get(file).push(line.slice(1));
+  }
+  const formulaChanges = ([file, lines]) =>
+    file.endsWith('.html') && lines.some(line => /data-(?:formula|symbols)=|class="[^"]*\beq\b/.test(line));
+  const advice = [];
+  // A formula sheet may be edited at the same time as the lesson itself.
+  // A note limited to the sheet then merits a scope check.
+  for (const [directory, name] of [['dist/physical/quantum/', 'Quantum Chemistry'], ['dist/analytical/', 'Analytical Chemistry']]) {
+    const body = [...files].some(item => item[0].startsWith(directory) &&
+      !item[0].includes('/formulas/') && !item[0].includes('/symbols/') && formulaChanges(item));
+    const sheet = [...files].some(item => item[0].startsWith(directory + 'formulas/') && formulaChanges(item));
+    if (sheet && body && /公式(?:と記号)?一覧(?:に|の|を)/.test(ja)) {
+      advice.push('ja: ' + name + ' lesson pages and the formula sheet both changed; verify the note covers both');
+    }
+  }
+  // Existing reference controls can get a separate visual adjustment.
+  // Styling needed solely to introduce a new feature need not be listed.
+  const referenceStyle = [...files].some(([file, lines]) => file.endsWith('.css') &&
+    lines.some(line => /(?:[^\w]nav\b|^nav\b|\.reference\b|a\[data-[\w-]*sheet\])/.test(line)) &&
+    lines.some(line => /\b(?:color|border|background|padding|margin|gap)(?:-[\w-]+)?\s*:/.test(line)));
+  if (referenceStyle && !/表示|配色|色|レイアウト|外観|デザイン|スタイル/.test(ja)) {
+    advice.push('ja: reference/navigation styles changed; decide whether an independent display adjustment belongs in the note');
+  }
+  return advice;
+}
+
+module.exports = {reviewTranslations, reviewBugWording, reviewChangeCoverage};
