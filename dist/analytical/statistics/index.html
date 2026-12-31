@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="/analytical/analysis.css?v=24634cda5e2e">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=fe02da831ca4">
-<script defer src="/assets/language.js?v=8c7671393cb5"></script>
+<script defer src="/assets/language.js?v=75e7b477a669"></script>
 <link rel="stylesheet" href="/assets/layout.css?v=e4677ffabf81">
 <script defer src="/assets/layout.js?v=33cd07bc5fee"></script>
 <!-- /chem:language -->
@@ -32,14 +32,14 @@
 <script defer src="../math.js?v=b27cd5ec8ffa"></script>
 <script defer src="../lab.js?v=8004e980d150"></script>
 <link rel="stylesheet" href="/assets/formula-keys.css?v=3f62fe16cb15">
-<script defer src="/analytical/formula-data.js?v=48ae25f487ae"></script>
+<script defer src="/analytical/formula-data.js?v=4152a0721964"></script>
 <script defer src="/assets/formula-keys.js?v=7a1ef863c9e9"></script>
 </head>
 <body>
 <main class="chapter-view">
   <nav aria-label="上位ページ"><a href="/">化学ツール一覧</a> / <a href="../">分析化学</a></nav>
 <div class="chapter-title"><h1>データ処理と統計 <small lang="en">Data Analysis and Statistics</small></h1><svg viewBox="0 0 80 52" aria-hidden="true" class="sketch" stroke-width="2.2" fill="none" stroke="var(--directory-green,#286b5e)" stroke-linecap="round" stroke-linejoin="round"><path d="M4 45H76 M5 42C27 42 26 6 40 6S53 42 75 42"/><path stroke="var(--directory-purple,#ad8bd5)" stroke-width="2.6" d="M40 6V45 M25 27V45 M55 27V45"/></svg></div>
-<nav class="jump"><a href="#sample">平均値と信頼区間</a> <a href="#tests">F検定とt検定</a> <a href="#uncertainty">誤差と有効数字</a> <a href="../formulas/#stats">公式と記号一覧</a></nav>
+<nav class="jump"><a href="#sample">平均値と信頼区間</a> <a href="#tests">F検定とt検定</a> <a href="#uncertainty">誤差と有効数字</a> <a href="#propagation">不確かさの伝播</a> <a href="#ph-uncertainty">対数・指数と pH</a> <a href="../formulas/#stats">公式と記号一覧</a></nav>
 <section class="panel" id="sample">
 <h2>平均値と信頼区間</h2>
 <p>標準偏差 s は測定値の散らばりを表す。独立な測定を n 回行うと、平均値の標準誤差は s/√n になる。</p>
@@ -111,9 +111,16 @@
 </div>
 <div class="eq" data-no-i18n>\frac{9.80-10.00}{|10.00|}\times100\%=-2.0\%</div>
 <p>負の符号は、測定値が基準値より小さいことを表す。</p>
-<h3>独立な標準不確かさの伝播</h3><div class="eq" data-no-i18n>z=a\pm b</div>
+</section>
+<section class="panel" id="propagation">
+<h2>不確かさの伝播</h2>
+<p>測定値 a、b から z を計算するとき、結果の標準不確かさ u(z) はどれくらいになるだろう。ここでは a と b は独立とし、± の後に標準不確かさを示す。</p>
+<h3>加減算では同じ単位にそろえる</h3>
+<p>独立な量の共分散は 0。引き算の係数 −1 も二乗すると 1 になるので、足し算でも引き算でも分散を足す。</p>
+<div class="key-formula" data-formula="uncertainty-sum" data-symbols="propInputs propResult propU">
+<div class="eq" data-no-i18n>z=a\pm b</div>
 <div class="eq" data-no-i18n>u(z)=\sqrt{u(a)^2+u(b)^2}</div>
-<p>独立な量では、引き算でも分散を足す。差を取るときの係数 −1 も、二乗すると 1 になるためである。</p>
+</div>
 <div class="worked">
 <h3>加減算の例</h3>
 <div class="eq" data-no-i18n>115.2+1085-538=662.2</div>
@@ -121,16 +128,87 @@
 <div class="eq" data-no-i18n>u=\sqrt{2^2+8^2+4^2}\approx9.17</div>
 <div class="eq" data-no-i18n>662\pm9</div>
 </div>
-<h3>積の標準不確かさ</h3>
-<div class="eq" data-no-i18n>z=ab</div>
-<div class="eq" data-no-i18n>u(z)\approx\sqrt{b^2u(a)^2+a^2u(b)^2}</div>
+<h3 id="products">乗除算では割合を使う</h3>
+<p>標準不確かさを測定値の絶対値で割ると、相対標準不確かさになる。0 でない二つの値なら、積と商で同じ式が使える。ここからは不確かさが小さいときの一次近似を使う。</p>
+<div class="key-formula" data-formula="uncertainty-product" data-symbols="propInputs propResult propU propRel">
+<div class="eq" data-no-i18n>z=ab,\qquad z=a/b</div>
+<div class="eq" data-no-i18n>\frac{u(z)}{|z|}\approx\sqrt{\left(\frac{u(a)}{a}\right)^2+\left(\frac{u(b)}{b}\right)^2}</div>
+</div>
+<div class="worked">
+<h3>同じ二つの値で積と商を比べる</h3>
+<div class="eq" data-no-i18n>\begin{aligned}a&amp;=10.00\pm0.03\\ b&amp;=5.00\pm0.02\end{aligned}</div>
+<p>a では 0.03 ÷ 10.00 で 0.30%、b では 0.02 ÷ 5.00 で 0.40%。それぞれを二乗して足し、平方根をとる。</p>
+<div class="eq" data-no-i18n>\sqrt{0.003^2+0.004^2}=0.005</div>
+<p>どちらも 0.50%。結果の絶対値に 0.005 を掛けて、元の単位の不確かさに戻す。</p>
+<div class="eq" data-no-i18n>\begin{aligned}u(ab)&amp;\approx50\times0.005=0.25\\ ab&amp;=50.00\pm0.25\end{aligned}</div>
+<div class="eq" data-no-i18n>\begin{aligned}u(a/b)&amp;\approx2\times0.005=0.010\\ a/b&amp;=2.000\pm0.010\end{aligned}</div>
+</div>
+<p>積では、相対値に直さずに計算することもできる。</p>
+<div class="eq" data-no-i18n>u(ab)\approx\sqrt{b^2u(a)^2+a^2u(b)^2}</div>
+<h3>四則演算で確かめる</h3>
 <form class="lab" data-lab="propagate" novalidate>
-<div class="inputs"><label><span>演算</span><select name="op"><option value="0">a + b</option><option value="1">a − b</option><option value="2">a × b</option><option value="3">a / b</option></select></label>
-<label><span>a</span><input type="number" name="a" step="any" min="-1000000.0" max="1000000.0" value="25" required></label>
+<div class="inputs"><label><span>演算</span><select name="op"><option value="0">a + b</option><option value="1">a − b</option><option value="2" selected>a × b</option><option value="3">a / b</option></select></label>
+<label><span>a</span><input type="number" name="a" step="any" min="-1000000.0" max="1000000.0" value="10" required></label>
 <label><span>u(a)</span><input type="number" name="u" step="any" min="0" max="1000000.0" value="0.03" required></label>
-<label><span>b</span><input type="number" name="b" step="any" min="-1000000.0" max="1000000.0" value="10" required></label>
+<label><span>b</span><input type="number" name="b" step="any" min="-1000000.0" max="1000000.0" value="5" required></label>
 <label><span>u(b)</span><input type="number" name="v" step="any" min="0" max="1000000.0" value="0.02" required></label></div>
 <div class="answer" aria-live="polite"></div><button type="reset">初期値に戻す</button></form>
+<h3 id="power">同じ測定値を二乗するとき</h3>
+<p>同じ x を二度掛けるときは独立な二つの測定値として扱えない。正の x を一定の指数 n で累乗するときは、x の相対標準不確かさに n の絶対値を掛ける。</p>
+<div class="key-formula" data-formula="uncertainty-power" data-symbols="propX propExponent propResult propU propRel">
+<div class="eq" data-no-i18n>z=x^n\qquad(x&gt;0)</div>
+<div class="eq" data-no-i18n>\frac{u(z)}{|z|}\approx |n|\frac{u(x)}{x}</div>
+</div>
+<div class="worked">
+<h3>10.00 ± 0.03 を二乗する</h3>
+<p>二乗すると、相対標準不確かさは 0.30% から 0.60% になる。</p>
+<div class="eq" data-no-i18n>\begin{aligned}u(x^2)&amp;\approx100\times0.006=0.6\\ x^2&amp;=100.0\pm0.6\end{aligned}</div>
+</div>
+</section>
+<section class="panel" id="ph-uncertainty">
+<h2>対数・指数と pH</h2>
+<h3>常用対数では ln 10 で割る</h3>
+<p>ln は自然対数で、ln 10 は約 2.303。正の x の相対標準不確かさをこの数で割ると、常用対数の標準不確かさになる。</p>
+<div class="key-formula" data-formula="uncertainty-log" data-symbols="propLogX log propLogZ propU propLn">
+<div class="eq" data-no-i18n>z=\log_{10}x\qquad(x&gt;0)</div>
+<div class="eq" data-no-i18n>u(z)\approx\frac{u(x)}{x\ln 10}</div>
+</div>
+<div class="worked">
+<h3>10.00 ± 0.03 の常用対数</h3>
+<div class="eq" data-no-i18n>\begin{aligned}z&amp;=\log_{10}(10.00)=1\\ u(z)&amp;\approx\frac{0.03/10.00}{\ln 10}\approx0.0013\end{aligned}</div>
+</div>
+<h3 id="antilog">底が 10 の指数関数では ln 10 を掛ける</h3>
+<p>今度は x が指数になる。x の標準不確かさに ln 10 を掛けると、結果の相対標準不確かさが得られる。</p>
+<div class="key-formula" data-formula="uncertainty-exp" data-symbols="propExpX propExpZ propU propRel propLn">
+<div class="eq" data-no-i18n>z=10^x</div>
+<div class="eq" data-no-i18n>\frac{u(z)}{z}\approx(\ln 10)\,u(x)</div>
+</div>
+<div class="worked">
+<h3>指数が 1.000 ± 0.001 のとき</h3>
+<div class="eq" data-no-i18n>\begin{aligned}z&amp;=10^{1.000}=10\\ u(z)&amp;\approx10\times\ln 10\times0.001\\ &amp;\approx0.023\end{aligned}</div>
+</div>
+<h3 id="ph-example">濃度の相対標準不確かさが 2% のときの pH</h3>
+<p>希薄水溶液で、H⁺ の濃度を mol/L で表した数値を c とする。pH の式にある負号は、標準不確かさの大きさには影響しない。</p>
+<div class="key-formula" data-formula="uncertainty-ph" data-symbols="ph log propC propU propLn">
+<div class="eq" data-no-i18n>\mathrm{pH}\approx-\log_{10}c</div>
+<div class="eq" data-no-i18n>u(\mathrm{pH})\approx\frac{u(c)}{c\ln 10}</div>
+</div>
+<div class="worked">
+<h3>水素イオン濃度から pH を求める</h3>
+<p>塩酸の例で、水素イオン濃度の相対標準不確かさを 2.0% と仮定する。</p>
+<div class="eq" data-no-i18n>[\mathrm H^+]=(1.000\pm0.020)\times10^{-3}\,\mathrm{mol/L}</div>
+<div class="eq" data-no-i18n>\begin{aligned}\mathrm{pH}&amp;\approx-\log_{10}(10^{-3})=3\\ \frac{u(c)}{c}&amp;=\frac{0.020}{1.000}=0.020\\ u(\mathrm{pH})&amp;\approx\frac{0.020}{\ln 10}\approx0.00869\end{aligned}</div>
+<p>不確かさを有効数字 1 桁に丸め、pH の小数位をそろえる。</p>
+<div class="eq" data-no-i18n>\mathrm{pH}=3.000\pm0.009</div>
+</div>
+<div class="worked">
+<h3>pH から水素イオン濃度を求める</h3>
+<p>同じ例を逆にたどる。途中の丸めで差が出ないように、丸める前の pH の標準不確かさを使う。</p>
+<div class="eq" data-no-i18n>\begin{aligned}c&amp;\approx10^{-\mathrm{pH}}=10^{-3}\\ \frac{u(c)}{c}&amp;\approx(\ln 10)\,u(\mathrm{pH})\\ &amp;\approx(\ln 10)\frac{0.020}{\ln 10}=0.020\end{aligned}</div>
+<div class="eq" data-no-i18n>u(c)\approx10^{-3}\times0.020=2.0\times10^{-5}</div>
+<p>濃度の標準不確かさは 2.0 × 10⁻⁵ mol/L。元の 2.0% に戻る。</p>
+</div>
+<p><a href="../acid-base/#ph">塩酸の pH の求め方</a></p>
 </section>
 <nav class="study-nav" aria-label="ページ下部"><a rel="prev" href="../concentration/">前の項目</a><a class="contents-link" href="../">目次</a><a rel="next" href="../quality/">次の項目</a></nav><p class="refs"><span>参考資料</span> · <cite>Christian’s Analytical Chemistry</cite>, Ch. 3 · <a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda353.htm">NIST · t-test</a> · <a href="https://chem.libretexts.org/Bookshelves/Analytical_Chemistry/Analytical_Chemistry_2.1_by_David_Harvey/Analytical_Chemistry_Volume_I_(Harvey)/10%3A_Appendix/10.06%3A_Critical_Values_for_Dixon%27s_Q-Test">Dixon Q</a></p>
 </main>

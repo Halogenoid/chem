@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="/analytical/analysis.css?v=24634cda5e2e">
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=fe02da831ca4">
-<script defer src="/assets/language.js?v=8c7671393cb5"></script>
+<script defer src="/assets/language.js?v=75e7b477a669"></script>
 <link rel="stylesheet" href="/assets/layout.css?v=e4677ffabf81">
 <script defer src="/assets/layout.js?v=33cd07bc5fee"></script>
 <!-- /chem:language -->
@@ -73,11 +73,27 @@
 <p>測定値を x、真値または基準値を x₀ とする。測定値から基準値を引いた差を、基準値の絶対値で割る。基準値が 0 のときは定義できない。</p>
 </section>
 <section class="panel" id="uncertainty">
-<h2><a href="../statistics/#uncertainty">不確かさの伝播</a></h2>
+<h2><a href="../statistics/#propagation">不確かさの伝播</a></h2>
+<p>u は標準不確かさ。a と b は独立とし、加減算以外は不確かさが小さいときの一次近似を使う。</p>
 <div class="eq" data-no-i18n>u(a\pm b)=\sqrt{u(a)^2+u(b)^2}</div>
+<h3><a href="../statistics/#products">乗除算</a></h3>
 <div class="eq" data-no-i18n>u(ab)\approx\sqrt{b^2u(a)^2+a^2u(b)^2}</div>
 <div class="eq" data-no-i18n>u(a/b)\approx\sqrt{\left(\frac{u(a)}{b}\right)^2+\left(\frac{a\,u(b)}{b^2}\right)^2}</div>
-<p>u は標準不確かさ。a と b は独立とする。積と商は一次近似で、商では b ≠ 0。</p>
+<p>商では b ≠ 0。a も 0 でなければ、積と商のどちらにも相対標準不確かさを使える。</p>
+<div class="eq" data-no-i18n>z=ab,\qquad z=a/b</div>
+<div class="eq" data-no-i18n>\frac{u(z)}{|z|}\approx\sqrt{\left(\frac{u(a)}{a}\right)^2+\left(\frac{u(b)}{b}\right)^2}</div>
+<h3><a href="../statistics/#power">累乗</a></h3>
+<div class="eq" data-no-i18n>z=x^n,\quad \frac{u(z)}{|z|}\approx |n|\frac{u(x)}{x}</div>
+<p>x は正の測定値、n は一定の指数。</p>
+<h3><a href="../statistics/#ph-uncertainty">対数と指数関数</a></h3>
+<div class="eq" data-no-i18n>\begin{aligned}z&amp;=\log_{10} x\quad(x&gt;0)\\ u(z)&amp;\approx\frac{u(x)}{x\ln 10}\end{aligned}</div>
+<div class="eq" data-no-i18n>z=10^x,\quad \frac{u(z)}{z}\approx(\ln 10)\,u(x)</div>
+<p>ln 10 は 10 の自然対数で約 2.303。</p>
+<h3><a href="../statistics/#ph-example">pH の標準不確かさ</a></h3>
+<p>希薄水溶液では c を H⁺ 濃度の mol/L での数値とする。</p>
+<div class="eq" data-no-i18n>\mathrm{pH}\approx-\log_{10}c,\quad c\approx10^{-\mathrm{pH}}</div>
+<div class="eq" data-no-i18n>u(\mathrm{pH})\approx\frac{u(c)}{c\ln 10}</div>
+<div class="eq" data-no-i18n>\frac{u(c)}{c}\approx(\ln 10)\,u(\mathrm{pH})</div>
 </section>
 <section class="panel" id="quality">
 <h2><a href="../quality/#calibration">検量線と定量限界</a></h2>

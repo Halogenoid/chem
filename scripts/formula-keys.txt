@@ -172,6 +172,18 @@ df|\mathrm{df}|(n_B-1,n_A-1)|1|分子、分母の順の自由度|按分子、分
 counts|n_B,n_A||1|B 群と A 群の測定数|B 组和 A 组的测量次数|Sample sizes for B and A
 measured|x||@sample|測定値|测量值|Measured value
 ref|x_0|x_0\ne0|@sample|参照値。分母には絶対値を使う|参考值，分母取其绝对值|Reference value. Use its absolute value in the denominator
+propInputs|a,b||@observable|互いに独立な二つの測定値|两个相互独立的测量值|Two independent measurements
+propResult|z||@observable|計算結果。単位は演算によって決まる|计算结果，单位取决于运算|Calculated value, with units determined by the operation
+propU|u(\cdot)||@observable|括弧内の量の標準不確かさ。単位はその量と同じ|括号内这个量的标准不确定度，单位与该量相同|Standard uncertainty in the quantity in parentheses, in the same units
+propRel|u(z)/\lvert z\rvert|z\ne0|1|相対標準不確かさ。分母は結果の絶対値|相对标准不确定度，分母是结果的绝对值|Relative standard uncertainty, using the magnitude of the result
+propX|x|x>0|@sample|累乗の底となる測定値|作为幂的底数的测量值|Measured base of the power
+propExponent|n||1|不確かさを含まない固定の指数。縦線は絶対値|固定且无不确定度的指数，竖线表示绝对值|Fixed, exact exponent. Vertical bars indicate absolute value
+propLogX|x|x>0|1|対数をとる正の数値|取对数的正数|Positive input to the logarithm
+propLogZ|z|\log_{10}x|1|常用対数をとった値|取常用对数后的值|Base-ten logarithm of the input
+propLn|\ln 10|\approx 2.303|1|10 の自然対数。常用対数と自然対数の換算に使う|10 的自然对数，用于常用对数与自然对数之间的换算|Natural logarithm of 10, used to convert between natural and base-ten logarithms
+propExpX|x||1|10 の指数。pH から濃度に戻すときは −pH|10 的指数，由 pH 反算浓度时取 −pH|Exponent of 10. Use −pH when converting pH to concentration
+propExpZ|z|10^x|1|10 を x 乗した値|10 的 x 次幂|Ten raised to the power x
+propC|c|[\mathrm H^+]/(1\,\mathrm{mol/L})|1|H⁺ 濃度を mol/L で表した数値|用 mol/L 表示的 H⁺ 浓度的数值|Numerical value of the H⁺ concentration expressed in mol/L
 calX|x|(y-b)/m|mg/L|求める試料の濃度|待测样品浓度|Unknown sample concentration
 signal|y|mx+b|@signal|試料の信号|样品信号|Sample signal
 intercept|b||@signal|検量線の切片。濃度 0 での予測信号|校准曲线截距，即零浓度处的预测信号|Intercept, predicted signal at zero concentration
