@@ -1,15 +1,40 @@
-"""Read-only release checks. Run with Python 3 and Node.js 20+."""
+"""Read-only release checks. Without arguments run all offline checks."""
+import argparse
 from html.parser import HTMLParser
 import json
+import os
 import re
 from pathlib import Path
 import subprocess
+import sys
 from urllib.parse import unquote, urljoin, urlsplit
+
+sys.dont_write_bytecode = True
+from check_plan import ALL, changes, plan
 
 root = Path(__file__).resolve().parents[1]
 dist = root / 'dist'
 origin = 'https://chem.invalid/'
 issues = []
+cli = argparse.ArgumentParser(description=__doc__)
+mode = cli.add_mutually_exclusive_group()
+mode.add_argument('--base', metavar='REV', help='select checks since this Git revision')
+mode.add_argument('--full', action='store_true', help='include every browser and viewport')
+mode.add_argument('--basic', action='store_true', help='only site-wide static checks')
+args = cli.parse_args()
+paths = set()
+if args.base is not None:
+    try:
+        paths, prose = changes(args.base)
+        checks, browser = plan(paths, prose)
+    except (subprocess.CalledProcessError, OSError, UnicodeError, ValueError) as error:
+        print('REVIEW: diff unavailable, running full checks:', error)
+        checks, browser = plan(None)
+elif args.basic:
+    checks, browser = plan(set())
+else:
+    checks, browser = ALL, 'full' if args.full else 'none'
+print('Checks:', ', '.join(checks), '| browser:', browser, flush=True)
 
 
 class Page(HTMLParser):
@@ -17,6 +42,7 @@ class Page(HTMLParser):
         super().__init__()
         self.file = file
         self.links = []
+        self.ids = set()
         self.breadcrumb = False
         self.home = False
         self.redirect = False
@@ -25,11 +51,19 @@ class Page(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if attrs.get('id'):
+            if attrs['id'] in self.ids:
+                issues.append(f'{self.file}: duplicate id {attrs["id"]}')
+            self.ids.add(attrs['id'])
         if tag == 'nav':
             self.breadcrumb = attrs.get('aria-label') == '上位ページ'
-        if tag == 'meta' and attrs.get('http-equiv') == 'refresh':
+        if tag == 'meta' and (attrs.get('http-equiv') or '').lower() == 'refresh':
             self.redirect = True
-            self.links.append(attrs['content'].split('url=', 1)[1])
+            match = re.search(r';\s*url\s*=\s*(.+)', attrs.get('content') or '', re.I)
+            if match:
+                self.links.append(match[1].strip().strip("'\""))
+            else:
+                issues.append(f'{self.file}: malformed redirect')
         if tag == 'a' and self.breadcrumb and attrs.get('href') == '/':
             self.home = True
         for key in ('href', 'src', 'poster'):
@@ -63,6 +97,8 @@ for page in pages:
             target /= 'index.html'
         if not target.is_file():
             issues.append(f'{name}: missing target {link}')
+        elif link.startswith('#') and len(link) > 1 and unquote(link[1:]) not in page.ids:
+            issues.append(f'{name}: missing same-page anchor {link}')
         count += 1
 
 manifest = json.loads((dist / 'manifest.webmanifest').read_text(encoding='utf-8'))
@@ -79,9 +115,19 @@ source_context = re.compile(
     r'|\b(?:lecture\s*\d+|lecture notes|in the (?:textbook|handout)|the textbook (?:shows|uses|reports))\b',
     re.IGNORECASE,
 )
+def unique_object(pairs, language):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            issues.append(f'{language}: duplicate translation key {key}')
+        result[key] = value
+    return result
+
+
 locales = {}
 for lang in ('en', 'zh'):
-    data = json.loads((dist / 'assets' / f'locale-{lang}.json').read_text(encoding='utf-8'))
+    data = json.loads((dist / 'assets' / f'locale-{lang}.json').read_text(encoding='utf-8'),
+                      object_pairs_hook=lambda pairs: unique_object(pairs, lang))
     locales[lang] = set(data)
     for key, value in data.items():
         if not isinstance(value, str) or not value.strip():
@@ -111,8 +157,15 @@ for section, topics in [('physical', ('quantum', 'kinetics', 'thermodynamics')),
             issues.append(f'{section}/{topic}: use directory variables instead of literal colors')
 if issues:
     raise SystemExit('\n'.join(issues))
-print(f'{len(pages)} pages, {count} local references, {len(data)} matching locale keys', flush=True)
+print(f'{len(pages)} pages, {count} local references, {len(locales["en"])} matching locale keys', flush=True)
 
-for script in ('assets', 'history', 'check-history-review', 'carbonyl-index', 'reaction-trails',
-               'check-organic-links', 'check-acids', 'check-pathways', 'check-analytical', 'formula-keys'):
+for script in checks:
     subprocess.run(['node', f'scripts/{script}.cjs', '--check'], cwd=root, check=True)
+subprocess.run([sys.executable, '-B', 'scripts/test_plan.py'], cwd=root, check=True)
+if os.getenv('GITHUB_OUTPUT'):
+    with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as out:
+        print('browser=' + browser, file=out)
+        print('targets=' + json.dumps(sorted(paths or [])), file=out)
+elif browser != 'none':
+    subprocess.run(['node', 'scripts/check-browser.cjs', browser], cwd=root,
+                   env={**os.environ, 'CHEM_TARGETS': json.dumps(sorted(paths or []))}, check=True)

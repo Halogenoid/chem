@@ -18,10 +18,33 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: python3 scripts/check-site.py
+      - name: Check release and select affected suites
+        id: checks
+        env:
+          BASE: ${{ github.event.before }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = push ] && [[ "$BASE" =~ ^[0-9a-f]{40}$ ]] && [[ "$BASE" != 0000000000000000000000000000000000000000 ]]; then
+            git cat-file -e "$BASE^{commit}" 2>/dev/null || git fetch --no-tags --depth=1 origin "$BASE" || echo "::warning::Missing push base, using full checks"
+            python3 scripts/check-site.py --base "$BASE"
+          else
+            python3 scripts/check-site.py --full
+          fi
+      - name: Browser checks
+        if: steps.checks.outputs.browser != 'none'
+        timeout-minutes: 15
+        env:
+          SCOPE: ${{ steps.checks.outputs.browser }}
+          CHEM_TARGETS: ${{ steps.checks.outputs.targets }}
+        run: |
+          npm install --prefix "$RUNNER_TEMP/chem" --no-audit --no-fund --ignore-scripts --no-save playwright@1.57.0
+          export NODE_PATH="$RUNNER_TEMP/chem/node_modules"
+          "$NODE_PATH/.bin/playwright" install --with-deps chromium firefox webkit
+          node scripts/check-browser.cjs "$SCOPE"
       - name: Prepare project URLs
         run: python3 scripts/pages.py
       - uses: actions/upload-pages-artifact@v3

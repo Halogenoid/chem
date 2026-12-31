@@ -82,7 +82,8 @@ Choose the action by comparing the old and new behavior. Use the same meaning in
 
 - Edit manifest and icon tags in `scripts/app-head.html` and language tags in `scripts/language-head.html`. Keep the matching `chem:app` and `chem:language` comment pairs in each HTML page. Redirects use only the app block. Preserve the order of page-specific styles and scripts.
 - After editing assets or running generators, run `node scripts/assets.cjs --write`. This expands the blocks into static HTML and versions local CSS and JS by file content. Keep additional nested asset imports in sync with the dependency list in that script. The history and symbols generators use the same renderer.
-- Run `python3 scripts/check-site.py` before packaging (Python 3 and Node.js 20+). It checks local file targets, home links, locale key parity, shared assets, release history, directories and existing reaction checks. Verify dynamic interactions separately.
+- Run `python3 scripts/check-site.py --base HEAD` for local work before committing. Compare a push with its actual previous tip, including all commits. Basic checks always cover navigation, assets, translations and history. Keep subject checks for content edits. Exercise interaction changes in Chromium, WebKit and Firefox. Shared runtime and unknown dependencies require the full suite. See DEVELOPMENT.md for offline and manual modes.
+- Keep test dependencies out of dist. For reproducible defects, add a focused regression where feasible. Check an interrupted action before, during and after reversal, including stale callbacks and focus. Report untested browsers explicitly. Engine results do not certify branded browsers or hardware.
 
 ## Shared page layout
 

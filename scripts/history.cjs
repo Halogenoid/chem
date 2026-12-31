@@ -25,7 +25,9 @@ for (const line of changeLog.trim().split(/\r?\n/)) {
   previousDate = date;
   entries.push({ version, date, text: match[3] });
 }
-assert(latest >= 221, 'Release history is incomplete');
+// The complete pre-migration log is the offline floor. Git-based checks
+// additionally protect every later version and its original date.
+assert(latest >= 255, 'Release history is incomplete');
 
 // Matching locale key sets alone cannot detect a note omitted in both languages.
 // Match the browser's lookup in dist/assets/language.js before HTML escaping.
@@ -66,14 +68,14 @@ function showExamples(draft, before) {
 
 // Before writing, surface files behind the draft, including untracked pages.
 // Never require a Git checkout to render or validate a packaged site.
-if (!check && review === undefined) {
+if (!check && review === undefined && examples === undefined) {
   const {spawnSync} = require('node:child_process');
   const git = args => {
     const result = spawnSync('git', args, {cwd: root, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024});
-    if (result.error) console.warn('Git review incomplete. Check the release diff manually.', result.error.message);
+    if (result.status !== 0) console.warn('Git review incomplete. Check the release diff manually.', result.error?.message || result.stderr);
     return result.status === 0 ? result.stdout : '';
   };
-  const scope = ['dist', 'scripts', 'AGENTS.md', 'DEVELOPMENT.md', 'PALETTE.md'];
+  const scope = ['dist', 'scripts', '.github/workflows', 'AGENTS.md', 'DEVELOPMENT.md', 'PALETTE.md'];
   // Translation edits update the script fingerprint on every page.
   const token = '^<script defer src="/assets/language.js[?]v=[a-f0-9]+"></script>$';
   const lastRelease = git(['log', '-1', '--format=%H', '--', 'CHANGELOG.md']).trim() || 'HEAD';
@@ -84,15 +86,13 @@ if (!check && review === undefined) {
     .filter(file => !/^dist\/(history\/|assets\/(locale-.*\.json|language\.js)$)/.test(file))
     .map(file => file.replace(/^dist\//, '').replace(/\/index\.html$/, '/')));
   if (areas.size) console.log('Check changes since the last history commit:', [...areas].join(', '));
-  if (examples === undefined) {
-    const patch = git(['diff', '--no-color', '--no-ext-diff', '--no-renames', '--unified=0', lastRelease, '--', 'dist']);
-    for (const cue of reviewChangeCoverage(entries.at(-1).text, patch)) console.warn('Coverage review: ' + cue);
-  }
-  if (examples === undefined && [...areas].some(file => /^scripts\/check[-.]/.test(file)) &&
+  const patch = git(['diff', '--no-color', '--no-ext-diff', '--no-renames', '--unified=0', lastRelease, '--', 'dist']);
+  for (const cue of reviewChangeCoverage(entries.at(-1).text, patch)) console.warn('Coverage review: ' + cue);
+  if ([...areas].some(file => /^(scripts\/(?:check[-._]|test_|history-review\.)|\.github\/workflows\/)/.test(file)) &&
       !/チェック|検証|テスト|メンテナンス|保守/.test(entries.at(-1).text)) {
     console.warn('Check whether a new validation capability belongs in the note. Routine test updates can be omitted.');
   }
-  if (examples === undefined && (areas.has('AGENTS.md') || areas.has('DEVELOPMENT.md')) &&
+  if ((areas.has('AGENTS.md') || areas.has('DEVELOPMENT.md')) &&
       !/方針|基準|規約|ガイドライン|保守|メンテナンス/.test(entries.at(-1).text)) {
     console.warn('Check whether the development or maintenance guidelines changed enough to mention.');
   }

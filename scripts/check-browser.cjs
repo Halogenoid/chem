@@ -1,0 +1,205 @@
+// Run against the unmodified source tree. No public server or live-site traffic.
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const playwright = require('playwright');
+const dist = path.join(__dirname, '..', 'dist');
+const origin = 'https://chem.invalid';
+const full = process.argv[2] === 'full';
+assert(full || process.argv[2] === 'focused', 'Use full or focused');
+const changed = JSON.parse(process.env.CHEM_TARGETS || '[]');
+const affects = prefix => full || changed.some(p => p.startsWith(prefix));
+const organic = affects('dist/organic/');
+const analytical = affects('dist/analytical/');
+const formulas = analytical || affects('dist/physical/');
+const widths = [390, 820, 1366];
+const lessons = fs.readdirSync(dist, {recursive:true})
+  .filter(name => name.endsWith('index.html'))
+  .map(name => name.split(path.sep).join('/'))
+  .filter(name => !/http-equiv="refresh"/i.test(fs.readFileSync(path.join(dist,name),'utf8')));
+const targets = lessons.filter(name => full || changed.some(file => {
+  if (file === 'dist/'+name) return true;
+  if (!file.endsWith('.html') && file.startsWith('dist/')) {
+    return name.startsWith(file.split('/')[1]+'/');
+  }
+  return false;
+}));
+
+async function language(page, code) {
+  await page.evaluate(code => document.querySelector('[data-language="'+code+'"]').click(), code);
+  await page.waitForFunction(code => window.ChemLanguage?.language === code &&
+    document.querySelector('[data-language="'+code+'"]').getAttribute('aria-pressed') === 'true', code);
+}
+
+async function history(page) {
+  await page.goto(origin+'/');
+  const version = (await page.locator('.credit-version').innerText()).match(/\d+/)[0];
+  await page.evaluate(() => {
+    for (const lang of ['zh','en','ja','zh','en']) document.querySelector('[data-language="'+lang+'"]').click();
+  });
+  await page.waitForFunction(() => window.ChemLanguage?.language === 'en');
+  await page.locator('.credit-history').click();
+  await page.waitForFunction(() => window.ChemLanguage?.language === 'en' && document.querySelector('dl'));
+  const latest = page.locator('#v'+version);
+  assert.equal(await page.locator('.heading a').getAttribute('href'), '#v'+version);
+  const date = await latest.locator('time').getAttribute('datetime');
+  const translations = new Set();
+  for (const code of ['en','zh','ja']) {
+    await language(page,code);
+    assert.equal((await latest.locator('time').innerText()).trim(),date);
+    const value = (await latest.locator('dd').innerText()).trim();
+    assert(value);
+    translations.add(value);
+  }
+  assert.equal(translations.size,3,'Latest release missing a translation');
+  await language(page,'zh');
+  await page.reload();
+  await page.waitForFunction(() => window.ChemLanguage?.language === 'zh');
+  await page.goBack();
+  await page.waitForFunction(() => window.ChemLanguage?.language === 'zh' && document.querySelector('.credit-version'));
+  await page.goForward();
+  await page.waitForFunction(() => window.ChemLanguage?.language === 'zh' && document.querySelector('dl'));
+}
+
+async function reversal(page) {
+  await page.goto(origin+'/physical/quantum/formulas/');
+  const toggle = page.locator('.formula-header button').first();
+  await toggle.waitFor();
+  // Seek the real animation to deterministic intermediate frames. A correct
+  // final height alone would miss a jump to the endpoint on reversal.
+  await toggle.evaluate(button => {
+    const region = document.getElementById(button.getAttribute('aria-controls'));
+    button.click();
+    for (const fraction of [.1,.3,.5,.7,.9,.5]) {
+      const anim = region.getAnimations()[0];
+      if (!anim) throw Error('Missing symbol table transition');
+      anim.pause();
+      anim.currentTime = anim.effect.getTiming().duration * fraction;
+      const before = region.getBoundingClientRect().height;
+      const opacity = Number(getComputedStyle(region).opacity);
+      button.click();
+      const next = region.getAnimations()[0];
+      if (!next || next === anim) throw Error('Reversal left an old animation running');
+      next.currentTime = 0;
+      if (Math.abs(region.getBoundingClientRect().height-before)>2 ||
+          Math.abs(Number(getComputedStyle(region).opacity)-opacity)>.03) {
+        throw Error('Symbol table jumped at '+fraction);
+      }
+    }
+    for (let n=0;n<10;n++) button.click();
+  });
+  await language(page,'en');
+  await page.waitForFunction(() => {
+    const box = document.querySelector('.formula-scroll');
+    return !box.hidden && !box.inert && box.getAnimations().length===0 &&
+      box.offsetHeight>0 && box.querySelector('th')?.textContent==='Symbol';
+  });
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await toggle.click();
+  await page.waitForFunction(() => document.querySelector('.formula-scroll').hidden);
+  await page.emulateMedia({reducedMotion:'no-preference'});
+}
+
+async function chapters(page) {
+  await page.goto(origin+'/analytical/acid-base/');
+  await page.evaluate(() => scrollTo(0,document.body.scrollHeight));
+  await page.locator('.chapter-trigger').click();
+  const hash = await page.evaluate(() => {
+    const links = document.querySelectorAll('.chapter-dialog a');
+    links[0].click();
+    links[links.length-1].click();
+    return links[links.length-1].hash;
+  });
+  await page.waitForFunction(hash => location.hash===hash && !document.querySelector('dialog.chapter-dialog').open, hash);
+  await page.locator('.back-to-top:not(.chapter-trigger)').click();
+  await page.waitForFunction(() => scrollY < 2);
+  assert(!await page.locator('.site-toolbar nav a:first-child:focus-visible').count(),'Unexpected home focus');
+}
+
+async function titration(page) {
+  await page.goto(origin+'/analytical/acid-base/');
+  const lab = page.locator('[data-lab="titrate"]');
+  await lab.evaluate(form => {
+    for (const volume of ['19.99','20.01','10','20']) {
+      form.querySelector('[data-vol="'+volume+'"]').click();
+      form.querySelectorAll('.titration-mode button')[volume==='10'?0:1].click();
+    }
+  });
+  const pair = await lab.locator('.paired-ph').innerText();
+  assert(pair.includes('8.728') && pair.includes('7.000'),pair);
+  assert.equal(await lab.locator('[name=vol]').inputValue(),'20');
+  await lab.locator('[type=reset]').click();
+  await lab.locator('.paired-ph').waitFor({state:'detached'});
+  assert.equal(await lab.locator('[name=vol]').inputValue(),'10');
+}
+
+async function reactions(page) {
+  await page.goto(origin+'/organic/');
+  const search = page.locator('#organicFilter');
+  await search.fill('Ph');
+  await page.locator('#organicResults a').first().waitFor();
+  await search.fill('zzzzzzzzzzzz');
+  await page.locator('#organicResults').waitFor({state:'hidden'});
+  await search.press('Escape');
+  assert.equal(await search.inputValue(),'');
+  await page.locator('#organicDirectory').waitFor();
+  await page.goto(origin+'/organic/substitution-elimination/sn2/');
+  const model = page.locator('#model');
+  await model.hover();
+  await page.mouse.down();
+  try {
+    await page.mouse.move(1,1,{steps:3});
+    assert(await model.evaluate(el => el.classList.contains('dragging')));
+  } finally { await page.mouse.up(); }
+  assert(!await model.evaluate(el => el.classList.contains('dragging')));
+  await page.evaluate(() => {
+    for (const id of ['play','next','back','play','reset']) document.getElementById(id).click();
+  });
+  await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
+  assert.equal(await page.locator('#time').inputValue(),'0');
+}
+
+async function run(engine) {
+  const browser = await playwright[engine].launch();
+  try {
+    console.log(engine,browser.version(),full?'full':'focused',targets.length,'layout pages');
+    const page = await browser.newPage({viewport:{width:390,height:844},reducedMotion:'no-preference'});
+    page.setDefaultTimeout(8000);
+    const errors = [];
+    page.on('pageerror',err => errors.push(page.url()+' '+err.message));
+    await page.route('**/*',async route => {
+      const url = new URL(route.request().url());
+      if (url.origin!==origin) return route.abort();
+      const file = path.resolve(dist,'.'+decodeURIComponent(url.pathname)+(url.pathname.endsWith('/')?'index.html':''));
+      if (!file.startsWith(dist+path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
+        errors.push('Missing '+url.pathname);
+        return route.fulfill({status:404,body:'Missing'});
+      }
+      await route.fulfill({path:file});
+    });
+    for (const test of [history,chapters,...(formulas?[reversal]:[]),...(analytical?[titration]:[]),...(organic?[reactions]:[])]) {
+      console.log(engine,test.name);
+      await test(page);
+      assert.deepEqual(errors,[]);
+    }
+    for (const name of targets) {
+      await page.goto(origin+'/'+name.slice(0,-10));
+      await page.evaluate(() => document.fonts.ready.then(()=>true));
+      for (const width of widths) {
+        await page.setViewportSize({width,height:844});
+        const overflow = await page.evaluate(() => document.documentElement.scrollWidth-innerWidth);
+        if (overflow>2) console.warn('REVIEW overflow',engine,name,width,overflow);
+      }
+      assert.deepEqual(errors,[]);
+    }
+    console.log('PASS',engine);
+  } finally { await browser.close(); }
+}
+
+(async () => {
+  for (const engine of ['chromium','webkit','firefox']) {
+    try { await run(engine); }
+    catch (error) { console.error('FAIL',engine,error); process.exitCode=1; }
+  }
+})();
