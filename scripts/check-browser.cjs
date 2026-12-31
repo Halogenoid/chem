@@ -3,9 +3,30 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const http = require('node:http');
 const playwright = require('playwright');
 const dist = path.join(__dirname, '..', 'dist');
-const origin = 'https://chem.invalid';
+let origin;
+// Use real navigations. Intercepted document responses can change reload
+// timing, referrers and history restoration across engines.
+const mime = {html:'text/html', css:'text/css', js:'text/javascript', mjs:'text/javascript',
+  json:'application/json', svg:'image/svg+xml', woff2:'font/woff2', ico:'image/x-icon',
+  png:'image/png', webmanifest:'application/manifest+json'};
+const server = http.createServer((req,res) => {
+  let file;
+  try {
+    const url = new URL(req.url,origin);
+    file = path.resolve(dist,'.'+decodeURIComponent(url.pathname)+(url.pathname.endsWith('/')?'index.html':''));
+    if (url.origin!==origin || !file.startsWith(dist+path.sep) || !fs.statSync(file).isFile()) {
+      throw Error('Not a site file');
+    }
+  } catch {
+    res.writeHead(404).end();
+    return;
+  }
+  res.setHeader('Content-Type',mime[path.extname(file).slice(1)] || 'application/octet-stream');
+  fs.createReadStream(file).on('error',err => res.destroy(err)).pipe(res);
+});
 const full = process.argv[2] === 'full';
 assert(full || process.argv[2] === 'focused', 'Use full or focused');
 const changed = JSON.parse(process.env.CHEM_TARGETS || '[]');
@@ -168,19 +189,20 @@ async function run(engine) {
     page.setDefaultTimeout(8000);
     const errors = [];
     page.on('pageerror',err => errors.push(page.url()+' '+err.message));
-    await page.route('**/*',async route => {
-      const url = new URL(route.request().url());
-      if (url.origin!==origin) return route.abort();
-      const file = path.resolve(dist,'.'+decodeURIComponent(url.pathname)+(url.pathname.endsWith('/')?'index.html':''));
-      if (!file.startsWith(dist+path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
-        errors.push('Missing '+url.pathname);
-        return route.fulfill({status:404,body:'Missing'});
-      }
-      await route.fulfill({path:file});
+    page.on('response',response => {
+      if (response.status()>=400) errors.push(response.status()+' '+response.url());
     });
     for (const test of [history,chapters,...(formulas?[reversal]:[]),...(analytical?[titration]:[]),...(organic?[reactions]:[])]) {
       console.log(engine,test.name);
-      await test(page);
+      try { await test(page); }
+      catch (error) {
+        console.error(test.name,errors,await page.evaluate(() => ({
+          url:location.pathname, navigation:performance.getEntriesByType('navigation')[0]?.type,
+          referrer:document.referrer, language:window.ChemLanguage?.language,
+          saved:sessionStorage.getItem('chem-language'), ready:document.readyState
+        })).catch(()=>page.url()));
+        throw error;
+      }
       assert.deepEqual(errors,[]);
     }
     for (const name of targets) {
@@ -188,8 +210,15 @@ async function run(engine) {
       await page.evaluate(() => document.fonts.ready.then(()=>true));
       for (const width of widths) {
         await page.setViewportSize({width,height:844});
-        const overflow = await page.evaluate(() => document.documentElement.scrollWidth-innerWidth);
-        if (overflow>2) console.warn('REVIEW overflow',engine,name,width,overflow);
+        const overflow = await page.evaluate(async () => {
+          const measure = () => document.documentElement.scrollWidth-innerWidth;
+          if (measure()<=2) return;
+          await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+          if (measure()<=2) return;
+          const el = [...document.body.querySelectorAll('*')].find(e=>e.getBoundingClientRect().right>innerWidth+2);
+          return [measure(),el?.tagName,el?.id,el?.getAttribute('class')];
+        });
+        if (overflow) console.warn('REVIEW overflow',engine,name,width,overflow);
       }
       assert.deepEqual(errors,[]);
     }
@@ -198,8 +227,12 @@ async function run(engine) {
 }
 
 (async () => {
-  for (const engine of ['chromium','webkit','firefox']) {
-    try { await run(engine); }
-    catch (error) { console.error('FAIL',engine,error); process.exitCode=1; }
-  }
+  await new Promise((resolve,reject) => server.once('error',reject).listen(0,'127.0.0.1',resolve));
+  origin = 'http://127.0.0.1:'+server.address().port;
+  try {
+    for (const engine of ['chromium','webkit','firefox']) {
+      try { await run(engine); }
+      catch (error) { console.error('FAIL',engine,error); process.exitCode=1; }
+    }
+  } finally { server.close(); }
 })();
