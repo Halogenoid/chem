@@ -11,7 +11,11 @@ for (const category of categories) {
   const name = category.querySelector('h3').textContent;
   const group = document.createElement('optgroup');
   group.label = name;
-  for (const title of category.querySelectorAll('h4')) group.append(new Option(title.textContent));
+  for (const title of category.querySelectorAll('h4')) {
+    const key = title.closest('.family').querySelector('article').id;
+    title.closest('.family').dataset.filterKey = key;
+    group.append(new Option(title.textContent,key));
+  }
   kind.append(group);
 }
 function filterCompounds(){
@@ -21,7 +25,7 @@ function filterCompounds(){
   let count = 0;
   for(const category of categories){
     for(const family of category.querySelectorAll('.family')){
-      const selected = !kind.value || family.querySelector('h4').textContent === kind.value;
+      const selected = !kind.value || family.dataset.filterKey === kind.value;
       for(const card of family.querySelectorAll('article')){
         card.hidden = !selected || !ids.has(card.id);
         if(!card.hidden) count++;
@@ -89,6 +93,7 @@ function restoreFilters(){
   if(history.state?.query !== undefined){
     lookup.value=history.state.query;
     kind.value=history.state.kind;
+    if(kind.selectedIndex<0)kind.value='';
     filterCompounds();
   }
 }

@@ -7777,5 +7777,14 @@
  "下側信頼限界": "Lower confidence limit",
  "上側信頼限界": "Upper confidence limit",
  "95% 信頼区間の半幅": "95% interval half-width",
- "分析化学の濃度と統計の解説を補い、計算機能を拡充しました。": "Expanded the explanations of concentration and statistics in Analytical Chemistry and extended the calculation features."
+ "分析化学の濃度と統計の解説を補い、計算機能を拡充しました。": "Expanded the explanations of concentration and statistics in Analytical Chemistry and extended the calculation features.",
+ "分析化学の検量線・Q 検定と統計グラフの不具合を修正しました。電子配置の操作、量子化学の記号検索、有機化学の絞り込みと翻訳を修正し、イオン半径比の表示を改善しました。": "Fixed bugs in calibration and Q-test decisions and statistical plots in Analytical Chemistry. Fixed electron configuration controls, symbol search in Quantum Chemistry and organic chemistry filters, corrected organic chemistry translations and improved the ionic radius ratio display.",
+ "答えを見る": "Show answer",
+ "付加後の反応": "Reactions after addition",
+ "環の大きさ": "Ring size",
+ "移動基を追う": "Tracking the migrating group",
+ "誘導体による検出": "Detection by derivatization",
+ "開裂・脱炭酸": "Cleavage and decarboxylation",
+ "触媒と原料": "Catalysts and feedstocks",
+ "（Pd、Pt、Ni など）": "(Pd, Pt, Ni, etc.)"
 }

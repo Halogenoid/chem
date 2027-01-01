@@ -121,7 +121,7 @@ input:not([type="range"]), .summary{
 </style>
 <!-- chem:language -->
 <link rel="stylesheet" href="/assets/language.css?v=fe02da831ca4">
-<script defer src="/assets/language.js?v=8e9762acd598"></script>
+<script defer src="/assets/language.js?v=ed35c31f48dc"></script>
 <link rel="stylesheet" href="/assets/layout.css?v=e4677ffabf81">
 <script defer src="/assets/layout.js?v=33cd07bc5fee"></script>
 <!-- /chem:language -->
@@ -400,10 +400,9 @@ function stepFrom(delta){
 }
 
 function setupHold(btn, delta){
-  let holdTimeout, repeatInterval, fired=false;
+  let holdTimeout, repeatInterval;
   const start = (e)=>{
-    e.preventDefault();
-    fired = false;
+    if(!e.isPrimary || e.button!==0)return;
     stepFrom(delta);
     holdTimeout = setTimeout(()=>{
       repeatInterval = setInterval(()=> stepFrom(delta), 90);
@@ -413,7 +412,10 @@ function setupHold(btn, delta){
     clearTimeout(holdTimeout);
     clearInterval(repeatInterval);
   };
+  // Pointer presses already step immediately. Keyboard and assistive clicks do not.
+  btn.addEventListener('click', e=>{if(e.detail===0 && !e.pointerType)stepFrom(delta)});
   btn.addEventListener('pointerdown', start);
+  window.addEventListener('blur', stop);
   btn.addEventListener('pointerup', stop);
   btn.addEventListener('pointerleave', stop);
   btn.addEventListener('pointercancel', stop);

@@ -36,7 +36,7 @@ P	ピー	1	指定した区間で粒子を見いだす確率	在指定区间内�
 \hat p_x	ピー・ハット・エックス	kg·m·s⁻¹	x 方向の運動量演算子	x 方向的动量算符	Momentum operator along x
 \hat H	エイチ・ハット	J	ハミルトニアン。全エネルギーの演算子	哈密顿算符，代表总能量	Hamiltonian, the total energy operator	Ĥ
 U(x)	ユー・エックス	J	位置 x でのポテンシャルエネルギー	位置 x 处的势能	Potential energy at position x
-E_n,\ \psi_n	イー・エヌ、プサイ・エヌ	—	状態 n のエネルギーと波動関数	状态 n 的能量与波函数	Energy and wavefunction of state n	ψ
+E_n,\ \psi_n	イー・エヌ、プサイ・エヌ	—	状態 n のエネルギーと波動関数	状态 n 的能量与波函数	Energy and wavefunction of state n	ψ	ψₙ
 \Delta E	デルタ・イー	J	二つのエネルギー準位の差	两个能级之差	Energy gap between two levels	ΔE
 @quantum box	箱の中の粒子	箱中粒子	Particle in a box
 x,\ y,\ z	エックス、ワイ、ゼット	m	粒子の位置を表す座標	粒子的位置坐标	Position coordinates
@@ -44,8 +44,8 @@ a,\ b	エー、ビー	m	箱の辺の長さ。一次元では a が箱の幅	箱�
 n,\ n_x,\ n_y	エヌ、エヌ・エックス、エヌ・ワイ	1	箱の各方向の量子数。1 から始まる整数	箱中各方向的量子数，从 1 开始取整数	Quantum numbers along the box axes, starting at 1
 k_n	ケー・エヌ	m⁻¹	箱の中で許される角波数 nπ/a	箱中允许的角波数 nπ/a	Allowed angular wavenumber nπ/a
 u,\ v	ユー、ブイ	m	確率を求める区間の左端と右端	计算概率时区间的左右端点	Left and right endpoints of the probability interval
-\sigma_x,\ \Delta x	シグマ・エックス、デルタ・エックス	m	不確定性関係での位置の標準偏差	不确定关系中位置的标准差	Standard deviation of position in the uncertainty relation	σ Δx
-\sigma_{p_x},\ \Delta p_x	シグマ・ピー・エックス、デルタ・ピー・エックス	kg·m·s⁻¹	x 方向の運動量の標準偏差	x 方向动量的标准差	Standard deviation of momentum along x	σ Δp
+\sigma_x,\ \Delta x	シグマ・エックス、デルタ・エックス	m	不確定性関係での位置の標準偏差	不确定关系中位置的标准差	Standard deviation of position in the uncertainty relation	σ Δx	σₓ
+\sigma_{p_x},\ \Delta p_x	シグマ・ピー・エックス、デルタ・ピー・エックス	kg·m·s⁻¹	x 方向の運動量の標準偏差	x 方向动量的标准差	Standard deviation of momentum along x	σ Δp	Δpₓ σpₓ
 \delta_{jn}	クロネッカーのデルタ	1	j と n が等しければ 1、異なれば 0	j 与 n 相等时为 1，否则为 0	Kronecker delta, 1 for j = n and 0 otherwise	δ
 @quantum vibration	分子の振動	分子振动	Molecular vibration
 m_1,\ m_2	エム・いち、エム・に	kg	二原子分子を構成する原子の質量	双原子分子中两个原子的质量	Masses of the two atoms
@@ -89,7 +89,7 @@ i	アイ	1	虚数単位。二乗すると −1	虚数单位，平方等于 −1	
 e^{ax}	イーのエーエックス乗	—	指数関数。ここでの e は自然対数の底	指数函数，此处 e 为自然对数的底	Exponential function. Here e is the base of natural logarithms
 \frac{d}{dx}	ディーエックスぶんのディー	—	x について微分する	对 x 求导	Differentiate with respect to x	d/dx
 \partial_x	ラウンドディー・エックス	—	他の変数を固定して x で偏微分する	固定其他变量，对 x 求偏导	Take the partial derivative with respect to x, holding other variables fixed	∂
-\nabla^2	ナブラの二乗	—	ラプラシアン。直交座標では各方向の二階偏微分の和	拉普拉斯算符，直角坐标下为各方向二阶偏导数之和	Laplacian, the sum of second derivatives along Cartesian axes	∇
+\nabla^2	ナブラの二乗	—	ラプラシアン。直交座標では各方向の二階偏微分の和	拉普拉斯算符，直角坐标下为各方向二阶偏导数之和	Laplacian, the sum of second derivatives along Cartesian axes	∇	∇²
 \int_a^b	エーからビーまでの積分	—	a から b まで連続的に足し合わせる	从 a 到 b 积分	Integrate from a to b	∫
 \sum_i	シグマ・アイ	—	添字 i の各値について足し合わせる	对下标 i 的各个取值求和	Sum over the index i	Σ ∑
 \infty	むげんだい	—	無限大。例として積分範囲の上限に使う	无穷大，例如用作积分上限	Infinity, for example as an upper integration limit	∞

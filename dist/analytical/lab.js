@@ -3,6 +3,12 @@
   const M=AnalysisMath;
   const green='#286b5e', purple='#744497', orange='#dc8b30', red='#c33838', pale='#d7e5dd';
   const fmt=(x,n=4)=>Number(x.toPrecision(n)).toString().replace('e-','e−');
+  // Allow only roundoff at a decision boundary, scaled to the operands.
+  const below=(a,b,scale=0)=>b-a>16*Number.EPSILON*Math.max(Math.abs(a),Math.abs(b),scale);
+  function distinct(a,b,precision=4){
+    while(precision<17 && a!==b && fmt(a,precision)===fmt(b,precision))precision++;
+    return [fmt(a,precision),fmt(b,precision)];
+  }
   const percent=x=>fmt(x*100,3)+'%';
   const tex=String.raw;
   // Only format finite numbers from the calculation. Keep the chart labels as SVG text.
@@ -91,26 +97,28 @@
       if(max>min){
         const left=Math.min(min,lower),right=Math.max(max,upper);
         const X=x=>37+298*(x-left)/(right-left);
+        const [leftTick,rightTick]=distinct(left,right);
         const counts=new Map();
         for(const v of sorted)counts.set(v,(counts.get(v)||0)+1);
         const pts=Array.from(counts,([v,n])=>n>5
           ?dot(X(v),37,green,3.5)+txt(X(v),25,'×'+n)
           :Array.from({length:n},(_,i)=>dot(X(v),37-7*i,green,3.5)).join('')).join('');
-        chart=svg(108,pts+line(37,46,335,46)+line(X(lower),72,X(upper),72,purple,'',3)+line(X(lower),66,X(lower),78,purple)+line(X(upper),66,X(upper),78,purple)+dot(X(m),72,purple,5)+txt(37,99,fmt(left))+txt(335,99,fmt(right)))+
+        chart=svg(108,pts+line(37,46,335,46)+line(X(lower),72,X(upper),72,purple,'',3)+line(X(lower),66,X(lower),78,purple)+line(X(upper),66,X(upper),78,purple)+dot(X(m),72,purple,5)+txt(37,99,leftTick)+txt(335,99,rightTick))+
           legend([['測定値',green],['平均と95%信頼区間',purple]]);
       }
+      const [lowLimit,highLimit]=distinct(lower,upper,6);
       let out=chart+result(
         [typeset(tex`\bar x`),fmt(m,6)],['n',n],['中央値',fmt(median,6)],
         ['平均偏差',fmt(aad)],[typeset(tex`s^2`),fmt(variance)],
         ['実験標準偏差',fmt(sd)],['RSD',rsd==null?'—':percent(rsd)],
         ['平均値の標準誤差',fmt(se)],[typeset(tex`t^*`),fmt(crit)],
-        ['95% 信頼区間の半幅',fmt(width)],['下側信頼限界',fmt(lower,6)],['上側信頼限界',fmt(upper,6)]);
+        ['95% 信頼区間の半幅',fmt(width)],['下側信頼限界',lowLimit],['上側信頼限界',highLimit]);
       if(max===min)return out+hint('全測定値が同じため、Q は定義できない。');
       if(n<3||n>10)return out+hint('Q検定は3～10個の値で表示します。');
       const gap=end===0?max-sorted[n-2]:sorted[1]-min,q=gap/(max-min);
       const qc=[.970,.829,.710,.625,.568,.526,.493,.466][n-3];
       return out+equation(tex`Q=\frac{${num(gap)}}{${num(max-min)}}\approx ${q.toFixed(4)},\quad Q_{0.05}=${qc.toFixed(3)}`)+
-        hint(q>qc?'Q が臨界値を超える。棄却を検討できる。':'棄却する十分な根拠がない。');
+        hint(below(qc*(max-min),gap,Math.max(Math.abs(min),Math.abs(max)))?'Q が臨界値を超える。棄却を検討できる。':'棄却する十分な根拠がない。');
     },
     compare({a,b,kind}){
       const x=many(a),y=many(b);
@@ -144,17 +152,20 @@
       const fit=M.regression(xs,ys);
       if(!fit)fail('直線を使って逆算できません。標準液の値を確認してください。');
       const {slope:m,intercept:b,r2}=fit;
-      const c=(signal-b)/m,lo=Math.min(...xs),hi=Math.max(...xs),inside=c>=lo&&c<=hi;
+      const raw=(signal-b)/m,lo=Math.min(...xs),hi=Math.max(...xs);
+      const scale=Math.max(Math.abs(signal),Math.abs(b))/Math.abs(m);
+      const inside=!below(raw,lo,scale)&&!below(hi,raw,scale);
+      const c=inside?Math.min(hi,Math.max(lo,raw)):raw;
       const s0=lo*m+b,s1=hi*m+b;
       const low=Math.min(...ys,s0,s1),high=Math.max(...ys,s0,s1),pad=.08*(high-low);
       const chart=plot({x0:lo,x1:hi,y0:low-pad,y1:high+pad,ny:3,xlabel:'x (mg/L)',ylabel:'y',
         lines:[[[[lo,s0],[hi,s1]],green]],points:xs.map((v,i)=>[v,ys[i],green]),at:inside?[c,signal]:null});
       const lod=3*noise/Math.abs(m),loq=10*noise/Math.abs(m);
-      return chart+result(['試料濃度',!inside?'—':c<lod?'&lt; LOD':c<loq?'&lt; LOQ':fmt(c)+' mg/L'],['m',fmt(m)],['b',fmt(b)],[typeset(tex`R^2`),fmt(r2,5)],['LOD',fmt(lod)+' mg/L'],['LOQ',fmt(loq)+' mg/L'])+
+      return chart+result(['試料濃度',!inside?'—':below(c,lod,scale)?'&lt; LOD':below(c,loq,scale)?'&lt; LOQ':fmt(c)+' mg/L'],['m',fmt(m)],['b',fmt(b)],[typeset(tex`R^2`),fmt(r2,5)],['LOD',fmt(lod)+' mg/L'],['LOQ',fmt(loq)+' mg/L'])+
         equation(tex`x=\frac{${num(signal,8)}-(${num(b)})}{${num(m)}}\approx ${num(c)}\,\mathrm{mg/L}`)+
         (!inside?hint('検量範囲外。外挿値を定量結果として使わず、希釈や標準液の範囲を見直す。'):
-        c<lod?hint('推定検出限界未満。'):
-        c<loq?hint('検出範囲内だが、推定定量限界未満。'):'');
+        below(c,lod,scale)?hint('推定検出限界未満。'):
+        below(c,loq,scale)?hint('検出範囲内だが、推定定量限界未満。'):'');
     },
     spike({cs,vs,vx,s0,s1}){
       if(s1<=s0)fail('このモデルでは添加後の信号が添加前より大きい必要があります。');

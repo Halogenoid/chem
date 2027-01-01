@@ -174,7 +174,8 @@ let activeCount;
 function update(){
  const {a,b,moving}=state(),n=a.p.length;
  const section = guide === 'section';
- $('value').textContent=ratio.toFixed(ratio<.001?4:3);
+ $('value').textContent=ratio.toFixed(4);
+ $('ratio').setAttribute('aria-valuetext',ratio.toFixed(4));
  $('ratio').value=Math.round(ratio*10000);
  $('name').textContent=moving?n+'配位 → '+b.p.length+'配位':n+'配位｜'+a.name;
  const guides = {
@@ -214,7 +215,7 @@ function select(i, mode = guide === 'section' ? 'section' : '', selectedRatio = 
 }
 shapes.forEach((v,i)=>{
  const b=document.createElement('button');b.textContent=v.p.length+'配位';b.onclick=()=>select(i);$('choices').append(b);
- const row=$('ranges').insertRow(),range=i===5?'1（等大球）':(i===0?'0 より大':v.min.toFixed(3))+' ～ '+shapes[i+1].min.toFixed(3)+' 未満';
+ const row=$('ranges').insertRow(),range=i===5?'1（等大球）':(i===0?'0 より大':v.min.toFixed(4))+' ～ '+shapes[i+1].min.toFixed(4)+' 未満';
  for(const text of [range,v.p.length,v.name])row.insertCell().textContent=text;
 });
 for (const button of document.querySelectorAll('[data-section], [data-guide]')) {

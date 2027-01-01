@@ -185,6 +185,74 @@ async function reactions(page) {
   assert.equal(await page.locator('#time').inputValue(),'0');
 }
 
+async function decisions(page) {
+  await page.goto(origin+'/analytical/statistics/');
+  const sample = page.locator('[data-lab="sample"]');
+  const readings = sample.locator('input');
+  for (const values of ['1 1.03 2','2 2.03 3','2 2.0299 3']) {
+    await readings.fill(values);
+    assert.equal((await sample.locator('.answer .hint').innerText()).includes('超える'),values.includes('0299'));
+  }
+  await readings.fill('10.001 10.002 10.003');
+  const ticks = await sample.locator('svg text').allTextContents();
+  assert.notEqual(ticks[0],ticks[1]);
+  await page.goto(origin+'/analytical/quality/');
+  const fit = page.locator('[data-lab="calibrate"]');
+  await fit.locator('[name=x]').fill('0 1 2');
+  for (const [ys,signal,expected] of [
+    ['0.2 0.3 0.4','0.4','2 mg/L'],['0.2 0.3 0.4','0.400001','—'],
+    ['0.1 0.2 0.3','0.13','0.3 mg/L'],['0.1 0.2 0.3','0.12999','< LOQ'],
+    ['0.1 0.2 0.3','0.109','< LOQ'],['0.1 0.2 0.3','0.10899','< LOD']
+  ]) {
+    await fit.locator('[name=y]').fill(ys);
+    await fit.locator('[name=signal]').fill(signal);
+    assert.equal(await fit.locator('.result b').first().innerText(),expected);
+  }
+}
+
+async function studyControls(page) {
+  await page.goto(origin+'/electron-configuration/');
+  const next = page.locator('#nextBtn');
+  await next.press('Enter');
+  await next.press('Space');
+  assert.equal(await page.locator('#zLabel').innerText(),'3');
+  await page.locator('#prevBtn').click();
+  assert.equal(await page.locator('#zLabel').innerText(),'2');
+  await page.goto(origin+'/ionic-radius/');
+  await page.locator('#choices button').nth(3).click();
+  await page.locator('#ratio').press('ArrowLeft');
+  assert.equal(await page.locator('#value').innerText(),'0.4141');
+  await page.goto(origin+'/physical/quantum/symbols/');
+  for (const code of ['ja','zh','en']) {
+    await language(page,code);
+    for (const token of ['ψₙ','Δpₓ','∇²','Eₙ']) {
+      await page.locator('#lookup').fill(token);
+      assert.equal(await page.locator('tr[data-keys]:not([hidden])').count(),1,token);
+    }
+  }
+}
+
+async function translatedGuides(page) {
+  await page.goto(origin+'/organic/symbols/');
+  await language(page,'en');
+  const kind = page.locator('#kind');
+  const [selected] = await kind.selectOption({index:1});
+  await language(page,'zh');
+  await page.reload();
+  await page.waitForFunction(() => document.readyState==='complete');
+  assert.equal(await kind.inputValue(),selected);
+  assert.equal(await page.locator('#reagents article:not([hidden])').count(),3);
+  for (const path of ['carbonyl/','alkyne/','pathways/?reaction=aldol-ring']) {
+    await page.goto(origin+'/organic/'+path);
+    if (path.startsWith('pathways')) await page.locator('#test').click();
+    else await page.evaluate(()=>document.querySelectorAll('details').forEach(el=>el.open=true));
+    for(const code of ['zh','en']){
+      await language(page,code);
+      assert.doesNotMatch(await page.locator('main').innerText(),/[ぁ-ゖァ-ヺ]/);
+    }
+  }
+}
+
 async function run(engine) {
   const browser = await playwright[engine].launch();
   try {
@@ -196,7 +264,7 @@ async function run(engine) {
     page.on('response',response => {
       if (response.status()>=400) errors.push(response.status()+' '+response.url());
     });
-    for (const test of [history,chapters,...(formulas?[reversal]:[]),...(analytical?[titration]:[]),...(organic?[reactions]:[])]) {
+    for (const test of [history,chapters,...(formulas?[reversal]:[]),...(analytical?[titration,decisions]:[]),...(organic?[reactions,translatedGuides]:[]),...(full?[studyControls]:[])]) {
       console.log(engine,test.name);
       try { await test(page); }
       catch (error) {

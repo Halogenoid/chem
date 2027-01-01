@@ -5,6 +5,8 @@
   const normalize = s => s.normalize('NFKC').replace(/[\s\\_{}]/g, '');
   function filterSymbols() {
     const q = normalize(input.value);
+    // A subscripted symbol such as Eₙ should not match 'en' in English words.
+    const symbolOnly = /[₀-₉ₐ-ₜᵢⱼᵣᵤᵥ]/.test(input.value);
     for (const section of groups) {
       const rows = [...section.querySelectorAll('[data-keys]')];
       for (const row of rows) {
@@ -13,7 +15,7 @@
           .map(el => el.textContent).join(' '));
         const match = /^[A-Za-z]$/.test(q)
           ? row.dataset.keys.replace(/\\[A-Za-z]+/g,'').includes(q)
-          : symbols.includes(q) || description.toLowerCase().includes(q.toLowerCase());
+          : symbols.includes(q) || (!symbolOnly && description.toLowerCase().includes(q.toLowerCase()));
         row.hidden = !match;
       }
       section.hidden = rows.every(row => row.hidden);
