@@ -238,8 +238,11 @@ async function translatedGuides(page) {
   const kind = page.locator('#kind');
   const [selected] = await kind.selectOption({index:1});
   await language(page,'zh');
-  await page.reload();
-  await page.waitForFunction(() => document.readyState==='complete');
+  // As in history(), use a native reload so Firefox preserves this entry.
+  const loaded = page.waitForEvent('load');
+  await page.evaluate(() => location.reload());
+  await loaded;
+  await page.waitForFunction(() => window.ChemLanguage?.language==='zh');
   assert.equal(await kind.inputValue(),selected);
   assert.equal(await page.locator('#reagents article:not([hidden])').count(),3);
   for (const path of ['carbonyl/','alkyne/','pathways/?reaction=aldol-ring']) {

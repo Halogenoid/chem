@@ -31,7 +31,7 @@ h1{line-height:1.4;font-size:clamp(1.4rem,4vw,1.85rem);margin:.25rem 0 .75rem;te
 @media(max-width:640px){
   main{padding:.78rem}
   .equation{grid-template-columns:minmax(0,1fr);padding:.8rem .55rem;gap:.38rem}
-  .arrow{display:flex;align-items:center;min-height:2.2rem;margin:0 0 0 calc(50% - .05rem);padding:0 0 0 .75rem;border-bottom:none;border-left:1.65px solid #306758;text-align:left}
+  .arrow{display:flex;width:50%;min-width:0;overflow-wrap:anywhere;align-items:center;min-height:2.2rem;margin:0 0 0 calc(50% - .05rem);padding:0 0 0 .75rem;border-bottom:none;border-left:1.65px solid #306758;text-align:left}
   .arrow::after{transform:rotate(135deg);right:auto;left:-.34rem;bottom:0}
   .reveal{justify-self:center}
   .formula{font-size:1.025rem}
